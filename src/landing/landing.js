@@ -38,7 +38,7 @@ const height = 572;
 const levels = [1, 1.65, 2.65];
 let level = 0;
 let offset = [0, 0];
-const defaultCity = cities.find(city => available[city.id]);
+const defaultCity = cities.find(city => city.id === '034027');
 const cityFromAddress = () => {
   const name = new URLSearchParams(location.search).get('city');
   return cities.find(city => city.name === name);

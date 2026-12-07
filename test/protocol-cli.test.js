@@ -58,7 +58,15 @@ test('The local preview exposes the package and required viewer assets', async t
   t.after(() => { server.closeAllConnections(); return new Promise(resolve => server.close(resolve)); });
   const url = 'http://127.0.0.1:' + server.address().port;
   assert.deepEqual(await (await fetch(url + "/city-package.json")).json(), p);
-  for (const asset of ['/', "/viewer.js", "/map.js", "/staging.js", "/styles.css", "/engine.mjs", "/src/time/engine.js",
+  const html = await (await fetch(url)).text();
+  const parma = await readFile(new URL('../parma.html', import.meta.url), 'utf8');
+  for (const id of ['scene', 'axis', 'dock', 'path', 'state-list', 'details', 'btn-legend', 'levels', 'btn-play']) {
+    const tag = parma.match(new RegExp('<[^<>]+ id="' + id + '"[^<>]*>'))[0];
+    assert.ok(html.includes(tag), 'Shared atlas element: ' + id);
+  }
+  assert.ok(html.includes('./viewer.js'));
+  assert.ok(!html.includes('/src/main.js'));
+  for (const asset of ['/', '/src/styles.css', '/src/time/slider.js', '/src/rendering/camera-mode.js', "/viewer.js", "/map.js", "/staging.js", "/styles.css", "/engine.mjs", "/src/time/engine.js",
     "/src/rendering/construction.js", '/addons/controls/OrbitControls.js', '/addons/utils/BufferGeometryUtils.js', '/three/three.module.js']) {
     const response = await fetch(url + asset, { method: 'HEAD' });
     assert.equal(response.status, 200, asset);

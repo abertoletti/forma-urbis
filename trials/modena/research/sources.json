@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lapide-abside",
+    "title": "Lapide commemorativa della fondazione del Duomo e dell'architetto Lanfranco",
+    "author": "Autore dei versi e lapicida non identificati nelle schede consultate. La seconda parte ricorda Aimo Bocalinus, massaro di San Geminiano",
+    "reference": "Modena, Duomo, esterno dell'abside maggiore, sopra la finestra centrale della cripta",
+    "version": "Testimonianza materiale. Forma attuale riferita all'inizio del XIII secolo (ca. 1208–1210) dalla scheda ICCD consultata",
+    "reuse": "Riferimento indiretto alla testimonianza. Nessuna riproduzione o fotografia allegata."
+  },
+  {
+    "id": "iccd-lapide",
+    "title": "Lapide commemorativa, scheda OA 08 00371157",
+    "author": "Ministero della Cultura, ICCD, SIGECweb. Compilazione Gattiani R. (2003), aggiornamento Ranuzzi F. (2006)",
+    "reference": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD4087818",
+    "version": "Stampa PDF della scheda consultata il 7 dicembre 2026",
+    "reuse": "Solo riferimento e osservazione parafrasata. Brevi lemmi della trascrizione citati per l'identificazione della data. Nessuna riproduzione della scheda."
+  },
+  {
+    "id": "comune-unesco-cattedrale",
+    "title": "Cathedral",
+    "author": "Comune di Modena, Ufficio Unesco – Archivio Patrimonio Mondiale",
+    "reference": "https://archiviopatrimoniomondiale.comune.modena.it/en/plan-your-visit/cathedral",
+    "version": "Pagina consultata il 7 dicembre 2026",
+    "reuse": "Solo riferimento e osservazione parafrasata. Nessuna riproduzione."
+  },
+  {
+    "id": "folia-cattedrale",
+    "title": "The Cathedral of Modena",
+    "author": "Annalisa Giusti, Folia Magazine",
+    "reference": "https://www.foliamagazine.it/en/the-cathedral-of-modena/",
+    "version": "Articolo del 23 maggio 2018, consultato il 7 dicembre 2026",
+    "reuse": "Solo riferimento e osservazione parafrasata. Nessuna riproduzione."
+  },
+  {
+    "id": "osm-duomo",
+    "title": "Duomo di Modena (way 548995705)",
+    "author": "Contributori OpenStreetMap",
+    "reference": "https://www.openstreetmap.org/way/548995705",
+    "version": "Versione 8 (2025-10-27), letta dall'API 0.6 map, bbox 10.9227,44.6444,10.9284,44.6483, scaricata il 7 dicembre 2026",
+    "reuse": "ODbL 1.0, © OpenStreetMap contributors. Usato solo il centroide derivato."
+  },
+  {
+    "id": "osm-piazza-grande",
+    "title": "Piazza Grande (way 998769542)",
+    "author": "Contributori OpenStreetMap",
+    "reference": "https://www.openstreetmap.org/way/998769542",
+    "version": "Versione 7 (2025-08-11), letta dalla stessa estrazione API 0.6 del 7 dicembre 2026",
+    "reuse": "ODbL 1.0, © OpenStreetMap contributors. Usato solo il centroide derivato per l'origine proposta."
+  }
+]

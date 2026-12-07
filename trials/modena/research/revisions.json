@@ -1,0 +1,33 @@
+[
+  {
+    "id": "fondazione-r1",
+    "claim": "fondazione",
+    "previous": null,
+    "state": "proposed",
+    "author": "Contributore della prova pubblica Modena, bozza preparata con l'assistente Claude",
+    "date": "2026-12-07",
+    "rationale": "Proposta di registrare il solo avvio del cantiere nel 1099 come evento. Da verificare: edizione critica dell'iscrizione, testo e locatore della Relatio (collocazione nell'Archivio Capitolare di Modena, ms. O.II.11, indicata da fonti secondarie e non verificata) e spiegazione della divergenza fra 23 maggio e 9 giugno.",
+    "evidence": [
+      "lapide-data",
+      "comune-9-giugno",
+      "folia-23-maggio"
+    ],
+    "roles": {
+      "lapide-data": "supporting",
+      "comune-9-giugno": "supporting",
+      "folia-23-maggio": "context"
+    }
+  },
+  {
+    "id": "posizione-r1",
+    "claim": "posizione",
+    "previous": null,
+    "state": "proposed",
+    "author": "Contributore della prova pubblica Modena, bozza preparata con l'assistente Claude",
+    "date": "2026-12-07",
+    "rationale": "Proposta di una posizione indicativa per il segnaposto, calcolata dal poligono OSM della cattedrale attuale nel riferimento dell'origine proposta.",
+    "evidence": [
+      "osm-centroide"
+    ]
+  }
+]

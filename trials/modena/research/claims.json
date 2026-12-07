@@ -1,0 +1,31 @@
+[
+  {
+    "id": "fondazione",
+    "subject": "duomo",
+    "property": "work-start",
+    "value": 1099,
+    "precision": "documented",
+    "evidence": [
+      "lapide-data",
+      "comune-9-giugno",
+      "folia-23-maggio"
+    ],
+    "opposing": [],
+    "rationale": "L'iscrizione dell'abside, nella trascrizione ICCD, data esplicitamente l'inizio dell'opera al 1099. Le due fonti secondarie concordano sull'anno e divergono solo sul giorno (9 giugno o 23 maggio), che il protocollo non rappresenta. La lapide nella forma attuale è del primo Duecento: va controllata un'edizione critica e il testo della Relatio prima dell'accettazione."
+  },
+  {
+    "id": "posizione",
+    "subject": "duomo",
+    "property": "position",
+    "value": [
+      -7.0,
+      39.84
+    ],
+    "precision": "estimated",
+    "evidence": [
+      "osm-centroide"
+    ],
+    "opposing": [],
+    "rationale": "Si usa il centro della cattedrale attuale mappata in OpenStreetMap per collocare il segnale dell'evento."
+  }
+]

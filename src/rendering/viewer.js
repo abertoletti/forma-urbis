@@ -1,3 +1,5 @@
+import { atlasBackground, createGround, lightScene, resizeCamera } from './atlas-scene.js';
+import { applyCameraMode } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -15,8 +17,6 @@ import { distancePolyline, ringInPoints } from "./paths.js";
 import { createVegetation } from "./vegetation.js";
 
 const COLORS = {
-  background: 0xf3eee4,
-  terrain: 0xece4d4,
   urbanFabric: 0xdcd5c8,
   urbanFabricBorder: 0xb4a994,
   square: URBAN_SURFACES.square.color,
@@ -59,7 +59,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   let stateThisFrame = false;
   let stateInPrevious = false;
   renderer.localClippingEnabled = true;
-  renderer.setClearColor(COLORS.background);
+  renderer.setClearColor(atlasBackground);
   container.appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', () => container.classList.add('graphics-lost'));
   renderer.domElement.addEventListener('webglcontextrestored', () => {
@@ -69,7 +69,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
   const world3d = new THREE.Scene();
-  world3d.fog = new THREE.Fog(COLORS.background, 600, 2400);
+  world3d.fog = new THREE.Fog(atlasBackground, 600, 2400);
   const camera = new THREE.PerspectiveCamera(34, 1, 1, 12000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !reducedMotion;
@@ -79,12 +79,10 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   controls.screenSpacePanning = false;
 
   // Use diffuse sky light and low southwest sunlight. Position shadows around the current framing.
-  world3d.add(new THREE.HemisphereLight(0xfffaf0, 0xb8ab94, 1.4));
-  const sun = new THREE.DirectionalLight(0xfff3df, 2.2);
+  const sun = lightScene(world3d);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0006;
-  world3d.add(sun, sun.target);
   function frameShadows(center, radius) {
     sun.target.position.copy(center);
     sun.position.copy(center).add(new THREE.Vector3(-0.75, 1, 0.56).multiplyScalar(Math.max(160, radius * 1.2)));
@@ -95,10 +93,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     dirty = true;
   }
 
-  const terrain = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ color: COLORS.terrain, roughness: 1 }));
-  terrain.rotation.x = -Math.PI / 2;
-  terrain.receiveShadow = true;
-  world3d.add(terrain);
+  world3d.add(createGround(9000));
 
   // The modern OSM base provides orientation.
   const excluded = new Set(scenes.flatMap((s) => s.excluded ?? []));
@@ -663,14 +658,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   let modeCamera = "fixed";
   function setModeCamera(mode) {
     modeCamera = mode;
-    const free = mode === "free";
-    controls.enablePan = free;
-    controls.zoomToCursor = free;
-    controls.mouseButtons = free ? { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE } : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
-    controls.touches = free ? { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE } : { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
-    controls.maxPolarAngle = THREE.MathUtils.degToRad(84);
-    controls.enableRotate = true;
-    renderer.domElement.dataset.mode = mode;
+    applyCameraMode(controls, renderer.domElement, mode);
   }
   controls.addEventListener('end', () => {
     if (modeCamera !== "free") return;
@@ -681,10 +669,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     const w = container.clientWidth;
     const h = container.clientHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // Widen the field on narrow screens so the target stays in frame.
-    camera.fov = w / h < 0.8 ? 52 : w / h < 1.2 ? 42 : 34;
-    camera.updateProjectionMatrix();
+    resizeCamera(camera, w, h);
     dirty = true;
   }
   new ResizeObserver(resize).observe(container);

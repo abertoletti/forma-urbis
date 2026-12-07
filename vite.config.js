@@ -4,7 +4,7 @@ import { marked } from 'marked';
 import { defineConfig } from 'vite';
 import { readPackage } from './protocol/package.mjs';
 import { validatePackage } from './protocol/validate.mjs';
-import { previewHandler } from './protocol/preview.mjs';
+import { previewHandler, staticDraftFiles } from './protocol/preview.mjs';
 import { validateUrbanContext } from './pipeline/urban-context.mjs';
 
 const example = 'examples/parma-baptistery';
@@ -18,8 +18,7 @@ function source(file) {
   return readFileSync(new URL('./' + file, import.meta.url));
 }
 
-async function localCityPreview() {
-  const { istat, manifest, context, year } = JSON.parse(readFileSync(process.env.CITY_PREVIEW_CONFIG, 'utf8'));
+async function cityPreview({ istat, manifest, context, year }, isPublic) {
   const capital = JSON.parse(source('src/landing/cities.json')).find(city => city.id === istat);
   if (!capital || typeof manifest !== 'string') throw new Error('Preview requires a known ISTAT city code and a manifest path');
   const city = await readPackage(manifest);
@@ -30,29 +29,40 @@ async function localCityPreview() {
   if (year != null && (!Number.isSafeInteger(year) || year === 0 || year < city.manifest.years[0] || year > city.manifest.years[1])) {
     throw new Error('Preview year must be within the city timeline');
   }
-  const route = '/city-preview/' + capital.id + '/';
+  const route = (isPublic ? 'bozze/' : 'city-preview/') + capital.id + '/';
   const address = new URLSearchParams();
   if (year != null) address.set('year', year);
   if (urban) address.set('layer', 'modern');
   const entry = {
     id: capital.id,
-    href: route + (address.size ? '#' + address : ''),
-    description: 'Bozza locale · Esplora la prima scena e le sue fonti.',
+    href: './' + route + (address.size ? '#' + address : ''),
+    description: 'Bozza in revisione · Esplora la prima scena e le sue fonti.',
   };
-  const handler = previewHandler(city, urban, undefined, '/?city=' + encodeURIComponent(capital.name) + '#mappa');
+  const atlasLink = '../../?city=' + encodeURIComponent(capital.name) + '#mappa';
+  const handler = previewHandler(city, urban, undefined, atlasLink);
   return {
     entry,
     plugin: {
       name: 'local-city-preview',
+      async generateBundle() {
+        if (!isPublic) return;
+        for await (const [name, source] of staticDraftFiles(city, urban, atlasLink)) {
+          this.emitFile({ type: 'asset', fileName: route + name, source });
+        }
+      },
       configureServer(server) {
-        server.middlewares.use(route, handler);
+        server.middlewares.use('/' + route, handler);
       },
     },
   };
 }
 
 export default defineConfig(async ({ command, isPreview }) => {
-  const draft = command === 'serve' && !isPreview && process.env.CITY_PREVIEW_CONFIG ? await localCityPreview() : null;
+  const localConfig = command === 'serve' && !isPreview && process.env.CITY_PREVIEW_CONFIG;
+  const config = localConfig ? JSON.parse(readFileSync(localConfig, 'utf8')) : {
+    istat: '036023', manifest: 'trials/modena/city.json', context: 'trials/modena/urban-context.json', year: 1099,
+  };
+  const draft = await cityPreview(config, !localConfig);
   return {
   base: './',
   define: { __CITY_DRAFT__: JSON.stringify(draft?.entry ?? null) },

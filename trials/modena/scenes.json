@@ -1,0 +1,35 @@
+[
+  {
+    "id": "piazza-grande",
+    "name": "Piazza Grande",
+    "objects": [
+      {
+        "id": "duomo",
+        "name": "Duomo di Modena",
+        "geometry": {
+          "type": "point",
+          "position": [
+            -7.0,
+            39.84
+          ]
+        },
+        "bases": {
+          "geometry": {
+            "revision": "posizione-r1",
+            "illustrative": "Il segnaposto usa il centro dell'edificio attuale mappato in OpenStreetMap. Non ricostruisce il cantiere del 1099."
+          }
+        },
+        "phases": [
+          {
+            "id": "fondazione",
+            "type": "event",
+            "year": 1099,
+            "base": {
+              "revision": "fondazione-r1"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
