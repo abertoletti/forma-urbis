@@ -1,0 +1,44 @@
+[
+  {
+    "id": "costruzione",
+    "source": "art-bonus",
+    "locator": "Descrizione, paragrafi dedicati alle due torri",
+    "observation": "L’Asinelli è datata 1109–1119. La scheda colloca la costruzione della Garisenda negli stessi anni e ne indica l’altezza originale di circa 60 m.",
+    "limits": "Sintesi istituzionale moderna priva di estremi dei singoli lavori o dell’andamento del cantiere."
+  },
+  {
+    "id": "cronologia-alternativa",
+    "source": "marchi",
+    "locator": "§ 2 e fig. 2, pp. 2–3",
+    "observation": "La cronologia colloca la costruzione della Garisenda attorno al 1100, con altezza iniziale 60 m.",
+    "limits": "Cronologia moderna di sintesi con data approssimativa."
+  },
+  {
+    "id": "taglio-art-bonus",
+    "source": "art-bonus",
+    "locator": "Descrizione, paragrafo Garisenda",
+    "observation": "La scheda indica un abbassamento nel 1355 fino a 47 m.",
+    "limits": "La scheda non specifica né la durata del lavoro né il riferimento altimetrico."
+  },
+  {
+    "id": "taglio-studio",
+    "source": "marchi",
+    "locator": "§ 2 e fig. 2, p. 3",
+    "observation": "Il testo cita sia 1353 sia 1350 per l’abbassamento e indica un’altezza residua di 48 m.",
+    "limits": "Le due date interne allo studio non chiariscono la durata del lavoro. La quota potrebbe avere un diverso riferimento altimetrico."
+  },
+  {
+    "id": "torre-pendente",
+    "source": "dante",
+    "locator": "Inferno XXXI, vv. 136–141",
+    "observation": "Dante usa la torre inclinata, osservata da sotto, come paragone per descrivere Anteo che si china.",
+    "limits": "Testimonianza letteraria qualitativa. Non dà anno d’osservazione, altezza o angolo di inclinazione."
+  },
+  {
+    "id": "origine-moderna",
+    "source": "mappa-moderna",
+    "locator": "Scheda Garisenda Tower, campi Latitude e Longitude",
+    "observation": "Latitudine 44.49436, longitudine 11.34678. Nel manifesto le stesse coordinate WGS84 appaiono in ordine longitudine, latitudine.",
+    "limits": "La posizione è moderna e indicativa. Il punto diventa [0,0] nel piano locale e l’impronta quadrata è tracciata in metri attorno ad esso senza convertire un poligono cartografico."
+  }
+]

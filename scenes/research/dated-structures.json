@@ -1,0 +1,2687 @@
+{
+  "description": "Ricerca dell’11/11/2026 su ponti, strade, mura e strutture scomparse di Parma. Corregge le date di Wikidata quando c’è una fonte migliore e aggiunge strutture non presenti in Wikidata. Usato da strumenti/estrai-patrimonio.mjs. Attendibilità: A istituzionale o accademica, B secondaria, W Wikipedia.",
+  "sources": [
+    {
+      "id": "S-POLITO",
+      "type": "Tesi",
+      "title": "Tesi di laurea di Pattera, Politecnico di Torino, 2021",
+      "reliability": "A",
+      "url": "https://webthesis.biblio.polito.it/21078/1/tesi.pdf",
+      "content": "Trasformazioni urbane di Parma: ponti, viali, Stradone, teatri e palazzi scomparsi."
+    },
+    {
+      "id": "S-CRON",
+      "type": "Timeline",
+      "title": "Cronologia, Dizionario biografico dei parmigiani (Comune di Parma)",
+      "reliability": "A",
+      "url": "https://www.comune.parma.it/dizionarioparmigiani/ita/Cronologia.aspx?idMostra=8&idNode=131",
+      "content": "Ponte Italia 1901, ponte di Circonvallazione 1902, rampari e Barriera Saffi 1899–1900. Pagina non più raggiungibile all’11/11/2026: letta da estratto."
+    },
+    {
+      "id": "S-ICCD-MURA",
+      "type": "Catalogo",
+      "title": "Mura e Porta San Michele, catalogo ICCD/SIGEC",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12308794",
+      "content": "Demolizione delle mura 1889–1912; Porta San Michele in disuso dal 1812, demolita nel 1888 tranne la facciata, ricomposta nel 1898."
+    },
+    {
+      "id": "S-ICCD-TORRE",
+      "type": "Catalogo",
+      "title": "Palazzo del Comune e torre civica, catalogo ICCD/SIGEC",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD9919560",
+      "content": "Torre civica dal 1287, crollata il 27 gennaio 1606; palazzo ricostruito nel 1627–28."
+    },
+    {
+      "id": "S-ICCD-DATTARO",
+      "type": "Catalogo",
+      "title": "Dipinto con il Ponte Dattaro, catalogo ICCD/SIGEC",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD4155267",
+      "content": "Il ponte esisteva già verso il 1874 (termine ante quem)."
+    },
+    {
+      "id": "S-ISREC-MAZZINI",
+      "type": "Research",
+      "title": "Strada Mazzini e Garibaldi in guerra, Resistenza mAPPe (ISREC Parma)",
+      "reliability": "A",
+      "url": "https://resistenzamappe.it/parma/pr_in_guerra/mazzini_garibaldi",
+      "content": "Bombardamento del 13 maggio 1944 e allargamento di strada Mazzini nel dopoguerra."
+    },
+    {
+      "id": "S-ISREC-PILOTTA",
+      "type": "Research",
+      "title": "Pilotta e bombardamenti, Resistenza mAPPe (ISREC Parma)",
+      "reliability": "A",
+      "url": "https://resistenzamappe.it/parma/pr_in_guerra/pilotta_bombardamenti",
+      "content": "Distruzione del Palazzo Ducale vecchio e del Teatro Reinach il 13 maggio 1944."
+    },
+    {
+      "id": "S-SAM-197002",
+      "type": "Catalogo",
+      "title": "Parco Ducale e Oltretorrente, Catalogo del patrimonio, Regione Emilia-Romagna",
+      "reliability": "A",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197002",
+      "content": "Ponte di Galeria e Rocchetta viscontea; viali lungo il Parco Ducale; Teatro al Parco 1939."
+    },
+    {
+      "id": "S-TRECCANI-EMILIA",
+      "type": "Enciclopedia",
+      "title": "Via Emilia, Enciclopedia Italiana Treccani",
+      "reliability": "A",
+      "url": "https://www.treccani.it/enciclopedia/via-emilia_(Enciclopedia-Italiana)/",
+      "content": "Via Emilia del 187 a.C.; colonia di Parma del 183 a.C."
+    },
+    {
+      "id": "S-FAI-STRADONE",
+      "type": "Divulgazione",
+      "title": "Casino Petitot e lo Stradone, FAI",
+      "reliability": "B",
+      "url": "https://fondoambiente.it/luoghi/casino-petitot-lo-stradone",
+      "content": "Lo Stradone di Petitot, incarico del 1759 e completamento verso il 1767."
+    },
+    {
+      "id": "S-NORMATTIVA-1928",
+      "type": "Norma",
+      "title": "Legge 21 giugno 1928, n. 1583 (risanamento dell’Oltretorrente)",
+      "reliability": "A",
+      "url": "https://www.normattiva.it/eli/id/1928/07/19/028U1583/CONSOLIDATED/20091216",
+      "content": "Base normativa del risanamento dell’Oltretorrente."
+    },
+    {
+      "id": "S-W-PONTEMEZZO",
+      "type": "Enciclopedia",
+      "title": "Ponte di Mezzo (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Ponte_di_Mezzo_(Parma)",
+      "content": "Nuovo ponte dopo la piena del 1177, ricostruzione 1547, demolizione e rifacimento 1932–34, raid del 23 aprile 1944."
+    },
+    {
+      "id": "S-W-URBANISTICA",
+      "type": "Enciclopedia",
+      "title": "Urbanistica di Parma, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Urbanistica_di_Parma",
+      "content": "Ponte di Galeria in pietra (1283), poi in legno, demolito nel 1903–04."
+    },
+    {
+      "id": "S-W-SCOMPARSI",
+      "type": "Enciclopedia",
+      "title": "Monumenti scomparsi di Parma, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Monumenti_scomparsi_di_Parma",
+      "content": "Porte, torre civica, ponte di Donna Egidia (Caprazucca), San Pietro Martire e altre strutture scomparse."
+    },
+    {
+      "id": "S-W-PORTASF",
+      "type": "Enciclopedia",
+      "title": "Porta San Francesco (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Porta_San_Francesco_(Parma)",
+      "content": "Porta del 1563, Barriera Bixio del 4 novembre 1866, viali di sud-ovest del 1908."
+    },
+    {
+      "id": "S-W-PORTASC",
+      "type": "Enciclopedia",
+      "title": "Porta Santa Croce (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Porta_Santa_Croce_(Parma)",
+      "content": "Porta ricostruita nel 1545."
+    },
+    {
+      "id": "S-W-PROVINCIA",
+      "type": "Enciclopedia",
+      "title": "Palazzo della Provincia (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_della_Provincia_(Parma)",
+      "content": "Ex Corpo di Guardia, 1833–1841 circa; sopraelevato nel 1913; danni nel 1944."
+    },
+    {
+      "id": "S-W-RISERVA",
+      "type": "Enciclopedia",
+      "title": "Palazzo di Riserva, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_di_Riserva",
+      "content": "Palazzo di Riserva dal 1673."
+    },
+    {
+      "id": "S-W-ANNUNZIATA",
+      "type": "Enciclopedia",
+      "title": "Chiesa della Santissima Annunziata (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_della_Santissima_Annunziata_(Parma)",
+      "content": "Chiesa fondata nel 1566."
+    },
+    {
+      "id": "S-W-SANTACROCE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Croce (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Croce_(Parma)",
+      "content": "Chiesa consacrata nel 1222."
+    },
+    {
+      "id": "S-W-GHIAIA",
+      "type": "Enciclopedia",
+      "title": "Piazza Ghiaia, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Piazza_Ghiaia",
+      "content": "Lungoparma (viale Mariotti) del 1928, al posto delle Beccherie."
+    },
+    {
+      "id": "S-KOMOOT",
+      "type": "Divulgazione",
+      "title": "Ponte delle Nazioni, scheda komoot",
+      "reliability": "B",
+      "url": "https://www.komoot.com/highlight/7443899",
+      "content": "Ristrutturazione e nuovo nome nel 2007."
+    },
+    {
+      "id": "S-ITALYFORMOVIES",
+      "type": "Divulgazione",
+      "title": "Ponte Nord, Italy for Movies",
+      "reliability": "B",
+      "url": "https://www.italyformovies.com/location/detail/18043/north-bridge-parma",
+      "content": "Ponte Nord inaugurato nel 2012."
+    },
+    {
+      "id": "S-W-REINACH",
+      "type": "Enciclopedia",
+      "title": "Teatro Reinach, Wikipedia",
+      "reliability": "W",
+      "url": "https://en.wikipedia.org/wiki/Teatro_Reinach",
+      "content": "Politeama di Pancrazio Soncini inaugurato il 2 maggio 1871; Teatro Paganini dal 1939; distrutto dai bombardamenti del 13 maggio 1944."
+    },
+    {
+      "id": "S-W-DUCALE",
+      "type": "Enciclopedia",
+      "title": "Ducal Palace of Parma, Wikipedia",
+      "reliability": "W",
+      "url": "https://en.wikipedia.org/wiki/Ducal_Palace_of_Parma",
+      "content": "Palazzo sul lato ovest del Piazzale della Pace, nato dalla ricostruzione di un gruppo di case voluta da Ranuccio I Farnese; residenza ducale, poi prefettura; distrutto nel 1944 e non ricostruito."
+    },
+    {
+      "id": "S-W-LANFRANCHI",
+      "type": "Enciclopedia",
+      "title": "Stadio Sergio Lanfranchi (original), Wikipedia",
+      "reliability": "W",
+      "url": "https://en.wikipedia.org/wiki/Stadio_Sergio_Lanfranchi_(original)",
+      "content": "Stadio di rugby di viale Piacenza (3.600 posti), sede del Rugby Parma F.C. 1931; demolito nel luglio 2008 per la sede dell’EFSA. Anno di apertura non indicato."
+    },
+    {
+      "id": "S-ICCD-ANNUNZIATA",
+      "type": "Catalogo",
+      "title": "Catalogo generale dei Beni Culturali, Chiesa della SS. Annunziata, Parma (ICCD10015603)",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD10015603",
+      "content": "Chiesa ellittica di G. B. Fornovo, 1566–1626."
+    },
+    {
+      "id": "S-W-QUARTIERE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Maria del Quartiere, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_del_Quartiere",
+      "content": "Prima pietra 1604, completata nel 1619."
+    },
+    {
+      "id": "S-W-SPIETRO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Pietro (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_(Parma,_capoluogo)",
+      "content": "Chiesa gotica 1418–1492; ricostruzione dal 1707, facciata di Petitot 1760–62."
+    },
+    {
+      "id": "S-W-SCRISTINA",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Cristina (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Cristina_(Parma)",
+      "content": "Ricostruzione dei Teatini 1649–1662; il Catalogo conferma l’avvio verso il 1649."
+    },
+    {
+      "id": "S-W-GRAZIE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Maria delle Grazie (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_delle_Grazie_(Parma)",
+      "content": "Prima pietra 1 giugno 1617; presa di possesso nel 1621."
+    },
+    {
+      "id": "S-W-SGIUSEPPE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Giuseppe (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giuseppe_(Parma)",
+      "content": "Ricostruzione 1626–1666 su progetto di Girolamo Rainaldi."
+    },
+    {
+      "id": "S-W-SROCCO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Rocco (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Rocco_(Parma)",
+      "content": "Chiesa avviata nel 1528; ricostruzione 1737–1750."
+    },
+    {
+      "id": "S-CAT-SVITALE",
+      "type": "Catalogo",
+      "title": "Catalogo generale dei Beni Culturali, Chiesa di S. Vitale, Parma (0800244264)",
+      "reliability": "A",
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0800244264",
+      "content": "Chiesa barocca, circa 1651–1676."
+    },
+    {
+      "id": "S-MIC-PILOTTA",
+      "type": "Catalogo",
+      "title": "Complesso monumentale della Pilotta, Ministero della Cultura",
+      "reliability": "A",
+      "url": "https://cultura.gov.it/luogo/complesso-monumentale-della-pilotta-1",
+      "content": "Primo corpo (Corridore) con ogni probabilità intorno al 1583; il palazzo non fu mai completato."
+    },
+    {
+      "id": "S-W-PODESTA",
+      "type": "Enciclopedia",
+      "title": "Palazzo del Podestà (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_del_Podestà_(Parma)",
+      "content": "Costruito 1221–1240 sotto il podestà Torello da Strada."
+    },
+    {
+      "id": "S-PD-VESCOVILE",
+      "type": "Fonte secondaria",
+      "title": "Palazzo vescovile, Piazza Duomo Parma",
+      "reliability": "B",
+      "url": "https://www.piazzaduomoparma.com/en/?p=24",
+      "content": "Nucleo del vescovo Cadalo 1045–1055; facciata del vescovo Grazia 1232–1234."
+    },
+    {
+      "id": "S-CAT-UNIVERSITA",
+      "type": "Catalogo",
+      "title": "Catalogo generale dei Beni Culturali, Palazzo dell’Università, Parma (0800243302)",
+      "reliability": "A",
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0800243302",
+      "content": "Collegio dei Gesuiti, circa 1654."
+    },
+    {
+      "id": "S-W-UNIVERSITA",
+      "type": "Enciclopedia",
+      "title": "Palazzo dell’Università (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_dell%27Universit%C3%A0_(Parma)",
+      "content": "Collegio dei Gesuiti portato a termine intorno al 1730."
+    },
+    {
+      "id": "S-W-CASSA",
+      "type": "Enciclopedia",
+      "title": "Palazzo della Cassa di Risparmio (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_della_Cassa_di_Risparmio_(Parma)",
+      "content": "Sede di Luigi Broggi e Cesare Nava, 1913–1915 (1912–1915 nella voce Palazzi di Parma)."
+    },
+    {
+      "id": "S-ICCD-PALLAVICINO",
+      "type": "Catalogo",
+      "title": "Catalogo generale dei Beni Culturali, Palazzo Pallavicino, Parma (ICCD10017544)",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD10017544",
+      "content": "Ristrutturazione barocca dal 1646, facciata 1705, completamento 1713."
+    },
+    {
+      "id": "S-W-PALLAVICINO",
+      "type": "Enciclopedia",
+      "title": "Palazzo Pallavicino, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Pallavicino",
+      "content": "Nucleo originario 1471–1476 (palazzo Sforza di Santa Fiora)."
+    },
+    {
+      "id": "S-RPBW-PAGANINI",
+      "type": "Catalogo",
+      "title": "Auditorium Niccolò Paganini, Fondazione Renzo Piano",
+      "reliability": "A",
+      "url": "https://www.fondazionerenzopiano.org/it/project/auditorium-niccolo-paganini/",
+      "content": "Conversione dell’ex zuccherificio Eridania, 1999–2001."
+    },
+    {
+      "id": "S-ER-VERDI",
+      "type": "Catalogo",
+      "title": "Monumento a Verdi, Catalogo del patrimonio culturale dell’Emilia-Romagna",
+      "reliability": "A",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/170098",
+      "content": "Monumento di Lamberto Cusani ed Ettore Ximenes, 1913–1920; danneggiato nel 1944."
+    },
+    {
+      "id": "S-PI-NAZIONI",
+      "type": "Fonte secondaria",
+      "title": "Ponte Bottego, progetto di ampliamento (Parmaitaly)",
+      "reliability": "B",
+      "url": "http://www.parmaitaly.com/ponte-bottego.html",
+      "content": "Allargamento con due ponti ad archi in acciaio, novembre 2005 – maggio 2007."
+    },
+    {
+      "id": "S-TCI-OLTRETORRENTE",
+      "type": "Fonte secondaria",
+      "title": "Parma: l’Oltretorrente, Touring Club Italiano / Emilia-Romagna Turismo",
+      "reliability": "B",
+      "url": "https://emiliaromagnaturismo.it/it/tci-itinerari/parma-l-oltretorrente",
+      "content": "Ponte Bottego del 1890; Ponte Italia del 1901; i lungoparma."
+    },
+    {
+      "id": "S-PI-NORD",
+      "type": "Fonte secondaria",
+      "title": "Ponte Europa / Ponte Nord (Parmaitaly)",
+      "reliability": "B",
+      "url": "http://www.parmaitaly.com/ponte-nord.html",
+      "content": "Lavori da febbraio 2010 a febbraio 2012."
+    },
+    {
+      "id": "S-CDS-PRATO",
+      "type": "Articolo di giornale",
+      "title": "Corriere della Sera, La Lettura, 7 aprile 2019 (rassegna di sanfrancescodelprato.it)",
+      "reliability": "B",
+      "url": "https://www.sanfrancescodelprato.it/wp-content/uploads/2019/09/Corriere-della-Sera-La-Lettura-Prato-7-aprile-2019.pdf",
+      "content": "I francescani avviano la chiesa gotica sul prato fuori le mura verso il 1240."
+    },
+    {
+      "id": "S-CAT-TORRIONE",
+      "type": "Catalogo",
+      "title": "Catalogo generale dei Beni Culturali, Torrione del Giardino, Parma (0800486674)",
+      "reliability": "A",
+      "url": "https://catalogo.cultura.gov.it/detail/ArchitecturalOrLandscapeHeritage/0800486674",
+      "content": "Torre viscontea presso il ponte della Galleria, 1356 (identificazione con il Torrione visconteo probabile)."
+    },
+    {
+      "id": "S-W-CARMINE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Maria del Carmine (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_del_Carmine_(Parma)",
+      "content": "Chiesa e convento dei Carmelitani della fine del Duecento."
+    },
+    {
+      "id": "S-W-SBENEDETTO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Benedetto (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Benedetto_(Parma)",
+      "content": "Fondazione nel 947; ricostruzione di Bernardino Zaccagni 1498–1501."
+    },
+    {
+      "id": "S-W-SMARCELLINO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Marcellino (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Marcellino_(Parma)",
+      "content": "Prima menzione nel 1074; chiesa ricostruita e consacrata nel 1543."
+    },
+    {
+      "id": "S-W-SMICHELE",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Michele (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Michele_(Parma)",
+      "content": "Ricostruita nel 1514 sul lato opposto della strada da Giorgio da Erba."
+    },
+    {
+      "id": "S-W-SQUINTINO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Quintino (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Quintino_(Parma)",
+      "content": "Ricostruzione verso il 1560 su progetto di G. B. Fornovo."
+    },
+    {
+      "id": "S-ICCD-SGIACOMO",
+      "type": "Catalogo",
+      "title": "Chiesa di San Giacomo, catalogo ICCD/SIGEC",
+      "reliability": "A",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD10015486",
+      "content": "Piazzale San Giacomo, angolo strada D’Azeglio; edificio attuale ricostruito in forme tardo-barocche intorno al 1732."
+    },
+    {
+      "id": "S-TRECCANI-EAM",
+      "type": "Enciclopedia",
+      "title": "G. Zanichelli, Parma, Enciclopedia dell’Arte Medievale Treccani (1998)",
+      "reliability": "A",
+      "url": "https://www.treccani.it/enciclopedia/parma_(Enciclopedia-dell'-Arte-Medievale)/",
+      "content": "Il sobborgo di Capo di Ponte, oltre il torrente, prosegue l’insediamento romano; cinto di mura nel 1178."
+    },
+    {
+      "id": "S-W-SGIACOMO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di San Giacomo (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_(Parma)",
+      "content": "Prima attestazione nel 1143."
+    },
+    {
+      "id": "S-W-OGNISSANTI",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Ognissanti (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Ognissanti_(Parma)",
+      "content": "Prima menzione nel 1230; ricostruzione nel 1485."
+    },
+    {
+      "id": "S-W-ULDARICO",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Sant'Uldarico (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Uldarico_(Parma)",
+      "content": "Attestata fra il 1005 e il 1015."
+    },
+    {
+      "id": "S-W-SELISABETTA",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Elisabetta (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Elisabetta_(Parma)",
+      "content": "Chiesa di Carlo Magnani, 1662–1674, al posto dell’oratorio delle monache."
+    },
+    {
+      "id": "S-W-ANGELI",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Maria degli Angeli (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Parma)",
+      "content": "Costruzione su progetto di G. F. Testa, 1562–1569."
+    },
+    {
+      "id": "S-W-IMMACOLATA",
+      "type": "Enciclopedia",
+      "title": "Oratorio dell'Immacolata Concezione (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Oratorio_dell%27Immacolata_Concezione_(Parma)",
+      "content": "Ricostruzione del 1521."
+    },
+    {
+      "id": "S-W-STERESA",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Teresa del Bambin Gesù (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Teresa_del_Bambin_Ges%C3%B9_(Parma)",
+      "content": "Fondata nel 1617 dalla Confraternita dei Rossi."
+    },
+    {
+      "id": "S-W-SANDREA",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Sant'Andrea (Parma, capoluogo), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Andrea_(Parma,_capoluogo)",
+      "content": "Prima menzione il 21 luglio 1177."
+    },
+    {
+      "id": "S-W-SCATERINA",
+      "type": "Enciclopedia",
+      "title": "Chiesa di Santa Caterina (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Parma)",
+      "content": "Prima attestazione nel 1313."
+    },
+    {
+      "id": "S-W-SPAOLO",
+      "type": "Enciclopedia",
+      "title": "Monastero di San Paolo (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Monastero_di_San_Paolo_(Parma)",
+      "content": "Fondato verso il 1000 dal vescovo Sigefredo II."
+    },
+    {
+      "id": "S-W-SEMINARIO",
+      "type": "Enciclopedia",
+      "title": "Seminario maggiore (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Seminario_maggiore_(Parma)",
+      "content": "Loggia di Gianfranco Ferrari d’Agrate del 1514; seminario dal 1563."
+    },
+    {
+      "id": "S-W-SLAZZARO",
+      "type": "Enciclopedia",
+      "title": "Arco di San Lazzaro (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Arco_di_San_Lazzaro_(Parma)",
+      "content": "Arco del 1628."
+    },
+    {
+      "id": "S-W-TRIBUNALE",
+      "type": "Enciclopedia",
+      "title": "Palazzo del Tribunale (Parma), Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_del_Tribunale_(Parma)",
+      "content": "Avviato da Nicola Bettoli nel 1844."
+    },
+    {
+      "id": "S-W-SANVITALE",
+      "type": "Enciclopedia",
+      "title": "Palazzo Sanvitale, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Sanvitale",
+      "content": "Nucleo dei Lalatta della prima metà del Cinquecento; ristrutturazione di Angelo Rasori inaugurata nel 1787."
+    },
+    {
+      "id": "S-W-SORAGNA",
+      "type": "Enciclopedia",
+      "title": "Palazzo Soragna, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Soragna",
+      "content": "Costruito verso la metà del Cinquecento; neoclassico di Rasori nel 1795."
+    },
+    {
+      "id": "S-W-DALLAROSA",
+      "type": "Enciclopedia",
+      "title": "Palazzo Dalla Rosa Prati, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Dalla_Rosa_Prati",
+      "content": "Palazzo medievale degli Adami attestato nel 1222."
+    },
+    {
+      "id": "S-W-TARASCONI",
+      "type": "Enciclopedia",
+      "title": "Palazzo Tarasconi, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Tarasconi",
+      "content": "Fine del Cinquecento – metà del Seicento."
+    },
+    {
+      "id": "S-W-RANGONI",
+      "type": "Enciclopedia",
+      "title": "Palazzo Rangoni Farnese, Wikipedia",
+      "reliability": "W",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Rangoni_Farnese",
+      "content": "Facciata innalzata verso il 1610."
+    }
+  ],
+  "corrections": {
+    "Q56508047": {
+      "name": "Torrione visconteo",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1356,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1356",
+          "year": 1356,
+          "text": "Torre viscontea a difesa della testa del ponte (catalogo: «Torrione del Giardino»).",
+          "sources": [
+            "S-CAT-TORRIONE"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21194486": {
+      "name": "Palazzo Rangoni Farnese",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1610,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "verso il 1610",
+          "year": 1610,
+          "text": "I Rangoni ricostruiscono il palazzo e ne innalzano la facciata.",
+          "sources": [
+            "S-W-RANGONI"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21194503": {
+      "name": "Palazzo Tarasconi",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1590,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "fine del Cinquecento",
+          "year": 1590,
+          "text": "Scipione e Alessandro Tarasconi fanno costruire il palazzo, ampliato dopo il 1604.",
+          "sources": [
+            "S-W-TARASCONI"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3889976": {
+      "name": "Palazzo Dalla Rosa Prati",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1222,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1222",
+          "year": 1222,
+          "text": "Il palazzo medievale degli Adami è già attestato; facciata neoclassica della seconda metà del Settecento.",
+          "sources": [
+            "S-W-DALLAROSA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21194498": {
+      "name": "Palazzo Soragna",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1550,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "metà del Cinquecento",
+          "year": 1550,
+          "text": "I Dalla Rosa costruiscono il palazzo originario.",
+          "sources": [
+            "S-W-SORAGNA"
+          ]
+        },
+        {
+          "label": "1795",
+          "year": 1795,
+          "text": "Ristrutturazione neoclassica di Angelo Rasori.",
+          "sources": [
+            "S-W-SORAGNA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3890843": {
+      "name": "Palazzo Sanvitale",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1520,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "prima metà del Cinquecento",
+          "year": 1520,
+          "text": "Nucleo dei Lalatta (anno approssimato).",
+          "sources": [
+            "S-W-SANVITALE"
+          ]
+        },
+        {
+          "label": "8 luglio 1787",
+          "year": 1787,
+          "text": "Inaugurazione della ristrutturazione di Angelo Rasori.",
+          "sources": [
+            "S-W-SANVITALE"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21194508": {
+      "name": "Palazzo del Tribunale",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1844,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1844",
+          "year": 1844,
+          "text": "Demolito il Collegio dei Nobili, Nicola Bettoli avvia il palazzo (fine dei lavori non indicata).",
+          "sources": [
+            "S-W-TRIBUNALE"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21208466": {
+      "name": "Arco di San Lazzaro",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1628,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1628",
+          "year": 1628,
+          "text": "Costruzione dell’arco.",
+          "sources": [
+            "S-W-SLAZZARO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q27913277": {
+      "name": "Seminario maggiore",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1514,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1514",
+          "year": 1514,
+          "text": "I canonici fanno costruire la loggia a due ordini di Gianfranco Ferrari d’Agrate; seminario dal 1563.",
+          "sources": [
+            "S-W-SEMINARIO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3860500": {
+      "name": "Monastero di San Paolo",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1000,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "verso il 1000",
+          "year": 1000,
+          "text": "Il vescovo Sigefredo II fonda il monastero benedettino.",
+          "sources": [
+            "S-W-SPAOLO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q7419291": {
+      "name": "Chiesa di Santa Caterina d’Alessandria",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1313,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1313",
+          "year": 1313,
+          "text": "Prima attestazione di chiesa e monastero delle agostiniane.",
+          "sources": [
+            "S-W-SCATERINA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3672414": {
+      "name": "Chiesa di Sant’Andrea",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1177,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "21 luglio 1177",
+          "year": 1177,
+          "text": "Prima menzione documentaria della chiesa.",
+          "sources": [
+            "S-W-SANDREA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3674238": {
+      "name": "Chiesa di Santa Teresa del Bambin Gesù",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1617,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1617",
+          "year": 1617,
+          "text": "La Confraternita dei Rossi fonda la chiesa della Trinità Nuova; ampliamenti nel 1636, 1685 e 1693.",
+          "sources": [
+            "S-W-STERESA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3884489": {
+      "name": "Oratorio dell’Immacolata Concezione",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1521,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1521",
+          "year": 1521,
+          "text": "Ricostruzione dell’oratorio (prima cappella del 1472).",
+          "sources": [
+            "S-W-IMMACOLATA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3673661": {
+      "name": "Chiesa di Santa Maria degli Angeli",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1562,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Chiesa di G. F. Testa",
+          "a": 1569
+        }
+      ],
+      "date": [
+        {
+          "label": "1562–1569",
+          "year": 1562,
+          "end_year": 1569,
+          "text": "Costruzione su progetto di Giovanni Francesco Testa, inaugurata il 5 agosto 1569.",
+          "sources": [
+            "S-W-ANGELI"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3673041": {
+      "name": "Chiesa di Santa Elisabetta",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1662,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Chiesa di Carlo Magnani",
+          "a": 1674
+        }
+      ],
+      "date": [
+        {
+          "label": "1662–1674",
+          "year": 1662,
+          "end_year": 1674,
+          "text": "Carlo Magnani costruisce la chiesa al posto dell’oratorio delle monache (monastero dal 1487).",
+          "sources": [
+            "S-W-SELISABETTA"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3672879": {
+      "name": "Chiesa di Sant’Uldarico",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1005,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1005–1015",
+          "year": 1005,
+          "text": "Prima attestazione con il monastero benedettino femminile.",
+          "sources": [
+            "S-W-ULDARICO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3669444": {
+      "name": "Chiesa di Ognissanti",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1230,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1230",
+          "year": 1230,
+          "text": "Prima menzione della chiesa.",
+          "sources": [
+            "S-W-OGNISSANTI"
+          ]
+        },
+        {
+          "label": "1485",
+          "year": 1485,
+          "text": "Ricostruzione.",
+          "sources": [
+            "S-W-OGNISSANTI"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3670244": {
+      "name": "Chiesa di San Giacomo",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1143,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1143",
+          "year": 1143,
+          "text": "Prima attestazione (entro il 1143): priorato dell’abbazia di San Giovanni Evangelista con un ospizio per i pellegrini, sulla via Emilia nel borgo di Capo di Ponte, oltre il torrente. Il borgo non aveva ancora mura (fosse dal 1178). Il documento del 1143 non è indicato dalla fonte.",
+          "sources": [
+            "S-W-SGIACOMO",
+            "S-TRECCANI-EAM"
+          ]
+        },
+        {
+          "label": "1732 circa",
+          "year": 1732,
+          "text": "Ricostruzione tardo-barocca: è l’edificio di oggi, il volume in scena.",
+          "sources": [
+            "S-ICCD-SGIACOMO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3671834": {
+      "name": "Chiesa di San Quintino",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1560,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "verso il 1560",
+          "year": 1560,
+          "text": "Ricostruzione su progetto di Giovanni Battista Fornovo.",
+          "sources": [
+            "S-W-SQUINTINO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3671237": {
+      "name": "Chiesa di San Michele",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1514,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1514 circa",
+          "year": 1514,
+          "text": "Ricostruita sul lato opposto della strada da Giorgio da Erba (la chiesa precedente è attestata dal 1136).",
+          "sources": [
+            "S-W-SMICHELE"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3670985": {
+      "name": "Chiesa di San Marcellino",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1074,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1074",
+          "year": 1074,
+          "text": "Prima menzione della chiesa.",
+          "sources": [
+            "S-W-SMARCELLINO"
+          ]
+        },
+        {
+          "label": "1543",
+          "year": 1543,
+          "text": "Consacrazione della chiesa ricostruita quasi per intero.",
+          "sources": [
+            "S-W-SMARCELLINO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3669603": {
+      "name": "Chiesa di San Benedetto",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 947,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1498,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ricostruzione di Zaccagni",
+          "a": 1501
+        }
+      ],
+      "date": [
+        {
+          "label": "947",
+          "year": 947,
+          "text": "Fondazione della chiesa.",
+          "sources": [
+            "S-W-SBENEDETTO"
+          ]
+        },
+        {
+          "label": "1498–1501",
+          "year": 1498,
+          "end_year": 1501,
+          "text": "Ricostruzione su progetto di Bernardino Zaccagni.",
+          "sources": [
+            "S-W-SBENEDETTO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3673711": {
+      "name": "Chiesa di Santa Maria del Carmine",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1290,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "fine del Duecento",
+          "year": 1290,
+          "text": "Fondazione di chiesa e convento dei Carmelitani (anno approssimato).",
+          "sources": [
+            "S-W-CARMINE"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q3670156": {
+      "name": "Chiesa di San Francesco del Prato",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1240,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "verso il 1240",
+          "year": 1240,
+          "text": "I francescani avviano la chiesa gotica sul prato fuori le mura; i lavori proseguono fino al Quattrocento.",
+          "sources": [
+            "S-CDS-PRATO"
+          ]
+        }
+      ],
+      "validate": "verifica del 13/11/2026"
+    },
+    "Q21076808": {
+      "name": "Monumento a Giuseppe Verdi",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1913,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Monumento del centenario",
+          "a": 1920
+        }
+      ],
+      "date": [
+        {
+          "label": "1913–1920",
+          "year": 1913,
+          "end_year": 1920,
+          "text": "Monumento di Lamberto Cusani con bronzi di Ettore Ximenes, inaugurato il 22 febbraio 1920; danneggiato nel 1944, ne resta l’ara.",
+          "sources": [
+            "S-ER-VERDI"
+          ]
+        }
+      ]
+    },
+    "Q3629506": {
+      "name": "Auditorium Niccolò Paganini",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1901,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1999,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Conversione di Renzo Piano",
+          "a": 2001
+        }
+      ],
+      "date": [
+        {
+          "label": "1999–2001",
+          "year": 1999,
+          "end_year": 2001,
+          "text": "L’ex zuccherificio Eridania diventa auditorium su progetto di Renzo Piano; inaugurato il 15 novembre 2001.",
+          "sources": [
+            "S-RPBW-PAGANINI"
+          ]
+        }
+      ]
+    },
+    "Q16268601": {
+      "name": "Palazzo Pallavicino",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1476,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1646,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ristrutturazione barocca",
+          "a": 1713
+        }
+      ],
+      "date": [
+        {
+          "label": "1471–1476",
+          "year": 1471,
+          "end_year": 1476,
+          "text": "Nucleo originario, palazzo Sforza di Santa Fiora.",
+          "sources": [
+            "S-W-PALLAVICINO"
+          ]
+        },
+        {
+          "label": "1646–1713",
+          "year": 1646,
+          "end_year": 1713,
+          "text": "Ristrutturazione barocca del marchese Alfonso Pallavicino: facciata 1705, completamento 1713.",
+          "sources": [
+            "S-ICCD-PALLAVICINO"
+          ]
+        }
+      ]
+    },
+    "Q22071373": {
+      "name": "Palazzo della Cassa di Risparmio",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1913,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Nuova sede di Broggi e Nava",
+          "a": 1915
+        }
+      ],
+      "date": [
+        {
+          "label": "1913–1915",
+          "year": 1913,
+          "end_year": 1915,
+          "text": "Nuova sede su progetto di Luigi Broggi e Cesare Nava.",
+          "sources": [
+            "S-W-CASSA"
+          ]
+        }
+      ]
+    },
+    "Q20008381": {
+      "name": "Palazzo dell’Università",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1654,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "estimated",
+          "label": "Collegio dei Gesuiti",
+          "a": 1730
+        }
+      ],
+      "date": [
+        {
+          "label": "1654–1730",
+          "year": 1654,
+          "end_year": 1730,
+          "text": "Collegio dei Gesuiti: avvio verso il 1654 (1659 per Wikipedia), compiuto intorno al 1730.",
+          "sources": [
+            "S-CAT-UNIVERSITA",
+            "S-W-UNIVERSITA"
+          ]
+        }
+      ]
+    },
+    "Q16268603": {
+      "name": "Palazzo vescovile",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1045,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "estimated",
+          "label": "Nucleo del vescovo Cadalo",
+          "a": 1055
+        },
+        {
+          "type": "construction",
+          "from": 1232,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Facciata del vescovo Grazia",
+          "a": 1234
+        }
+      ],
+      "date": [
+        {
+          "label": "1045–1055",
+          "year": 1045,
+          "end_year": 1055,
+          "text": "Primo nucleo voluto dal vescovo Cadalo (date discordanti nelle fonti).",
+          "sources": [
+            "S-PD-VESCOVILE"
+          ]
+        },
+        {
+          "label": "1232–1234",
+          "year": 1232,
+          "end_year": 1234,
+          "text": "Facciata romanica su piazza Duomo e sopraelevazione del lato ovest.",
+          "sources": [
+            "S-PD-VESCOVILE"
+          ]
+        }
+      ]
+    },
+    "Q21194476": {
+      "name": "Palazzo del Podestà",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1221,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Palazzo comunale gotico",
+          "a": 1240
+        }
+      ],
+      "date": [
+        {
+          "label": "1221–1240",
+          "year": 1221,
+          "end_year": 1240,
+          "text": "Costruzione sotto il podestà Torello da Strada (1221–1223 nel Catalogo, scheda forse riferita a un altro palazzo).",
+          "sources": [
+            "S-W-PODESTA"
+          ]
+        }
+      ]
+    },
+    "Q3672178": {
+      "name": "Chiesa di San Vitale",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1651,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Nuova chiesa barocca",
+          "a": 1676
+        }
+      ],
+      "date": [
+        {
+          "label": "1651–1676",
+          "year": 1651,
+          "end_year": 1676,
+          "text": "Chiesa barocca di Cristoforo Rangoni detto Ficarelli, consacrata nel 1658 prima della fine dei lavori.",
+          "sources": [
+            "S-CAT-SVITALE"
+          ]
+        }
+      ]
+    },
+    "Q3671909": {
+      "name": "Chiesa di San Rocco",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1528,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1737,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ricostruzione settecentesca",
+          "a": 1750
+        }
+      ],
+      "date": [
+        {
+          "label": "1528",
+          "year": 1528,
+          "text": "Chiesa avviata per voto contro la peste.",
+          "sources": [
+            "S-W-SROCCO"
+          ]
+        },
+        {
+          "label": "1737–1750",
+          "year": 1737,
+          "end_year": 1750,
+          "text": "Ricostruzione diretta da Edelberto dalla Nave; campanile del 1754.",
+          "sources": [
+            "S-W-SROCCO"
+          ]
+        }
+      ]
+    },
+    "Q3670636": {
+      "name": "Chiesa di San Giuseppe",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1626,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ricostruzione di Rainaldi",
+          "a": 1666
+        }
+      ],
+      "date": [
+        {
+          "label": "1626–1666",
+          "year": 1626,
+          "end_year": 1666,
+          "text": "Ricostruzione e ampliamento su progetto di Girolamo Rainaldi, rallentati dalla peste (1662 nell’infobox di Wikipedia).",
+          "sources": [
+            "S-W-SGIUSEPPE"
+          ]
+        }
+      ]
+    },
+    "Q3673977": {
+      "name": "Chiesa di Santa Maria delle Grazie",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1617,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Nuova chiesa delle Stimmate",
+          "a": 1621
+        }
+      ],
+      "date": [
+        {
+          "label": "1617–1621",
+          "year": 1617,
+          "end_year": 1621,
+          "text": "Prima pietra 1 giugno 1617; nel 1621 la confraternita ne prende possesso (fine lavori non indicata esplicitamente).",
+          "sources": [
+            "S-W-GRAZIE"
+          ]
+        }
+      ]
+    },
+    "Q3672987": {
+      "name": "Chiesa di Santa Cristina",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1649,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ricostruzione dei Teatini",
+          "a": 1662
+        }
+      ],
+      "date": [
+        {
+          "label": "1649–1662",
+          "year": 1649,
+          "end_year": 1662,
+          "text": "Ricostruzione integrale dei Teatini; facciata rimasta incompiuta.",
+          "sources": [
+            "S-W-SCRISTINA"
+          ]
+        }
+      ]
+    },
+    "Q3671665": {
+      "name": "Chiesa di San Pietro",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1492,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1707,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ricostruzione settecentesca",
+          "a": 1762
+        }
+      ],
+      "date": [
+        {
+          "label": "1418–1492",
+          "year": 1418,
+          "end_year": 1492,
+          "text": "Ricostruzione gotica di Cristoforo Zaneschi.",
+          "sources": [
+            "S-W-SPIETRO"
+          ]
+        },
+        {
+          "label": "1707–1762",
+          "year": 1707,
+          "end_year": 1762,
+          "text": "La chiesa gotica viene demolita e ricostruita; facciata neoclassica di Petitot (1760–62).",
+          "sources": [
+            "S-W-SPIETRO"
+          ]
+        }
+      ]
+    },
+    "Q3673762": {
+      "name": "Chiesa di Santa Maria del Quartiere",
+      "dome": {
+        "radius": 7.5,
+        "drum": 5,
+        "h": [
+          17,
+          33
+        ]
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1604,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Nuova chiesa a pianta centrale",
+          "a": 1619
+        }
+      ],
+      "date": [
+        {
+          "label": "1604–1619",
+          "year": 1604,
+          "end_year": 1619,
+          "text": "Chiesa a pianta centrale: prima pietra 1604, completata nel 1619.",
+          "sources": [
+            "S-W-QUARTIERE"
+          ]
+        }
+      ]
+    },
+    "Q3982115": {
+      "name": "Teatro Reinach",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1871,
+          "precision": "estimated"
+        },
+        {
+          "type": "demolition",
+          "year": 1944,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "2 maggio 1871",
+          "year": 1871,
+          "text": "Inaugurazione del Politeama Reinach, progetto di Pancrazio Soncini.",
+          "sources": [
+            "S-W-REINACH"
+          ]
+        },
+        {
+          "label": "13 maggio 1944",
+          "year": 1944,
+          "text": "Distrutto dai bombardamenti.",
+          "sources": [
+            "S-W-REINACH"
+          ]
+        }
+      ]
+    },
+    "Q3495876": {
+      "name": "Stadio Sergio Lanfranchi",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1931,
+          "precision": "conventional",
+          "note": "Anno di apertura non trovato: lo stadio compare convenzionalmente con la fondazione del Rugby Parma (1931)."
+        },
+        {
+          "type": "demolition",
+          "year": 2008,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "luglio 2008",
+          "year": 2008,
+          "text": "Demolito: l’area è destinata alla sede dell’EFSA.",
+          "sources": [
+            "S-W-LANFRANCHI"
+          ]
+        }
+      ],
+      "additional_dates": [
+        {
+          "label": "Apertura non documentata",
+          "year": null,
+          "text": "Sede del Rugby Parma F.C. 1931. L’anno di apertura non è indicato nelle fonti raccolte: in scena lo stadio compare convenzionalmente nel 1931.",
+          "sources": [
+            "S-W-LANFRANCHI"
+          ]
+        }
+      ]
+    },
+    "Q3908135": {
+      "name": "Ponte di Mezzo",
+      "category": "ponte",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1177,
+          "precision": "estimated"
+        },
+        {
+          "type": "demolition",
+          "year": 1932,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1932,
+          "precision": "estimated",
+          "label": "Rifacimento e allargamento",
+          "a": 1934
+        }
+      ],
+      "date": [
+        {
+          "label": "1177",
+          "year": 1177,
+          "text": "Nuovo ponte dopo la piena che sposta il torrente.",
+          "sources": [
+            "S-W-PONTEMEZZO"
+          ]
+        },
+        {
+          "label": "1547",
+          "year": 1547,
+          "text": "Ricostruzione.",
+          "sources": [
+            "S-W-PONTEMEZZO"
+          ]
+        },
+        {
+          "label": "1932–1934",
+          "year": 1932,
+          "end_year": 1934,
+          "text": "Demolito e rifatto più largo.",
+          "sources": [
+            "S-W-PONTEMEZZO"
+          ]
+        },
+        {
+          "label": "23 aprile 1944",
+          "year": 1944,
+          "text": "Colpito da un raid aereo.",
+          "sources": [
+            "S-W-PONTEMEZZO"
+          ]
+        }
+      ]
+    },
+    "Q106084150": {
+      "name": "Ponte Verdi",
+      "category": "ponte",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1902,
+          "precision": "estimated",
+          "label": "In costruzione",
+          "a": 1903
+        }
+      ],
+      "date": [
+        {
+          "label": "1901–1903",
+          "year": 1902,
+          "end_year": 1903,
+          "text": "Progetto di Ferrari del 1901, lavori dal 1902 all’ottobre 1903, sull’asse Pilotta–Parco Ducale.",
+          "sources": [
+            "S-POLITO"
+          ]
+        }
+      ]
+    },
+    "Q106083781": {
+      "name": "Ponte Caprazucca",
+      "category": "ponte",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1213,
+          "precision": "conventional"
+        }
+      ],
+      "date": [
+        {
+          "label": "XIII secolo (dopo il 1212)",
+          "year": null,
+          "text": "L’antico ponte di Donna Egidia sorge dopo il 1212; la data della struttura attuale non è nota.",
+          "sources": [
+            "S-W-SCOMPARSI"
+          ]
+        }
+      ]
+    },
+    "Q21194396": {
+      "name": "Palazzo del Comune",
+      "category": "palace",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1627,
+          "precision": "estimated",
+          "label": "Ricostruzione",
+          "a": 1628
+        }
+      ],
+      "date": [
+        {
+          "label": "1627–1628",
+          "year": 1627,
+          "end_year": 1628,
+          "text": "Il palazzo è ricostruito dopo il crollo della torre civica del 1606.",
+          "sources": [
+            "S-ICCD-TORRE"
+          ]
+        }
+      ]
+    },
+    "Q25303378": {
+      "name": "Porta Santa Croce",
+      "category": "port",
+      "additional_dates": [
+        {
+          "label": "1545",
+          "year": 1545,
+          "text": "Porta ricostruita.",
+          "sources": [
+            "S-W-PORTASC"
+          ]
+        }
+      ]
+    },
+    "Q106077451": {
+      "name": "Porta San Francesco",
+      "category": "port",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1563,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1563",
+          "year": 1563,
+          "text": "Porta delle mura.",
+          "sources": [
+            "S-W-PORTASF"
+          ]
+        }
+      ]
+    },
+    "Q106077369": {
+      "name": "Barriera Bixio",
+      "category": "port",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1866,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "4 novembre 1866",
+          "year": 1866,
+          "text": "Barriera daziaria accanto a Porta San Francesco.",
+          "sources": [
+            "S-W-PORTASF"
+          ]
+        }
+      ]
+    },
+    "Q3891602": {
+      "name": "Palazzo di Riserva",
+      "category": "palace",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1673,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1673",
+          "year": 1673,
+          "text": "Palazzo di Riserva.",
+          "sources": [
+            "S-W-RISERVA"
+          ]
+        }
+      ]
+    },
+    "Q3669176": {
+      "name": "Chiesa della Santissima Annunziata",
+      "dome": {
+        "radius": 9,
+        "drum": 4,
+        "h": [
+          17,
+          34
+        ]
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1566,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Nuova chiesa di Fornovo",
+          "a": 1626
+        }
+      ],
+      "date": [
+        {
+          "label": "1566–1626",
+          "year": 1566,
+          "end_year": 1626,
+          "text": "Nuova chiesa a pianta ellittica di Giovan Battista Fornovo (prima pietra 4 giugno 1566); finiture e affreschi delle cupole fino agli anni Trenta del Seicento.",
+          "sources": [
+            "S-ICCD-ANNUNZIATA",
+            "S-W-ANNUNZIATA"
+          ]
+        }
+      ]
+    },
+    "Q3673015": {
+      "name": "Chiesa di Santa Croce",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1222,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1635,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Trasformazione seicentesca",
+          "a": 1666
+        }
+      ],
+      "date": [
+        {
+          "label": "1222",
+          "year": 1222,
+          "text": "Chiesa romanica consacrata dal vescovo Grazia.",
+          "sources": [
+            "S-W-SANTACROCE"
+          ]
+        },
+        {
+          "label": "1635–1666",
+          "year": 1635,
+          "end_year": 1666,
+          "text": "Trasformazione seicentesca: navate sopraelevate, presbiterio e cupola.",
+          "sources": [
+            "S-W-SANTACROCE"
+          ]
+        }
+      ]
+    },
+    "Q21208559": {
+      "name": "Teatro al Parco",
+      "category": "teatro",
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1939,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1939",
+          "year": 1939,
+          "text": "Teatro nel Parco Ducale.",
+          "sources": [
+            "S-SAM-197002"
+          ]
+        }
+      ]
+    },
+    "Q21194484": {
+      "name": "Palazzo della Provincia",
+      "category": "palace",
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1833,
+          "precision": "estimated",
+          "label": "Costruzione dell’ex Corpo di Guardia",
+          "a": 1841
+        }
+      ],
+      "date": [
+        {
+          "label": "1833–1841 circa",
+          "year": 1833,
+          "end_year": 1841,
+          "text": "Costruito come Corpo di Guardia; sopraelevato nel 1913; danneggiato nel 1944.",
+          "sources": [
+            "S-W-PROVINCIA"
+          ]
+        }
+      ]
+    }
+  },
+  "additions": [
+    {
+      "id": "ponte-italia",
+      "name": "Ponte Italia (ex Umberto I)",
+      "category": "ponte",
+      "geometry": {
+        "osm": [
+          "way/1273115806"
+        ],
+        "width": 14
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1901,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1901",
+          "year": 1901,
+          "text": "Inaugurato come Ponte Umberto I.",
+          "sources": [
+            "S-CRON",
+            "S-POLITO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ponte-nazioni",
+      "name": "Ponte delle Nazioni (ex Ponte Bottego)",
+      "category": "ponte",
+      "geometry": {
+        "osm": [
+          "way/77425533"
+        ],
+        "width": 14
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1890,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 2005,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Allargamento con due archi in acciaio",
+          "a": 2007
+        }
+      ],
+      "date": [
+        {
+          "label": "1890",
+          "year": 1890,
+          "text": "Ponte Bottego.",
+          "sources": [
+            "S-TCI-OLTRETORRENTE"
+          ]
+        },
+        {
+          "label": "2005–2007",
+          "year": 2005,
+          "end_year": 2007,
+          "text": "Allargamento con due ponti ad archi in acciaio; dal 2007 Ponte delle Nazioni.",
+          "sources": [
+            "S-PI-NAZIONI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ponte-nord",
+      "name": "Ponte Nord (Ponte Europa)",
+      "category": "ponte",
+      "geometry": {
+        "osm": [
+          "way/1198890946"
+        ],
+        "width": 16
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 2010,
+          "start_value": 0,
+          "end_value": 1,
+          "precision": "documented",
+          "label": "Ponte abitabile di Vittorio Guasti",
+          "a": 2012
+        }
+      ],
+      "date": [
+        {
+          "label": "2010–2012",
+          "year": 2010,
+          "end_year": 2012,
+          "text": "Ponte abitabile di Vittorio Guasti; tratto stradale inaugurato il 10 novembre 2012.",
+          "sources": [
+            "S-PI-NORD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ponte-dattaro",
+      "name": "Ponte Dattaro",
+      "category": "ponte",
+      "geometry": {
+        "osm": [
+          "way/33232382"
+        ],
+        "width": 12
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1874,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "entro il 1874",
+          "year": 1874,
+          "text": "Il ponte compare già in un dipinto di quegli anni (termine ante quem); la struttura attuale non è datata.",
+          "sources": [
+            "S-ICCD-DATTARO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ponte-galeria",
+      "name": "Ponte di Galeria (poi Ponte Verde)",
+      "category": "ponte",
+      "gone": true,
+      "geometry": {
+        "parallel_to": "way/432859949",
+        "shift": [
+          0,
+          -45
+        ],
+        "width": 10
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1283,
+          "precision": "estimated"
+        },
+        {
+          "type": "demolition",
+          "year": 1903,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1283",
+          "year": 1283,
+          "text": "Ponte in pietra; poi sostituito da un ponte in legno.",
+          "sources": [
+            "S-W-URBANISTICA",
+            "S-SAM-197002"
+          ]
+        },
+        {
+          "label": "1903–1904",
+          "year": 1903,
+          "text": "Demolito; lo sostituisce più a valle il Ponte Verdi.",
+          "sources": [
+            "S-POLITO",
+            "S-W-URBANISTICA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "via-emilia",
+      "name": "Via Emilia",
+      "category": "road",
+      "geometry": {
+        "path": {
+          "names": "^(Via Emilia Ovest|Via Massimo D.[Aa]zeglio|Strada Massimo D.Azeglio|Ponte di Mezzo|Via Giuseppe Mazzini|Strada Giuseppe Mazzini|Piazza Giuseppe Garibaldi|Strada della Repubblica|Strada Repubblica|Barriera Repubblica|Via Emilia Est)$",
+          "from": [
+            -1280,
+            95
+          ],
+          "limit": [
+            -1280,
+            2000
+          ],
+          "anchor": 120,
+          "a": [
+            2000,
+            -1110
+          ]
+        },
+        "width": 9
+      },
+      "initial_value": 1,
+      "phases": [],
+      "date": [
+        {
+          "label": "187 a.C.",
+          "year": null,
+          "text": "Il console Marco Emilio Lepido traccia la via Emilia (187 a.C.); nella colonia di Parma (183 a.C.) è il decumano massimo, che attraversa il foro nell’attuale piazza Garibaldi.",
+          "sources": [
+            "S-TRECCANI-EMILIA"
+          ]
+        },
+        {
+          "label": "Dopoguerra",
+          "year": null,
+          "text": "Strada Mazzini viene allargata demolendo le case sopravvissute al bombardamento del 13 maggio 1944.",
+          "sources": [
+            "S-ISREC-MAZZINI"
+          ]
+        }
+      ],
+      "color": "#b8ad98",
+      "scale": "mixed",
+      "point_label": [
+        -120,
+        -246
+      ],
+      "rendering_note": "Tracciato continuo delle strade attuali che ricalcano la via Emilia (via Emilia Ovest, D’Azeglio, Mazzini, piazza Garibaldi, Repubblica, via Emilia Est), da OSM: dentro la colonia è il decumano massimo e attraversa il foro (piazza Garibaldi); sul torrente passa sul ponte romano. Larghezza (9 m) indicativa, colore della pietra illustrativo."
+    },
+    {
+      "id": "stradone",
+      "name": "Stradone (viale Martiri della Libertà)",
+      "category": "road",
+      "geometry": {
+        "names": "Martiri della Libert",
+        "width": 22
+      },
+      "phases": [
+        {
+          "type": "fade",
+          "from": 1759,
+          "direction": "appear",
+          "precision": "estimated",
+          "label": "Realizzazione dello Stradone",
+          "a": 1767
+        }
+      ],
+      "date": [
+        {
+          "label": "1759–1767",
+          "year": 1759,
+          "end_year": 1767,
+          "text": "Passeggio di Ennemond Petitot a tre viali paralleli, lungo circa 720 m.",
+          "sources": [
+            "S-FAI-STRADONE",
+            "S-POLITO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lungoparma",
+      "name": "Lungoparma (viale Mariotti)",
+      "category": "road",
+      "geometry": {
+        "osm": [
+          "way/23773127"
+        ],
+        "width": 16
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1928,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1928",
+          "year": 1928,
+          "text": "Il Lungoparma nasce demolendo le Beccherie; sotto la strada c’è il mercato coperto.",
+          "sources": [
+            "S-W-GHIAIA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "via-pigorini",
+      "name": "Via Pigorini",
+      "category": "road",
+      "geometry": {
+        "names": "Pigorini",
+        "width": 12
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1936,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1936",
+          "year": 1936,
+          "text": "Apertura della strada.",
+          "sources": [
+            "S-POLITO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viali",
+      "name": "Viali di circonvallazione",
+      "category": "road",
+      "geometry": {
+        "avenues": true,
+        "width": 18
+      },
+      "phases": [
+        {
+          "type": "fade",
+          "from": 1889,
+          "direction": "appear",
+          "precision": "estimated",
+          "label": "I viali sostituiscono le mura",
+          "a": 1912
+        }
+      ],
+      "date": [
+        {
+          "label": "1889–1912",
+          "year": 1889,
+          "end_year": 1912,
+          "text": "Al posto delle mura abbattute nascono i viali: rampari di nord-est fino a via Saffi conclusi nel 1899, Barriera Saffi aperta nel 1900, lato del Parco Ducale 1897–1911, lato sud-ovest 1908.",
+          "sources": [
+            "S-ICCD-MURA",
+            "S-CRON",
+            "S-POLITO",
+            "S-W-PORTASF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mura",
+      "name": "Mura della città (tracciato lungo i viali)",
+      "category": "mura",
+      "gone": true,
+      "geometry": {
+        "avenues": true,
+        "width": 8
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1550,
+          "precision": "conventional"
+        },
+        {
+          "type": "demolition",
+          "from": 1889,
+          "precision": "estimated",
+          "a": 1912
+        }
+      ],
+      "date": [
+        {
+          "label": "XVI secolo",
+          "year": null,
+          "text": "Mura bastionate di età farnesiana: la data di costruzione non è documentata nelle fonti raccolte (1550 è un estremo convenzionale). I bastioni sono visibili nella carta del 1828.",
+          "sources": [
+            "S-ICCD-MURA"
+          ]
+        },
+        {
+          "label": "1889–1912",
+          "year": 1889,
+          "end_year": 1912,
+          "text": "Le mura vengono abbattute; al loro posto nascono i viali.",
+          "sources": [
+            "S-ICCD-MURA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porta-san-michele",
+      "name": "Porta San Michele",
+      "category": "port",
+      "gone": true,
+      "geometry": {
+        "point": [
+          44.79943,
+          10.33737
+        ],
+        "dimensions": [
+          16,
+          10,
+          12
+        ]
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1550,
+          "precision": "conventional"
+        },
+        {
+          "type": "demolition",
+          "year": 1888,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1812",
+          "year": 1812,
+          "text": "In disuso, sostituita da una barriera con cancelli.",
+          "sources": [
+            "S-ICCD-MURA"
+          ]
+        },
+        {
+          "label": "1888",
+          "year": 1888,
+          "text": "Demolita tranne la facciata, ricomposta nel 1898 nel cortile della Rocchetta (Pilotta).",
+          "sources": [
+            "S-ICCD-MURA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porta-san-barnaba",
+      "name": "Porta San Barnaba (barriera Garibaldi)",
+      "category": "port",
+      "gone": true,
+      "geometry": {
+        "point": [
+          44.808,
+          10.329
+        ],
+        "dimensions": [
+          14,
+          10,
+          11
+        ]
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1550,
+          "precision": "conventional"
+        },
+        {
+          "type": "demolition",
+          "year": 1900,
+          "precision": "conventional"
+        }
+      ],
+      "date": [
+        {
+          "label": "1889–1912",
+          "year": null,
+          "text": "Demolita durante l’abbattimento delle mura; l’anno esatto non è stato trovato.",
+          "sources": [
+            "S-W-SCOMPARSI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porta-nuova",
+      "name": "Porta Nuova (barriera Farini)",
+      "category": "port",
+      "gone": true,
+      "geometry": {
+        "point": [
+          44.7958,
+          10.3292
+        ],
+        "dimensions": [
+          14,
+          10,
+          11
+        ]
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1550,
+          "precision": "conventional"
+        },
+        {
+          "type": "demolition",
+          "year": 1900,
+          "precision": "conventional"
+        }
+      ],
+      "date": [
+        {
+          "label": "1889–1912",
+          "year": null,
+          "text": "Demolita durante l’abbattimento delle mura; l’anno esatto non è stato trovato.",
+          "sources": [
+            "S-W-SCOMPARSI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torre-civica",
+      "name": "Torre civica",
+      "category": "tower",
+      "gone": true,
+      "geometry": {
+        "point": [
+          44.8014,
+          10.32855
+        ],
+        "dimensions": [
+          10,
+          10,
+          110
+        ]
+      },
+      "hypothetical_position": true,
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1287,
+          "precision": "estimated"
+        },
+        {
+          "type": "demolition",
+          "year": 1606,
+          "precision": "estimated"
+        }
+      ],
+      "date": [
+        {
+          "label": "1287",
+          "year": 1287,
+          "text": "Torre civica del Comune sulla piazza principale.",
+          "sources": [
+            "S-ICCD-TORRE"
+          ]
+        },
+        {
+          "label": "27 gennaio 1606",
+          "year": 1606,
+          "text": "La torre crolla; il palazzo è ricostruito nel 1627–28.",
+          "sources": [
+            "S-ICCD-TORRE"
+          ]
+        },
+        {
+          "label": "110–130 m",
+          "year": null,
+          "text": "Altezza riportata, da verificare: in scena 110 m.",
+          "sources": [
+            "S-W-SCOMPARSI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palazzo-ducale-vecchio",
+      "name": "Palazzo Ducale vecchio (Prefettura)",
+      "category": "palace",
+      "gone": true,
+      "geometry": {
+        "point": [
+          44.8041,
+          10.3266
+        ]
+      },
+      "only_point": true,
+      "visible_until": 1956,
+      "phases": [],
+      "date": [
+        {
+          "label": "Dal 1592 (Ranuccio I)",
+          "year": null,
+          "text": "Ranuccio I Farnese (duca dal 1592) decide di trasformare un gruppo di case nel nuovo palazzo ducale; la data d’inizio dei lavori non è indicata: in scena il punto compare convenzionalmente nel 1592.",
+          "sources": [
+            "S-W-DUCALE"
+          ]
+        },
+        {
+          "label": "1833",
+          "year": 1833,
+          "text": "Facciata di Nicola Bettoli.",
+          "sources": [
+            "S-POLITO"
+          ]
+        },
+        {
+          "label": "13 maggio 1944",
+          "year": 1944,
+          "text": "Distrutto dal bombardamento.",
+          "sources": [
+            "S-ISREC-PILOTTA"
+          ]
+        },
+        {
+          "label": "1956",
+          "year": 1956,
+          "text": "I resti vengono atterrati; resta lo spazio del Piazzale della Pace.",
+          "sources": [
+            "S-POLITO"
+          ]
+        }
+      ],
+      "visible_from": 1592
+    },
+    {
+      "id": "teatro-riserva",
+      "name": "Teatro Ducale della Riserva, poi Palazzo delle Poste",
+      "category": "teatro",
+      "geometry": {
+        "osm": [
+          "way/651635076"
+        ]
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1688,
+          "precision": "estimated"
+        },
+        {
+          "type": "demolition",
+          "year": 1829,
+          "precision": "estimated"
+        },
+        {
+          "type": "construction",
+          "from": 1906,
+          "precision": "estimated",
+          "label": "Costruzione delle Poste",
+          "a": 1908
+        }
+      ],
+      "rendering_note": "Lo stesso sedime ospita il teatro (1688–1829, forma non documentata: sagoma attuale) e poi le Poste (1906–1908).",
+      "date": [
+        {
+          "label": "1688–1829",
+          "year": 1688,
+          "end_year": 1829,
+          "text": "Teatro Ducale della Riserva.",
+          "sources": [
+            "S-POLITO"
+          ]
+        },
+        {
+          "label": "1906–1908",
+          "year": 1906,
+          "end_year": 1908,
+          "text": "Al suo posto si costruisce il Palazzo delle Poste.",
+          "sources": [
+            "S-POLITO"
+          ]
+        }
+      ]
+    }
+  ]
+}

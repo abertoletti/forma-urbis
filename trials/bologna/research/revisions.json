@@ -1,0 +1,277 @@
+[
+  {
+    "id": "cantiere-r1",
+    "claim": "cantiere",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "costruzione",
+      "cronologia-alternativa"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "cantiere-r2",
+    "claim": "cantiere",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "costruzione",
+      "cronologia-alternativa"
+    ],
+    "previous": "cantiere-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Adotto la finestra della scheda Art Bonus come ipotesi di visualizzazione. L’avanzamento lineare intermedio è illustrativo."
+  },
+  {
+    "id": "quota-iniziale-r1",
+    "claim": "quota-iniziale",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "costruzione",
+      "cronologia-alternativa"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "quota-iniziale-r2",
+    "claim": "quota-iniziale",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "costruzione",
+      "cronologia-alternativa"
+    ],
+    "previous": "quota-iniziale-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Entrambe le sintesi concordano sulla quota approssimativa di 60 m."
+  },
+  {
+    "id": "fine-stato-alto-r1",
+    "claim": "fine-stato-alto",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "fine-stato-alto-r2",
+    "claim": "fine-stato-alto",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "fine-stato-alto-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il 1355 è un anno di commutazione fra due rappresentazioni dello stesso edificio, sulla base della scheda istituzionale. Le fonti collocano il taglio a metà Trecento."
+  },
+  {
+    "id": "inizio-stato-basso-r1",
+    "claim": "inizio-stato-basso",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "inizio-stato-basso-r2",
+    "claim": "inizio-stato-basso",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "inizio-stato-basso-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il volume basso rappresenta la torre dopo l’intervento. Il 1355 è lo stesso anno convenzionale usato per terminare la rappresentazione da 60 m. La torre persiste almeno fino al termine del campione, nel 1360."
+  },
+  {
+    "id": "quota-ridotta-r1",
+    "claim": "quota-ridotta",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "quota-ridotta-r2",
+    "claim": "quota-ridotta",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "quota-ridotta-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Assumo 47 m dalla stessa scheda usata per la transizione. Lo studio riporta 48 m e il protocollo richiede una sola altezza per volume."
+  },
+  {
+    "id": "pendenza-dante-r1",
+    "claim": "pendenza-dante",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "torre-pendente"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Proposta per il collaudo della Garisenda."
+  },
+  {
+    "id": "pendenza-dante-r2",
+    "claim": "pendenza-dante",
+    "author": "Contributore del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "torre-pendente"
+    ],
+    "previous": "pendenza-dante-r1",
+    "state": "accepted",
+    "rationale": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il passo attesta la pendenza come carattere riconoscibile della torre. Il riferimento non determina una geometria inclinata né un anno preciso."
+  },
+  {
+    "id": "abbassamento-r1",
+    "claim": "abbassamento",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "La scheda Art Bonus colloca l’abbassamento nel 1355. Lo studio cita il 1350 e il 1353. Adotto il 1355 per la navigazione e rappresento l’intervento come cambio di forma della stessa torre."
+  },
+  {
+    "id": "abbassamento-r2",
+    "claim": "abbassamento",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "abbassamento-r1",
+    "state": "accepted",
+    "rationale": "Accolta per la pubblicazione tecnica del collaudo. La scheda Art Bonus colloca l’abbassamento nel 1355. Lo studio cita il 1350 e il 1353. Adotto il 1355 per la navigazione e rappresento l’intervento come cambio di forma della stessa torre."
+  },
+  {
+    "id": "quota-abbassata-r1",
+    "claim": "quota-abbassata",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": null,
+    "state": "proposed",
+    "rationale": "Adotto i 47 m indicati da Art Bonus per la torre abbassata. Lo studio indica 48 m. La misura riguarda il solo assetto successivo all’intervento."
+  },
+  {
+    "id": "quota-abbassata-r2",
+    "claim": "quota-abbassata",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "quota-abbassata-r1",
+    "state": "accepted",
+    "rationale": "Accolta per la pubblicazione tecnica del collaudo. Adotto i 47 m indicati da Art Bonus per la torre abbassata. Lo studio indica 48 m. La misura riguarda il solo assetto successivo all’intervento."
+  },
+  {
+    "id": "fine-stato-alto-r3",
+    "claim": "fine-stato-alto",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "fine-stato-alto-r2",
+    "state": "superseded",
+    "replacedBy": "abbassamento",
+    "rationale": "La fine del volume da 60 m coincide con il cambio di assetto della torre."
+  },
+  {
+    "id": "inizio-stato-basso-r3",
+    "claim": "inizio-stato-basso",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "inizio-stato-basso-r2",
+    "state": "superseded",
+    "replacedBy": "abbassamento",
+    "rationale": "Il volume ribassato è un assetto della torre già presente."
+  },
+  {
+    "id": "quota-ridotta-r3",
+    "claim": "quota-ridotta",
+    "author": "Manutentore esterno del collaudo Bologna",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "previous": "quota-ridotta-r2",
+    "state": "superseded",
+    "replacedBy": "quota-abbassata",
+    "rationale": "La quota di 47 m è associata all’oggetto che conserva l’identità della torre."
+  },
+  {
+    "id": "abbassamento-r3",
+    "claim": "abbassamento",
+    "previous": "abbassamento-r2",
+    "state": "superseded",
+    "replacedBy": "data-abbassamento",
+    "author": "Codex, verifica del formato",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "rationale": "La lettura discussa dai contributori è ora espressa anche con limiti temporali interrogabili."
+  },
+  {
+    "id": "data-abbassamento-r1",
+    "claim": "data-abbassamento",
+    "previous": null,
+    "state": "accepted",
+    "author": "Codex, verifica del formato",
+    "date": "2026-11-26",
+    "evidence": [
+      "taglio-art-bonus",
+      "taglio-studio"
+    ],
+    "rationale": "Conservata la scelta editoriale del collaudo; il minimo e il massimo espongono la divergenza già registrata nelle due evidenze."
+  }
+]

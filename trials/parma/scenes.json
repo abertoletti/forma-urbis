@@ -1,0 +1,75 @@
+[
+  {
+    "id": "teatro-regio",
+    "name": "Teatro Regio",
+    "objects": [
+      {
+        "id": "teatro-regio",
+        "name": "Nuovo Teatro Ducale · Teatro Regio",
+        "geometry": {
+          "type": "volume",
+          "ring": [
+            [
+              -339.5,
+              8
+            ],
+            [
+              -272.5,
+              -13
+            ],
+            [
+              -267.5,
+              -14.5
+            ],
+            [
+              -257,
+              -18
+            ],
+            [
+              -269,
+              -55
+            ],
+            [
+              -279.5,
+              -52
+            ],
+            [
+              -284.5,
+              -50.5
+            ],
+            [
+              -350,
+              -30
+            ]
+          ],
+          "height": 25
+        },
+        "bases": {
+          "geometry": {
+            "revision": "impronta-r2",
+            "illustrative": "L’anello segue l’impronta moderna OSM. L’estrusione a 25 m è una convenzione grafica scelta per il collaudo. Il volume semplifica ali, coperture e sala."
+          }
+        },
+        "phases": [
+          {
+            "id": "cantiere",
+            "type": "construction",
+            "from": 1821,
+            "to": 1828,
+            "base": {
+              "revision": "ultimazione-r4"
+            }
+          },
+          {
+            "id": "apertura",
+            "type": "event",
+            "year": 1829,
+            "base": {
+              "revision": "apertura-r2"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

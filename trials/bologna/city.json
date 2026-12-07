@@ -1,0 +1,20 @@
+{
+  "protocol": "2.0",
+  "id": "bologna",
+  "name": "Bologna · Torre Garisenda",
+  "origin": [
+    11.34678,
+    44.49436
+  ],
+  "years": [
+    1100,
+    1360
+  ],
+  "collections": {
+    "sources": "research/sources.json",
+    "evidence": "research/evidence.json",
+    "claims": "research/claims.json",
+    "revisions": "research/revisions.json",
+    "scenes": "scenes.json"
+  }
+}

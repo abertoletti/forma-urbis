@@ -1,0 +1,1547 @@
+{
+  "version": 1,
+  "id": "piazza-ghiaia",
+  "title": "Piazza Ghiaia",
+  "subtitle": "Il ponte romano, il torrente e le Beccherie",
+  "state_scene": "pilota",
+  "geometrie_base": "scenes/geometry/piazza-ghiaia-osm.json",
+  "window": {
+    "from": -183,
+    "a": 2026
+  },
+  "axis": [
+    {
+      "from": -183,
+      "weight": 10,
+      "label": "Età romana e alto Medioevo",
+      "a": 1050
+    },
+    {
+      "from": 1050,
+      "weight": 6,
+      "label": "XI–XII",
+      "a": 1150
+    },
+    {
+      "from": 1150,
+      "weight": 14,
+      "label": "Il torrente si sposta",
+      "focus": true,
+      "a": 1200
+    },
+    {
+      "from": 1200,
+      "weight": 12,
+      "label": "XIII–XVIII",
+      "a": 1820
+    },
+    {
+      "from": 1820,
+      "weight": 50,
+      "label": "Le Beccherie 1836–1928",
+      "focus": true,
+      "a": 1940
+    },
+    {
+      "from": 1940,
+      "weight": 14,
+      "label": "Dopoguerra e oggi",
+      "a": 2026
+    }
+  ],
+  "initial_year": 1830,
+  "unmodelled_periods": [
+    {
+      "from": 1178,
+      "text": "Fra lo spostamento del torrente e le Beccherie la scena non modella le trasformazioni della piazza e del fronte sul torrente: mancano geometrie datate.",
+      "a": 1835
+    }
+  ],
+  "reference": {
+    "system": "Coordinate della città (x est, y nord), metri",
+    "origin_wgs84": {
+      "lat": 44.80345,
+      "lon": 10.33065
+    },
+    "rotation_degrees": 0,
+    "position_city": [
+      0,
+      0
+    ],
+    "note": "Il corso antico del torrente è una ricostruzione schematica che passa per i resti del ponte e per la piazza, come indicano le fonti."
+  },
+  "pin": {
+    "point": [
+      -458,
+      30,
+      -45
+    ],
+    "label": "Piazza Ghiaia",
+    "names": [
+      {
+        "until": 1176,
+        "label": "Ponte romano",
+        "place": "ponte-romano"
+      },
+      {
+        "until": 1226,
+        "label": "Ghiaia, greto abbandonato"
+      },
+      {
+        "until": 1835,
+        "label": "Ghiaia Grande"
+      }
+    ]
+  },
+  "cameras": {
+    "oblique": {
+      "label": "Tre quarti",
+      "position": [
+        -300,
+        150,
+        250
+      ],
+      "target": [
+        -470,
+        4,
+        50
+      ],
+      "radius_shadows": 220
+    },
+    "overhead": {
+      "label": "Dall’alto",
+      "position": [
+        -470,
+        420,
+        50.01
+      ],
+      "target": [
+        -470,
+        0,
+        50
+      ],
+      "radius_shadows": 240
+    }
+  },
+  "excluded_base": [],
+  "scene_sources": [
+    {
+      "id": "E01",
+      "type": "Timeline",
+      "represented_period": "Età romana–XX secolo",
+      "title": "Cronologia illustrata della città, Fabbriceria del Duomo",
+      "area": "Parma",
+      "content": "Il ponte della via Emilia, la piena tradizionalmente datata 1177 e lo spostamento del torrente.",
+      "access_and_reuse": "Pagina storica consultabile (citata in esempi-storici.md).",
+      "url": "https://www.piazzaduomoparma.com/la-citta/cronologia-illustrata/"
+    },
+    {
+      "id": "E02",
+      "type": "Research",
+      "represented_period": "Età romana–Medioevo",
+      "title": "Progetto Pons Lapidis, Università di Parma",
+      "area": "Parma",
+      "content": "Ricerca sul ponte romano e sull’antico alveo del torrente.",
+      "access_and_reuse": "Pagina di progetto. Verificare la disponibilità delle tavole (citata in esempi-storici.md).",
+      "url": "https://www.sfera.unipr.it/la-citta/"
+    },
+    {
+      "id": "E03",
+      "type": "Divulgazione",
+      "represented_period": "XII–XX secolo",
+      "title": "La piazza della Ghiaia e i mercati cittadini",
+      "area": "Parma",
+      "content": "Storia della Ghiaia, delle Beccherie e del mercato (citata in esempi-storici.md).",
+      "access_and_reuse": "Pagina divulgativa consultabile.",
+      "url": "https://lapasseggiatadeisapori.it/focus/la-piazza-della-ghiaia-e-i-mercati-cittadini/"
+    },
+    {
+      "id": "E05",
+      "type": "Iconografia",
+      "represented_period": "1839–anni Trenta",
+      "title": "Dipinto, cartoline e fotografie a confronto",
+      "area": "Parma",
+      "content": "Il dipinto di Giuseppe Drugman (1839), una cartolina degli anni Dieci e fotografie successive alla demolizione (citata in esempi-storici.md).",
+      "access_and_reuse": "Galleria consultabile. Verificare i diritti delle singole immagini.",
+      "url": "https://lapasseggiatadeisapori.it/gallery/17-01/"
+    },
+    {
+      "id": "C13",
+      "type": "Catalogo",
+      "represented_period": "Età romana–XII secolo",
+      "title": "Ponte romano, scheda del Catalogo del patrimonio, Regione Emilia-Romagna",
+      "area": "Parma",
+      "content": "Ponte della via Emilia, ricostruito in pietra nel 493, rimasto a secco dopo lo spostamento del torrente.",
+      "access_and_reuse": "Scheda istituzionale consultabile. Citare la fonte; verificare i diritti delle immagini.",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/261712"
+    },
+    {
+      "id": "C16",
+      "type": "Catalogo di mostra",
+      "represented_period": "1836–1838",
+      "title": "Le mostre di Maria Luigia. I monumenti, Fondazione Cariparma",
+      "area": "Parma",
+      "content": "Beccherie di Nicola Bettoli: avvio nel 1836, donazione al Comune il 12 gennaio 1838.",
+      "access_and_reuse": "PDF consultabile. Verificare i diritti delle riproduzioni.",
+      "url": "https://www.fondazionecrp.it/wp-content/uploads/2018/11/Le-mostre-di-Maria-Luigia-1-I-Monumenti.pdf"
+    },
+    {
+      "id": "C17",
+      "type": "Catalogo",
+      "represented_period": "XIX–XX secolo",
+      "title": "Piazza Ghiaia, scheda del Catalogo del patrimonio, Regione Emilia-Romagna",
+      "area": "Parma",
+      "content": "Mercato cittadino sull’antico greto, dal 1851.",
+      "access_and_reuse": "Scheda istituzionale consultabile. Citare la fonte; verificare i diritti delle immagini.",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/151975"
+    },
+    {
+      "id": "C18",
+      "type": "Enciclopedia",
+      "represented_period": "XII–XX secolo",
+      "title": "Piazza Ghiaia, Wikipedia",
+      "area": "Parma",
+      "content": "Sintesi della storia della piazza; indica il 1928 per la demolizione delle Beccherie e il 1996 per i nuovi box.",
+      "access_and_reuse": "Fonte terziaria, CC BY-SA. Da usare solo come riscontro.",
+      "url": "https://it.wikipedia.org/wiki/Piazza_Ghiaia"
+    },
+    {
+      "id": "OSM",
+      "type": "Vettori urbani",
+      "represented_period": "Stato attuale, estrazione dell’11/11/2026",
+      "title": "Edifici, piazze, parchi e acque, OpenStreetMap",
+      "area": "Parma",
+      "content": "Sagome attuali del centro di Parma. Script: strumenti/estrai-osm-citta.mjs.",
+      "access_and_reuse": "© OpenStreetMap contributors, licenza ODbL 1.0. Stato attuale e non storico.",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "E06",
+      "type": "Articolo divulgativo",
+      "represented_period": "Età romana–XII secolo",
+      "title": "Parma romana: il torrente, il ponte, le monete (Meer)",
+      "area": "Parma",
+      "content": "Ponte di circa 140 m con 11 arcate lungo la via Emilia; due arcate nel sottopasso di strada Mazzini; ritrovamento negli anni Sessanta; piena del 1177 o 1180; difese spondali in legno negli scavi della Ghiaia (2010–2012).",
+      "access_and_reuse": "Articolo consultabile; da verificare sulle pubblicazioni scientifiche (A. Morigi, Università di Parma).",
+      "url": "https://www.meer.com/it/81091-parma-romana-il-torrente-il-ponte-le-monete"
+    },
+    {
+      "id": "E07",
+      "type": "Banca dati archeologica",
+      "represented_period": "Età augustea",
+      "title": "Pons Lapidis, Vici.org",
+      "area": "Parma",
+      "content": "Ponte in muratura di circa 140 m con undici arcate di forma diversa; ne restano le fondazioni.",
+      "access_and_reuse": "CC BY-SA 4.0 (metadati CC0).",
+      "url": "https://vici.org/vici/58081"
+    },
+    {
+      "area": "Parma",
+      "access_and_reuse": "Consultabile online.",
+      "id": "C-ICCD-DRUGMAN",
+      "type": "Catalogo",
+      "represented_period": "1839–1846",
+      "title": "Drugman G., Veduta del mercato delle Ghiaie di Parma, scheda ICCD (Palazzo Pitti)",
+      "content": "Dipinto datato 1839–1846; ricorda le Beccherie demolite nel 1928.",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD14049828"
+    },
+    {
+      "id": "E08",
+      "type": "Enciclopedia",
+      "represented_period": "Età romana–1966",
+      "title": "Pons Lapidis, Wikipedia",
+      "area": "Parma",
+      "content": "Circa 140 m e undici arcate di differente ampiezza; riemerso nel 1966 durante lavori su strada Mazzini.",
+      "access_and_reuse": "CC BY-SA: da usare come riscontro.",
+      "url": "https://it.wikipedia.org/wiki/Pons_Lapidis"
+    },
+    {
+      "id": "E09",
+      "type": "Portale turistico",
+      "represented_period": "XIII secolo–oggi",
+      "title": "Piazza Ghiaia, Parma Welcome",
+      "area": "Parma",
+      "content": "Mercato lungo il torrente dal 1232; Beccherie di Nicola Bettoli 1836–1838.",
+      "access_and_reuse": "Portale del turismo; data senza fonte indicata.",
+      "url": "https://parmawelcome.it/en/place/piazza-ghiaia-2/"
+    }
+  ],
+  "additional_entries": [
+    {
+      "id": "g-ponte",
+      "place_id": "ponte-romano",
+      "category": "history",
+      "type": "constructionPeriod",
+      "time": {
+        "label": "Età romana; ricostruito in pietra nel 493",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Ponte romano",
+      "evidence_or_hypothesis": "Il ponte della via Emilia attraversava il torrente nel vecchio alveo. Due arcate sono oggi visibili nel sottopasso di strada Mazzini.",
+      "described_precision": "Datazione per periodo",
+      "reference": "Cronologia illustrata; Pons Lapidis; Catalogo regionale",
+      "sources": [
+        "E01",
+        "E02",
+        "C13"
+      ],
+      "url_main": "https://www.piazzaduomoparma.com/la-citta/cronologia-illustrata/",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "g-1177",
+      "place_id": "torrente-parma",
+      "category": "history",
+      "type": "deviazione",
+      "time": {
+        "label": "1177, secondo la tradizione locale",
+        "precision": "year",
+        "year_from": 1177,
+        "end_year": 1177
+      },
+      "subject": "Torrente Parma",
+      "evidence_or_hypothesis": "La piena tradizionalmente datata 1177 sposta il torrente verso ovest: il vecchio ponte resta all’asciutto e sul greto abbandonato si forma l’area della Ghiaia.",
+      "described_precision": "Data della tradizione locale",
+      "reference": "esempi-storici.md; Cronologia illustrata; Catalogo regionale",
+      "sources": [
+        "E01",
+        "E02",
+        "C13"
+      ],
+      "url_main": "https://www.piazzaduomoparma.com/la-citta/cronologia-illustrata/",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "g-beccherie-cantiere",
+      "place_id": "beccherie",
+      "category": "history",
+      "type": "constructionPeriod",
+      "time": {
+        "label": "1836–1837",
+        "precision": "interval",
+        "year_from": 1836,
+        "end_year": 1837
+      },
+      "subject": "Beccherie",
+      "evidence_or_hypothesis": "Lavori avviati nel marzo 1836 su progetto di Nicola Bettoli; fabbricato ultimato nel 1837, con 21 botteghe per la carne e una ghiacciaia.",
+      "described_precision": "Intervallo documentato",
+      "reference": "esempi-storici.md; Fondazione Cariparma",
+      "sources": [
+        "C16",
+        "E03"
+      ],
+      "url_main": "https://www.fondazionecrp.it/wp-content/uploads/2018/11/Le-mostre-di-Maria-Luigia-1-I-Monumenti.pdf",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "g-beccherie-1838",
+      "place_id": "beccherie",
+      "category": "history",
+      "type": "donazione",
+      "time": {
+        "label": "12 gennaio 1838",
+        "precision": "year",
+        "year_from": 1838,
+        "end_year": 1838
+      },
+      "subject": "Beccherie",
+      "evidence_or_hypothesis": "Maria Luigia dona il fabbricato al Comune.",
+      "described_precision": "Evento datato",
+      "reference": "Fondazione Cariparma",
+      "sources": [
+        "C16"
+      ],
+      "url_main": "https://www.fondazionecrp.it/wp-content/uploads/2018/11/Le-mostre-di-Maria-Luigia-1-I-Monumenti.pdf",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "g-iconografia",
+      "place_id": "beccherie",
+      "category": "history",
+      "type": "witness",
+      "time": {
+        "label": "1839; anni Dieci del Novecento",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Beccherie, immagini",
+      "evidence_or_hypothesis": "Il dipinto di Giuseppe Drugman (1839 circa; l’esemplare di Palazzo Pitti è datato 1839–1846) e una cartolina degli anni Dieci mostrano il porticato e il mercato da punti di vista diversi.",
+      "described_precision": "Testimonianze iconografiche datate",
+      "reference": "esempi-storici.md; galleria iconografica; F021",
+      "sources": [
+        "E05",
+        "C-ICCD-DRUGMAN"
+      ],
+      "url_main": "https://lapasseggiatadeisapori.it/gallery/17-01/",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-mercato-1851",
+      "place_id": "piazza-ghiaia",
+      "category": "history",
+      "type": "change_use",
+      "time": {
+        "label": "1851",
+        "precision": "year",
+        "year_from": 1851,
+        "end_year": 1851
+      },
+      "subject": "Piazza Ghiaia",
+      "evidence_or_hypothesis": "Mercato cittadino.",
+      "described_precision": "Data documentata",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C17"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/151975",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "g-beccherie-1928",
+      "place_id": "beccherie",
+      "category": "history",
+      "type": "demolition",
+      "time": {
+        "label": "1928",
+        "precision": "year",
+        "year_from": 1928,
+        "end_year": 1928
+      },
+      "subject": "Beccherie",
+      "evidence_or_hypothesis": "Le Beccherie vengono demolite per i lavori del Lungoparma.",
+      "described_precision": "Anno incerto, fonti discordanti",
+      "reference": "esempi-storici.md; Wikipedia",
+      "sources": [
+        "E03",
+        "C-ICCD-DRUGMAN",
+        "C18"
+      ],
+      "url_main": "https://lapasseggiatadeisapori.it/focus/la-piazza-della-ghiaia-e-i-mercati-cittadini/",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-box-1996",
+      "place_id": "piazza-ghiaia",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "1996",
+        "precision": "year",
+        "year_from": 1996,
+        "end_year": 1996
+      },
+      "subject": "Piazza Ghiaia",
+      "evidence_or_hypothesis": "Inaugurazione dei nuovi box del mercato (domenica 1° dicembre 1996, progetto Ceci-Simonetti del 1995).",
+      "described_precision": "Data da fonte terziaria",
+      "reference": "Wikipedia",
+      "sources": [
+        "C17",
+        "C18"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Piazza_Ghiaia",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-ponte-misure",
+      "place_id": "ponte-romano",
+      "category": "history",
+      "type": "constructionPeriod",
+      "time": {
+        "label": "Età augustea; 493",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Ponte romano",
+      "evidence_or_hypothesis": "Ponte lungo circa 140 m con undici arcate disuguali, sulla via Emilia; Teodorico lo ricostruisce nel 493 mantenendo le fondazioni.",
+      "described_precision": "Datazione per periodo",
+      "reference": "Parma romana: il torrente, il ponte, le monete (Meer); Pons Lapidis, Wikipedia; Ponte romano, scheda del Catalogo del patrimonio, Regione Emilia-Romagna",
+      "sources": [
+        "E06",
+        "E08",
+        "C13"
+      ],
+      "url_main": "https://www.meer.com/it/81091-parma-romana-il-torrente-il-ponte-le-monete",
+      "origin": {
+        "sheet": "ricerca di sviluppo 12/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-ponte-interramento",
+      "place_id": "ponte-romano",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "Dopo il 1177",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Ponte romano",
+      "evidence_or_hypothesis": "Rimasto all’asciutto, il ponte viene inglobato nella via Emilia urbana e scompare sotto il livello stradale.",
+      "described_precision": "Datazione per periodo",
+      "reference": "Ponte romano, scheda del Catalogo del patrimonio, Regione Emilia-Romagna; Cronologia illustrata della città, Fabbriceria del Duomo",
+      "sources": [
+        "C13",
+        "E01"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/261712",
+      "origin": {
+        "sheet": "ricerca di sviluppo 12/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-ponte-ritrovamento",
+      "place_id": "ponte-romano",
+      "category": "history",
+      "type": "ritrovamento",
+      "time": {
+        "label": "1966",
+        "precision": "year",
+        "year_from": 1966,
+        "end_year": 1966
+      },
+      "subject": "Ponte romano",
+      "evidence_or_hypothesis": "Il ponte riemerge durante i lavori su strada Mazzini; due arcate restano visibili nel sottopasso.",
+      "described_precision": "Data documentata",
+      "reference": "Pons Lapidis, Wikipedia; Parma romana: il torrente, il ponte, le monete (Meer); Ponte romano, scheda del Catalogo del patrimonio, Regione Emilia-Romagna",
+      "sources": [
+        "E08",
+        "E06",
+        "C13"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Pons_Lapidis",
+      "origin": {
+        "sheet": "ricerca di sviluppo 12/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "g-fiera-1227",
+      "place_id": "piazza-ghiaia",
+      "category": "history",
+      "type": "use",
+      "time": {
+        "label": "1227, secondo la tradizione",
+        "precision": "year",
+        "year_from": 1227,
+        "end_year": 1227
+      },
+      "subject": "Ghiaia Grande",
+      "evidence_or_hypothesis": "Secondo la tradizione nel 1227 si tiene nella Ghiaia Grande la prima fiera di sant’Ercolano; da allora il greto è mercato cittadino e, per secoli, mercato del bestiame (fino al 1838). Parma Welcome indica il 1232. Fra il 1177 e questa data il vecchio letto resta una distesa di sassi e ghiaia: le fonti non dicono se fosse coltivato o costruito.",
+      "described_precision": "Data della tradizione",
+      "reference": "Piazza Ghiaia, Wikipedia; Parma Welcome; Meer",
+      "sources": [
+        "C18",
+        "E09",
+        "E06"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Piazza_Ghiaia",
+      "origin": {
+        "sheet": "ricerca di sviluppo 16/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 16/11/2026: solo fonti secondarie (Wikipedia rimanda a piazzaghiaia.it); manca un documento medievale. Statuti del 1255 da controllare."
+    }
+  ],
+  "places": [
+    {
+      "id": "torrente-parma",
+      "name": "Il torrente cambia corso (1177)",
+      "period": "Fino al 1177 (tradizione)",
+      "existing": false,
+      "description": "Qui il torrente si divideva fra il corso antico e quello di oggi. Fino alla piena del 1177 piegava verso est e passava sotto il ponte romano della via Emilia, dove oggi sono la Ghiaia e strada Mazzini; con la piena aprì il corso attuale, più a ovest (E01, E02, E06). Il vecchio letto rimase asciutto e la città lo occupò: la piazza della Ghiaia ne conserva il nome. Il vecchio corso in scena è una ricostruzione schematica; il corso attuale viene da OpenStreetMap. Gli scavi di piazza Ghiaia (2010–2012) hanno trovato difese spondali in legno a circa 8 m di profondità (E06).",
+      "point_label": [
+        -566,
+        12,
+        -478
+      ],
+      "entries": [
+        "g-1177"
+      ],
+      "objects": [
+        "alveo-antico"
+      ],
+      "short_name": "Il torrente cambia corso",
+      "informational": true
+    },
+    {
+      "id": "ponte-romano",
+      "name": "Ponte romano",
+      "period": "Età romana",
+      "existing": true,
+      "description": "Ponte della via Emilia lungo circa 140 m, con undici arcate disuguali; ricostruito in pietra da Teodorico nel 493 sulle fondazioni romane. Dopo la piena del 1177 resta all’asciutto e finisce sotto la strada; riemerge nel 1966 durante i lavori su strada Mazzini. Due arcate sono visibili nel sottopasso (C13, E01, E06, E08).",
+      "point_label": [
+        -462.3,
+        12,
+        -148.7
+      ],
+      "entries": [
+        "g-ponte",
+        "g-ponte-misure",
+        "g-1177",
+        "g-ponte-interramento",
+        "g-ponte-ritrovamento"
+      ],
+      "objects": [
+        "ponte-romano",
+        "resti-ponte-romano"
+      ]
+    },
+    {
+      "id": "piazza-ghiaia",
+      "name": "Piazza Ghiaia",
+      "period": "Mercato dal XIII secolo (tradizione: 1227)",
+      "existing": true,
+      "description": "Fino al 1177 qui scorre il torrente. Dopo la piena il vecchio letto resta una distesa di sassi e ghiaia, da cui viene il nome. Dal XIII secolo (secondo la tradizione nel 1227, per altri nel 1232) la Ghiaia Grande è luogo di fiera e mercato del bestiame; diventa una piazza ordinata solo nell’Ottocento, con le Beccherie (1836–1838) e il mercato cittadino (1851; C17, C18). La sagoma mostrata è quella attuale.",
+      "point_label": [
+        -440,
+        12,
+        0
+      ],
+      "entries": [
+        "g-1177",
+        "g-fiera-1227",
+        "g-mercato-1851",
+        "g-box-1996"
+      ],
+      "objects": [
+        "area-ghiaia"
+      ]
+    },
+    {
+      "id": "beccherie",
+      "name": "Beccherie",
+      "period": "1836–1928",
+      "existing": false,
+      "description": "Porticato neoclassico di Nicola Bettoli con 21 botteghe per la vendita della carne e una ghiacciaia, donato da Maria Luigia al Comune il 12 gennaio 1838 e demolito per i lavori del Lungoparma (C16, E03). Posizione e misure in scena sono indicative.",
+      "point_label": [
+        -470,
+        16,
+        -64
+      ],
+      "entries": [
+        "g-beccherie-cantiere",
+        "g-beccherie-1838",
+        "g-iconografia",
+        "g-beccherie-1928"
+      ],
+      "objects": [
+        "beccherie"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "eg-1177",
+      "year": 1177,
+      "place_id": "torrente-parma",
+      "entry": "g-1177",
+      "title": "Il torrente si sposta (tradizione)",
+      "state": "Alveo abbandonato dopo la piena del 1177"
+    },
+    {
+      "id": "eg-1177-p",
+      "year": 1177,
+      "place_id": "ponte-romano",
+      "entry": "g-1177",
+      "title": "Il ponte resta all’asciutto",
+      "state": "All’asciutto dal 1177"
+    },
+    {
+      "id": "eg-1227",
+      "year": 1227,
+      "place_id": "piazza-ghiaia",
+      "entry": "g-fiera-1227",
+      "title": "Prima fiera nella Ghiaia (tradizione)",
+      "state": "Fiera e mercato del bestiame"
+    },
+    {
+      "id": "eg-1838",
+      "year": 1838,
+      "place_id": "beccherie",
+      "entry": "g-beccherie-1838",
+      "title": "Beccherie donate al Comune",
+      "state": "Donate al Comune il 12 gennaio 1838"
+    },
+    {
+      "id": "eg-1851",
+      "year": 1851,
+      "place_id": "piazza-ghiaia",
+      "entry": "g-mercato-1851",
+      "title": "Mercato cittadino",
+      "state": "Mercato cittadino dal 1851"
+    },
+    {
+      "id": "eg-1928",
+      "year": 1928,
+      "place_id": "beccherie",
+      "entry": "g-beccherie-1928",
+      "title": "Beccherie demolite",
+      "state": "Demolite per il Lungoparma (1928, data incerta)"
+    },
+    {
+      "id": "eg-1966-p",
+      "year": 1966,
+      "place_id": "ponte-romano",
+      "entry": "g-ponte-ritrovamento",
+      "title": "Riemerge il ponte romano",
+      "state": "Due arcate visibili nel sottopasso"
+    },
+    {
+      "id": "eg-1996",
+      "year": 1996,
+      "place_id": "piazza-ghiaia",
+      "entry": "g-box-1996",
+      "title": "Nuovi box del mercato",
+      "state": "Nuovi box dal 1996"
+    }
+  ],
+  "objects": [
+    {
+      "id": "alveo-antico",
+      "place_id": "torrente-parma",
+      "name": "Alveo antico",
+      "mode": "presence",
+      "initial_value": 1,
+      "material": "water",
+      "dashed_border": true,
+      "rendering": {
+        "shape": "hypothetical",
+        "position": "schematic",
+        "height": "unrepresented",
+        "note": "Ricostruzione schematica: passa sotto la metà del ponte romano di 140 m e risale lungo la Ghiaia (il nome viene dal greto). Larghezza dell’acqua indicativa (70 m), entro la luce del ponte. Lo spostamento del torrente è animato in pochi secondi: è un’illustrazione, la durata non rappresenta il fenomeno reale. Prima del 1177 il corso attuale in questo tratto è nascosto."
+      },
+      "phases": [
+        {
+          "type": "demolition",
+          "year": 1177,
+          "precision": "estimated",
+          "entry": "g-1177"
+        }
+      ],
+      "labels": {
+        "present": "Il torrente scorre sotto il ponte",
+        "gone": "Alveo abbandonato"
+      },
+      "geometry": [
+        {
+          "shape": "ribbon",
+          "line": [
+            [
+              -576,
+              -600
+            ],
+            [
+              -562,
+              -470
+            ],
+            [
+              -536,
+              -360
+            ],
+            [
+              -503,
+              -255
+            ],
+            [
+              -462.3,
+              -148.7
+            ],
+            [
+              -450,
+              -70
+            ],
+            [
+              -433,
+              10
+            ],
+            [
+              -420,
+              90
+            ],
+            [
+              -420,
+              170
+            ],
+            [
+              -432,
+              250
+            ],
+            [
+              -448.5,
+              320
+            ]
+          ],
+          "width": 70,
+          "h": [
+            0,
+            0.5
+          ]
+        }
+      ],
+      "shift": {
+        "new_line": [
+          [
+            -576,
+            -600
+          ],
+          [
+            -573.5,
+            -582
+          ],
+          [
+            -573.5,
+            -566.5
+          ],
+          [
+            -570.5,
+            -546
+          ],
+          [
+            -565.5,
+            -511
+          ],
+          [
+            -568,
+            -481.5
+          ],
+          [
+            -576,
+            -436
+          ],
+          [
+            -576,
+            -369.5
+          ],
+          [
+            -546.5,
+            -40.5
+          ],
+          [
+            -504,
+            156.5
+          ],
+          [
+            -482.5,
+            214
+          ],
+          [
+            -478,
+            225.5
+          ],
+          [
+            -469,
+            244.5
+          ],
+          [
+            -460.5,
+            270
+          ],
+          [
+            -448.5,
+            320
+          ]
+        ],
+        "new_widths": [
+          [
+            36.1,
+            53
+          ],
+          [
+            36.1,
+            54.4
+          ],
+          [
+            38.1,
+            53.6
+          ],
+          [
+            36.1,
+            56
+          ],
+          [
+            26.8,
+            59.2
+          ],
+          [
+            26,
+            54.8
+          ],
+          [
+            30.6,
+            38.8
+          ],
+          [
+            27.1,
+            30.9
+          ],
+          [
+            23.8,
+            25.4
+          ],
+          [
+            16.1,
+            13.4
+          ],
+          [
+            17.5,
+            17.8
+          ],
+          [
+            18.1,
+            19
+          ],
+          [
+            18,
+            22.3
+          ],
+          [
+            16.6,
+            23.7
+          ],
+          [
+            15,
+            23.2
+          ]
+        ],
+        "width_riverbed": 110,
+        "duration_seconds": 9,
+        "captions": [
+          {
+            "from": 0,
+            "title": "1177 · La piena",
+            "text": "Secondo la tradizione una piena eccezionale gonfia il torrente, che esce dal suo letto e allaga le rive attorno al ponte della via Emilia.",
+            "sources": [
+              "E01",
+              "E06"
+            ]
+          },
+          {
+            "from": 0.3,
+            "title": "La rotta",
+            "text": "L’acqua apre un nuovo letto più a ovest, dove scorre ancora oggi.",
+            "sources": [
+              "E01",
+              "C13"
+            ]
+          },
+          {
+            "from": 0.65,
+            "title": "Il vecchio letto resta asciutto",
+            "text": "I detriti chiudono gli archi del ponte romano, che resta a secco; sul greto abbandonato nascerà la Ghiaia. Alcune fonti datano la piena al 1180.",
+            "sources": [
+              "E01",
+              "E06"
+            ]
+          }
+        ],
+        "source_line": "Corso attuale da OpenStreetMap (way 1273115809, 718882858, 1193285073); larghezze misurate sul poligono delle acque OSM."
+      },
+      "unselectable": true
+    },
+    {
+      "id": "ponte-romano",
+      "place_id": "ponte-romano",
+      "name": "Ponte romano (Pons Lapidis)",
+      "mode": "opacity",
+      "initial_value": 1,
+      "material": "ruin",
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "hypothetical",
+        "note": "Lunghezza (circa 140 m) e numero di arcate (11) dalle fonti; tracciato lungo l’asse di strada Mazzini, la via Emilia urbana. Volume schematico: larghezza (8 m), altezza e forma delle arcate sono ipotesi: le arcate sono rese come pile e impalcato rettilineo. La posizione lungo la strada è stimata: i resti visibili (OSM) cadono nelle prime arcate da ovest, sotto la rampa del Ponte di Mezzo. Estremi: [[-529.7,-130.5],[-394.8,-166.9]]."
+      },
+      "phases": [
+        {
+          "type": "fade",
+          "from": 1177,
+          "direction": "disappear",
+          "precision": "conventional",
+          "entry": "g-ponte-interramento",
+          "label": "Il ponte a secco viene inglobato nella strada",
+          "note": "Dopo lo spostamento del torrente il ponte resta all’asciutto e viene progressivamente interrato sotto la via Emilia. La durata è convenzionale: il processo non è datato nelle fonti raccolte.",
+          "a": 1300
+        }
+      ],
+      "labels": {
+        "present": "Ponte della via Emilia, 11 arcate",
+        "gone": "Interrato sotto strada Mazzini"
+      },
+      "geometry": [
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -531,
+              -134.9
+            ],
+            [
+              -525.2,
+              -136.5
+            ],
+            [
+              -522.8,
+              -127.6
+            ],
+            [
+              -528.6,
+              -126
+            ]
+          ],
+          "h": [
+            0,
+            6.2
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -401.8,
+              -169.8
+            ],
+            [
+              -396,
+              -171.4
+            ],
+            [
+              -393.6,
+              -162.5
+            ],
+            [
+              -399.4,
+              -160.9
+            ]
+          ],
+          "h": [
+            0,
+            6.2
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -515.2,
+              -139
+            ],
+            [
+              -512.6,
+              -139.6
+            ],
+            [
+              -510.3,
+              -131.1
+            ],
+            [
+              -512.9,
+              -130.5
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -503.9,
+              -142
+            ],
+            [
+              -501.4,
+              -142.7
+            ],
+            [
+              -499.1,
+              -134.2
+            ],
+            [
+              -501.6,
+              -133.5
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -492.7,
+              -145
+            ],
+            [
+              -490.2,
+              -145.7
+            ],
+            [
+              -487.9,
+              -137.2
+            ],
+            [
+              -490.4,
+              -136.5
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -481.5,
+              -148
+            ],
+            [
+              -479,
+              -148.7
+            ],
+            [
+              -476.7,
+              -140.2
+            ],
+            [
+              -479.2,
+              -139.5
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -470.3,
+              -151.1
+            ],
+            [
+              -467.8,
+              -151.8
+            ],
+            [
+              -465.5,
+              -143.3
+            ],
+            [
+              -468,
+              -142.6
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -459.1,
+              -154.1
+            ],
+            [
+              -456.6,
+              -154.8
+            ],
+            [
+              -454.3,
+              -146.3
+            ],
+            [
+              -456.8,
+              -145.6
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -447.9,
+              -157.1
+            ],
+            [
+              -445.4,
+              -157.8
+            ],
+            [
+              -443.1,
+              -149.3
+            ],
+            [
+              -445.6,
+              -148.6
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -436.7,
+              -160.2
+            ],
+            [
+              -434.1,
+              -160.8
+            ],
+            [
+              -431.8,
+              -152.4
+            ],
+            [
+              -434.4,
+              -151.7
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -425.4,
+              -163.2
+            ],
+            [
+              -422.9,
+              -163.9
+            ],
+            [
+              -420.6,
+              -155.4
+            ],
+            [
+              -423.1,
+              -154.7
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -414.2,
+              -166.2
+            ],
+            [
+              -411.7,
+              -166.9
+            ],
+            [
+              -409.4,
+              -158.4
+            ],
+            [
+              -411.9,
+              -157.7
+            ]
+          ],
+          "h": [
+            0,
+            4.4
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -530.9,
+              -134.3
+            ],
+            [
+              -395.8,
+              -170.8
+            ],
+            [
+              -393.7,
+              -163.1
+            ],
+            [
+              -528.8,
+              -126.6
+            ]
+          ],
+          "h": [
+            4.4,
+            6.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resti-ponte-romano",
+      "place_id": "ponte-romano",
+      "name": "Resti del ponte nel sottopasso",
+      "mode": "presence",
+      "initial_value": 0,
+      "material": "ruin",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Sagoma attuale dei resti visibili (OSM), estrusa a 1,5 m: si trovano sotto il livello stradale."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1966,
+          "precision": "estimated",
+          "entry": "g-ponte-ritrovamento",
+          "note": "Riemerso nel 1966 durante i lavori su strada Mazzini (Wikipedia, comunicato del restauro 2018); Meer dice «anni Sessanta»."
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Ancora interrati",
+        "present": "Due arcate visibili nel sottopasso"
+      },
+      "geometry": [
+        {
+          "shape": "footprint_osm",
+          "osm": "way/186295157",
+          "h": [
+            0,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "area-ghiaia",
+      "place_id": "piazza-ghiaia",
+      "name": "Ghiaia Grande, poi Piazza Ghiaia",
+      "mode": "presence",
+      "material": "ghiaia",
+      "rendering": {
+        "shape": "measured",
+        "position": "current_outline",
+        "height": "unrepresented",
+        "note": "Sagoma attuale della piazza (OSM); l’estensione storica non è documentata qui."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1227,
+          "precision": "estimated",
+          "entry": "g-fiera-1227",
+          "note": "Data della tradizione per la prima fiera; prima l’area è greto abbandonato."
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Alveo, poi greto abbandonato",
+        "present": "Luogo di fiera e mercato"
+      },
+      "geometry": [
+        {
+          "shape": "footprint_osm",
+          "osm": "way/26326362",
+          "h": [
+            0.3,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beccherie",
+      "place_id": "beccherie",
+      "name": "Beccherie",
+      "mode": "growth",
+      "color": "#ead8b8",
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "estimated",
+        "note": "Volume schematico lungo il lato della piazza verso il torrente: posizione, lunghezza (95 m) e altezza sono indicative; 22 colonne per 21 botteghe."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1836,
+          "precision": "estimated",
+          "entry": "g-beccherie-cantiere",
+          "label": "In costruzione",
+          "a": 1837
+        },
+        {
+          "type": "demolition",
+          "year": 1928,
+          "precision": "estimated",
+          "entry": "g-beccherie-1928"
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora costruite",
+        "present": "Porticato delle Beccherie",
+        "gone": "Demolite per il Lungoparma"
+      },
+      "construction": {
+        "era": "earlyModern",
+        "crane": false,
+        "workers": 6,
+        "stoneMaterial": "brick",
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              -448,
+              -84
+            ],
+            "rotation": 80
+          },
+          {
+            "type": "trunks",
+            "position": [
+              -446,
+              -40
+            ],
+            "rotation": 10
+          }
+        ],
+        "shed": [
+          -438,
+          -110
+        ],
+        "rotation_shed": 80,
+        "note": "Ponteggi in legno e operai illustrano un cantiere ottocentesco: non sono documentati per questo edificio."
+      },
+      "geometry": [
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -490,
+              -110
+            ],
+            [
+              -471.2,
+              -16.9
+            ],
+            [
+              -464.3,
+              -18.3
+            ],
+            [
+              -483.1,
+              -111.4
+            ]
+          ],
+          "h": [
+            0,
+            7.8
+          ]
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -483.1,
+              -111.4
+            ],
+            [
+              -464.3,
+              -18.3
+            ],
+            [
+              -461.8,
+              -18.8
+            ],
+            [
+              -480.6,
+              -111.9
+            ]
+          ],
+          "h": [
+            4.6,
+            5.3
+          ]
+        },
+        {
+          "shape": "colonnade",
+          "from": [
+            -480.8,
+            -109.6
+          ],
+          "n": 22,
+          "radius": 0.35,
+          "h": [
+            0,
+            4.6
+          ],
+          "a": [
+            -462.8,
+            -20.9
+          ]
+        }
+      ]
+    }
+  ]
+}

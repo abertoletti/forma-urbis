@@ -1,0 +1,1258 @@
+{
+  "version": 1,
+  "id": "piazza-duomo",
+  "title": "Piazza Duomo",
+  "subtitle": "Cattedrale, Battistero, protiro e campanile",
+  "state_scene": "pilota",
+  "data_entries": "data/piazza-duomo.json",
+  "geometrie_base": "scenes/geometry/piazza-duomo-osm.json",
+  "window": {
+    "from": -183,
+    "note": "Il pilota copre la Piazza Duomo dalla seconda metà dell’XI secolo. Le epoche precedenti e la scala urbana sono previste nelle estensioni successive.",
+    "a": 2026
+  },
+  "axis": [
+    {
+      "from": -183,
+      "weight": 6,
+      "label": "Prima della cattedrale",
+      "a": 1050
+    },
+    {
+      "from": 1050,
+      "weight": 17,
+      "label": "XI–XII secolo",
+      "a": 1180
+    },
+    {
+      "from": 1180,
+      "weight": 66,
+      "label": "1180–1330 · periodo ingrandito",
+      "focus": true,
+      "a": 1330
+    },
+    {
+      "from": 1330,
+      "weight": 17,
+      "label": "1330–oggi · non modellato",
+      "a": 2026
+    }
+  ],
+  "initial_year": 1180,
+  "unmodelled_periods": [
+    {
+      "from": 1330,
+      "text": "Fra il 1330 e il rilievo del 2018 la scena non modella le trasformazioni successive, come le cappelle laterali o la loggia cinquecentesca del protiro (F009). I volumi restano quelli della fase medievale.",
+      "a": 2017
+    }
+  ],
+  "estensioni_previste": [
+    {
+      "from": -1600,
+      "label": "Età del Bronzo",
+      "a": -1150
+    },
+    {
+      "from": -183,
+      "label": "Colonia romana (183 a.C.)",
+      "a": 476
+    },
+    {
+      "from": 476,
+      "label": "Alto Medioevo",
+      "a": 1050
+    },
+    {
+      "from": 1330,
+      "label": "Vedute e piante XV–XVIII sec.",
+      "a": 1767
+    },
+    {
+      "from": 1767,
+      "label": "Catasti 1767–1940",
+      "a": 1944
+    },
+    {
+      "from": 1944,
+      "label": "Foto aeree e ortofoto",
+      "a": 2026
+    }
+  ],
+  "reference": {
+    "system": "Coordinate locali in metri, ruotate sull’asse della Cattedrale",
+    "origin_wgs84": {
+      "lat": 44.80345,
+      "lon": 10.33065
+    },
+    "rotation_degrees": 19.76,
+    "note": "u cresce verso l’abside (circa est-sud-est), v verso il fianco nord. La rotazione deriva dal fronte della facciata nella sagoma OSM. È uno schema allineato a dati attuali: per dichiarare l’allineamento storico servono punti di controllo verificati.",
+    "position_city": [
+      0,
+      0
+    ]
+  },
+  "cameras": {
+    "oblique": {
+      "label": "Tre quarti",
+      "position": [
+        -118,
+        92,
+        -22
+      ],
+      "target": [
+        36,
+        10,
+        20
+      ],
+      "radius_shadows": 170
+    },
+    "overhead": {
+      "label": "Dall’alto",
+      "position": [
+        40,
+        205,
+        18.01
+      ],
+      "target": [
+        40,
+        0,
+        18
+      ],
+      "radius_shadows": 170
+    }
+  },
+  "scene_sources": [
+    {
+      "id": "OSM",
+      "type": "Vettori urbani",
+      "title": "Sagome di edifici e spazi pubblici, OpenStreetMap",
+      "represented_period": "Stato attuale, estrazione dell’11/11/2026",
+      "content": "Sagome di Cattedrale, Battistero, campanile, piazza e isolati vicini. Per Duomo e Battistero OSM indica come fonte la Regione Emilia-Romagna. Script di estrazione in strumenti/estrai-osm.mjs.",
+      "access_and_reuse": "© OpenStreetMap contributors, licenza ODbL 1.0. Attribuzione obbligatoria. Lo stato è quello attuale e non quello medievale.",
+      "url": "https://www.openstreetmap.org/way/179584053"
+    }
+  ],
+  "additional_entries": [
+    {
+      "id": "duomo-tiburio",
+      "place_id": "tiburio-duomo",
+      "category": "history",
+      "type": "sostituzione",
+      "time": {
+        "label": "Fine XIII secolo",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Duomo, tiburio",
+      "evidence_or_hypothesis": "Un tiburio ottagonale con cupola estradossata sostituisce quello quadrato a falde.",
+      "described_precision": "Datazione per periodo",
+      "rendering_suggerita": "Dissolvenza di confronto fra i due tiburi su estremi convenzionali. La durata non rappresenta il cantiere.",
+      "reference": "Fabbriceria, Il cantiere della Cattedrale. Integrazione di sviluppo, da verificare in redazione.",
+      "sources": [
+        "F005"
+      ],
+      "url_main": "https://www.piazzaduomoparma.com/la-piazza/cattedrale/gli-anni-della-cattedrale/il-cantiere-della-cattedrale/",
+      "origin": {
+        "sheet": "integrazione di sviluppo",
+        "row": null
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "cattedrale",
+      "name": "Cattedrale di Santa Maria Assunta",
+      "short_name": "Cattedrale",
+      "period": "Seconda metà XI secolo – oggi",
+      "existing": true,
+      "description": "Basilica a tre navate con transetto sporgente oltre le navate e terminato da absidi (F005). Il cantiere si apre nella seconda metà dell’XI secolo, con una cronologia ancora discussa. Papa Pasquale II la consacra nell’autunno del 1106. La conclusione sostanziale cade verso la metà del XII secolo e nell’ultimo quarto del secolo le volte sostituiscono le capriate della navata (F005).",
+      "trivia": "La consacrazione del 1106 cambia ciò che puoi leggere, non la forma dell’edificio: in scena il cantiere prosegue anche dopo.",
+      "point_label": [
+        55,
+        30,
+        -5
+      ],
+      "entries": [
+        "duomo-cantiere",
+        "duomo-consacrazione",
+        "terremoto-1117",
+        "duomo-rilievo-2018"
+      ],
+      "objects": [
+        "cattedrale-corpo"
+      ]
+    },
+    {
+      "id": "tiburio-duomo",
+      "name": "Tiburio della Cattedrale",
+      "period": "Tiburio quadrato, poi ottagonale dalla fine del XIII secolo",
+      "existing": true,
+      "description": "Sulla crociera un tiburio ottagonale con cupola estradossata prende il posto di quello quadrato a falde alla fine del XIII secolo (F005).",
+      "point_label": [
+        75.5,
+        42,
+        -5.5
+      ],
+      "entries": [
+        "duomo-tiburio"
+      ],
+      "objects": [
+        "tiburio-quadrato",
+        "tiburio-ottagonale"
+      ]
+    },
+    {
+      "id": "protiro-duomo",
+      "name": "Protiro della Cattedrale",
+      "period": "1281",
+      "existing": true,
+      "description": "Nel 1281 Giambono da Bissone aggiunge davanti al portale centrale il protiro sorretto da due leoni stilofori (F009). La loggia superiore è un’aggiunta cinquecentesca e non compare nella fase medievale (F009).",
+      "point_label": [
+        17,
+        14,
+        -5.5
+      ],
+      "entries": [
+        "duomo-protiro"
+      ],
+      "objects": [
+        "protiro"
+      ]
+    },
+    {
+      "id": "campanile-duomo",
+      "name": "Campanile della Cattedrale",
+      "period": "1284–1294",
+      "existing": true,
+      "description": "Il vescovo Obizzo Sanvitale avvia il nuovo campanile nel 1284 e il cantiere si chiude nel 1294 (F009, F005). La torre sorge a ridosso della fiancata, nella stessa zona della torre precedente, demolita (F009). Oggi è alta poco meno di 65 metri, compreso l’angelo in rame dorato, ora conservato nella navata (F009).",
+      "trivia": "Il nuovo campanile prende forma accanto al Duomo. Il cantiere è documentato tra il 1284 e il 1294. Le altezze intermedie sono stime grafiche di un modello lineare.",
+      "point_label": [
+        18.5,
+        70,
+        -24.5
+      ],
+      "entries": [
+        "torre-sostituzione",
+        "campanile-esempio-1289"
+      ],
+      "objects": [
+        "campanile"
+      ]
+    },
+    {
+      "id": "torre-precedente",
+      "name": "Torre precedente",
+      "period": "Fino all’avvio del nuovo campanile (1284)",
+      "existing": false,
+      "description": "Prima del 1284 accanto alla Cattedrale c’era una torre più antica. Fu demolita e il nuovo campanile sorse nella stessa zona (F009). Forma, altezza e data di costruzione non sono documentate nelle fonti del pacchetto: in scena la torre è un volume ipotetico.",
+      "point_label": [
+        12,
+        42,
+        -31
+      ],
+      "entries": [
+        "torre-sostituzione"
+      ],
+      "objects": [
+        "torre-precedente"
+      ]
+    },
+    {
+      "id": "battistero",
+      "name": "Battistero",
+      "period": "1196 – inizio XIV secolo",
+      "existing": true,
+      "description": "Edificio a pianta esterna ottagonale e interna a sedici lati, rivestito di marmo rosso di Verona, con quattro logge architravate e portali a nord, ovest e sud (F037, F008). L’iscrizione sul portale data l’inizio dei lavori al 1196, con Benedetto Antelami (F008, F037). Il primo rito battesimale si celebra il 9 aprile 1216 (F037). La consacrazione arriva nel 1270 (F008).",
+      "trivia": "Il Battistero entra in uso nel 1216 mentre il cantiere è ancora aperto: in scena l’edificio cresce ancora dopo quella data.",
+      "point_label": [
+        -4.5,
+        40,
+        -47
+      ],
+      "entries": [
+        "battistero-cantiere",
+        "battistero-in-uso",
+        "battistero-consacrazione"
+      ],
+      "objects": [
+        "battistero-corpo"
+      ]
+    },
+    {
+      "id": "coronamento-battistero",
+      "name": "Coronamento del Battistero",
+      "period": "Fine XIII – inizio XIV secolo",
+      "existing": true,
+      "description": "L’ultimo piano, con la balaustra e le edicole che lo coronano, si aggiunge in una fase tarda (F009). In sommità corrono arcate cieche ogivali (F037). F037 assegna balaustra e pinnacoli al XIV secolo; F008 ricorda maestranze campionesi attive tra il 1260-70 e i primi anni del Trecento.",
+      "point_label": [
+        -4.5,
+        33,
+        -60
+      ],
+      "entries": [
+        "battistero-coronamento"
+      ],
+      "objects": [
+        "coronamento-battistero"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1106",
+      "year": 1106,
+      "place_id": "cattedrale",
+      "entry": "duomo-consacrazione",
+      "title": "Consacrazione della Cattedrale",
+      "state": "Consacrata nel 1106, cantiere ancora aperto"
+    },
+    {
+      "id": "ev-1117",
+      "year": 1117,
+      "place_id": "cattedrale",
+      "entry": "terremoto-1117",
+      "title": "Terremoto",
+      "state": "Terremoto del 1117, danni all’edificio incerti"
+    },
+    {
+      "id": "ev-1196",
+      "year": 1196,
+      "place_id": "battistero",
+      "entry": "battistero-cantiere",
+      "title": "Inizio del Battistero",
+      "state": "Cantiere avviato nel 1196 (iscrizione)"
+    },
+    {
+      "id": "ev-1216",
+      "year": 1216,
+      "place_id": "battistero",
+      "entry": "battistero-in-uso",
+      "title": "Battistero in uso",
+      "state": "In uso dal 1216, lavori ancora in corso"
+    },
+    {
+      "id": "ev-1270",
+      "year": 1270,
+      "place_id": "battistero",
+      "entry": "battistero-consacrazione",
+      "title": "Consacrazione del Battistero",
+      "state": "Consacrato nel 1270"
+    },
+    {
+      "id": "ev-1281",
+      "year": 1281,
+      "place_id": "protiro-duomo",
+      "entry": "duomo-protiro",
+      "title": "Protiro",
+      "state": "Aggiunto nel 1281"
+    },
+    {
+      "id": "ev-1284",
+      "year": 1284,
+      "place_id": "campanile-duomo",
+      "entry": "torre-sostituzione",
+      "title": "Avvio del nuovo campanile",
+      "state": "Cantiere 1284–1294"
+    },
+    {
+      "id": "ev-1284-t",
+      "year": 1284,
+      "place_id": "torre-precedente",
+      "entry": "torre-sostituzione",
+      "title": "Sostituzione della torre",
+      "state": "Demolita per il nuovo campanile"
+    },
+    {
+      "id": "ev-1294",
+      "year": 1294,
+      "place_id": "campanile-duomo",
+      "entry": "torre-sostituzione",
+      "title": "Campanile completato",
+      "state": "Completato nel 1294"
+    },
+    {
+      "id": "ev-2018",
+      "year": 2018,
+      "place_id": "cattedrale",
+      "entry": "duomo-rilievo-2018",
+      "title": "Rilievo HBIM",
+      "state": "Stato rilevato nel 2018 (modello HBIM)"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cattedrale-corpo",
+      "place_id": "cattedrale",
+      "name": "Corpo della Cattedrale",
+      "mode": "growth",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Navate, transetto absidato, presbiterio e abside ricavati dalla sagoma OSM attuale, escluse le cappelle laterali più tarde. Altezze indicative: nessuna fonte del pacchetto riporta misure in alzato."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1051,
+          "start_value": 0.05,
+          "end_value": 0.65,
+          "precision": "estimated",
+          "entry": "duomo-cantiere",
+          "label": "Cantiere, cronologia discussa",
+          "note": "Inizio convenzionale 1051 per «seconda metà XI secolo». Quote stimate.",
+          "a": 1106
+        },
+        {
+          "type": "construction",
+          "from": 1106,
+          "start_value": 0.65,
+          "end_value": 1,
+          "precision": "estimated",
+          "entry": "duomo-consacrazione",
+          "label": "Cantiere dopo la consacrazione",
+          "note": "Conclusione sostanziale verso la metà del XII secolo (F005). Il 1150 è un estremo convenzionale.",
+          "a": 1150
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Cantiere non ancora aperto",
+        "present": "Volume medievale schematico"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            21,
+            66
+          ],
+          "v": [
+            -20,
+            9
+          ],
+          "h": [
+            0,
+            13
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            21,
+            66
+          ],
+          "v": [
+            -11.5,
+            0.5
+          ],
+          "h": [
+            13,
+            22,
+            27
+          ],
+          "axis": "u"
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            66,
+            85
+          ],
+          "v": [
+            -24,
+            16
+          ],
+          "h": [
+            0,
+            22
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            66,
+            85
+          ],
+          "v": [
+            -24,
+            16
+          ],
+          "h": [
+            22,
+            22,
+            27
+          ],
+          "axis": "v"
+        },
+        {
+          "shape": "apse",
+          "center": [
+            75.5,
+            16
+          ],
+          "radius": 6.5,
+          "direction": "+v",
+          "h": [
+            0,
+            15
+          ]
+        },
+        {
+          "shape": "apse",
+          "center": [
+            75.5,
+            -24
+          ],
+          "radius": 6.5,
+          "direction": "-v",
+          "h": [
+            0,
+            15
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            85,
+            95
+          ],
+          "v": [
+            -12,
+            1
+          ],
+          "h": [
+            0,
+            20
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            85,
+            95
+          ],
+          "v": [
+            -12,
+            1
+          ],
+          "h": [
+            20,
+            20,
+            24
+          ],
+          "axis": "u"
+        },
+        {
+          "shape": "apse",
+          "center": [
+            95,
+            -5.5
+          ],
+          "radius": 6.5,
+          "direction": "+u",
+          "h": [
+            0,
+            17
+          ]
+        }
+      ],
+      "construction": {
+        "note": "Allestimento illustrativo di un cantiere medievale: ponteggi di pali, gru a ruota, materiali. Non documentato per questo edificio.",
+        "position_crane": [
+          40,
+          9
+        ],
+        "phase": 0,
+        "workers": 6,
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              40,
+              19
+            ]
+          },
+          {
+            "type": "trunks",
+            "position": [
+              52,
+              20
+            ],
+            "rotation": 10
+          },
+          {
+            "type": "conci",
+            "position": [
+              12,
+              -8
+            ]
+          }
+        ],
+        "shed": [
+          27,
+          20
+        ]
+      }
+    },
+    {
+      "id": "tiburio-quadrato",
+      "place_id": "tiburio-duomo",
+      "name": "Tiburio quadrato a falde",
+      "mode": "opacity",
+      "initial_value": 0,
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Forma ricavata dalla descrizione di F005, proporzioni indicative."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1150,
+          "precision": "estimated",
+          "entry": "duomo-cantiere",
+          "note": "Mostrato con il completamento convenzionale del corpo."
+        },
+        {
+          "type": "fade",
+          "from": 1280,
+          "direction": "disappear",
+          "precision": "conventional",
+          "entry": "duomo-tiburio",
+          "label": "Sostituzione del tiburio",
+          "a": 1300
+        }
+      ],
+      "labels": {
+        "present": "Tiburio quadrato a falde",
+        "gone": "Sostituito dal tiburio ottagonale"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            69.5,
+            81.5
+          ],
+          "v": [
+            -11.5,
+            0.5
+          ],
+          "h": [
+            22,
+            31
+          ]
+        },
+        {
+          "shape": "pyramid",
+          "center": [
+            75.5,
+            -5.5
+          ],
+          "radius": 8.49,
+          "sides": 4,
+          "rotation": 45,
+          "h": [
+            31,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiburio-ottagonale",
+      "place_id": "tiburio-duomo",
+      "name": "Tiburio ottagonale",
+      "mode": "opacity",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Cupola estradossata resa come tetto ottagonale schematico."
+      },
+      "phases": [
+        {
+          "type": "fade",
+          "from": 1280,
+          "direction": "appear",
+          "precision": "conventional",
+          "entry": "duomo-tiburio",
+          "label": "Sostituzione del tiburio",
+          "note": "Estremi convenzionali per «fine XIII secolo». La dissolvenza è un confronto, non la durata del cantiere.",
+          "a": 1300
+        }
+      ],
+      "labels": {
+        "present": "Tiburio ottagonale"
+      },
+      "geometry": [
+        {
+          "shape": "prism",
+          "center": [
+            75.5,
+            -5.5
+          ],
+          "radius": 7.4,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            22,
+            33
+          ]
+        },
+        {
+          "shape": "pyramid",
+          "center": [
+            75.5,
+            -5.5
+          ],
+          "radius": 7.4,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            33,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protiro",
+      "place_id": "protiro-duomo",
+      "name": "Protiro",
+      "mode": "presence",
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "estimated",
+        "note": "Davanti al portale centrale, sull’asse della facciata. Misure indicative; leoni stilofori non modellati."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1281,
+          "precision": "documented",
+          "entry": "duomo-protiro"
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Facciata senza protiro",
+        "present": "Protiro aggiunto nel 1281"
+      },
+      "geometry": [
+        {
+          "shape": "column",
+          "center": [
+            16.2,
+            -8.2
+          ],
+          "radius": 0.45,
+          "h": [
+            0,
+            6.5
+          ]
+        },
+        {
+          "shape": "column",
+          "center": [
+            16.2,
+            -2.8
+          ],
+          "radius": 0.45,
+          "h": [
+            0,
+            6.5
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            15.6,
+            21
+          ],
+          "v": [
+            -8.8,
+            -2.2
+          ],
+          "h": [
+            6.5,
+            8.5
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            15.6,
+            21
+          ],
+          "v": [
+            -8.8,
+            -2.2
+          ],
+          "h": [
+            8.5,
+            8.5,
+            10.8
+          ],
+          "axis": "u"
+        }
+      ]
+    },
+    {
+      "id": "torre-precedente",
+      "place_id": "torre-precedente",
+      "name": "Torre precedente",
+      "mode": "presence",
+      "initial_value": 0,
+      "rendering": {
+        "shape": "hypothetical",
+        "position": "hypothetical",
+        "height": "hypothetical",
+        "note": "Volume puramente ipotetico, collocato nella stessa zona del campanile attuale (F009). La demolizione è collocata all’avvio del nuovo cantiere: la data esatta non è documentata. Anche la comparsa (1051, con l’avvio della cattedrale) è convenzionale."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 1051,
+          "precision": "conventional",
+          "entry": "torre-sostituzione",
+          "note": "Origine della torre non documentata: compare convenzionalmente con l’avvio del cantiere della cattedrale (1051)."
+        },
+        {
+          "type": "demolition",
+          "year": 1284,
+          "precision": "estimated",
+          "entry": "torre-sostituzione"
+        }
+      ],
+      "labels": {
+        "present": "Torre precedente (volume ipotetico)",
+        "gone": "Demolita per il nuovo campanile",
+        "not_yet_present": "Origine non documentata"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            15.3,
+            21.7
+          ],
+          "v": [
+            -27.7,
+            -21.3
+          ],
+          "h": [
+            0,
+            32
+          ]
+        },
+        {
+          "shape": "pyramid",
+          "center": [
+            18.5,
+            -24.5
+          ],
+          "radius": 4.53,
+          "sides": 4,
+          "rotation": 45,
+          "h": [
+            32,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campanile",
+      "place_id": "campanile-duomo",
+      "name": "Campanile",
+      "mode": "growth",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "documentata_finale",
+        "note": "Pianta dalla sagoma OSM (circa 9 × 9 m). Altezza finale circa 64 m, da «poco meno di 65 metri» con l’angelo (F009). Le quote durante il cantiere sono stime del modello lineare."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1284,
+          "precision": "estimated",
+          "entry": "torre-sostituzione",
+          "label": "In costruzione",
+          "note": "clamp((anno − 1284) / (1294 − 1284), 0, 1)",
+          "a": 1294
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora iniziato",
+        "present": "Completato (1294)"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            14.2,
+            22.8
+          ],
+          "v": [
+            -28.8,
+            -20.2
+          ],
+          "h": [
+            0,
+            51
+          ]
+        },
+        {
+          "shape": "pyramid",
+          "center": [
+            18.5,
+            -24.5
+          ],
+          "radius": 6.08,
+          "sides": 4,
+          "rotation": 45,
+          "h": [
+            51,
+            62.6
+          ]
+        },
+        {
+          "shape": "column",
+          "center": [
+            18.5,
+            -24.5
+          ],
+          "radius": 0.25,
+          "h": [
+            62.6,
+            64
+          ]
+        }
+      ],
+      "construction": {
+        "note": "Allestimento illustrativo di un cantiere medievale: ponteggi di pali, gru a ruota, materiali. Non documentato per questo edificio.",
+        "position_crane": [
+          18.5,
+          -28.8
+        ],
+        "phase": 0.3,
+        "workers": 4,
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              18,
+              -39
+            ]
+          },
+          {
+            "type": "trunks",
+            "position": [
+              27,
+              -38
+            ],
+            "rotation": 30
+          }
+        ],
+        "shed": [
+          6,
+          -40
+        ]
+      }
+    },
+    {
+      "id": "battistero-corpo",
+      "place_id": "battistero",
+      "name": "Corpo del Battistero",
+      "mode": "growth",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Ottagono dalla sagoma OSM (circa 23 m fra lati opposti). Quattro logge rese come fasce. Altezze indicative."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1196,
+          "start_value": 0,
+          "end_value": 0.8,
+          "precision": "estimated",
+          "entry": "battistero-cantiere",
+          "label": "In costruzione",
+          "note": "Dal 1196 (inizio documentato) al 1216 (uso documentato). L’80% al 1216 è una scelta grafica.",
+          "a": 1216
+        },
+        {
+          "type": "construction",
+          "from": 1216,
+          "start_value": 0.8,
+          "end_value": 1,
+          "precision": "estimated",
+          "entry": "battistero-in-uso",
+          "label": "In uso, lavori in corso",
+          "note": "Completamento del corpo ancorato alla consacrazione del 1270. Le quote intermedie sono stimate.",
+          "a": 1270
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora iniziato",
+        "present": "Corpo completato"
+      },
+      "geometry": [
+        {
+          "shape": "prism",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.45,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            0,
+            23
+          ]
+        },
+        {
+          "shape": "band",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.85,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            9,
+            9.5
+          ]
+        },
+        {
+          "shape": "band",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.85,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            12.5,
+            13
+          ]
+        },
+        {
+          "shape": "band",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.85,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            16,
+            16.5
+          ]
+        },
+        {
+          "shape": "band",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.85,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            19.5,
+            20
+          ]
+        }
+      ],
+      "construction": {
+        "note": "Allestimento illustrativo di un cantiere medievale: ponteggi di pali, gru a ruota, materiali. Non documentato per questo edificio.",
+        "position_crane": [
+          -16,
+          -47
+        ],
+        "phase": 0.6,
+        "workers": 6,
+        "stoneMaterial": "rosa",
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              -27,
+              -45
+            ]
+          },
+          {
+            "type": "trunks",
+            "position": [
+              -25,
+              -56
+            ],
+            "rotation": 60
+          },
+          {
+            "type": "conci",
+            "position": [
+              -4,
+              -64
+            ]
+          }
+        ],
+        "shed": [
+          -27,
+          -33
+        ],
+        "rotation_shed": 20
+      }
+    },
+    {
+      "id": "coronamento-battistero",
+      "place_id": "coronamento-battistero",
+      "name": "Coronamento",
+      "mode": "growth",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Ultimo piano, balaustra ed edicole resi come volume e pinnacoli schematici."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1290,
+          "precision": "conventional",
+          "entry": "battistero-coronamento",
+          "label": "Aggiunta del coronamento",
+          "note": "Estremi convenzionali per «fine XIII–inizio XIV secolo», solo per la navigazione.",
+          "a": 1310
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora aggiunto",
+        "present": "Coronamento completato"
+      },
+      "geometry": [
+        {
+          "shape": "prism",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.1,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            23,
+            27.5
+          ]
+        },
+        {
+          "shape": "pyramid",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 11.6,
+          "sides": 8,
+          "rotation": 22.5,
+          "h": [
+            27.5,
+            30
+          ]
+        },
+        {
+          "shape": "pinnacles",
+          "center": [
+            -4.5,
+            -47
+          ],
+          "radius": 12.1,
+          "sides": 8,
+          "rotation": 22.5,
+          "side": 1.5,
+          "h": [
+            27.5,
+            32
+          ]
+        }
+      ],
+      "construction": {
+        "note": "Allestimento illustrativo di un cantiere medievale: ponteggi di pali, gru a ruota, materiali. Non documentato per questo edificio.",
+        "position_crane": [
+          -15.6,
+          -47
+        ],
+        "phase": 0.1,
+        "workers": 4,
+        "stoneMaterial": "rosa",
+        "scaffolding_base": 0,
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              -27,
+              -45
+            ]
+          },
+          {
+            "type": "trunks",
+            "position": [
+              -25,
+              -56
+            ],
+            "rotation": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "sagoma-rilevata",
+      "place_id": "cattedrale",
+      "name": "Sagoma attuale (confronto 2018)",
+      "mode": "outline",
+      "rendering": {
+        "shape": "measured",
+        "position": "current_outline",
+        "height": "unrepresented",
+        "note": "Contorno OSM attuale di Cattedrale e campanile, mostrato dal 2018 come riferimento del rilievo."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 2018,
+          "precision": "documented",
+          "entry": "duomo-rilievo-2018"
+        }
+      ],
+      "geometry": [
+        {
+          "shape": "outline_osm",
+          "osm": "way/179584053"
+        }
+      ]
+    }
+  ],
+  "pin": {
+    "point": [
+      50,
+      70,
+      -12
+    ],
+    "label": "Piazza Duomo"
+  },
+  "excluded_base": [
+    "way/179584053",
+    "way/256827723",
+    "way/1116016670"
+  ]
+}

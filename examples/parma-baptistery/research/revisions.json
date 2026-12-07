@@ -1,0 +1,38 @@
+[
+  {
+    "id": "avvio-r1",
+    "claim": "avvio",
+    "previous": null,
+    "state": "proposed",
+    "author": "Contributore della prima prova esterna",
+    "date": "2026-11-26",
+    "rationale": "Registrare il solo evento di avvio.",
+    "evidence": [
+      "architrave"
+    ]
+  },
+  {
+    "id": "avvio-r2",
+    "claim": "avvio",
+    "previous": "avvio-r1",
+    "state": "accepted",
+    "author": "Codex, verifica dell’esempio di riferimento",
+    "date": "2026-11-26",
+    "rationale": "Passo consultato nuovamente per questo esempio tecnico. L’anno si riferisce all’avvio e viene rappresentato come evento puntuale.",
+    "evidence": [
+      "architrave"
+    ]
+  },
+  {
+    "id": "posizione-r1",
+    "claim": "posizione",
+    "previous": null,
+    "state": "accepted",
+    "author": "Codex, verifica dell’esempio di riferimento",
+    "date": "2026-11-26",
+    "rationale": "Ricalcolate le coordinate del prototipo nel riferimento comune. Accolte come posizione indicativa per il segnaposto.",
+    "evidence": [
+      "centro"
+    ]
+  }
+]

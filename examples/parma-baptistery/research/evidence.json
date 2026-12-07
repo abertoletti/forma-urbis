@@ -1,0 +1,17 @@
+[
+  {
+    "id": "architrave",
+    "source": "fabbriceria",
+    "witness": "iscrizione-nord",
+    "locator": "Il portale della Vergine, ultimo capoverso",
+    "observation": "La scheda attribuisce all’iscrizione dell’architrave nord il 1196 come inizio del cantiere.",
+    "limits": "Si è consultata la lettura pubblicata dell’iscrizione. Il passo non descrive un avanzamento annuale."
+  },
+  {
+    "id": "centro",
+    "source": "scena-pilota",
+    "locator": "riferimento e oggetto battistero-corpo, geometria[0].centro",
+    "observation": "Centro [-4.5,-47] nel riferimento locale ruotato di 19.76 gradi. Rotazione inversa nel piano Est/Nord, arrotondata al centimetro.",
+    "limits": "Posizione moderna schematica. Il simbolo non ricostruisce il cantiere storico."
+  }
+]

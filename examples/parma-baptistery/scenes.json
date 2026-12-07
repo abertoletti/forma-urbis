@@ -1,0 +1,35 @@
+[
+  {
+    "id": "piazza-duomo",
+    "name": "Piazza Duomo",
+    "objects": [
+      {
+        "id": "battistero",
+        "name": "Battistero di Parma",
+        "geometry": {
+          "type": "point",
+          "position": [
+            -20.12,
+            -42.71
+          ]
+        },
+        "bases": {
+          "geometry": {
+            "revision": "posizione-r1",
+            "illustrative": "Il segnaposto indica il luogo attraverso una posizione moderna schematica."
+          }
+        },
+        "phases": [
+          {
+            "id": "inizio",
+            "type": "event",
+            "year": 1196,
+            "base": {
+              "revision": "avvio-r2"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

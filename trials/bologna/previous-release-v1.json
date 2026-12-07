@@ -1,0 +1,448 @@
+{
+  "manifesto": {
+    "protocollo": "1.0",
+    "id": "bologna",
+    "nome": "Bologna · Torre Garisenda",
+    "origine": [
+      11.34678,
+      44.49436
+    ],
+    "anni": [
+      1100,
+      1360
+    ],
+    "raccolte": {
+      "fonti": "ricerca/fonti.json",
+      "evidenze": "ricerca/evidenze.json",
+      "affermazioni": "ricerca/affermazioni.json",
+      "revisioni": "ricerca/revisioni.json",
+      "scene": "scene.json"
+    }
+  },
+  "fonti": [
+    {
+      "id": "art-bonus",
+      "titolo": "Torri Garisenda e Asinelli",
+      "autore": "Comune di Bologna (ente beneficiario), portale Art Bonus",
+      "riferimento": "https://artbonus.gov.it/190-restauro-due-torri-di-bologna.html",
+      "versione": "Scheda dell’intervento 190, pagina consultata il 2026-11-26",
+      "riuso": "Citazione bibliografica e parafrasi di dati. Nessuna immagine riprodotta."
+    },
+    {
+      "id": "marchi",
+      "titolo": "From geological and historical data to the geotechnical model of the Two Towers in Bologna (Italy)",
+      "autore": "M. Marchi, I. Bertolini, G. Gottardi, A. Amorosi, L. Bruno",
+      "riferimento": "https://www.issmge.org/uploads/publications/51/75/0269-ecsmge-2019_Marchi.pdf",
+      "versione": "Atti ECSMGE 2019, DOI 10.32075/17ECSMGE-2019-0269, consultato il 2026-11-26",
+      "riuso": "Citazione bibliografica e parafrasi. Nessuna figura riprodotta."
+    },
+    {
+      "id": "dante",
+      "titolo": "Inferno, canto XXXI",
+      "autore": "Dante Alighieri",
+      "riferimento": "https://dante.princeton.edu/cgi-bin/dante/campuscgi/mpb/GetCantoSection.pl?INP_LEN=21&INP_POEM=Inf&INP_SECT=31&INP_START=125&LANG=2",
+      "versione": "Primi decenni del XIV secolo. Edizione digitale Princeton Dante Project 2.0, consultata il 2026-11-26",
+      "riuso": "Opera originale in pubblico dominio. Edizione digitale e traduzione solo citate."
+    },
+    {
+      "id": "mappa-moderna",
+      "titolo": "Garisenda Tower",
+      "autore": "Mapcarta, da OpenStreetMap e Wikidata",
+      "riferimento": "https://mapcarta.com/W46965353",
+      "versione": "Scheda relativa a OSM way 46965353, consultata il 2026-11-26",
+      "riuso": "Coordinate puntuali con attribuzione ai contributori OpenStreetMap (ODbL). Nessuna mappa riprodotta."
+    }
+  ],
+  "evidenze": [
+    {
+      "id": "costruzione",
+      "fonte": "art-bonus",
+      "localizzatore": "Descrizione, paragrafi dedicati alle due torri",
+      "osservazione": "L’Asinelli è datata 1109–1119. La scheda colloca la costruzione della Garisenda negli stessi anni e ne indica l’altezza originale di circa 60 m.",
+      "limiti": "Sintesi istituzionale moderna priva di estremi dei singoli lavori o dell’andamento del cantiere."
+    },
+    {
+      "id": "cronologia-alternativa",
+      "fonte": "marchi",
+      "localizzatore": "§ 2 e fig. 2, pp. 2–3",
+      "osservazione": "La cronologia colloca la costruzione della Garisenda attorno al 1100, con altezza iniziale 60 m.",
+      "limiti": "Cronologia moderna di sintesi con data approssimativa."
+    },
+    {
+      "id": "taglio-art-bonus",
+      "fonte": "art-bonus",
+      "localizzatore": "Descrizione, paragrafo Garisenda",
+      "osservazione": "La scheda indica un abbassamento nel 1355 fino a 47 m.",
+      "limiti": "La scheda non specifica né la durata del lavoro né il riferimento altimetrico."
+    },
+    {
+      "id": "taglio-studio",
+      "fonte": "marchi",
+      "localizzatore": "§ 2 e fig. 2, p. 3",
+      "osservazione": "Il testo cita sia 1353 sia 1350 per l’abbassamento e indica un’altezza residua di 48 m.",
+      "limiti": "Le due date interne allo studio non chiariscono la durata del lavoro. La quota potrebbe avere un diverso riferimento altimetrico."
+    },
+    {
+      "id": "torre-pendente",
+      "fonte": "dante",
+      "localizzatore": "Inferno XXXI, vv. 136–141",
+      "osservazione": "Dante usa la torre inclinata, osservata da sotto, come paragone per descrivere Anteo che si china.",
+      "limiti": "Testimonianza letteraria qualitativa. Non dà anno d’osservazione, altezza o angolo di inclinazione."
+    },
+    {
+      "id": "origine-moderna",
+      "fonte": "mappa-moderna",
+      "localizzatore": "Scheda Garisenda Tower, campi Latitude e Longitude",
+      "osservazione": "Latitudine 44.49436, longitudine 11.34678. Nel manifesto le stesse coordinate WGS84 appaiono in ordine longitudine, latitudine.",
+      "limiti": "La posizione è moderna e indicativa. Il punto diventa [0,0] nel piano locale e l’impronta quadrata è tracciata in metri attorno ad esso senza convertire un poligono cartografico."
+    }
+  ],
+  "affermazioni": [
+    {
+      "id": "cantiere",
+      "soggetto": "garisenda-prima",
+      "proprieta": "costruzione",
+      "valore": [
+        1109,
+        1119
+      ],
+      "precisione": "stimata",
+      "evidenze": [
+        "costruzione"
+      ],
+      "contrarie": [
+        "cronologia-alternativa"
+      ],
+      "motivazione": "Adotto la finestra della scheda Art Bonus come ipotesi di visualizzazione. L’avanzamento lineare intermedio è illustrativo."
+    },
+    {
+      "id": "quota-iniziale",
+      "soggetto": "garisenda-prima",
+      "proprieta": "altezza",
+      "valore": 60,
+      "precisione": "stimata",
+      "evidenze": [
+        "costruzione",
+        "cronologia-alternativa"
+      ],
+      "contrarie": [],
+      "motivazione": "Entrambe le sintesi concordano sulla quota approssimativa di 60 m."
+    },
+    {
+      "id": "fine-stato-alto",
+      "soggetto": "garisenda-prima",
+      "proprieta": "fine-presenza",
+      "valore": 1355,
+      "precisione": "convenzionale",
+      "evidenze": [
+        "taglio-art-bonus"
+      ],
+      "contrarie": [
+        "taglio-studio"
+      ],
+      "motivazione": "Il 1355 è un anno di commutazione fra due rappresentazioni dello stesso edificio, sulla base della scheda istituzionale. Le fonti collocano il taglio a metà Trecento."
+    },
+    {
+      "id": "inizio-stato-basso",
+      "soggetto": "garisenda-dopo",
+      "proprieta": "inizio-presenza",
+      "valore": 1355,
+      "precisione": "convenzionale",
+      "evidenze": [
+        "taglio-art-bonus"
+      ],
+      "contrarie": [
+        "taglio-studio"
+      ],
+      "motivazione": "Il volume basso rappresenta la torre dopo l’intervento. Il 1355 è lo stesso anno convenzionale usato per terminare la rappresentazione da 60 m. La torre persiste almeno fino al termine del campione, nel 1360."
+    },
+    {
+      "id": "quota-ridotta",
+      "soggetto": "garisenda-dopo",
+      "proprieta": "altezza",
+      "valore": 47,
+      "precisione": "stimata",
+      "evidenze": [
+        "taglio-art-bonus"
+      ],
+      "contrarie": [
+        "taglio-studio"
+      ],
+      "motivazione": "Assumo 47 m dalla stessa scheda usata per la transizione. Lo studio riporta 48 m e il protocollo richiede una sola altezza per volume."
+    },
+    {
+      "id": "pendenza-dante",
+      "soggetto": "garisenda-prima",
+      "proprieta": "pendenza-qualitativa",
+      "valore": true,
+      "precisione": "documentata",
+      "evidenze": [
+        "torre-pendente"
+      ],
+      "contrarie": [],
+      "motivazione": "Il passo attesta la pendenza come carattere riconoscibile della torre. Il riferimento non determina una geometria inclinata né un anno preciso."
+    }
+  ],
+  "revisioni": [
+    {
+      "id": "cantiere-r1",
+      "affermazione": "cantiere",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "costruzione",
+        "cronologia-alternativa"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "cantiere-r2",
+      "affermazione": "cantiere",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "costruzione",
+        "cronologia-alternativa"
+      ],
+      "precedente": "cantiere-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Adotto la finestra della scheda Art Bonus come ipotesi di visualizzazione. L’avanzamento lineare intermedio è illustrativo."
+    },
+    {
+      "id": "quota-iniziale-r1",
+      "affermazione": "quota-iniziale",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "costruzione",
+        "cronologia-alternativa"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "quota-iniziale-r2",
+      "affermazione": "quota-iniziale",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "costruzione",
+        "cronologia-alternativa"
+      ],
+      "precedente": "quota-iniziale-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Entrambe le sintesi concordano sulla quota approssimativa di 60 m."
+    },
+    {
+      "id": "fine-stato-alto-r1",
+      "affermazione": "fine-stato-alto",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "fine-stato-alto-r2",
+      "affermazione": "fine-stato-alto",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": "fine-stato-alto-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il 1355 è un anno di commutazione fra due rappresentazioni dello stesso edificio, sulla base della scheda istituzionale. Le fonti collocano il taglio a metà Trecento."
+    },
+    {
+      "id": "inizio-stato-basso-r1",
+      "affermazione": "inizio-stato-basso",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "inizio-stato-basso-r2",
+      "affermazione": "inizio-stato-basso",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": "inizio-stato-basso-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il volume basso rappresenta la torre dopo l’intervento. Il 1355 è lo stesso anno convenzionale usato per terminare la rappresentazione da 60 m. La torre persiste almeno fino al termine del campione, nel 1360."
+    },
+    {
+      "id": "quota-ridotta-r1",
+      "affermazione": "quota-ridotta",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "quota-ridotta-r2",
+      "affermazione": "quota-ridotta",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "taglio-art-bonus",
+        "taglio-studio"
+      ],
+      "precedente": "quota-ridotta-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Assumo 47 m dalla stessa scheda usata per la transizione. Lo studio riporta 48 m e il protocollo richiede una sola altezza per volume."
+    },
+    {
+      "id": "pendenza-dante-r1",
+      "affermazione": "pendenza-dante",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "torre-pendente"
+      ],
+      "precedente": null,
+      "stato": "proposta",
+      "motivazione": "Proposta per il collaudo della Garisenda."
+    },
+    {
+      "id": "pendenza-dante-r2",
+      "affermazione": "pendenza-dante",
+      "autore": "Contributore del collaudo Bologna",
+      "data": "2026-11-26",
+      "evidenze": [
+        "torre-pendente"
+      ],
+      "precedente": "pendenza-dante-r1",
+      "stato": "accolta",
+      "motivazione": "Validata per la pubblicazione tecnica del collaudo dopo confronto delle fonti. Il passo attesta la pendenza come carattere riconoscibile della torre. Il riferimento non determina una geometria inclinata né un anno preciso."
+    }
+  ],
+  "scene": [
+    {
+      "id": "porta-ravegnana",
+      "nome": "Piazza di Porta Ravegnana",
+      "oggetti": [
+        {
+          "id": "garisenda-prima",
+          "nome": "Garisenda · prima dell’abbassamento",
+          "geometria": {
+            "tipo": "volume",
+            "anello": [
+              [
+                -4,
+                -4
+              ],
+              [
+                4,
+                -4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                -4,
+                4
+              ]
+            ],
+            "altezza": 60
+          },
+          "basi": {
+            "anello": {
+              "illustrativa": "Quadrato convenzionale di 8 m per lato, orientato Est/Nord e centrato sull’origine approssimativa della Garisenda in Piazza di Porta Ravegnana. L’estrusione verticale omette la pendenza descritta da Dante."
+            },
+            "altezza": {
+              "revisione": "quota-iniziale-r2"
+            }
+          },
+          "fasi": [
+            {
+              "id": "costruzione",
+              "tipo": "cantiere",
+              "da": 1109,
+              "a": 1119,
+              "base": {
+                "revisione": "cantiere-r2"
+              },
+              "allestimento": "medievale"
+            },
+            {
+              "id": "fine-volume-alto",
+              "tipo": "scomparsa",
+              "anno": 1355,
+              "base": {
+                "revisione": "fine-stato-alto-r2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "garisenda-dopo",
+          "nome": "Garisenda · dopo l’abbassamento",
+          "geometria": {
+            "tipo": "volume",
+            "anello": [
+              [
+                -4,
+                -4
+              ],
+              [
+                4,
+                -4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                -4,
+                4
+              ]
+            ],
+            "altezza": 47
+          },
+          "basi": {
+            "anello": {
+              "illustrativa": "Quadrato convenzionale di 8 m per lato, orientato Est/Nord e centrato sull’origine approssimativa della Garisenda in Piazza di Porta Ravegnana. L’estrusione verticale omette la pendenza descritta da Dante."
+            },
+            "altezza": {
+              "revisione": "quota-ridotta-r2"
+            }
+          },
+          "fasi": [
+            {
+              "id": "volume-abbassato",
+              "tipo": "comparsa",
+              "anno": 1355,
+              "base": {
+                "revisione": "inizio-stato-basso-r2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

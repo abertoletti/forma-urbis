@@ -1,0 +1,435 @@
+{
+  "source": "Cinte storiche ricostruite da Treccani, Marchi-Serchia 2021, Vescovi 2011 e Politecnico di Milano: perimetri approssimati ancorati ai capisaldi citati",
+  "note": "I perimetri sono schematici: date e capisaldi sono documentati, il tracciato strada per strada no (riferimento: Conforti, Le mura di Parma, 1979, non consultabile online). Il tessuto all’interno è illustrativo e vale solo dentro la città murata attestata nel 1853.",
+  "sources": {
+    "TRECCANI-EAA": {
+      "title": "Parma, Enciclopedia dell’Arte Antica Treccani (1963)",
+      "url": "https://www.treccani.it/enciclopedia/parma_res-fdf03918-8c60-11dc-8e9d-0016357eee51_(Enciclopedia-dell'-Arte-Antica)/",
+      "reliability": "A"
+    },
+    "TRECCANI-1935": {
+      "title": "Parma, Enciclopedia Italiana Treccani (1935)",
+      "url": "https://www.treccani.it/enciclopedia/parma_(Enciclopedia-Italiana)/",
+      "reliability": "A"
+    },
+    "MARCHI-SERCHIA": {
+      "title": "Marchi e Serchia 2021, Università di Trieste",
+      "url": "https://www.openstarts.units.it/handle/10077/34612",
+      "reliability": "A"
+    },
+    "POLIMI": {
+      "title": "Tesi Olivari e Ruffoni, Politecnico di Milano 2010",
+      "url": "https://www.politesi.polimi.it/retrieve/a81cb059-64a9-616b-e053-1605fe0a889a/2010_05_OLIVARI_RUFFONI_01.pdf",
+      "reliability": "A"
+    },
+    "VESCOVI": {
+      "title": "Vescovi 2011, mura medievali di Parma, Università di Parma",
+      "url": "https://air.unipr.it/retrieve/c4c07db8-b213-43d5-b677-0d73286619b8/VESCOVI-muri.pdf",
+      "reliability": "A"
+    },
+    "DISEGNO-2023": {
+      "title": "Vernizzi e Finizza, la pianta di Ponzoni 1572, Disegno 12/2023",
+      "url": "https://disegno.unioneitalianadisegno.it/index.php/disegno/article/download/473/819/5001",
+      "reliability": "A"
+    },
+    "W-URBANISTICA": {
+      "title": "Urbanistica di Parma e Architetture militari di Parma, Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Urbanistica_di_Parma",
+      "reliability": "W"
+    },
+    "TRECCANI-EAM": {
+      "title": "G. Zanichelli, Parma, Enciclopedia dell’Arte Medievale Treccani (1998)",
+      "url": "https://www.treccani.it/enciclopedia/parma_(Enciclopedia-dell'-Arte-Medievale)/",
+      "reliability": "A"
+    },
+    "W-SGIACOMO": {
+      "title": "Chiesa di San Giacomo (Parma), Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_(Parma)",
+      "reliability": "W"
+    },
+    "GELICHI": {
+      "title": "S. Gelichi, Parma, il Medioevo e l’archeologia, in Storia di Parma III/2",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-4a89-7180-e053-3705fe0a3322/3%20gelichi-storia%20di%20Parma.pdf",
+      "reliability": "A"
+    }
+  },
+  "walls": [
+    {
+      "id": "colonia-romana",
+      "name": "Colonia romana",
+      "year": -183,
+      "label": "183 a.C.",
+      "until": 1169,
+      "ring": [
+        [
+          -452.9,
+          -326
+        ],
+        [
+          -82,
+          -446.5
+        ],
+        [
+          38.5,
+          -75.6
+        ],
+        [
+          -332.4,
+          44.9
+        ],
+        [
+          -452.9,
+          -326
+        ]
+      ],
+      "sources": [
+        "TRECCANI-EAA",
+        "TRECCANI-1935",
+        "MARCHI-SERCHIA",
+        "POLIMI"
+      ],
+      "text": "Castrum quadrato di circa 375–400 m di lato (14–16 ettari): decumano sulla via Emilia, cardo su strada Farini e strada Cavour, foro in piazza Garibaldi. Nel VI secolo la città si restringe e il quartiere sud-ovest resta fuori dalle mura."
+    },
+    {
+      "id": "cinta-1169",
+      "name": "Cinta del 1169",
+      "year": 1169,
+      "label": "1169",
+      "until": 1178,
+      "ring": [
+        [
+          -386.1,
+          -607.4
+        ],
+        [
+          80.4,
+          -759
+        ],
+        [
+          381.7,
+          168.3
+        ],
+        [
+          -400.2,
+          422.4
+        ],
+        [
+          -412.1,
+          371.6
+        ],
+        [
+          -412.1,
+          361.6
+        ],
+        [
+          -386.8,
+          251.6
+        ],
+        [
+          -375.1,
+          171.6
+        ],
+        [
+          -339.8,
+          44.3
+        ],
+        [
+          -345.8,
+          18.5
+        ],
+        [
+          -360.7,
+          -34.3
+        ],
+        [
+          -368.6,
+          -57.7
+        ],
+        [
+          -377.4,
+          -75.3
+        ],
+        [
+          -381.4,
+          -83.5
+        ],
+        [
+          -384.4,
+          -90.4
+        ],
+        [
+          -401.7,
+          -126.3
+        ],
+        [
+          -398.8,
+          -140.6
+        ],
+        [
+          -396.7,
+          -147.9
+        ],
+        [
+          -393.9,
+          -155
+        ],
+        [
+          -392.6,
+          -166.7
+        ],
+        [
+          -424.5,
+          -227.5
+        ],
+        [
+          -441.6,
+          -273.8
+        ],
+        [
+          -457.8,
+          -313.6
+        ],
+        [
+          -469,
+          -386.5
+        ],
+        [
+          -465.9,
+          -410.8
+        ],
+        [
+          -462.8,
+          -431.5
+        ],
+        [
+          -455.1,
+          -452.1
+        ],
+        [
+          -441,
+          -468.3
+        ],
+        [
+          -427.5,
+          -493.4
+        ],
+        [
+          -411.6,
+          -537.1
+        ],
+        [
+          -386.1,
+          -607.4
+        ]
+      ],
+      "sources": [
+        "TRECCANI-1935",
+        "VESCOVI",
+        "TRECCANI-EAM",
+        "GELICHI"
+      ],
+      "text": "Il vescovo Bernardo II allarga la città a nord fino a San Barnaba e a est: un rettangolo di circa 775 × 975 m.",
+      "note_route": "Lato ovest sulla riva destra del vecchio corso del torrente, circa 6 m a ovest di strada del Conservatorio e via Carducci: lì sono stati trovati tratti di un muro in ciottoli sulla sponda antica (sotto il Palazzo dell’Agricoltura nel 1940, in piazzale Paër nel 1986, in strada al Ponte Caprazucca nel 1946–47; Gelichi, Storia di Parma), che faceva almeno da argine, forse da mura. Sulla stessa linea correva il lato ovest della città tardoantica e longobarda (Treccani EAM 1998). Riferirla al 1169 è una deduzione: l’ampliamento del 1169 andò a nord e a est. A nord di via Carducci il lato segue la riva del vecchio corso. Gli altri lati restano il rettangolo schematico di Treccani 1935 (775 × 975 m).",
+      "fill_until": 1250,
+      "note_fill": "Il tessuto dentro la cinta compare fra la data della cinta e il 1250, in modo illustrativo: la città cresce molto nel Duecento (circa 11–12.000 abitanti nel 1230, 20–30.000 nel 1258). Le date delle singole case sono convenzionali."
+    },
+    {
+      "id": "cinta-1178",
+      "name": "Fossati del 1178",
+      "year": 1178,
+      "label": "1178",
+      "until": 1364,
+      "ring": [
+        [
+          80.4,
+          -759
+        ],
+        [
+          555.9,
+          -913.5
+        ],
+        [
+          857.2,
+          13.8
+        ],
+        [
+          381.7,
+          168.3
+        ],
+        [
+          80.4,
+          -759
+        ]
+      ],
+      "sources": [
+        "TRECCANI-1935",
+        "VESCOVI"
+      ],
+      "text": "Il fronte est avanza di circa 500 m e include San Sepolcro.",
+      "fill_until": 1250,
+      "note_fill": "Il tessuto dentro la cinta compare fra la data della cinta e il 1250, in modo illustrativo: la città cresce molto nel Duecento (circa 11–12.000 abitanti nel 1230, 20–30.000 nel 1258). Le date delle singole case sono convenzionali."
+    },
+    {
+      "id": "oltretorrente",
+      "name": "Oltretorrente fortificato",
+      "year": 1211,
+      "label": "1211–1212",
+      "until": 1364,
+      "ring": [
+        [
+          -467.6,
+          380.3
+        ],
+        [
+          -1330,
+          260
+        ],
+        [
+          -1330,
+          -820
+        ],
+        [
+          -1000,
+          -880
+        ],
+        [
+          -642.1,
+          -668.5
+        ],
+        [
+          -638.4,
+          -591.3
+        ],
+        [
+          -637.7,
+          -577.2
+        ],
+        [
+          -636.9,
+          -561.2
+        ],
+        [
+          -635.8,
+          -536.6
+        ],
+        [
+          -634.6,
+          -508.3
+        ],
+        [
+          -632.2,
+          -490.5
+        ],
+        [
+          -624.7,
+          -439.5
+        ],
+        [
+          -616.8,
+          -366.5
+        ],
+        [
+          -581.6,
+          -35.7
+        ],
+        [
+          -529.3,
+          162.9
+        ],
+        [
+          -508.5,
+          223.8
+        ],
+        [
+          -504.5,
+          237.2
+        ],
+        [
+          -499.1,
+          256.3
+        ],
+        [
+          -493,
+          278.8
+        ],
+        [
+          -480.8,
+          327.7
+        ],
+        [
+          -467.6,
+          380.3
+        ]
+      ],
+      "sources": [
+        "TRECCANI-1935",
+        "W-URBANISTICA"
+      ],
+      "text": "Dopo lo spostamento del torrente si fortifica Capodiponte: fosse dal 1178, mura e Porta Santa Croce nel 1211–12, porta ricostruita in mattoni nel 1259.",
+      "note_route": "Lato est lungo la riva sinistra del corso attuale del torrente (larghezze misurate su OpenStreetMap): il borgo finiva al torrente. Gli altri lati sono schematici."
+    },
+    {
+      "id": "cinta-viscontea",
+      "name": "Ultima cinta medievale e mura farnesiane",
+      "year": 1364,
+      "label": "1364; bastioni entro il 1572",
+      "until": 1889,
+      "use_1853": true,
+      "fill_until": 1853,
+      "sources": [
+        "TRECCANI-1935",
+        "DISEGNO-2023"
+      ],
+      "text": "Ampliamento visconteo del 1364 verso sud ed est: un circuito di 7.050 m. I bastioni farnesiani sono già completi nella pianta di Ponzoni del 1572. La città murata coincide con il costruito attestato nel 1853; al suo interno il tessuto si completa fra il 1364 e il 1853 (distribuzione illustrativa).",
+      "note_fill": "riempimento_fino non è la fine delle mura (abbattute fra 1889 e 1912): è l’anno della carta del 1853 entro cui il tessuto interno si distribuisce."
+    }
+  ],
+  "villages": [
+    {
+      "id": "capo-di-ponte",
+      "name": "Borgo di Capo di Ponte",
+      "year_from": 1100,
+      "end_year": 1170,
+      "elevation": 0.5,
+      "radius": 45,
+      "lines": [
+        [
+          [
+            -613,
+            -108
+          ],
+          [
+            -1224,
+            73
+          ]
+        ],
+        [
+          [
+            -613,
+            -108
+          ],
+          [
+            -808,
+            -481
+          ]
+        ]
+      ],
+      "sources": [
+        "TRECCANI-EAM",
+        "VESCOVI",
+        "W-SGIACOMO"
+      ],
+      "text": "Oltre il torrente il sobborgo di Capo di Ponte prosegue l’insediamento romano (Treccani 1998); nel XII secolo vi sorgono chiese e ospizi lungo la via Emilia, come San Giacomo, attestata nel 1143, e si espande molto nella seconda metà del secolo (Vescovi 2011). Case sparse lungo le due strade dal 1100 al 1170: date e densità convenzionali; le fosse sono del 1178, le mura del 1211–12."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "cittadella",
+      "osm": "way/651839804",
+      "inside_from": 1605,
+      "band": 24,
+      "band_from": 1946,
+      "note": "Dentro la Cittadella nessun edificio prima della fine del cantiere (primi anni del Seicento, C05); nella fascia del fossato nessun edificio prima della sua riduzione nel dopoguerra (C05, C06)."
+    }
+  ]
+}

@@ -1,0 +1,1049 @@
+{
+  "source": "Regione Emilia-Romagna, DBTR (WMS GetFeatureInfo)",
+  "note": "h_principale: altezza (H_uvl) del volume di area maggiore; h_massima: volume più alto. Altezze di gronda per volume, rilievo 2012.",
+  "buildings": {
+    "q3671665": {
+      "name": "chiesa di San Pietro",
+      "found": true,
+      "building": "75219dfe-1062-497b-91da-9a3ec5a65de3",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 20.9,
+      "area_main": 725.841626,
+      "h_max": 20.9,
+      "elevation_base": 54.95
+    },
+    "q25303374": {
+      "name": "porta San Francesco e barriera Bixio",
+      "found": true,
+      "building": "f442cc52-ebad-4cf4-a9a6-a01ecf39de69",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 9,
+      "area_main": 172.200443,
+      "h_max": 9,
+      "elevation_base": 59.07
+    },
+    "q106077376": {
+      "name": "villa Picedi",
+      "found": true,
+      "building": "ce08dd36-1b8e-45d5-9826-ff6fd917d3db",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 220.890774,
+      "h_max": 13,
+      "elevation_base": 64.92
+    },
+    "q106077359": {
+      "name": "Palazzo Gandolfi",
+      "found": true,
+      "building": "620505ef-b27f-443a-9e73-a2c7dc67f469",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 14,
+      "area_main": 267.952474,
+      "h_max": 14,
+      "elevation_base": 53.47
+    },
+    "q3673796": {
+      "name": "chiesa di Santa Maria del Tempio",
+      "found": true,
+      "building": "2d1d152b-3f97-4b97-ad17-2733db46ce3d",
+      "type": "generica",
+      "volumes": 2,
+      "h_main": 15.5,
+      "area_main": 290.345386,
+      "h_max": 15.5,
+      "elevation_base": 57.49
+    },
+    "q3672108": {
+      "name": "chiesa di San Tiburzio",
+      "found": true,
+      "building": "cf74898b-d2fe-40e8-b399-c7b478637e24",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 17,
+      "area_main": 189.171155,
+      "h_max": 17,
+      "elevation_base": 55.53
+    },
+    "q3669603": {
+      "name": "chiesa di San Benedetto",
+      "found": true,
+      "building": "822795db-386b-4c7d-a85a-20818c89fd28",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 552.330587,
+      "h_max": 16,
+      "elevation_base": 51.72
+    },
+    "q3629506": {
+      "name": "auditorium Niccolò Paganini",
+      "found": true,
+      "building": "435c024e-488b-4183-8e9b-7a622c76f036",
+      "type": "generica",
+      "volumes": 2,
+      "h_main": 12.5,
+      "area_main": 2079.294966,
+      "h_max": 12.5,
+      "elevation_base": 51.17
+    },
+    "q3669176": {
+      "name": "chiesa della Santissima Annunziata",
+      "found": true,
+      "building": "12d11ec1-1a2a-4439-ab92-966d20116da1",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 23,
+      "area_main": 1570.229985,
+      "h_max": 23,
+      "elevation_base": 57.15
+    },
+    "q25303378": {
+      "name": "porta Santa Croce",
+      "found": true,
+      "building": "e128987d-f0d8-4898-ade3-f0f3e3d0dc47",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 17,
+      "area_main": 265.075588,
+      "h_max": 17,
+      "elevation_base": 55.11
+    },
+    "q3670168": {
+      "name": "chiesa di San Francesco di Paola",
+      "found": true,
+      "building": "01088ad3-37e0-4f0d-86a3-920eb4b822d7",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 10,
+      "area_main": 497.611679,
+      "h_max": 10,
+      "elevation_base": 55.29
+    },
+    "q3670985": {
+      "name": "chiesa di San Marcellino",
+      "found": true,
+      "building": "30240cfa-6ac7-4f4c-ab7c-9bbfd1f46ee7",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 10,
+      "area_main": 257.909382,
+      "h_max": 10,
+      "elevation_base": 55.48
+    },
+    "q3673443": {
+      "name": "chiesa di Santa Maria Maddalena",
+      "found": true,
+      "building": "31fdf200-b3c7-41d4-ac75-9aa76ec28237",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 12.5,
+      "area_main": 245.335678,
+      "h_max": 12.5,
+      "elevation_base": 53.27
+    },
+    "q3671237": {
+      "name": "chiesa di San Michele",
+      "found": true,
+      "building": "5df42328-7b25-4afb-b9ab-1a636f9bd0f9",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 253.579276,
+      "h_max": 13,
+      "elevation_base": 53.81
+    },
+    "q3884727": {
+      "name": "oratorio di San Quirino",
+      "found": true,
+      "building": "a24818a4-cbef-432b-978f-ae9c66a233c3",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 369.91208,
+      "h_max": 16,
+      "elevation_base": 59
+    },
+    "q106084144": {
+      "name": "chiesa del Corpus Domini",
+      "found": true,
+      "building": "fec971f3-2804-4e7d-b8b0-f5801c95c6f9",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 28,
+      "area_main": 573.851776,
+      "h_max": 28,
+      "elevation_base": 54.67
+    },
+    "q3672124": {
+      "name": "chiesa di San Tommaso",
+      "found": true,
+      "building": "692d5a17-4de0-4206-bcbc-ffad250a0727",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 9.2,
+      "area_main": 222.159356,
+      "h_max": 9.2,
+      "elevation_base": 54.91
+    },
+    "q3671978": {
+      "name": "chiesa di San Salvatore",
+      "found": true,
+      "building": "4285e4a9-fbbc-4058-bc00-25ac410548e8",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 11,
+      "area_main": 188.215293,
+      "h_max": 11,
+      "elevation_base": 54.1
+    },
+    "q106077471": {
+      "name": "villino Bonazzi",
+      "found": true,
+      "building": "dc4cdf39-fa33-41f1-b29b-c01963191e30",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 12,
+      "area_main": 198.357855,
+      "h_max": 12,
+      "elevation_base": 62.68
+    },
+    "q21194382": {
+      "name": "casinetto Petitot",
+      "found": true,
+      "building": "94ecd6ac-29cc-4cc3-bb80-6e48e2a8f3a7",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 7.8,
+      "area_main": 174.505532,
+      "h_max": 7.8,
+      "elevation_base": 57.17
+    },
+    "q3669518": {
+      "name": "chiesa di San Bartolomeo",
+      "found": true,
+      "building": "b0a6a4b9-2053-4279-bb7c-d82b15db05b8",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 15,
+      "area_main": 365.38673,
+      "h_max": 15,
+      "elevation_base": 55.76
+    },
+    "q3671834": {
+      "name": "chiesa di San Quintino",
+      "found": true,
+      "building": "08a32bec-bd84-4f05-beca-0c42dc36eb2b",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 23,
+      "area_main": 508.123283,
+      "h_max": 23,
+      "elevation_base": 53.03
+    },
+    "q3670956": {
+      "name": "chiesa di San Luca",
+      "found": true,
+      "building": "f6584ad9-5a13-45fe-8c48-ee9fc1642702",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 12,
+      "area_main": 1203.038947,
+      "h_max": 12,
+      "elevation_base": 54.54
+    },
+    "q3672638": {
+      "name": "chiesa di Sant'Antonio Abate",
+      "found": true,
+      "building": "b21f0ca0-9341-4782-8709-1c3ed308a4f0",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 21,
+      "area_main": 472.583602,
+      "h_max": 21,
+      "elevation_base": 53.49
+    },
+    "q3673041": {
+      "name": "chiesa di Santa Elisabetta",
+      "found": true,
+      "building": "0382bea0-5c92-449f-81f0-1730aff2e7e9",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 17.1,
+      "area_main": 137.252729,
+      "h_max": 17.1,
+      "elevation_base": 53.23
+    },
+    "q3884489": {
+      "name": "oratorio dell'Immacolata Concezione",
+      "found": true,
+      "building": "fe22a1ae-655c-40b3-901b-7370248c373d",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 12,
+      "area_main": 241.78662,
+      "h_max": 12,
+      "elevation_base": 52.7
+    },
+    "q21076808": {
+      "name": "monumento a Giuseppe Verdi",
+      "found": true,
+      "building": "416f141e-156d-4097-a7bf-30af45a25633",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 2,
+      "area_main": 39.211708,
+      "h_max": 2,
+      "elevation_base": 54.45
+    },
+    "q3670776": {
+      "name": "chiesa di San Leonardo",
+      "found": true,
+      "building": "03d7176c-f0c9-454e-9ebe-30dec25d593f",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 10,
+      "area_main": 340.05898,
+      "h_max": 10,
+      "elevation_base": 50.04
+    },
+    "q29016614": {
+      "name": "oratorio di Santa Maria della Pace",
+      "found": true,
+      "building": "c819b55d-2466-457f-8af4-dc0b1c147ffa",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 11.8,
+      "area_main": 386.188944,
+      "h_max": 11.8,
+      "elevation_base": 52.11
+    },
+    "q3891602": {
+      "name": "palazzo di Riserva",
+      "found": true,
+      "building": "c2403c28-7f0e-4a69-a515-84a3e6e5ca2f",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16.4,
+      "area_main": 2660.115592,
+      "h_max": 16.4,
+      "elevation_base": 53.85
+    },
+    "q3674238": {
+      "name": "chiesa di Santa Teresa del Bambin Gesù",
+      "found": true,
+      "building": "e81675bf-afed-432e-8b90-de1f10ecd41f",
+      "type": "chiesa/basilica",
+      "volumes": 3,
+      "h_main": 35,
+      "area_main": 724.364692,
+      "h_max": 35,
+      "elevation_base": 53.35
+    },
+    "q56508047": {
+      "name": "torrione visconteo",
+      "found": true,
+      "building": "46fc2d4b-fd9f-43c4-af9f-2ac58d8708ec",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 18,
+      "area_main": 71.30425,
+      "h_max": 18,
+      "elevation_base": 55.92
+    },
+    "q106083371": {
+      "name": "Serre degli Aranci",
+      "found": true,
+      "building": "9af51805-7945-41ca-9bbb-d3d3bd81ee43",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 4,
+      "area_main": 158.31014,
+      "h_max": 4,
+      "elevation_base": 55.89
+    },
+    "q3670244": {
+      "name": "chiesa di San Giacomo",
+      "found": true,
+      "building": "c1fbe96f-c2c8-463f-9775-a89782b71354",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 179.568705,
+      "h_max": 13,
+      "elevation_base": 56.41
+    },
+    "q3673732": {
+      "name": "chiesa di Santa Maria del Fiore",
+      "found": true,
+      "building": "64a2b4db-f440-4c94-b9dc-8352de1006b2",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16.9,
+      "area_main": 338.881922,
+      "h_max": 16.9,
+      "elevation_base": 55.68
+    },
+    "q3673977": {
+      "name": "chiesa di Santa Maria delle Grazie",
+      "found": true,
+      "building": "e7e0f758-5cd1-4a18-8746-a4e557d1c197",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 25,
+      "area_main": 199.809723,
+      "h_max": 25,
+      "elevation_base": 57.51
+    },
+    "q21208559": {
+      "name": "teatro al Parco",
+      "found": true,
+      "building": "c2d759c6-fc2b-4428-a4e8-96c0b6876f59",
+      "type": "generica",
+      "volumes": 2,
+      "h_main": 8,
+      "area_main": 596.793791,
+      "h_max": 15,
+      "elevation_base": 53.2
+    },
+    "q106077444": {
+      "name": "Palazzetto della Dogana",
+      "found": true,
+      "building": "e81030bc-fa19-46ae-885e-3ecb6069c3ad",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 19,
+      "area_main": 729.560029,
+      "h_max": 19,
+      "elevation_base": 53.42
+    },
+    "q3670636": {
+      "name": "chiesa di San Giuseppe",
+      "found": true,
+      "building": "231093a1-fef6-4ed8-b070-bb5b318eef2e",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 471.0672,
+      "h_max": 16,
+      "elevation_base": 56.65
+    },
+    "q3672414": {
+      "name": "chiesa di Sant'Andrea",
+      "found": true,
+      "building": "2a0be44f-ae62-4a72-88bd-c7982f88d189",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 17.5,
+      "area_main": 320.935568,
+      "h_max": 17.5,
+      "elevation_base": 55.34
+    },
+    "q3669444": {
+      "name": "chiesa di Ognissanti",
+      "found": true,
+      "building": "2b4c1c87-030e-4633-8501-8f7754c6d655",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 10,
+      "area_main": 351.855098,
+      "h_max": 10,
+      "elevation_base": 58.11
+    },
+    "q3672879": {
+      "name": "chiesa di Sant'Uldarico",
+      "found": true,
+      "building": "b2221f51-f68b-4ea1-b47e-27b97df49863",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 19,
+      "area_main": 726.706937,
+      "h_max": 19,
+      "elevation_base": 58.71
+    },
+    "q3672987": {
+      "name": "chiesa di Santa Cristina",
+      "found": true,
+      "building": "084eb47b-e147-4a7d-ac34-6c9cb99ec175",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 29,
+      "area_main": 267.523816,
+      "h_max": 29,
+      "elevation_base": 53.39
+    },
+    "q3673661": {
+      "name": "chiesa di Santa Maria degli Angeli",
+      "found": true,
+      "building": "4e8a033e-0707-4cce-9571-8240292959c6",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 18,
+      "area_main": 250.113934,
+      "h_max": 18,
+      "elevation_base": 60.42
+    },
+    "q21194396": {
+      "name": "palazzo del Comune",
+      "found": true,
+      "building": "00b60c16-e59b-4f6a-b381-1e0480bceaf2",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 26,
+      "area_main": 1018.984065,
+      "h_max": 26,
+      "elevation_base": 53.78
+    },
+    "q21208598": {
+      "found": false
+    },
+    "q21208466": {
+      "name": "arco di San Lazzaro",
+      "found": true,
+      "building": "9ffe1076-4d9f-42b8-ad06-a7cd523d3243",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 11,
+      "area_main": 49.589471,
+      "h_max": 11,
+      "elevation_base": 53.84
+    },
+    "q738463": {
+      "name": "chiesa di San Sepolcro",
+      "found": true,
+      "building": "9e815833-c5a4-4e27-805e-6579b0589bd3",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 20.5,
+      "area_main": 1021.318377,
+      "h_max": 20.5,
+      "elevation_base": 53.46
+    },
+    "q22071373": {
+      "name": "palazzo della Cassa di Risparmio",
+      "found": true,
+      "building": "3b520e2a-56c2-49c7-bfa8-c52dc3a8b4ff",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 20.9,
+      "area_main": 1470.619709,
+      "h_max": 20.9,
+      "elevation_base": 54.97
+    },
+    "q21194476": {
+      "name": "palazzo del Podestà",
+      "found": true,
+      "building": "7b07e71c-c653-4f3b-b4e0-2b9c9e5bd853",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 26,
+      "area_main": 621.055567,
+      "h_max": 26,
+      "elevation_base": 54.27
+    },
+    "q3889976": {
+      "name": "palazzo Dalla Rosa Prati",
+      "found": true,
+      "building": "b92faa62-817f-4464-8034-354243480837",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16.8,
+      "area_main": 1323.01003,
+      "h_max": 16.8,
+      "elevation_base": 53.84
+    },
+    "q25303371": {
+      "name": "chiesa di Santo Stefano",
+      "found": true,
+      "building": "e1b8451b-9b04-4586-8ed0-5dfabb80a739",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 30,
+      "area_main": 803.591584,
+      "h_max": 30,
+      "elevation_base": 53.52
+    },
+    "q3884662": {
+      "name": "oratorio di San Giobbe",
+      "found": true,
+      "building": "a63ba980-0c22-460f-8729-1c11ed5e1da6",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 104.280864,
+      "h_max": 16,
+      "elevation_base": 56.53
+    },
+    "q3669468": {
+      "name": "chiesa di San Barnaba",
+      "found": true,
+      "building": "b404b35f-04b5-487f-8e43-5d5b9797e89d",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 21,
+      "area_main": 640.69698,
+      "h_max": 21,
+      "elevation_base": 53.35
+    },
+    "q3672943": {
+      "name": "chiesa di Santa Cecilia",
+      "found": true,
+      "building": "92b6a063-65c4-40dd-894c-645fd6ba3d42",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 7.5,
+      "area_main": 551.514812,
+      "h_max": 7.5,
+      "elevation_base": 57.5
+    },
+    "q3673111": {
+      "name": "chiesa di Santa Lucia",
+      "found": true,
+      "building": "28aa6433-21c2-499f-8727-944b205c59c0",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 12,
+      "area_main": 144.832236,
+      "h_max": 12,
+      "elevation_base": 53.69
+    },
+    "q3669223": {
+      "name": "chiesa della Santissima Trinità",
+      "found": true,
+      "building": "a315bb02-72ac-4135-9ce2-5d24ad95aef9",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 13.4,
+      "area_main": 634.153752,
+      "h_max": 13.4,
+      "elevation_base": 52.35
+    },
+    "q3672178": {
+      "name": "chiesa di San Vitale",
+      "found": true,
+      "building": "fc77484f-7306-4fa9-99d7-ed3429da87c6",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 23,
+      "area_main": 730.127159,
+      "h_max": 23,
+      "elevation_base": 53.38
+    },
+    "q3884810": {
+      "name": "oratorio di Sant'Ilario",
+      "found": true,
+      "building": "22099f5d-1d32-4df1-9d47-c99f07cf481c",
+      "type": "generica",
+      "volumes": 3,
+      "h_main": 18.3,
+      "area_main": 2828.254538,
+      "h_max": 18.3,
+      "elevation_base": 55.38
+    },
+    "q3673015": {
+      "name": "chiesa di Santa Croce",
+      "found": true,
+      "building": "4b0185b6-7fcb-4f96-a0df-2265b51a2593",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 169.004219,
+      "h_max": 16,
+      "elevation_base": 55.23
+    },
+    "q3673762": {
+      "name": "chiesa di Santa Maria del Quartiere",
+      "found": true,
+      "building": "10df59a8-2396-4c9f-b11b-f944879dceeb",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 23.5,
+      "area_main": 472.230293,
+      "h_max": 23.5,
+      "elevation_base": 55.86
+    },
+    "q3670156": {
+      "name": "chiesa di San Francesco del Prato",
+      "found": true,
+      "building": "a5f40d03-6a89-499b-a4d8-e4862226dd1e",
+      "type": "generica",
+      "volumes": 2,
+      "h_main": 20.2,
+      "area_main": 1489.876914,
+      "h_max": 20.2,
+      "elevation_base": 52.51
+    },
+    "q106077417": {
+      "name": "Palazzo Fainardi",
+      "found": true,
+      "building": "c4fc4061-f47b-4aab-846e-3e95573cff78",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 26,
+      "area_main": 1036.046361,
+      "h_max": 26,
+      "elevation_base": 53.45
+    },
+    "q106077461": {
+      "found": false
+    },
+    "q106084137": {
+      "name": "chiesa del Sacro Cuore",
+      "found": true,
+      "building": "08a8b92b-db51-42a0-b8f3-b700182c8f14",
+      "type": "chiesa/basilica",
+      "volumes": 3,
+      "h_main": 11,
+      "area_main": 615.037586,
+      "h_max": 11,
+      "elevation_base": 61.9
+    },
+    "q7419291": {
+      "name": "chiesa di Santa Caterina d'Alessandria",
+      "found": true,
+      "building": "64f1ff1c-e99b-43cb-abe6-968e7c242b24",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 344.0732,
+      "h_max": 13,
+      "elevation_base": 57.75
+    },
+    "q25053367": {
+      "name": "Palazzo Venturini",
+      "found": true,
+      "building": "6b429a28-40be-425a-b759-bae45ae8fbd3",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 14.2,
+      "area_main": 384.472889,
+      "h_max": 14.2,
+      "elevation_base": 54.92
+    },
+    "q21194436": {
+      "found": false
+    },
+    "q21194503": {
+      "name": "palazzo Tarasconi",
+      "found": true,
+      "building": "1ecce7b9-e907-4cac-93b8-d70dbaec7fec",
+      "type": "generica",
+      "volumes": 2,
+      "h_main": 20,
+      "area_main": 1629.322205,
+      "h_max": 20,
+      "elevation_base": 55.2
+    },
+    "q106077360": {
+      "name": "Palazzo Lampugnani",
+      "found": true,
+      "building": "a08e7995-a926-46ce-9829-4909c3791720",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 15,
+      "area_main": 874.961999,
+      "h_max": 15,
+      "elevation_base": 53.48
+    },
+    "q21194405": {
+      "name": "palazzo Dazzi",
+      "found": true,
+      "building": "f13199eb-72c4-4f92-a508-1e0c3ce81c6c",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 14.5,
+      "area_main": 616.410848,
+      "h_max": 14.5,
+      "elevation_base": 53.51
+    },
+    "q21194438": {
+      "name": "palazzo delle Orsoline",
+      "found": true,
+      "building": "e076351a-e65d-407e-b74e-ca53c6288ac9",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 20.2,
+      "area_main": 2562.176534,
+      "h_max": 20.2,
+      "elevation_base": 55.82
+    },
+    "q3889708": {
+      "found": false
+    },
+    "q22263746": {
+      "name": "palazzo Giordani",
+      "found": true,
+      "building": "8f0f5639-887f-4c62-8985-ea94b7033126",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 11,
+      "area_main": 1715.156006,
+      "h_max": 11,
+      "elevation_base": 58.64
+    },
+    "q3831950": {
+      "name": "liceo ginnasio statale Gian Domenico Romagnosi",
+      "found": true,
+      "building": "56450583-986c-461b-b649-1df1eb1f9b1a",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 19.5,
+      "area_main": 2168.478862,
+      "h_max": 19.5,
+      "elevation_base": 58.13
+    },
+    "q21194376": {
+      "name": "palazzo Bossi Bocchi",
+      "found": true,
+      "building": "4c779def-8cf2-491a-b686-c6252994ad26",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 830.878137,
+      "h_max": 16,
+      "elevation_base": 55.94
+    },
+    "q16268601": {
+      "found": false
+    },
+    "q93117215": {
+      "name": "palazzo Ape Museo",
+      "found": true,
+      "building": "9c9a64ba-663d-4616-a0bb-f9ba186e5bb0",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 12.5,
+      "area_main": 1042.613206,
+      "h_max": 12.5,
+      "elevation_base": 54.52
+    },
+    "q3890843": {
+      "name": "palazzo Sanvitale",
+      "found": true,
+      "building": "68f8a7ad-3d72-4c77-aea4-b83ef917eb94",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16,
+      "area_main": 2635.796467,
+      "h_max": 16,
+      "elevation_base": 53.64
+    },
+    "q106077388": {
+      "name": "Palazzo Nazzani Pettorelli Lalatta",
+      "found": true,
+      "building": "fe024a7c-a79e-451a-9aa5-e5ca5f449eea",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 1236.258308,
+      "h_max": 13,
+      "elevation_base": 54.58
+    },
+    "q106077502": {
+      "name": "Palazzo Ferrari Pelati",
+      "found": true,
+      "building": "a02090b0-33f2-4f4b-866a-69b8bf1547a1",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 14,
+      "area_main": 993.770866,
+      "h_max": 14,
+      "elevation_base": 56.26
+    },
+    "q21194508": {
+      "name": "palazzo del Tribunale",
+      "found": true,
+      "building": "786f16d3-16dc-4111-b308-0315c5016a80",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 14,
+      "area_main": 2082.478899,
+      "h_max": 14,
+      "elevation_base": 55.51
+    },
+    "q3890984": {
+      "name": "palazzo Tirelli",
+      "found": true,
+      "building": "32423bb2-83bb-44cd-bd00-e1ca7fb47c54",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 700.725245,
+      "h_max": 13,
+      "elevation_base": 53.54
+    },
+    "q21194498": {
+      "found": false
+    },
+    "q21194378": {
+      "name": "palazzo Carmi",
+      "found": true,
+      "building": "209ee66c-1fce-468e-a39d-a6412e2f5bf6",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 17,
+      "area_main": 1827.061429,
+      "h_max": 17,
+      "elevation_base": 55.72
+    },
+    "q20008381": {
+      "name": "palazzo dell'Università",
+      "found": true,
+      "building": "e9b29e2f-2739-4556-a6c1-e267f4237140",
+      "type": "chiesa/basilica",
+      "volumes": 1,
+      "h_main": 24,
+      "area_main": 4517.869141,
+      "h_max": 24,
+      "elevation_base": 55.94
+    },
+    "q90413122": {
+      "name": "palazzo dei Ministeri",
+      "found": true,
+      "building": "55b0b367-196e-42c7-94e8-eaf6958a0950",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 17.2,
+      "area_main": 2015.593656,
+      "h_max": 17.2,
+      "elevation_base": 53.73
+    },
+    "q106077515": {
+      "found": false
+    },
+    "q3860500": {
+      "name": "monastero di San Paolo",
+      "found": true,
+      "building": "80da7575-0674-458a-9823-678e3480a6c1",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 18,
+      "area_main": 5966.796331,
+      "h_max": 18,
+      "elevation_base": 53.72
+    },
+    "q21194486": {
+      "name": "palazzo Rangoni Farnese",
+      "found": true,
+      "building": "00f642f2-31f5-4f82-ab9e-092e6bbfe145",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 19,
+      "area_main": 453.357771,
+      "h_max": 19,
+      "elevation_base": 53.42
+    },
+    "q3671909": {
+      "name": "chiesa di San Rocco",
+      "found": true,
+      "building": "c1b6efd6-db78-4415-9186-5cf1c9404576",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 24,
+      "area_main": 1336.274784,
+      "h_max": 24,
+      "elevation_base": 55.7
+    },
+    "q3673711": {
+      "name": "chiesa di Santa Maria del Carmine",
+      "found": true,
+      "building": "50c5a592-b151-46ec-9eb5-d0be4ad94202",
+      "type": "chiesa/basilica",
+      "volumes": 2,
+      "h_main": 18,
+      "area_main": 440.843465,
+      "h_max": 18,
+      "elevation_base": 59.38
+    },
+    "q3670965": {
+      "name": "chiesa di San Ludovico",
+      "found": true,
+      "building": "d602531a-7156-470d-8ac2-b166ae866439",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 18,
+      "area_main": 609.436382,
+      "h_max": 18,
+      "elevation_base": 54.03
+    },
+    "q3673688": {
+      "name": "chiesa di Santa Maria dei Servi",
+      "found": true,
+      "building": "27755e3f-4511-4896-83cd-ce81581d0903",
+      "type": "generica",
+      "volumes": 3,
+      "h_main": 21,
+      "area_main": 693.162992,
+      "h_max": 21,
+      "elevation_base": 53.51
+    },
+    "q3671762": {
+      "name": "chiesa di San Pietro d'Alcantara",
+      "found": true,
+      "building": "7ef151ca-f93e-4bfc-b4b9-ddd48982ae28",
+      "type": "chiesa/basilica",
+      "volumes": 3,
+      "h_main": 12,
+      "area_main": 302.764143,
+      "h_max": 12,
+      "elevation_base": 56.57
+    },
+    "q27913277": {
+      "found": false
+    },
+    "q16268603": {
+      "found": false
+    },
+    "q106077357": {
+      "name": "Palazzo Paveri Fontana - Antico Albergo della Posta",
+      "found": true,
+      "building": "f6a94b61-896c-4ddc-8acb-1f453f6d90c3",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 10.8,
+      "area_main": 659.693185,
+      "h_max": 10.8,
+      "elevation_base": 53.42
+    },
+    "q106077518": {
+      "name": "Palazzo Rota",
+      "found": true,
+      "building": "8e641387-42f2-42f9-9c3d-616c3b3a140f",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 13,
+      "area_main": 376.877884,
+      "h_max": 13,
+      "elevation_base": 53.7
+    },
+    "q55177814": {
+      "name": "palazzo del Conte Miari, già Buralli e poi Cusani",
+      "found": true,
+      "building": "1d7051fa-54cf-471f-aed1-4484f5df6629",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 13.5,
+      "area_main": 563.056197,
+      "h_max": 13.5,
+      "elevation_base": 53.43
+    },
+    "q3862666": {
+      "found": false
+    },
+    "teatro-riserva": {
+      "name": "Teatro Ducale della Riserva, poi Palazzo delle Poste",
+      "found": true,
+      "building": "c2403c28-7f0e-4a69-a515-84a3e6e5ca2f",
+      "type": "generica",
+      "volumes": 1,
+      "h_main": 16.4,
+      "area_main": 2660.115592,
+      "h_max": 16.4,
+      "elevation_base": 53.85
+    }
+  },
+  "data": "2026-11-20"
+}

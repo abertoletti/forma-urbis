@@ -1,0 +1,30 @@
+[
+  {
+    "id": "regio-apertura",
+    "source": "regio",
+    "locator": "L’architettura e gli spazi, primo paragrafo",
+    "observation": "Lavori avviati nel 1821. Inaugurazione il 16 maggio 1829 con Zaira di Vincenzo Bellini.",
+    "limits": "La pagina accosta le due date e indica esplicitamente un’inaugurazione. Il giorno riguarda la cerimonia, mentre il cursore opera per anno."
+  },
+  {
+    "id": "impronta-osm",
+    "source": "osm",
+    "locator": "Copia locale, chiavi edifici_id ed edifici, way/186277406",
+    "observation": "Anello moderno in metri Est/Nord. Si accoppiano le coordinate consecutive e si omette il vertice finale duplicato. La copia usa origine WGS84 [10.33065,44.80345], Est = Δlon·111320·cos(lat0), Nord = Δlat·110540.",
+    "limits": "Perimetro contemporaneo semplificato. La corrispondenza puntuale con il 1828 richiederebbe una pianta storica."
+  },
+  {
+    "id": "mic-ultimazione",
+    "source": "mic",
+    "locator": "Descrizione, primo paragrafo",
+    "observation": "Costruzione avviata nel 1821 e ultimata nel 1828. L’inaugurazione del 16 maggio 1829 è registrata separatamente.",
+    "limits": "Scheda istituzionale di sintesi. Il passo data gli estremi del cantiere, con risoluzione annuale."
+  },
+  {
+    "id": "comune-ultimazione",
+    "source": "comune",
+    "locator": "Premessa storica, p. 1; facciata principale, p. 16",
+    "observation": "La premessa colloca l’ultimazione nel 1829. Il testo assegna lo stesso anno all’ultimazione della facciata.",
+    "limits": "Relazione moderna di adeguamento normativo. È possibile che le fonti usino criteri diversi per l’ultimazione; il testo non permette di risolvere il disaccordo."
+  }
+]

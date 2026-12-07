@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "data_inventario": "2026-11-11",
+  "sources": [
+    {
+      "id": "F001",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 5
+      },
+      "type": "Archeologia",
+      "represented_period": "Età del Bronzo–Medioevo",
+      "title": "Carte cronologico-tematiche di Giulio Bigliardi",
+      "area": "Centro urbano",
+      "content": "Estensione minima dell’abitato dedotta dai rinvenimenti, per grandi fasi. PDF, fig. 3 e tavole delle fasi romane.",
+      "access_and_reuse": "Carte di studio. Attribuire un intervallo ai reperti e distinguere area probabile da area scavata.",
+      "url": "https://www.archcalc.cnr.it/indice/PDF18/5_Bigliardi.pdf"
+    },
+    {
+      "id": "F002",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 6
+      },
+      "type": "Archeologia",
+      "represented_period": "Età romana",
+      "title": "Rete stradale romana, disegno di Gianluca Bottazzi",
+      "area": "Centro e accessi meridionali",
+      "content": "Tavola p. 17. Tratti accertati e proposti, foro, teatro, anfiteatro, ponte e perimetro medievale su base moderna.",
+      "access_and_reuse": "PDF consultabile. Rilevare separatamente le due classi di strada. Verificare i diritti di riproduzione della tavola.",
+      "url": "https://www.fondazionecrp.it/wp-content/uploads/2018/11/Alla-scoperta-della-Cisa-Romana-Catalogo-mostra1.pdf#page=17"
+    },
+    {
+      "id": "F003",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 7
+      },
+      "type": "Archeologia",
+      "represented_period": "Età romana",
+      "title": "Plastico di Parma romana, 3D ArcheoLab",
+      "area": "Centro urbano",
+      "content": "Foto del plastico e spiegazione delle scelte per monumenti di cui restano tracce diverse.",
+      "access_and_reuse": "Progetto realizzato per il Comune. La pagina non stabilisce la disponibilità dei file dei modelli.",
+      "url": "https://www.3d-archeolab.it/portfolio-items/mappa-tridimensionale-di-parma-romana/"
+    },
+    {
+      "id": "F004",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 8
+      },
+      "type": "Archeologia",
+      "represented_period": "Più epoche",
+      "title": "Geoportale Nazionale per l’Archeologia, ICA",
+      "area": "Singoli interventi",
+      "content": "Download GeoJSON e servizi WMS/WFS. Filtrare l’area di Parma e leggere le schede di scavo.",
+      "access_and_reuse": "Copertura dipendente dagli interventi censiti. Controllare metadati e condizioni del livello selezionato.",
+      "url": "https://ica.cultura.gov.it/come-contribuire-al-gna/"
+    },
+    {
+      "id": "F005",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 9
+      },
+      "type": "Architettura",
+      "represented_period": "XI–XII secolo",
+      "title": "Cantiere della Cattedrale, Fabbriceria di Parma",
+      "area": "Piazza Duomo",
+      "content": "Confronto fra ipotesi sulle prime fasi e consacrazione nel 1106.",
+      "access_and_reuse": "Pagina storica. La consacrazione è una data puntuale, la sequenza di edificazione richiede altre fonti.",
+      "url": "https://www.piazzaduomoparma.com/la-piazza/cattedrale/gli-anni-della-cattedrale/il-cantiere-della-cattedrale/"
+    },
+    {
+      "id": "F006",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 10
+      },
+      "type": "Architettura",
+      "represented_period": "XI–XII secolo; rilievo moderno",
+      "title": "Pianta ricostruttiva del Duomo, tesi di Massimo Cotti",
+      "area": "Duomo",
+      "content": "Fig. 71, pianta presunta della prima fondazione. Fig. 75, pianta di rilievo da confrontare.",
+      "access_and_reuse": "Tesi di ricerca. Segnalare l’ipotesi in mappa e verificare eventuali diritti delle singole figure.",
+      "url": "https://www.repository.unipr.it/bitstream/1889/3211/1/2016-02-07%20DEFINITIVO%20Ricerca%2001.pdf"
+    },
+    {
+      "id": "F007",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 11
+      },
+      "type": "Architettura",
+      "represented_period": "1196–primo Trecento",
+      "title": "Le piazze comunali di Parma, Areli Marina",
+      "area": "Piazza Duomo e Piazza Garibaldi",
+      "content": "Indagine sui cambiamenti di piazze, fronti ed edifici, con piante, rilievi e fonti scritte.",
+      "access_and_reuse": "Presentazione e introduzione dell’editore. Consultare il volume per le tavole complete.",
+      "url": "https://www.psupress.org/books/titles/978-0-271-05070-6.html"
+    },
+    {
+      "id": "F008",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 12
+      },
+      "type": "Architettura",
+      "represented_period": "1196–inizio XIV secolo",
+      "title": "Cantiere e consacrazione del Battistero",
+      "area": "Piazza Duomo",
+      "content": "Avvio da iscrizione, prime celebrazioni, consacrazione e fasi ulteriori.",
+      "access_and_reuse": "Cronologia consultabile. Usare le diverse tappe per vincolare l’animazione.",
+      "url": "https://www.piazzaduomoparma.com/parma-e-provincia/percorsi-nel-romanico/il-romanico-in-citta/un-gioiello-del-romanico/il-battistero/"
+    },
+    {
+      "id": "F009",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 13
+      },
+      "type": "Architettura",
+      "represented_period": "XIII–XIV secolo",
+      "title": "Cronologia della Fabbriceria del Duomo",
+      "area": "Piazza Duomo",
+      "content": "Protiro del 1281, sostituzione della torre nel 1284–1294, completamento del Battistero.",
+      "access_and_reuse": "Pagina storica. Associare separatamente i componenti architettonici alle date.",
+      "url": "https://www.piazzaduomoparma.com/la-piazza/cattedrale/cronologia-illustrata-della-cattedrale/xiii-xiv-secolo/"
+    },
+    {
+      "id": "F010",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 14
+      },
+      "type": "Carta storica",
+      "represented_period": "1460–1465 circa",
+      "title": "Carta anonima di Parma e territorio, Archivio di Stato",
+      "area": "Città e contado",
+      "content": "Fig. 36.3, p. 911 della History of Cartography. Legami spaziali tra città e territorio, mura, abitati e acque.",
+      "access_and_reuse": "Riproduzione in un volume di ricerca. L’enfasi sui luoghi altera le proporzioni.",
+      "url": "https://press.uchicago.edu/sites/hoc/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter36.pdf#page=3"
+    },
+    {
+      "id": "F011",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 15
+      },
+      "type": "Carta storica",
+      "represented_period": "1526 circa",
+      "title": "Pianta militare attribuita a Giorgio da Erba",
+      "area": "Centro fortificato",
+      "content": "Riferimento per tracciato e sistema difensivo. Segnatura ASPr, Mappe e disegni 3/43.",
+      "access_and_reuse": "Il capitolo identifica l’opera. Richiedere all’Archivio di Stato la riproduzione utilizzabile e la relativa scala.",
+      "url": "https://press.uchicago.edu/sites/hoc/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter36.pdf"
+    },
+    {
+      "id": "F012",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 16
+      },
+      "type": "Veduta",
+      "represented_period": "1572",
+      "title": "Parma a volo d’uccello, Paolo Ponzoni",
+      "area": "Centro urbano",
+      "content": "Veduta riprodotta nella galleria della Fabbriceria. Strade, mura, isolati e sagome dei monumenti.",
+      "access_and_reuse": "Confrontare edifici riconoscibili e piante coeve. La prospettiva altera le distanze e le altezze.",
+      "url": "https://www.piazzaduomoparma.com/la-citta/parma-nella-storia/"
+    },
+    {
+      "id": "F013",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 17
+      },
+      "type": "Veduta",
+      "represented_period": "Fine XVI secolo",
+      "title": "La nobilissima città di Parma, Ambrogio Brambilla",
+      "area": "Centro urbano",
+      "content": "Stampa del Fondo Corsini dell’Istituto Centrale per la Grafica. Inventario S-FC30333.",
+      "access_and_reuse": "Catalogo con immagine. Rivolgersi all’Istituto per gli usi commerciali e verificare derivazione da altre vedute.",
+      "url": "https://www.calcografica.it/stampe/inventario.php?id=S-FC30333"
+    },
+    {
+      "id": "F014",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 18
+      },
+      "type": "Carta storica",
+      "represented_period": "1592 e 1601",
+      "title": "Piante zenitali di Smeraldo Smeraldi",
+      "area": "Centro e Cittadella",
+      "content": "Fig. 15 del confronto di Vernizzi e Droghetti. Isolati, tracciato e posizioni da confrontare con la veduta del 1572.",
+      "access_and_reuse": "Registrare l’esemplare effettivamente usato. Il disegno del 1601 è noto da copie posteriori e foto parziali.",
+      "url": "https://disegnarecon.univaq.it/ojs/index.php/disegnarecon/article/viewFile/1343/691"
+    },
+    {
+      "id": "F015",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 19
+      },
+      "type": "Veduta",
+      "represented_period": "1688, edizione",
+      "title": "Parma nella Topographia Italiae degli eredi Merian",
+      "area": "Centro urbano",
+      "content": "Incisione obliqua in alta definizione nella David Rumsey Historical Map Collection.",
+      "access_and_reuse": "Controllare la data dello stato raffigurato e i termini della collezione per la specifica immagine.",
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~375570~90141897:Parma"
+    },
+    {
+      "id": "F016",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 20
+      },
+      "type": "Carta storica",
+      "represented_period": "1745",
+      "title": "Plan de la ville, citadelle et environs de Parme",
+      "area": "Città e dintorni",
+      "content": "Pianta esplicitamente rilevata nel 1745, BnF GE D-1360. Dal catalogo si apre la scansione di Gallica.",
+      "access_and_reuse": "Controllare scala, orientamento e condizioni Gallica per l’impiego previsto.",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb40712678z"
+    },
+    {
+      "id": "F017",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 21
+      },
+      "type": "Catasto",
+      "represented_period": "1767",
+      "title": "Atlante Sardi, Archivio storico comunale",
+      "area": "195 isolati del centro",
+      "content": "Pianta d’insieme, 28 tavole e possessori. La pagina collega anche la versione georeferenziata e il censimento del 1765.",
+      "access_and_reuse": "Consultazione libera. Verificare il diritto di pubblicazione delle immagini e l’accesso ai vettori originali.",
+      "url": "https://www.parmaelasuastoria.it/LAtlante-Sardi-1.aspx"
+    },
+    {
+      "id": "F018",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 22
+      },
+      "type": "Catasto",
+      "represented_period": "1809–1825",
+      "title": "Catasto Ducale di Parma, Geoportale regionale",
+      "area": "Territorio ducale",
+      "content": "Carta a scala 1:2.500, sviluppi urbani a 1:1.250. La scheda apre il visualizzatore.",
+      "access_and_reuse": "Controllare il foglio di Parma e il suo anno di rilievo. Riuso da verificare per quel foglio.",
+      "url": "https://geoportale.regione.emilia-romagna.it/applicazioni-gis/regione-emilia-romagna/cartografia-di-base/cartografia-storica/catasto-ducale-di-parma"
+    },
+    {
+      "id": "F019",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 23
+      },
+      "type": "Catasto",
+      "represented_period": "1767, 1853, circa 1901 e 1940",
+      "title": "GIS storico dei catasti, Università di Parma e Politecnico di Milano",
+      "area": "Centro entro le antiche mura",
+      "content": "Quattro catasti georeferenziati e mosaici. I primi due includono contorni vettoriali di edifici, aree libere, particelle e isolati.",
+      "access_and_reuse": "Ricerca pubblicata nel 2016. Da acquisire i file dei livelli e le condizioni per l’uso nel sito.",
+      "url": "https://isprs-archives.copernicus.org/articles/XLI-B4/163/2016/isprs-archives-XLI-B4-163-2016.pdf"
+    },
+    {
+      "id": "F020",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 24
+      },
+      "type": "Carta storica",
+      "represented_period": "1851; confronto con 1767 e 1853",
+      "title": "Pianta della Pilotta di Pietro Mazza",
+      "area": "Pilotta e piazze adiacenti",
+      "content": "Riproduzione commentata pp. 30 e seguenti. Distingue preesistenze e demolizioni del 1776.",
+      "access_and_reuse": "Carta retrospettiva. All’interno del volume distinguere gli assetti realizzati dai progetti rimasti sulla carta.",
+      "url": "https://air.iuav.it/retrieve/9f40066e-ece0-4374-8410-d1240798ce61/Genesi%20dell%E2%80%99architettura%20attraverso%20la%20ricostruzione%20della%20morfologia%20urbana.pdf"
+    },
+    {
+      "id": "F021",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 25
+      },
+      "type": "Iconografia",
+      "represented_period": "XIX–XX secolo",
+      "title": "Piazza Ghiaia prima e dopo le Beccherie",
+      "area": "Piazza Ghiaia",
+      "content": "Dipinto di Drugman del 1839, incisioni, cartolina degli anni Dieci e fotografie successive alla demolizione.",
+      "access_and_reuse": "Verificare separatamente i diritti dei dipinti, delle fotografie e delle scansioni. Identificare il punto di vista.",
+      "url": "https://lapasseggiatadeisapori.it/gallery/17-01/"
+    },
+    {
+      "id": "F022",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 26
+      },
+      "type": "Fotografia",
+      "represented_period": "Seconda metà XIX secolo e successive",
+      "title": "Gabinetto fotografico e Fondo Micheli-Mariotti, Biblioteca Palatina",
+      "area": "Centro e territorio",
+      "content": "Fotografi locali e vedute di scorci modificati o scomparsi. Riferimento per facciate e dettagli visibili in alzato.",
+      "access_and_reuse": "Scheda dei fondi. Richiedere la singola segnatura e una riproduzione idonea quando necessario.",
+      "url": "https://www.internetculturale.it/it/477/disegnare-con-la-luce_-i-fondi-fotografici-delle-biblioteche-statali-parma-biblioteca-palatina"
+    },
+    {
+      "id": "F023",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 27
+      },
+      "type": "Fotografia",
+      "represented_period": "1922–1997, arco della selezione espositiva",
+      "title": "Archivio Amoretti, Comune di Parma",
+      "area": "Città e quartieri",
+      "content": "Il Comune documenta una raccolta di oltre 80.000 immagini e una selezione con luoghi e trasformazioni cittadine.",
+      "access_and_reuse": "Scheda della mostra e del fondo. Per il quartiere scelto individuare foto, date e diritti delle singole immagini.",
+      "url": "https://www.comune.parma.it/it/novita/notizie/archivio-amoretti-il-volto-della-citta-nel-secolo-breve-parma-1922-1997"
+    },
+    {
+      "id": "F024",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 28
+      },
+      "type": "Events",
+      "represented_period": "Seconda guerra mondiale",
+      "title": "Mappa degli edifici colpiti, ISREC Parma",
+      "area": "Città",
+      "content": "Il progetto collega luoghi e documenti alla carta comunale dei danni. Distingue diversi gradi di danneggiamento.",
+      "access_and_reuse": "Consultazione online. Verificare la data di ogni evento e l’effettiva demolizione o ricostruzione della struttura.",
+      "url": "https://popolazione.parmaintempodiguerra.it/il-progetto/"
+    },
+    {
+      "id": "F025",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 29
+      },
+      "type": "Fotografia aerea",
+      "represented_period": "12 settembre 1944",
+      "title": "Aerofototeca Nazionale, fotografia USAAF",
+      "area": "Parma, impronta del fotogramma",
+      "content": "Fotografia aerea datata, con segnatura e missione. Riferimento per tetti, isolati e stato nell’area ripresa.",
+      "access_and_reuse": "Immagine pubblicata da ICCD con copyright. Per la riproduzione pubblica verificare i diritti con il conservatore.",
+      "url": "https://www.flickr.com/photos/aerofototecanazionale-iccd/29484622983"
+    },
+    {
+      "id": "F026",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 30
+      },
+      "type": "Fotografia aerea",
+      "represented_period": "1954–1955",
+      "title": "Volo IGMI-GAI, repertorio nazionale WMS",
+      "area": "Copertura regionale",
+      "content": "Servizio di mappe delle riprese del dopoguerra. Verificare l’esatto fotogramma e la data nel punto scelto.",
+      "access_and_reuse": "Metadati del servizio WMS. Verificare le condizioni delle copie originali se si intende richiederle.",
+      "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=r_emiro%3A2025-09-01T181629"
+    },
+    {
+      "id": "F027",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 31
+      },
+      "type": "Ortofoto",
+      "represented_period": "1976–1978",
+      "title": "Ortofoto regionali a colori, servizio WMS",
+      "area": "Intera regione",
+      "content": "Servizio a 30 cm/pixel per l’ingombro di quartieri, strade ed edifici.",
+      "access_and_reuse": "Il WMS indica CC BY 4.0. La scheda del raster originale indica uso ristretto e nessun download. Chiarire il riuso previsto.",
+      "url": "https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-37"
+    },
+    {
+      "id": "F028",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 32
+      },
+      "type": "Ortofoto",
+      "represented_period": "1976–1978",
+      "title": "Scheda dei raster originali del volo regionale",
+      "area": "Intera regione",
+      "content": "Distingue i file sorgente dal servizio di consultazione. Evidenzia la provenienza delle riprese.",
+      "access_and_reuse": "Uso ristretto, nessun download indicato. Fonte da leggere insieme alla scheda del WMS.",
+      "url": "https://geoportale.regione.emilia-romagna.it/catalogo/dati-cartografici/cartografia-di-base/immagini/layer-8"
+    },
+    {
+      "id": "F029",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 33
+      },
+      "type": "Ortofoto",
+      "represented_period": "Dal 1976–78 al 2023–24, per campagne",
+      "title": "Visualizzatore ortofoto dell’Emilia-Romagna",
+      "area": "Regione o aree parziali",
+      "content": "Per confrontare anni disponibili, area coperta e data locale degli scatti. Comprende 2008, 2011, 2014, 2017, 2018 e 2020.",
+      "access_and_reuse": "Metadati e condizioni dipendono dalla campagna. Per le riprese più recenti verificare la copertura sul punto.",
+      "url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/consultazione-ortofoto-regione-emilia-romagna"
+    },
+    {
+      "id": "F030",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 34
+      },
+      "type": "Uso del suolo",
+      "represented_period": "1976–78, 1994, 2003, 2008, 2014, 2017, 2020, 2023",
+      "title": "Uso del suolo di dettaglio, Regione Emilia-Romagna",
+      "area": "Regione, quartieri e frange urbane",
+      "content": "Poligoni per mostrare campi, tessuti urbanizzati e cambi d’uso. Adatti al livello panoramico dello slider.",
+      "access_and_reuse": "Scaricare l’edizione pertinente e verificarne metadati e licenza. La classificazione opera alla scala dell’area.",
+      "url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/database-uso-del-suolo"
+    },
+    {
+      "id": "F031",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 35
+      },
+      "type": "Urbanistica",
+      "represented_period": "XIX–XXI secolo",
+      "title": "PUG di Parma, allegati B004, B005 e B006",
+      "area": "Territorio comunale",
+      "content": "Elementi archeologici, analisi storica dei tessuti urbani e censimento storico degli edifici. Consultare gli allegati per zona.",
+      "access_and_reuse": "Elaborati del PUG approvato nel 2026. Distinguere l’epoca rappresentata dall’anno di approvazione.",
+      "url": "https://atti.comune.parma.it/AttiVisualizzatore/visualizza/delibera/4552273"
+    },
+    {
+      "id": "F032",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 36
+      },
+      "type": "Vettori urbani",
+      "represented_period": "2015, 2017, 2018, 2019",
+      "title": "Fabbricati e manufatti, serie storica comunale",
+      "area": "Comune di Parma",
+      "content": "Shapefile dei fabbricati per confrontare le impronte. La risorsa 2019 è disponibile anche in DXF.",
+      "access_and_reuse": "CC0. Una sagoma aggiunta fra due edizioni può anche essere una correzione del rilievo.",
+      "url": "https://opendata.comune.parma.it/dataset/fabbricati-e-manufatti-di-parma"
+    },
+    {
+      "id": "F033",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 37
+      },
+      "type": "Vettori urbani",
+      "represented_period": "Edizione 2024",
+      "title": "Fabbricati e manufatti, edizione 2024",
+      "area": "Comune di Parma",
+      "content": "SHP e DXF. Confrontare la geometria con edizioni storiche usando lo stesso sistema di coordinate.",
+      "access_and_reuse": "Riferirsi alla scheda dell’edizione e registrare il sistema di riferimento del file scaricato.",
+      "url": "https://opendata.comune.parma.it/dataset/livello-cartografico-dei-fabbricati-e-manufatti-di-parma-2024"
+    },
+    {
+      "id": "F034",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 38
+      },
+      "type": "Vettori urbani",
+      "represented_period": "Dicembre 2025",
+      "title": "Fabbricati e manufatti, edizione 2025",
+      "area": "Comune di Parma",
+      "content": "Poligoni degli edifici in SHP e DXF. Una base recente per il confronto con la serie storica.",
+      "access_and_reuse": "CC BY 4.0. L’anno di aggiornamento della carta e quello di costruzione sono campi distinti.",
+      "url": "https://opendata.comune.parma.it/dataset/livello-cartografico-dei-fabbricati-e-manufatti-di-parma-2025"
+    },
+    {
+      "id": "F035",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 39
+      },
+      "type": "Volumi 3D",
+      "represented_period": "Edizione regionale, epoche di rilievo variabili",
+      "title": "DBTR, unità volumetriche",
+      "area": "Territorio comunale",
+      "content": "Poligoni per parti di edificio e altezze indicative. Utili per estrudere le sagome contemporanee.",
+      "access_and_reuse": "CC BY 4.0. L’altezza moderna richiede verifica per ogni fase storica. Controllare la precisione del dato.",
+      "url": "https://geoportale.regione.emilia-romagna.it/catalogo/dati-cartografici/cartografia-di-base/database-topografico-regionale/immobili-e-antropizzazioni/edificato/layer-6"
+    },
+    {
+      "id": "F036",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 40
+      },
+      "type": "Rilievo 3D",
+      "represented_period": "Stato del 2018",
+      "title": "Modello HBIM del Duomo, Bruno e Roncella",
+      "area": "Duomo",
+      "content": "Rilievi, piante, sezioni, prospetti e modello dello stato moderno. Il lavoro distingue le componenti edilizie.",
+      "access_and_reuse": "Articolo e figure consultabili. Disponibilità della mesh e permessi da verificare con gli autori.",
+      "url": "https://www.mdpi.com/2072-4292/11/15/1751"
+    },
+    {
+      "id": "F037",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 41
+      },
+      "type": "Rilievo 3D",
+      "represented_period": "Rilievi moderni, pubblicati nel 2019",
+      "title": "Rilievo del Battistero, Zerbi e Mikolajewska",
+      "area": "Battistero",
+      "content": "Laser scanner, fotogrammetria, sezione storica, modello 3D e raffronto con la pianta ottocentesca. Figure 2, 3, 4 e 8.",
+      "access_and_reuse": "Articolo con tavole. Non è attestata la distribuzione pubblica dei dati tridimensionali originali.",
+      "url": "https://isprs-archives.copernicus.org/articles/XLII-2-W9/801/2019/"
+    },
+    {
+      "id": "F038",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 42
+      },
+      "type": "Rilievo 3D",
+      "represented_period": "Rilievo descritto nel 2025",
+      "title": "Gemello digitale, Comune di Parma",
+      "area": "Aree stradali e pedonali rilevate",
+      "content": "Il Comune documenta foto panoramiche e nuvole di punti ad alta precisione. Potenziale base per verificare gli alzati.",
+      "access_and_reuse": "Comunicato e descrizione del progetto. Accesso, copertura e licenza dei file da verificare presso il Comune.",
+      "url": "https://www.comune.parma.it/it/novita/comunicati/gemello-digitale"
+    },
+    {
+      "id": "F039",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 43
+      },
+      "type": "Immagini recenti",
+      "represented_period": "Variabile per punto",
+      "title": "Google Earth, immagini storiche",
+      "area": "Punto selezionato",
+      "content": "Consultazione delle date disponibili. La modalità storica disattiva gli edifici 3D.",
+      "access_and_reuse": "Strumento di confronto visivo. Verificare le condizioni ufficiali nelle due voci successive.",
+      "url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+    },
+    {
+      "id": "F040",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 44
+      },
+      "type": "Condizioni d’uso",
+      "represented_period": "Servizio Google Earth",
+      "title": "Google Earth ed Earth Pro, Geo Guidelines",
+      "area": "Servizi Google",
+      "content": "Linee guida per l’utilizzo degli output Earth, incluse le limitazioni per la ricostruzione di modelli 3D.",
+      "access_and_reuse": "Per i volumi proprietari del sito servirsi di dati indipendenti con licenza adeguata.",
+      "url": "https://about.google/brand-resource-center/products-and-services/geo-guidelines/"
+    },
+    {
+      "id": "F041",
+      "origin": {
+        "sheet": "Fonti",
+        "row": 45
+      },
+      "type": "Condizioni d’uso",
+      "represented_period": "Google Maps Platform, SEE",
+      "title": "Termini Google Maps Platform, §3.3.2(c)",
+      "area": "Servizi della piattaforma",
+      "content": "Restrizioni per ricalcare strade o sagome di edifici da immagini satellitari o creare modelli 3D dalle viste a 45°.",
+      "access_and_reuse": "L’integrazione in visualizzazione e la creazione di dati propri sono usi distinti.",
+      "url": "https://cloud.google.com/terms/maps-platform/eea"
+    },
+    {
+      "id": "F042",
+      "origin": {
+        "sheet": "Piazza Duomo",
+        "row": 7
+      },
+      "type": "Timeline",
+      "represented_period": "IV–XII secolo",
+      "title": "Cronologia illustrata della Cattedrale. IV–XII secolo",
+      "area": "Piazza Duomo",
+      "content": "Terremoto del 1117. L’entità dei danni alla Cattedrale è incerta.",
+      "access_and_reuse": "Riferimento bibliografico indicato nella cronologia originale.",
+      "url": "https://www.piazzaduomoparma.com/la-piazza/cattedrale/cronologia-illustrata-della-cattedrale/iv-xii-secolo/"
+    }
+  ]
+}

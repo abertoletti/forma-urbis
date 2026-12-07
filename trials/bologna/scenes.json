@@ -1,0 +1,102 @@
+[
+  {
+    "id": "porta-ravegnana",
+    "name": "Piazza di Porta Ravegnana",
+    "objects": [
+      {
+        "id": "garisenda-prima",
+        "aliases": [
+          "garisenda-dopo"
+        ],
+        "name": "Torre Garisenda",
+        "geometry": {
+          "type": "volume",
+          "ring": [
+            [
+              -4,
+              -4
+            ],
+            [
+              4,
+              -4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              -4,
+              4
+            ]
+          ],
+          "height": 60
+        },
+        "bases": {
+          "ring": {
+            "illustrative": "Quadrato convenzionale di 8 m per lato, orientato Est/Nord e centrato sull’origine approssimativa della Garisenda in Piazza di Porta Ravegnana. L’estrusione verticale omette la pendenza descritta da Dante."
+          },
+          "height": {
+            "revision": "quota-iniziale-r2"
+          }
+        },
+        "phases": [
+          {
+            "id": "costruzione",
+            "type": "construction",
+            "from": 1109,
+            "to": 1119,
+            "base": {
+              "revision": "cantiere-r2"
+            },
+            "staging": "medieval"
+          }
+        ],
+        "historicalNotes": [
+          {
+            "revision": "pendenza-dante-r2",
+            "note": "La testimonianza medievale descrive la torre inclinata. L’estrusione verticale rende solo l’altezza scelta per ciascun periodo."
+          }
+        ],
+        "configurations": [
+          {
+            "id": "abbassamento",
+            "year": 1355,
+            "base": {
+              "revision": "data-abbassamento-r1"
+            },
+            "geometry": {
+              "type": "volume",
+              "ring": [
+                [
+                  -4,
+                  -4
+                ],
+                [
+                  4,
+                  -4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  -4,
+                  4
+                ]
+              ],
+              "height": 47
+            },
+            "bases": {
+              "ring": {
+                "illustrative": "Quadrato convenzionale di 8 m per lato, orientato Est/Nord e centrato sull’origine approssimativa della Garisenda in Piazza di Porta Ravegnana. L’estrusione verticale omette la pendenza descritta da Dante."
+              },
+              "height": {
+                "revision": "quota-abbassata-r2"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

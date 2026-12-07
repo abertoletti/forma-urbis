@@ -1,0 +1,26 @@
+{
+  "name": "parma-nel-tempo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Explore the history of Parma and develop evidence-based city packages.",
+  "type": "module",
+  "scripts": {
+    "city": "node tools/city.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.js\"",
+    "geometry:osm": "node tools/extract-osm.mjs",
+    "start": "node server.mjs",
+    "sources": "node tools/verify-sources.mjs --link"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "marked": "18.4.0",
+    "three": "0.170.0",
+    "vite": "6.0.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

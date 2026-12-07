@@ -1,0 +1,21 @@
+{
+  "description": "Correzioni alle fonti dei file che non si modificano (pacchetto iniziale) o aggiornamenti emersi dalla verifica. Applicate dal catalogo (strumenti/verifica-fonti.mjs) e dalla pagina (src/main.js) sopra la fonte originale.",
+  "updated": "2026-11-13",
+  "sources": {
+    "F006": {
+      "url": "https://repository.unipr.it/handle/1889/3211",
+      "note": "L'indirizzo originale (www.repository.unipr.it/bitstream/…) non risponde più: la tesi di dottorato di Massimo Cotti (2016) è al record del repository dell'Università di Parma."
+    }
+  },
+  "entries": {
+    "duomo-tiburio": {
+      "validate": "Riverificata il 13/11/2026: la sostituzione del tiburio quadrato con uno ottagonale a fine Duecento è solo nella fonte della Fabbriceria; secondo Coïsson (2005) la cupola era in origine coperta di coppi fino al rifacimento in legno e rame del 1524 (Marcantonio Zucchi). Da verificare."
+    },
+    "duomo-consacrazione": {
+      "validate": "Riverificata il 13/11/2026: data precisa 31 ottobre 1106, alla presenza di Matilde di Canossa (Coïsson 2005)."
+    },
+    "battistero-consacrazione": {
+      "validate": "Riverificata il 13/11/2026: 25 maggio 1270 (Structurae)."
+    }
+  }
+}

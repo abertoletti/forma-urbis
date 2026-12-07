@@ -1,0 +1,34 @@
+[
+  {
+    "id": "art-bonus",
+    "title": "Torri Garisenda e Asinelli",
+    "author": "Comune di Bologna (ente beneficiario), portale Art Bonus",
+    "reference": "https://artbonus.gov.it/190-restauro-due-torri-di-bologna.html",
+    "version": "Scheda dell’intervento 190, pagina consultata il 2026-11-26",
+    "reuse": "Citazione bibliografica e parafrasi di dati. Nessuna immagine riprodotta."
+  },
+  {
+    "id": "marchi",
+    "title": "From geological and historical data to the geotechnical model of the Two Towers in Bologna (Italy)",
+    "author": "M. Marchi, I. Bertolini, G. Gottardi, A. Amorosi, L. Bruno",
+    "reference": "https://www.issmge.org/uploads/publications/51/75/0269-ecsmge-2019_Marchi.pdf",
+    "version": "Atti ECSMGE 2019, DOI 10.32075/17ECSMGE-2019-0269, consultato il 2026-11-26",
+    "reuse": "Citazione bibliografica e parafrasi. Nessuna figura riprodotta."
+  },
+  {
+    "id": "dante",
+    "title": "Inferno, canto XXXI",
+    "author": "Dante Alighieri",
+    "reference": "https://dante.princeton.edu/cgi-bin/dante/campuscgi/mpb/GetCantoSection.pl?INP_LEN=21&INP_POEM=Inf&INP_SECT=31&INP_START=125&LANG=2",
+    "version": "Primi decenni del XIV secolo. Edizione digitale Princeton Dante Project 2.0, consultata il 2026-11-26",
+    "reuse": "Opera originale in pubblico dominio. Edizione digitale e traduzione solo citate."
+  },
+  {
+    "id": "mappa-moderna",
+    "title": "Garisenda Tower",
+    "author": "Mapcarta, da OpenStreetMap e Wikidata",
+    "reference": "https://mapcarta.com/W46965353",
+    "version": "Scheda relativa a OSM way 46965353, consultata il 2026-11-26",
+    "reuse": "Coordinate puntuali con attribuzione ai contributori OpenStreetMap (ODbL). Nessuna mappa riprodotta."
+  }
+]

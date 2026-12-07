@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cantiere-provvisorio",
+    "subject": "teatro-regio",
+    "property": "constructionPeriod",
+    "value": [
+      1821,
+      1829
+    ],
+    "precision": "estimated",
+    "evidence": [
+      "regio-apertura"
+    ],
+    "opposing": [],
+    "rationale": "La prima proposta impiega la data di inaugurazione come termine massimo approssimativo del cantiere."
+  },
+  {
+    "id": "inaugurazione",
+    "subject": "teatro-regio",
+    "property": "event",
+    "value": 1829,
+    "precision": "documented",
+    "evidence": [
+      "regio-apertura"
+    ],
+    "opposing": [],
+    "rationale": "L’inaugurazione è un evento distinto, datato al 16 maggio 1829."
+  },
+  {
+    "id": "impronta-moderna",
+    "subject": "teatro-regio",
+    "property": "ring",
+    "value": [
+      [
+        -339.5,
+        8
+      ],
+      [
+        -272.5,
+        -13
+      ],
+      [
+        -267.5,
+        -14.5
+      ],
+      [
+        -257,
+        -18
+      ],
+      [
+        -269,
+        -55
+      ],
+      [
+        -279.5,
+        -52
+      ],
+      [
+        -284.5,
+        -50.5
+      ],
+      [
+        -350,
+        -30
+      ]
+    ],
+    "precision": "estimated",
+    "evidence": [
+      "impronta-osm"
+    ],
+    "opposing": [],
+    "rationale": "L’anello contemporaneo localizza il volume illustrativo."
+  },
+  {
+    "id": "cantiere-documentato",
+    "subject": "teatro-regio",
+    "property": "constructionPeriod",
+    "value": [
+      1821,
+      1828
+    ],
+    "precision": "documented",
+    "evidence": [
+      "mic-ultimazione",
+      "regio-apertura"
+    ],
+    "opposing": [],
+    "rationale": "La scheda ministeriale distingue ultimazione e apertura. L’avanzamento lineare intermedio è illustrativo."
+  }
+]

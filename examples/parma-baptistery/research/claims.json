@@ -1,0 +1,29 @@
+[
+  {
+    "id": "avvio",
+    "subject": "battistero",
+    "property": "work-start",
+    "value": 1196,
+    "precision": "documented",
+    "evidence": [
+      "architrave"
+    ],
+    "opposing": [],
+    "rationale": "Il passo data esplicitamente l’inizio dei lavori."
+  },
+  {
+    "id": "posizione",
+    "subject": "battistero",
+    "property": "position",
+    "value": [
+      -20.12,
+      -42.71
+    ],
+    "precision": "estimated",
+    "evidence": [
+      "centro"
+    ],
+    "opposing": [],
+    "rationale": "Si usa il centro del volume moderno per posizionare il segnale dell’evento."
+  }
+]

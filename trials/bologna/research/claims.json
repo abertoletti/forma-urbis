@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cantiere",
+    "subject": "garisenda-prima",
+    "property": "constructionPeriod",
+    "value": [
+      1109,
+      1119
+    ],
+    "precision": "estimated",
+    "evidence": [
+      "costruzione"
+    ],
+    "opposing": [
+      "cronologia-alternativa"
+    ],
+    "rationale": "Adotto la finestra della scheda Art Bonus come ipotesi di visualizzazione. L’avanzamento lineare intermedio è illustrativo."
+  },
+  {
+    "id": "quota-iniziale",
+    "subject": "garisenda-prima",
+    "property": "height",
+    "value": 60,
+    "precision": "estimated",
+    "evidence": [
+      "costruzione",
+      "cronologia-alternativa"
+    ],
+    "opposing": [],
+    "rationale": "Entrambe le sintesi concordano sulla quota approssimativa di 60 m."
+  },
+  {
+    "id": "fine-stato-alto",
+    "subject": "garisenda-prima",
+    "property": "presence-end",
+    "value": 1355,
+    "precision": "conventional",
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "Il 1355 è un anno di commutazione fra due rappresentazioni dello stesso edificio, sulla base della scheda istituzionale. Le fonti collocano il taglio a metà Trecento."
+  },
+  {
+    "id": "inizio-stato-basso",
+    "subject": "garisenda-dopo",
+    "property": "presence-start",
+    "value": 1355,
+    "precision": "conventional",
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "Il volume basso rappresenta la torre dopo l’intervento. Il 1355 è lo stesso anno convenzionale usato per terminare la rappresentazione da 60 m. La torre persiste almeno fino al termine del campione, nel 1360."
+  },
+  {
+    "id": "quota-ridotta",
+    "subject": "garisenda-dopo",
+    "property": "height",
+    "value": 47,
+    "precision": "estimated",
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "Assumo 47 m dalla stessa scheda usata per la transizione. Lo studio riporta 48 m e il protocollo richiede una sola altezza per volume."
+  },
+  {
+    "id": "pendenza-dante",
+    "subject": "garisenda-prima",
+    "property": "pendenza-qualitativa",
+    "value": true,
+    "precision": "documented",
+    "evidence": [
+      "torre-pendente"
+    ],
+    "opposing": [],
+    "rationale": "Il passo attesta la pendenza come carattere riconoscibile della torre. Il riferimento non determina una geometria inclinata né un anno preciso."
+  },
+  {
+    "id": "abbassamento",
+    "subject": "garisenda-prima",
+    "property": "transformation",
+    "value": 1355,
+    "precision": "conventional",
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "La scheda Art Bonus colloca l’abbassamento nel 1355. Lo studio cita il 1350 e il 1353. Adotto il 1355 per la navigazione e rappresento l’intervento come cambio di forma della stessa torre."
+  },
+  {
+    "id": "quota-abbassata",
+    "subject": "garisenda-prima",
+    "property": "height",
+    "value": 47,
+    "precision": "estimated",
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "Adotto i 47 m indicati da Art Bonus per la torre abbassata. Lo studio indica 48 m. La misura riguarda il solo assetto successivo all’intervento."
+  },
+  {
+    "id": "data-abbassamento",
+    "subject": "garisenda-prima",
+    "property": "transformation",
+    "value": 1355,
+    "precision": "conventional",
+    "uncertainty": {
+      "year": [
+        1350,
+        1355
+      ]
+    },
+    "evidence": [
+      "taglio-art-bonus"
+    ],
+    "opposing": [
+      "taglio-studio"
+    ],
+    "rationale": "Per la navigazione si adotta il 1355 di Art Bonus. I limiti raccolgono gli anni proposti dalle fonti (1350, 1353, 1355); la durata materiale dei lavori resta ignota."
+  }
+]

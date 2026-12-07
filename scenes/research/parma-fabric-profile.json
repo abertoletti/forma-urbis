@@ -1,0 +1,15 @@
+{
+  "center": [-205, -215],
+  "corePlacement": { "radius": 170, "fraction": 0.14, "leadYears": 2 },
+  "surveyYear": 1853,
+  "firstLaterSurveyFrom": 1940,
+  "buildingFallback": [2015, 2023],
+  "emptyCensusFallback": 1977,
+  "roadFallback": 1977,
+  "historicRoads": [
+    { "prefix": "Strada della Repubblica", "year": -183, "crossesChannels": true },
+    { "prefix": "Strada Giuseppe Mazzini", "year": -183, "crossesChannels": true },
+    { "prefix": "Via Emilia", "year": -183, "crossesChannels": true },
+    { "prefix": "Strada Massimo D'Azeglio", "year": -183, "crossesChannels": true }
+  ]
+}

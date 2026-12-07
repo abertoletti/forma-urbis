@@ -1,0 +1,34 @@
+[
+  {
+    "id": "regio",
+    "title": "Storia",
+    "author": "Fondazione Teatro Regio di Parma",
+    "reference": "https://teatroregioparma.it/il-teatro/storia/",
+    "version": "Pagina senza data esposta, consultata il 2026-11-26",
+    "reuse": "Sintesi dei fatti e collegamento alla pagina."
+  },
+  {
+    "id": "osm",
+    "title": "Edifici di Parma, estrazione del prototipo",
+    "author": "OpenStreetMap contributors",
+    "reference": "https://www.openstreetmap.org/way/186277406",
+    "version": "Estrazione 2026-11-11, copia locale scene/geometrie/parma-citta-osm.json",
+    "reuse": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
+  },
+  {
+    "id": "mic",
+    "title": "Teatro regio, Luoghi della Cultura",
+    "author": "Ministero della Cultura",
+    "reference": "https://cultura.gov.it/luogo/teatro-regio",
+    "version": "Scheda web consultata il 2026-11-26",
+    "reuse": "Sintesi dei fatti e collegamento alla scheda."
+  },
+  {
+    "id": "comune",
+    "title": "Teatro Regio in Parma. Opere di adeguamento normativo. Relazione tecnica dettagliata",
+    "author": "Comune di Parma, Settore Lavori Pubblici e Patrimonio",
+    "reference": "https://atti.comune.parma.it/AttiVisualizzatore/download/allegato/772993?fId=772994",
+    "version": "Protocollo generale n. 20293, 05/02/2015, consultata il 2026-11-26",
+    "reuse": "Sintesi dei fatti e collegamento al PDF."
+  }
+]

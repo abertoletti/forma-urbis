@@ -1,0 +1,144 @@
+[
+  {
+    "id": "cantiere-r1",
+    "claim": "cantiere-provvisorio",
+    "previous": null,
+    "state": "proposed",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Verificare l’approssimazione del termine dei lavori.",
+    "evidence": [
+      "regio-apertura"
+    ]
+  },
+  {
+    "id": "apertura-r1",
+    "claim": "inaugurazione",
+    "previous": null,
+    "state": "proposed",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Mostrare la prima rappresentazione di Zaira al nuovo teatro.",
+    "evidence": [
+      "regio-apertura"
+    ]
+  },
+  {
+    "id": "impronta-r1",
+    "claim": "impronta-moderna",
+    "previous": null,
+    "state": "proposed",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Usare il perimetro contemporaneo come riferimento.",
+    "evidence": [
+      "impronta-osm"
+    ]
+  },
+  {
+    "id": "cantiere-r2",
+    "claim": "cantiere-provvisorio",
+    "previous": "cantiere-r1",
+    "state": "contested",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Il Ministero della Cultura distingue il 1828, anno di ultimazione, dall’apertura del 1829.",
+    "evidence": [
+      "mic-ultimazione"
+    ]
+  },
+  {
+    "id": "cantiere-r3",
+    "claim": "cantiere-provvisorio",
+    "previous": "cantiere-r2",
+    "state": "superseded",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Si sostituisce il limite approssimativo con la data di ultimazione esplicita.",
+    "evidence": [
+      "mic-ultimazione"
+    ],
+    "replacedBy": "cantiere-documentato"
+  },
+  {
+    "id": "ultimazione-r1",
+    "claim": "cantiere-documentato",
+    "previous": null,
+    "state": "proposed",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Allineare l’intervallo alla scheda ministeriale.",
+    "evidence": [
+      "mic-ultimazione",
+      "regio-apertura"
+    ]
+  },
+  {
+    "id": "ultimazione-r2",
+    "claim": "cantiere-documentato",
+    "previous": "ultimazione-r1",
+    "state": "accepted",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Verificati gli anni di inizio e ultimazione nel primo paragrafo della Descrizione del Ministero.",
+    "evidence": [
+      "mic-ultimazione",
+      "regio-apertura"
+    ]
+  },
+  {
+    "id": "apertura-r2",
+    "claim": "inaugurazione",
+    "previous": "apertura-r1",
+    "state": "accepted",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Il sito del teatro e il Ministero concordano sul 16 maggio 1829.",
+    "evidence": [
+      "regio-apertura",
+      "mic-ultimazione"
+    ]
+  },
+  {
+    "id": "impronta-r2",
+    "claim": "impronta-moderna",
+    "previous": "impronta-r1",
+    "state": "accepted",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "Verificato il riferimento spaziale nell’estrazione locale.",
+    "evidence": [
+      "impronta-osm"
+    ]
+  },
+  {
+    "id": "ultimazione-r3",
+    "claim": "cantiere-documentato",
+    "previous": "ultimazione-r2",
+    "state": "contested",
+    "author": "Codex (collaudo del protocollo)",
+    "date": "2026-11-26",
+    "rationale": "La relazione comunale indica il 1829, anche per la facciata. Mantengo in scena il 1828 della scheda ministeriale, che distingue esplicitamente l’ultimazione dall’inaugurazione. La diversa data della relazione resta da chiarire con fonti coeve.",
+    "evidence": [
+      "comune-ultimazione",
+      "mic-ultimazione"
+    ]
+  },
+  {
+    "id": "ultimazione-r4",
+    "claim": "cantiere-documentato",
+    "previous": "ultimazione-r3",
+    "state": "contested",
+    "author": "Codex, verifica del formato",
+    "date": "2026-11-26",
+    "rationale": "Esplicitati i ruoli delle due evidenze già discusse. La scena segue l’ultimazione nel 1828 della scheda ministeriale. La relazione comunale indica il 1829 e la divergenza resta aperta.",
+    "evidence": [
+      "comune-ultimazione",
+      "mic-ultimazione"
+    ],
+    "roles": {
+      "comune-ultimazione": "opposing",
+      "mic-ultimazione": "supporting"
+    }
+  }
+]

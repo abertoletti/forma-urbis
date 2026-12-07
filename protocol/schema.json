@@ -1,0 +1,850 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "City package 2.0",
+  "type": "object",
+  "properties": {
+    "manifest": {
+      "$ref": "#/definitions/manifest"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/evidenceItem"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/revision"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/scene"
+      }
+    }
+  },
+  "required": [
+    "manifest",
+    "sources",
+    "evidence",
+    "claims",
+    "revisions",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/id"
+      },
+      "uniqueItems": true
+    },
+    "year": {
+      "type": "integer",
+      "not": {
+        "const": 0
+      },
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)[^\\\\:\\x00-\\x1F?#%]+\\.json$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "origin": {
+          "type": "array",
+          "items": [
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/year"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "collections": {
+          "type": "object",
+          "properties": {
+            "sources": {
+              "$ref": "#/definitions/path"
+            },
+            "evidence": {
+              "$ref": "#/definitions/path"
+            },
+            "claims": {
+              "$ref": "#/definitions/path"
+            },
+            "revisions": {
+              "$ref": "#/definitions/path"
+            },
+            "scenes": {
+              "$ref": "#/definitions/path"
+            }
+          },
+          "required": [
+            "sources",
+            "evidence",
+            "claims",
+            "revisions",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "id",
+        "name",
+        "origin",
+        "years",
+        "collections"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "title": {
+          "$ref": "#/definitions/text"
+        },
+        "author": {
+          "$ref": "#/definitions/text"
+        },
+        "reference": {
+          "$ref": "#/definitions/text"
+        },
+        "version": {
+          "$ref": "#/definitions/text"
+        },
+        "reuse": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author",
+        "reference",
+        "version",
+        "reuse"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "source": {
+          "$ref": "#/definitions/id"
+        },
+        "locator": {
+          "$ref": "#/definitions/text"
+        },
+        "witness": {
+          "$ref": "#/definitions/id"
+        },
+        "observation": {
+          "$ref": "#/definitions/text"
+        },
+        "limits": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "locator",
+        "observation",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "subject": {
+          "$ref": "#/definitions/id"
+        },
+        "property": {
+          "$ref": "#/definitions/text"
+        },
+        "value": {},
+        "precision": {
+          "enum": [
+            "documented",
+            "estimated",
+            "conventional"
+          ]
+        },
+        "evidence": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/references"
+            }
+          ],
+          "minItems": 1,
+          "type": "array"
+        },
+        "opposing": {
+          "$ref": "#/definitions/references"
+        },
+        "rationale": {
+          "$ref": "#/definitions/text"
+        },
+        "uncertainty": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "$ref": "#/definitions/yearBounds"
+            },
+            "from": {
+              "$ref": "#/definitions/yearBounds"
+            },
+            "to": {
+              "$ref": "#/definitions/yearBounds"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "year"
+            ]
+          },
+          "then": {
+            "maxProperties": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "property",
+        "value",
+        "precision",
+        "evidence",
+        "opposing",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "claim": {
+          "$ref": "#/definitions/id"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roles": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/id"
+          },
+          "additionalProperties": {
+            "enum": [
+              "supporting",
+              "opposing",
+              "context"
+            ]
+          }
+        },
+        "state": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "contested",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "author": {
+          "$ref": "#/definitions/text"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "rationale": {
+          "$ref": "#/definitions/text"
+        },
+        "evidence": {
+          "$ref": "#/definitions/references"
+        },
+        "replacedBy": {
+          "$ref": "#/definitions/id"
+        }
+      },
+      "required": [
+        "id",
+        "claim",
+        "previous",
+        "state",
+        "author",
+        "date",
+        "rationale",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "state": {
+            "const": "superseded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "replacedBy"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "replacedBy"
+          ]
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "$ref": "#/definitions/id"
+        },
+        "illustrative": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "point",
+            "volume",
+            "line"
+          ]
+        },
+        "position": {
+          "$ref": "#/definitions/point"
+        },
+        "ring": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 3
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 2
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "point"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "position"
+            ],
+            "propertyNames": {
+              "enum": [
+                "type",
+                "position"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "volume"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ring",
+              "height"
+            ],
+            "propertyNames": {
+              "enum": [
+                "type",
+                "ring",
+                "height"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "line"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "points",
+              "width"
+            ],
+            "propertyNames": {
+              "enum": [
+                "type",
+                "points",
+                "width"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "phase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "type": {
+          "enum": [
+            "event",
+            "appearance",
+            "construction",
+            "demolition",
+            "disappearance"
+          ]
+        },
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "from": {
+          "$ref": "#/definitions/year"
+        },
+        "to": {
+          "$ref": "#/definitions/year"
+        },
+        "staging": {
+          "enum": [
+            "medieval",
+            "earlyModern",
+            "twentiethCentury"
+          ],
+          "description": "Illustrative construction staging for a volume."
+        },
+        "base": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "$ref": "#/definitions/id"
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "base"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "staging"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "const": "construction"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "event",
+                "appearance",
+                "disappearance",
+                "demolition"
+              ]
+            }
+          },
+          "required": [
+            "year"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "from"
+                ]
+              },
+              {
+                "required": [
+                  "to"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "construction",
+                "demolition"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "not": {
+            "required": [
+              "year"
+            ]
+          }
+        }
+      ]
+    },
+    "object": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "aliases": {
+          "$ref": "#/definitions/references"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        },
+        "bases": {
+          "$ref": "#/definitions/bases"
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phase"
+          },
+          "minItems": 1
+        },
+        "configurations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/configuration"
+          }
+        },
+        "historicalNotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "$ref": "#/definitions/id"
+              },
+              "note": {
+                "$ref": "#/definitions/text"
+              }
+            },
+            "required": [
+              "revision",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "geometry",
+        "bases",
+        "phases"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/definitions/basisConstraints"
+        }
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/object"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "objects"
+      ],
+      "additionalProperties": false
+    },
+    "bases": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "$ref": "#/definitions/base"
+        },
+        "position": {
+          "$ref": "#/definitions/base"
+        },
+        "ring": {
+          "$ref": "#/definitions/base"
+        },
+        "height": {
+          "$ref": "#/definitions/base"
+        },
+        "points": {
+          "$ref": "#/definitions/base"
+        },
+        "width": {
+          "$ref": "#/definitions/base"
+        }
+      },
+      "additionalProperties": false
+    },
+    "basisConstraints": {
+      "type": "object",
+      "anyOf": [
+        {
+          "properties": {
+            "bases": {
+              "type": "object",
+              "required": [
+                "geometry"
+              ],
+              "maxProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "geometry": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "point"
+                }
+              }
+            },
+            "bases": {
+              "type": "object",
+              "required": [
+                "position"
+              ],
+              "maxProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "geometry": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "volume"
+                }
+              }
+            },
+            "bases": {
+              "type": "object",
+              "required": [
+                "ring",
+                "height"
+              ],
+              "maxProperties": 2
+            }
+          }
+        },
+        {
+          "properties": {
+            "geometry": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "line"
+                }
+              }
+            },
+            "bases": {
+              "type": "object",
+              "required": [
+                "points",
+                "width"
+              ],
+              "maxProperties": 2
+            }
+          }
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "base": {
+          "$ref": "#/definitions/phase/properties/base"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        },
+        "bases": {
+          "$ref": "#/definitions/bases"
+        }
+      },
+      "required": [
+        "id",
+        "year",
+        "base",
+        "geometry",
+        "bases"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/definitions/basisConstraints"
+        }
+      ]
+    },
+    "yearBounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/year"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "iscrizione-nord",
+    "title": "Iscrizione dell'architrave del portale della Vergine",
+    "author": "Autore materiale non identificato nella scheda consultata",
+    "reference": "Parma, Battistero, portale nord, architrave",
+    "version": "Testimonianza materiale datata 1196 secondo la scheda della Fabbriceria",
+    "reuse": "Riferimento indiretto alla testimonianza. Nessuna riproduzione."
+  },
+  {
+    "id": "fabbriceria",
+    "title": "Battistero di San Giovanni Battista",
+    "author": "Fabbriceria della Basilica Cattedrale di Parma",
+    "reference": "https://www.piazzaduomoparma.com/la-piazza/battistero/",
+    "version": "Scheda consultata il 26 novembre 2026",
+    "reuse": "Solo riferimento e osservazione parafrasata. Nessuna riproduzione allegata."
+  },
+  {
+    "id": "scena-pilota",
+    "title": "Piazza Duomo, geometria del Battistero",
+    "author": "Progetto Parma nel tempo",
+    "reference": "Repository parma-nel-tempo, commit 5d7f7c7, scene/piazza-duomo.json",
+    "version": "5d7f7c7",
+    "reuse": "Riferimento alla posizione schematica del prototipo."
+  }
+]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Come contribuire all’atlante storico delle città italiane.">
+  <title>Guida per contribuire · Italia nel tempo</title>
+  <link rel="stylesheet" href="/src/landing/landing.css">
+  <link rel="stylesheet" href="/src/landing/guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./"><span class="seal" aria-hidden="true">✦</span> Italia nel tempo</a>
+    <nav aria-label="Navigazione principale"><a id="back-to-map" href="./#mappa">Torna alla mappa</a></nav>
+  </header>
+  <main class="guide" id="main">
+    <h1 id="guide-title">Contribuisci all’atlante</h1>
+    <p class="lead">Incolla il link in un assistente di programmazione, come Codex o Claude Code, e chiedigli di leggerlo.</p>
+    <div class="guide-links agent-action" id="contribute-copy">
+      <button class="button" type="button" data-agent-copy>Copia il link per l’assistente</button>
+      <p class="copy-status" data-agent-status role="status"></p>
+      <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
+    </div>
+    <noscript><p><a href="./AGENT_GUIDE.md">Apri il link per il coding agent</a></p></noscript>
+  </main>
+  <footer class="frame site-footer"><a href="./">Italia nel tempo</a><a href="#main">Torna all’inizio <span aria-hidden="true">↑</span></a></footer>
+  <script type="module" src="/src/landing/contribute.js"></script>
+</body>
+</html>

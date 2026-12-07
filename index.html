@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Esplora la storia delle città italiane anno per anno e contribuisci all’atlante con le tue ricerche.">
+  <meta name="theme-color" content="#f3eee4">
+  <title>Italia nel tempo · Atlante storico delle città</title>
+  <link rel="stylesheet" href="/src/landing/landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./" aria-current="page"><span class="seal" aria-hidden="true">✦</span> Italia nel tempo</a>
+    <nav aria-label="Navigazione principale">
+      <a href="#mappa">Mappa</a>
+      <a href="#partecipa">Partecipa</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="frame atlas">
+      <section class="intro" aria-labelledby="headline">
+        <p class="eyebrow">Atlante storico delle città</p>
+        <h1 id="headline">L’Italia,<br><em>anno per anno.</em></h1>
+        <p class="lead">Scorri il tempo e scopri come cambiano le città. Esplora strade, edifici e piazze e risali alle fonti di ogni ricostruzione.</p>
+      </section>
+
+      <section class="city-panel" aria-label="Selezione città">
+        <label for="city-search">Cerca un capoluogo</label>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="city-search" type="text" inputmode="search" placeholder="Scrivi il nome della città" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-results">
+          <button class="search-clear" id="search-clear" type="button" aria-label="Cancella la ricerca" hidden>×</button>
+          <div class="search-menu" id="search-menu" hidden>
+            <p id="search-summary" role="status"></p>
+            <ul id="city-results" role="listbox" aria-label="Capoluoghi trovati"></ul>
+          </div>
+          <p id="no-results" role="status" hidden>La mappa elenca i capoluoghi. Prova un nome più breve o un’altra grafia.</p>
+        </div>
+        <div class="city-card" id="city-card">
+          <div class="city-heading" aria-live="polite" aria-atomic="true">
+            <p class="city-state" id="city-state" data-available="true">Esplorabile</p>
+            <h2 id="city-name">Parma</h2>
+            <p id="city-description">Dalla fondazione romana alla città di oggi, passando per Piazza Duomo e il corso della Parma.</p>
+          </div>
+          <a class="button" id="city-action" href="./parma.html"><span>Esplora Parma</span><span class="arrow" aria-hidden="true">→</span></a>
+          <div class="agent-action" id="city-contribute" hidden>
+            <button type="button" class="button button-secondary" data-agent-copy>Copia il link per l’assistente</button>
+            <p class="copy-status" data-agent-status role="status"></p>
+            <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-panel" id="mappa" aria-labelledby="map-title">
+        <div class="map-header">
+          <div>
+            <h2 id="map-title">Esplora la mappa</h2>
+            <p class="map-hint">Frecce sui pin · <kbd>/</kbd> per cercare</p>
+          </div>
+          <div class="legend" aria-label="Legenda">
+            <span><i class="legend-open"></i> Esplorabile</span>
+            <span><i></i> Da aggiungere</span>
+          </div>
+          <button type="button" class="map-filter" id="show-published" aria-pressed="false">Solo esplorabili</button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status"></p>
+        <div class="map-stage" id="map-stage">
+          <p class="sr-only" id="map-help">Usa le frecce sulla mappa per passare da una città all’altra. Puoi anche cercare una città per nome.</p>
+          <svg id="city-map" viewBox="0 0 640 572" aria-label="Mappa dei capoluoghi italiani" aria-describedby="map-help" role="group">
+            <g id="map-content">
+              <g id="land" aria-hidden="true"></g>
+              <g id="map-markers"></g>
+            </g>
+            <g id="map-labels" aria-hidden="true"></g>
+          </svg>
+          <div class="map-choices" id="map-choices" role="group" aria-label="Capoluoghi vicini" hidden></div>
+          <span class="north" aria-hidden="true">N<br>↑</span>
+          <div class="map-tools" aria-label="Zoom della mappa" role="group">
+            <button type="button" id="zoom-in" aria-label="Ingrandisci mappa">+</button>
+            <button type="button" id="zoom-out" aria-label="Riduci mappa" disabled>−</button>
+            <button type="button" id="zoom-reset" aria-label="Torna alla vista Italia" disabled>↺</button>
+          </div>
+          <p class="map-credit"><a href="https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/">Istat</a><a href="https://www.geonames.org/">GeoNames</a><a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="participate" id="partecipa" aria-labelledby="join-title">
+      <div class="frame participate-inner">
+        <div>
+          <h2 id="join-title">Aggiungi una città</h2>
+        </div>
+        <div>
+          <p id="join-description">Contribuisci con un assistente di programmazione come Codex o Claude Code. Passagli il link con le istruzioni per iniziare.</p>
+          <div class="guide-links agent-action" id="join-contribute">
+            <button type="button" class="button" data-agent-copy>Copia il link per l’assistente</button>
+            <p class="copy-status" data-agent-status role="status"></p>
+            <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame site-footer"><a href="./">Italia nel tempo</a><a href="#main">Torna all’inizio <span aria-hidden="true">↑</span></a></footer>
+  <script type="module" src="/src/landing/landing.js"></script>
+</body>
+</html>

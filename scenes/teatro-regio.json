@@ -1,0 +1,1432 @@
+{
+  "version": 1,
+  "id": "teatro-regio",
+  "title": "Teatro Regio",
+  "subtitle": "Dal convento di Sant’Alessandro al teatro di Maria Luigia",
+  "state_scene": "pilota",
+  "window": {
+    "from": -183,
+    "a": 2026
+  },
+  "axis": [
+    {
+      "from": -183,
+      "weight": 4,
+      "label": "Prima del monastero",
+      "a": 835
+    },
+    {
+      "from": 835,
+      "weight": 10,
+      "label": "Monastero di Sant’Alessandro",
+      "a": 1800
+    },
+    {
+      "from": 1800,
+      "weight": 42,
+      "label": "Costruzione 1821–1829 e sala 1853",
+      "focus": true,
+      "a": 1860
+    },
+    {
+      "from": 1860,
+      "weight": 16,
+      "label": "1860–1975",
+      "a": 1975
+    },
+    {
+      "from": 1975,
+      "weight": 32,
+      "label": "Terremoto e restauri",
+      "focus": true,
+      "a": 2026
+    }
+  ],
+  "initial_year": 1824,
+  "unmodelled_periods": [
+    {
+      "from": 1050,
+      "text": "Prima del 1821 il convento di Sant’Alessandro è reso come volume ipotetico: la sua forma non è documentata nelle fonti raccolte.",
+      "a": 1820
+    }
+  ],
+  "reference": {
+    "system": "Coordinate locali in metri, u lungo l’asse del teatro verso la facciata (est), v verso nord",
+    "origin_wgs84": {
+      "lat": 44.80345,
+      "lon": 10.33065
+    },
+    "rotation_degrees": 17.4,
+    "position_city": [
+      -304,
+      -24
+    ],
+    "note": "Asse ricavato dal lato lungo della sagoma OSM (86 × 39 m, coerente con 84 × 37,50 m pubblicati)."
+  },
+  "pin": {
+    "point": [
+      0,
+      42,
+      0
+    ],
+    "label": "Teatro Regio",
+    "names": [
+      {
+        "until": 1820,
+        "label": "Monastero di Sant’Alessandro",
+        "place": "convento"
+      }
+    ]
+  },
+  "cutaway": {
+    "label": "Spaccato",
+    "description": "Togli la copertura della sala per vedere palchi, loggione, platea e palcoscenico"
+  },
+  "cameras": {
+    "oblique": {
+      "label": "Tre quarti",
+      "position": [
+        118,
+        78,
+        92
+      ],
+      "target": [
+        0,
+        8,
+        0
+      ],
+      "radius_shadows": 140
+    },
+    "overhead": {
+      "label": "Dall’alto",
+      "position": [
+        0,
+        200,
+        0.01
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "radius_shadows": 140
+    }
+  },
+  "excluded_base": [
+    "way/186277406",
+    "relation/2398432",
+    "way/186287807"
+  ],
+  "scene_sources": [
+    {
+      "id": "C11",
+      "type": "Catalogo",
+      "represented_period": "1821–1853",
+      "title": "Teatro Regio, scheda del Catalogo del patrimonio, Regione Emilia-Romagna",
+      "area": "Parma",
+      "content": "Costruzione 1821–1828 su progetto di Nicola Bettoli, inaugurazione il 16 maggio 1829, sala trasformata nel 1853.",
+      "access_and_reuse": "Scheda istituzionale consultabile. Citare la fonte; verificare i diritti delle immagini.",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991"
+    },
+    {
+      "id": "OSM",
+      "type": "Vettori urbani",
+      "represented_period": "Stato attuale, estrazione dell’11/11/2026",
+      "title": "Edifici, piazze, parchi e acque, OpenStreetMap",
+      "area": "Parma",
+      "content": "Sagome attuali del centro di Parma. Script: strumenti/estrai-osm-citta.mjs.",
+      "access_and_reuse": "© OpenStreetMap contributors, licenza ODbL 1.0. Stato attuale e non storico.",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "R-F",
+      "type": "Study",
+      "represented_period": "2011",
+      "title": "Caratterizzazione acustica del Teatro Regio di Parma, Farina et al., AIA 2011",
+      "area": "Teatro Regio",
+      "content": "Edificio lungo 84 m, largo 37,50 m e alto quasi trenta metri; sipario alto 10,50 m sull’intera ampiezza del boccascena (circa 14,50 m).",
+      "access_and_reuse": "Articolo scientifico consultabile. Citare la fonte.",
+      "url": "https://angelofarina.it/Public/papers/260-Farina%20protetto%20SECONDO.pdf"
+    },
+    {
+      "id": "R-T",
+      "type": "Tesi",
+      "represented_period": "XIX–XXI secolo",
+      "title": "Tesi di Francesca Nucibella, Università di Parma",
+      "area": "Teatro Regio",
+      "content": "Dati tecnici della sala: circa 17 × 23 × 18 m, volume 4070 m³; restauro 2000–2001. Attendibilità media.",
+      "access_and_reuse": "Tesi consultabile nel repository dell’ateneo.",
+      "url": "https://air.unipr.it/retrieve/8cb4f50c-159e-4a37-8477-8b9981164440/Tesi_Nucibella_Francesca.pdf"
+    },
+    {
+      "id": "R-O",
+      "type": "Sito ufficiale",
+      "represented_period": "XIX–XXI secolo",
+      "title": "Teatro Regio di Parma, sito ufficiale",
+      "area": "Teatro Regio",
+      "content": "Storia del teatro, sala a ferro di cavallo con quattro ordini di palchi e loggione, camera acustica.",
+      "access_and_reuse": "Sito istituzionale consultabile.",
+      "url": "https://www.teatroregioparma.it/teatro-regio/"
+    },
+    {
+      "id": "R-W",
+      "type": "Enciclopedia",
+      "represented_period": "XIX–XXI secolo",
+      "title": "Teatro Regio (Parma), Wikipedia",
+      "area": "Teatro Regio",
+      "content": "Portico di dieci colonne ioniche, 112 palchi su quattro ordini, denominazioni 1849 e 1860, terremoto del 1983.",
+      "access_and_reuse": "Fonte terziaria, CC BY-SA. Da usare come riscontro.",
+      "url": "https://it.wikipedia.org/wiki/Teatro_Regio_(Parma)"
+    },
+    {
+      "id": "R-SA",
+      "type": "Enciclopedia",
+      "represented_period": "835–XXI secolo",
+      "title": "Chiesa di Sant’Alessandro (Parma), Wikipedia",
+      "area": "Teatro Regio",
+      "content": "Fondazione di chiesa e monastero (835), dispersione della comunità (1810), demolizione di gran parte del monastero per il teatro (1821), facciata del 1784.",
+      "access_and_reuse": "Fonte terziaria, CC BY-SA. Attendibilità media.",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Alessandro_(Parma)"
+    },
+    {
+      "id": "R-ICCD",
+      "type": "Catalogo",
+      "represented_period": "1944",
+      "title": "Ridotto del Teatro Regio, catalogo ICCD/SIGEC",
+      "area": "Teatro Regio",
+      "content": "Danni alle decorazioni del Ridotto per lo spostamento d’aria del bombardamento del 13 maggio 1944.",
+      "access_and_reuse": "Scheda di catalogo nazionale consultabile.",
+      "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD4114759"
+    },
+    {
+      "id": "R-INC",
+      "type": "Iconografia",
+      "represented_period": "1845",
+      "title": "Nuovo Teatro Ducale di Parma, incisione di G.A. Sasso (Wikimedia Commons)",
+      "area": "Teatro Regio",
+      "content": "Veduta della facciata con il portico: riferimento per la resa.",
+      "access_and_reuse": "CC BY 4.0, Wikimedia Commons.",
+      "url": "https://commons.wikimedia.org/wiki/File:Nuovo_Teatro_Ducale_di_Parma.jpg"
+    }
+  ],
+  "additional_entries": [
+    {
+      "id": "r-convento-835",
+      "place_id": "convento",
+      "category": "history",
+      "type": "foundation",
+      "time": {
+        "label": "835",
+        "precision": "year",
+        "year_from": 835,
+        "end_year": 835
+      },
+      "subject": "Chiesa e monastero di Sant’Alessandro",
+      "evidence_or_hypothesis": "Fondazione della chiesa e del monastero di Sant’Alessandro.",
+      "described_precision": "Data riportata, attendibilità media",
+      "reference": "Wikipedia",
+      "sources": [
+        "R-SA"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Alessandro_(Parma)",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-convento-1810",
+      "place_id": "convento",
+      "category": "history",
+      "type": "soppressione",
+      "time": {
+        "label": "1810",
+        "precision": "year",
+        "year_from": 1810,
+        "end_year": 1810
+      },
+      "subject": "Monastero di Sant’Alessandro",
+      "evidence_or_hypothesis": "Il governo napoleonico disperde la comunità monastica.",
+      "described_precision": "Data riportata, attendibilità media",
+      "reference": "Wikipedia",
+      "sources": [
+        "R-SA"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Alessandro_(Parma)",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-convento-1821",
+      "place_id": "convento",
+      "category": "history",
+      "type": "demolition",
+      "time": {
+        "label": "1821",
+        "precision": "year",
+        "year_from": 1821,
+        "end_year": 1821
+      },
+      "subject": "Monastero di Sant’Alessandro",
+      "evidence_or_hypothesis": "Gran parte del monastero viene abbattuta per fare posto al teatro; la chiesa resta.",
+      "described_precision": "Data riportata; quali parti sopravvivano non è documentato",
+      "reference": "Wikipedia; Catalogo regionale",
+      "sources": [
+        "R-SA",
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-chiesa-1784",
+      "place_id": "sant-alessandro",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "1784",
+        "precision": "year",
+        "year_from": 1784,
+        "end_year": 1784
+      },
+      "subject": "Chiesa di Sant’Alessandro",
+      "evidence_or_hypothesis": "Facciata di Antonio Bettoli.",
+      "described_precision": "Data riportata, attendibilità media",
+      "reference": "Wikipedia",
+      "sources": [
+        "R-SA"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Alessandro_(Parma)",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-misure",
+      "place_id": "teatro",
+      "category": "modern_survey",
+      "type": "survey",
+      "time": {
+        "label": "Misure pubblicate nel 2011",
+        "precision": "year",
+        "year_from": 2011,
+        "end_year": 2011
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Edificio di 84 × 37,50 m, alto quasi trenta metri; boccascena di circa 14,50 m.",
+      "described_precision": "Misure da studio acustico",
+      "reference": "Farina et al. 2011",
+      "sources": [
+        "R-F"
+      ],
+      "url_main": "https://angelofarina.it/Public/papers/260-Farina%20protetto%20SECONDO.pdf",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-1849",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "change_name",
+      "time": {
+        "label": "1849; 1860 (Wikipedia); già Teatro Regio nel 1853 (sito del teatro)",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Il Nuovo Teatro Ducale cambia nome sotto i Borbone: per Wikipedia Teatro Reale nel 1849 e Teatro Regio dal 1860; per il sito del teatro nel 1853 aveva già assunto ufficialmente il nome di Teatro Regio. Le fonti divergono.",
+      "described_precision": "Date riportate, attendibilità media",
+      "reference": "Wikipedia",
+      "sources": [
+        "R-W",
+        "R-O"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Teatro_Regio_(Parma)",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "r-1853",
+      "place_id": "sala",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "1853",
+        "precision": "year",
+        "year_from": 1853,
+        "end_year": 1853
+      },
+      "subject": "Sala del Teatro Regio",
+      "evidence_or_hypothesis": "Girolamo Magnani rifà gli ornati della sala in forme più fastose, con Luigi Montecchi e Luigi Bettoli; resta il sipario di Borghesi, mentre al suo soffitto si aggiungono una fascia purpurea e un fregio dorato; nuovo lampadario e illuminazione a gas.",
+      "described_precision": "Evento datato",
+      "reference": "Catalogo regionale; sito ufficiale",
+      "sources": [
+        "C11",
+        "R-O"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+    },
+    {
+      "id": "r-elettrico",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "impianti",
+      "time": {
+        "label": "1890 o 1907",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Elettrificazione: le fonti indicano anni diversi (1890 e 1907).",
+      "described_precision": "Fonti discordanti",
+      "reference": "Wikipedia; Catalogo regionale",
+      "sources": [
+        "R-W",
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-1926",
+      "place_id": "sala",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "1926",
+        "precision": "year",
+        "year_from": 1926,
+        "end_year": 1926
+      },
+      "subject": "Sala del Teatro Regio",
+      "evidence_or_hypothesis": "Realizzazione del golfo mistico per l’orchestra.",
+      "described_precision": "Evento datato",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-1944",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "danno_bellico",
+      "time": {
+        "label": "13 maggio 1944",
+        "precision": "year",
+        "year_from": 1944,
+        "end_year": 1944
+      },
+      "subject": "Ridotto del Teatro Regio",
+      "evidence_or_hypothesis": "Lo spostamento d’aria del bombardamento danneggia le decorazioni del Ridotto. Danni alla struttura non documentati qui.",
+      "described_precision": "Evento datato",
+      "reference": "ICCD",
+      "sources": [
+        "R-ICCD"
+      ],
+      "url_main": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD4114759",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-1983",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "terremoto",
+      "time": {
+        "label": "9 novembre 1983",
+        "precision": "year",
+        "year_from": 1983,
+        "end_year": 1983
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Un terremoto rende il teatro temporaneamente inagibile.",
+      "described_precision": "Data riportata, attendibilità media",
+      "reference": "Wikipedia",
+      "sources": [
+        "R-W"
+      ],
+      "url_main": "https://it.wikipedia.org/wiki/Teatro_Regio_(Parma)",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-restauri",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "restoration",
+      "time": {
+        "label": "1983 – anni Novanta",
+        "precision": "period",
+        "year_from": null,
+        "end_year": null
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Restauri condotti a teatro aperto: consolidamenti, torre scenica, palchi.",
+      "described_precision": "Periodo documentato",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "r-2000",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "restoration",
+      "time": {
+        "label": "2000–2001",
+        "precision": "interval",
+        "year_from": 2000,
+        "end_year": 2001
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Restauro e ammodernamento per le Celebrazioni Verdiane.",
+      "described_precision": "Intervallo riportato, attendibilità media",
+      "reference": "Tesi Nucibella",
+      "sources": [
+        "R-T"
+      ],
+      "url_main": "https://air.unipr.it/retrieve/8cb4f50c-159e-4a37-8477-8b9981164440/Tesi_Nucibella_Francesca.pdf",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "c-regio-cantiere",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "constructionPeriod",
+      "time": {
+        "label": "1821–1828",
+        "precision": "interval",
+        "year_from": 1821,
+        "end_year": 1828
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Il «Nuovo Teatro Ducale» di Nicola Bettoli per Maria Luigia, sull’area del convento di Sant’Alessandro.",
+      "described_precision": "Intervallo documentato",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "c-regio-1829",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "inaugurazione",
+      "time": {
+        "label": "16 maggio 1829",
+        "precision": "year",
+        "year_from": 1829,
+        "end_year": 1829
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Inaugurazione.",
+      "described_precision": "Evento datato",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    },
+    {
+      "id": "c-regio-1853",
+      "place_id": "teatro",
+      "category": "history",
+      "type": "transformation",
+      "time": {
+        "label": "1853",
+        "precision": "year",
+        "year_from": 1853,
+        "end_year": 1853
+      },
+      "subject": "Teatro Regio",
+      "evidence_or_hypothesis": "Trasformazione della sala.",
+      "described_precision": "Evento datato",
+      "reference": "Catalogo regionale",
+      "sources": [
+        "C11"
+      ],
+      "url_main": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26991",
+      "origin": {
+        "sheet": "ricerca di sviluppo 11/11/2026",
+        "row": null
+      },
+      "validate": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+    }
+  ],
+  "places": [
+    {
+      "id": "teatro",
+      "name": "Teatro Regio",
+      "period": "1821–1829",
+      "existing": true,
+      "description": "Il «Nuovo Teatro Ducale» di Nicola Bettoli per Maria Luigia, costruito dal 1821 al 1828 sull’area del convento di Sant’Alessandro e inaugurato il 16 maggio 1829 con la Zaira di Bellini (C11). Corpo centrale con due ali arretrate a due ordini; facciata neoclassica con portico di dieci colonne ioniche, cinque finestre timpanate, finestrone termale e timpano (C11, R-W). L’edificio misura 84 × 37,50 m ed è alto quasi trenta metri (R-F).",
+      "trivia": "Il loggione è il quinto ordine della sala, con un accesso indipendente.",
+      "point_label": [
+        30,
+        34,
+        0
+      ],
+      "entries": [
+        "c-regio-cantiere",
+        "c-regio-1829",
+        "r-1849",
+        "r-elettrico",
+        "r-1944",
+        "r-1983",
+        "r-restauri",
+        "r-2000",
+        "r-misure"
+      ],
+      "objects": [
+        "teatro",
+        "copertura-sala"
+      ]
+    },
+    {
+      "id": "sala",
+      "name": "Sala a ferro di cavallo",
+      "period": "1829; ornati 1853",
+      "existing": true,
+      "part": true,
+      "description": "Sala a ferro di cavallo con quattro ordini di palchi e il loggione (R-O, C11); 112 palchi secondo R-W. Dimensioni di circa 17 × 23 × 18 m (R-T, attendibilità media). Nel 1853 Girolamo Magnani ne rifà gli ornati; nel 1926 nasce il golfo mistico (C11). Si vede con il comando «Spaccato».",
+      "point_label": [
+        -6.5,
+        22,
+        0
+      ],
+      "entries": [
+        "c-regio-1853",
+        "r-1853",
+        "r-1926"
+      ],
+      "objects": [
+        "palchi",
+        "platea",
+        "palcoscenico"
+      ]
+    },
+    {
+      "id": "convento",
+      "name": "Convento di Sant’Alessandro",
+      "period": "835–1821",
+      "existing": false,
+      "description": "Chiesa e monastero di Sant’Alessandro, fondati nell’835; la comunità è dispersa nel 1810 e gran parte del monastero è abbattuta nel 1821 per il teatro (R-SA, C11). La forma del convento non è documentata qui: in scena è un volume ipotetico sulla sagoma del teatro.",
+      "point_label": [
+        0,
+        18,
+        0
+      ],
+      "entries": [
+        "r-convento-835",
+        "r-convento-1810",
+        "r-convento-1821"
+      ],
+      "objects": [
+        "convento"
+      ]
+    },
+    {
+      "id": "sant-alessandro",
+      "name": "Chiesa di Sant’Alessandro",
+      "period": "835; facciata 1784",
+      "existing": true,
+      "description": "La chiesa del monastero resta accanto al teatro, con la facciata di Antonio Bettoli del 1784 (R-SA). Volume schematico sulla sagoma attuale.",
+      "point_label": [
+        0,
+        24,
+        -34
+      ],
+      "entries": [
+        "r-convento-835",
+        "r-chiesa-1784"
+      ],
+      "objects": [
+        "sant-alessandro"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "er-1810",
+      "year": 1810,
+      "place_id": "convento",
+      "entry": "r-convento-1810",
+      "title": "Comunità dispersa",
+      "state": "Monastero soppresso nel 1810"
+    },
+    {
+      "id": "er-1821",
+      "year": 1821,
+      "place_id": "convento",
+      "entry": "r-convento-1821",
+      "title": "Convento abbattuto per il teatro",
+      "state": "Abbattuto in gran parte nel 1821"
+    },
+    {
+      "id": "er-1829",
+      "year": 1829,
+      "place_id": "teatro",
+      "entry": "c-regio-1829",
+      "title": "Inaugurazione con la Zaira di Bellini",
+      "state": "Inaugurato il 16 maggio 1829"
+    },
+    {
+      "id": "er-1849",
+      "year": 1849,
+      "place_id": "teatro",
+      "entry": "r-1849",
+      "title": "Diventa Teatro Reale",
+      "state": "Teatro Reale dal 1849"
+    },
+    {
+      "id": "er-1853",
+      "year": 1853,
+      "place_id": "sala",
+      "entry": "r-1853",
+      "title": "Magnani rifà gli ornati della sala",
+      "state": "Ornati di Magnani, illuminazione a gas"
+    },
+    {
+      "id": "er-1860",
+      "year": 1860,
+      "place_id": "teatro",
+      "entry": "r-1849",
+      "title": "Diventa Teatro Regio",
+      "state": "Teatro Regio dal 1860"
+    },
+    {
+      "id": "er-1926",
+      "year": 1926,
+      "place_id": "sala",
+      "entry": "r-1926",
+      "title": "Nasce il golfo mistico",
+      "state": "Golfo mistico dal 1926"
+    },
+    {
+      "id": "er-1944",
+      "year": 1944,
+      "place_id": "teatro",
+      "entry": "r-1944",
+      "title": "Bombardamento: danni al Ridotto",
+      "state": "Decorazioni del Ridotto danneggiate"
+    },
+    {
+      "id": "er-1983",
+      "year": 1983,
+      "place_id": "teatro",
+      "entry": "r-1983",
+      "title": "Terremoto, teatro inagibile",
+      "state": "Inagibile dopo il terremoto del 9 novembre 1983"
+    },
+    {
+      "id": "er-2000",
+      "year": 2000,
+      "place_id": "teatro",
+      "entry": "r-2000",
+      "title": "Restauro per le Celebrazioni Verdiane",
+      "state": "Restauro 2000–2001"
+    }
+  ],
+  "objects": [
+    {
+      "id": "convento",
+      "place_id": "convento",
+      "name": "Convento (ipotetico)",
+      "mode": "presence",
+      "initial_value": 0,
+      "rendering": {
+        "shape": "hypothetical",
+        "position": "hypothetical",
+        "height": "hypothetical",
+        "note": "Volume ipotetico a chiostro sulla sagoma del teatro: il convento non è documentato nelle fonti raccolte."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 835,
+          "precision": "documented",
+          "entry": "r-convento-835"
+        },
+        {
+          "type": "demolition",
+          "year": 1821,
+          "precision": "estimated",
+          "entry": "r-convento-1821"
+        }
+      ],
+      "labels": {
+        "present": "Convento (volume ipotetico)",
+        "gone": "Abbattuto per il teatro",
+        "not_yet_present": "Non ancora fondato"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            -40,
+            40
+          ],
+          "v": [
+            -18,
+            -10
+          ],
+          "h": [
+            0,
+            11
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -40,
+            40
+          ],
+          "v": [
+            10,
+            18
+          ],
+          "h": [
+            0,
+            11
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -40,
+            -32
+          ],
+          "v": [
+            -10,
+            10
+          ],
+          "h": [
+            0,
+            11
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            32,
+            40
+          ],
+          "v": [
+            -10,
+            10
+          ],
+          "h": [
+            0,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sant-alessandro",
+      "place_id": "sant-alessandro",
+      "name": "Chiesa di Sant’Alessandro",
+      "mode": "presence",
+      "initial_value": 0,
+      "color": "#e6d2b0",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Sagoma attuale (OSM) estrusa a 17 m, quota indicativa."
+      },
+      "phases": [
+        {
+          "type": "appearance",
+          "year": 835,
+          "precision": "documented",
+          "entry": "r-convento-835"
+        }
+      ],
+      "labels": {
+        "present": "Chiesa di Sant’Alessandro",
+        "not_yet_present": "Non ancora fondato"
+      },
+      "geometry": [
+        {
+          "shape": "footprint_osm",
+          "osm": "relation/2398432",
+          "h": [
+            0,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teatro",
+      "place_id": "teatro",
+      "name": "Teatro",
+      "mode": "growth",
+      "color": "#efdcb8",
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Ingombro 86 × 39 m dalla sagoma OSM, coerente con 84 × 37,50 m (R-F). Torre scenica a 30 m («quasi trenta metri»); corpo centrale 22 m, ali 12 m, portico e timpano: quote indicative. Dieci colonne ioniche nel portico (R-W)."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1821,
+          "precision": "documented",
+          "entry": "c-regio-cantiere",
+          "label": "In costruzione",
+          "a": 1828
+        },
+        {
+          "type": "construction",
+          "from": 1983,
+          "start_value": 1,
+          "end_value": 1,
+          "precision": "conventional",
+          "entry": "r-restauri",
+          "label": "Restauri a teatro aperto",
+          "note": "Il 1995 è un estremo convenzionale per «anni Novanta».",
+          "a": 1995
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora iniziato",
+        "present": "Teatro in uso"
+      },
+      "construction": {
+        "era_by_phase": true,
+        "era": "earlyModern",
+        "crane": false,
+        "workers": 8,
+        "stoneMaterial": "brick",
+        "materials": [
+          {
+            "type": "conci",
+            "position": [
+              58,
+              -8
+            ],
+            "rotation": 90
+          },
+          {
+            "type": "trunks",
+            "position": [
+              56,
+              14
+            ],
+            "rotation": 10
+          },
+          {
+            "type": "conci",
+            "position": [
+              -55,
+              26
+            ]
+          }
+        ],
+        "shed": [
+          60,
+          -30
+        ],
+        "rotation_shed": 90,
+        "note": "Ponteggi e operai illustrano il cantiere della propria epoca (legno nel 1821–1828, tubi metallici nei restauri del Novecento): non sono documentati per questo edificio."
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            -43,
+            -17
+          ],
+          "v": [
+            -13,
+            13
+          ],
+          "h": [
+            0,
+            30
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            -43,
+            -17
+          ],
+          "v": [
+            -13,
+            13
+          ],
+          "h": [
+            30,
+            30,
+            33
+          ],
+          "axis": "v"
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            8,
+            41
+          ],
+          "v": [
+            -13,
+            13
+          ],
+          "h": [
+            0,
+            22
+          ]
+        },
+        {
+          "shape": "gable",
+          "u": [
+            30,
+            41
+          ],
+          "v": [
+            -13,
+            13
+          ],
+          "h": [
+            22,
+            22,
+            27
+          ],
+          "axis": "u"
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -43,
+            36
+          ],
+          "v": [
+            -19.5,
+            -13
+          ],
+          "h": [
+            0,
+            12
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -43,
+            36
+          ],
+          "v": [
+            13,
+            19.5
+          ],
+          "h": [
+            0,
+            12
+          ]
+        },
+        {
+          "shape": "colonnade",
+          "from": [
+            43.6,
+            -11.2
+          ],
+          "n": 10,
+          "radius": 0.45,
+          "h": [
+            0,
+            8.6
+          ],
+          "a": [
+            43.6,
+            11.2
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            41,
+            44.4
+          ],
+          "v": [
+            -12.2,
+            12.2
+          ],
+          "h": [
+            8.6,
+            9.8
+          ]
+        }
+      ],
+      "facade": {
+        "type": "palace",
+        "windows": [
+          6.5,
+          4.6,
+          1.6,
+          3.2
+        ]
+      }
+    },
+    {
+      "id": "copertura-sala",
+      "place_id": "teatro",
+      "name": "Copertura della sala",
+      "mode": "growth",
+      "color": "#efdcb8",
+      "cutaway": "hide",
+      "construction": false,
+      "rendering": {
+        "shape": "schematic",
+        "position": "current_outline",
+        "height": "estimated",
+        "note": "Volume della sala tra torre scenica e ridotto; si toglie con lo spaccato."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1821,
+          "precision": "documented",
+          "entry": "c-regio-cantiere",
+          "label": "In costruzione",
+          "a": 1828
+        }
+      ],
+      "labels": {
+        "not_yet_present": "Non ancora iniziata",
+        "present": "Sala coperta"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            -17,
+            8
+          ],
+          "v": [
+            -13,
+            13
+          ],
+          "h": [
+            0,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palchi",
+      "place_id": "sala",
+      "name": "Palchi e loggione",
+      "mode": "growth",
+      "color": "#b5473b",
+      "cutaway": "show",
+      "construction": false,
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "estimated",
+        "note": "Quattro ordini di palchi e il loggione come anelli a ferro di cavallo nella sala di circa 17 × 23 m (R-T); apertura verso il boccascena di circa 14,50 m (R-F)."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1821,
+          "precision": "documented",
+          "entry": "c-regio-cantiere",
+          "a": 1828
+        }
+      ],
+      "labels": {
+        "present": "Quattro ordini e loggione"
+      },
+      "geometry": [
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 2.2,
+          "opening_degrees": 125,
+          "h": [
+            3,
+            5.4
+          ]
+        },
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 2.2,
+          "opening_degrees": 125,
+          "h": [
+            6,
+            8.4
+          ]
+        },
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 2.2,
+          "opening_degrees": 125,
+          "h": [
+            9,
+            11.4
+          ]
+        },
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 2.2,
+          "opening_degrees": 125,
+          "h": [
+            12,
+            14.4
+          ]
+        },
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 3.6,
+          "opening_degrees": 125,
+          "h": [
+            15,
+            17.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platea",
+      "place_id": "sala",
+      "name": "Platea",
+      "mode": "growth",
+      "color": "#8c2f2a",
+      "cutaway": "show",
+      "construction": false,
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "estimated",
+        "note": "Pavimento della platea."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1821,
+          "precision": "documented",
+          "entry": "c-regio-cantiere",
+          "a": 1828
+        }
+      ],
+      "labels": {
+        "present": "Platea"
+      },
+      "geometry": [
+        {
+          "shape": "iron_of_horse",
+          "center": [
+            -6.5,
+            0
+          ],
+          "semiaxes": [
+            11.5,
+            8.5
+          ],
+          "thickness": 0,
+          "opening_degrees": 125,
+          "h": [
+            0.6,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palcoscenico",
+      "place_id": "sala",
+      "name": "Palcoscenico",
+      "mode": "growth",
+      "color": "#a47a4c",
+      "cutaway": "show",
+      "construction": false,
+      "rendering": {
+        "shape": "schematic",
+        "position": "estimated",
+        "height": "estimated",
+        "note": "Palcoscenico nella torre scenica; la profondità non è documentata nelle fonti raccolte."
+      },
+      "phases": [
+        {
+          "type": "construction",
+          "from": 1821,
+          "precision": "documented",
+          "entry": "c-regio-cantiere",
+          "a": 1828
+        }
+      ],
+      "labels": {
+        "present": "Palcoscenico"
+      },
+      "geometry": [
+        {
+          "shape": "cuboid",
+          "u": [
+            -41,
+            -14.5
+          ],
+          "v": [
+            -11,
+            11
+          ],
+          "h": [
+            0,
+            1.6
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -15.5,
+            -14.5
+          ],
+          "v": [
+            -12,
+            -7.25
+          ],
+          "h": [
+            1.6,
+            12.1
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -15.5,
+            -14.5
+          ],
+          "v": [
+            7.25,
+            12
+          ],
+          "h": [
+            1.6,
+            12.1
+          ]
+        },
+        {
+          "shape": "cuboid",
+          "u": [
+            -15.5,
+            -14.5
+          ],
+          "v": [
+            -12,
+            12
+          ],
+          "h": [
+            12.1,
+            13.5
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1020 @@
+import cityRaw from "../scenes/parma-city.json";
+import duomoRaw from "../scenes/piazza-duomo.json";
+import ghiaiaRaw from "../scenes/piazza-ghiaia.json";
+import regioRaw from "../scenes/teatro-regio.json";
+import heritageRaw from "../scenes/dated-heritage.json";
+import baseCity from "../scenes/geometry/parma-city-osm.json";
+import urbanFabric from "../scenes/geometry/dated-urban-fabric.json";
+import vegetation from "../scenes/geometry/dated-vegetation.json";
+import tramways from "../scenes/geometry/tramways-ohm.json";
+import osmDuomo from "../scenes/geometry/piazza-duomo-osm.json";
+import osmGhiaia from "../scenes/geometry/piazza-ghiaia-osm.json";
+import dataEntries from "../data/piazza-duomo.json";
+import dataSources from "../data/sources.json";
+import correctionsSources from "../scenes/research/source-corrections.json";
+import { prepareScene, stateAt, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
+import { createAxis, formatYear, century } from "./time/axis.js";
+import { createView } from "./rendering/viewer.js";
+
+// The city and its detailed scenes share one coordinate system.
+const CITY = 'parma';
+/** Regional land-use surveys date the urban fabric. Hide their clickable polygons in the main view so they do not obscure the river. */
+function withoutBuiltUpLand(scene) {
+  const hidden = new Set(scene.objects.filter((o) => o.material === "land_use").map((o) => o.id));
+  return {
+    ...scene,
+    objects: scene.objects.filter((o) => !hidden.has(o.id)),
+    places: scene.places.filter((l) => !l.objects.length || l.objects.some((id) => !hidden.has(id))),
+    events: (scene.events ?? []).filter((e) => e.place_id !== 'costruito'),
+  };
+}
+const SCENES = [
+  { scene: prepareScene(withoutBuiltUpLand(cityRaw)), osm: null },
+  { scene: prepareScene(duomoRaw), osm: osmDuomo },
+  { scene: prepareScene(ghiaiaRaw), osm: osmGhiaia },
+  { scene: prepareScene(regioRaw), osm: null },
+  // Use OSM and Wikidata for dated buildings outside the detailed scenes.
+  { scene: prepareScene(heritageRaw), osm: null },
+];
+const isLayer = (id) => Boolean(sceneById.get(id)?.layer);
+const detailScenes = () => SCENES.map((s) => s.scene).filter((s) => s.id !== CITY && !s.layer);
+const sceneById = new Map(SCENES.map(({ scene }) => [scene.id, scene]));
+// Apply later research notes over the original entries.
+const entries = [...dataEntries.entries, ...SCENES.flatMap(({ scene }) => scene.additional_entries ?? [])].map((v) => (correctionsSources.entries?.[v.id] ? { ...v, ...correctionsSources.entries[v.id] } : v));
+const entryById = new Map(entries.map((v) => [v.id, v]));
+// Apply catalogue corrections on top of the original sources.
+const sourcesById = new Map([...dataSources.sources, ...SCENES.flatMap(({ scene }) => scene.scene_sources ?? [])].map((f) => [f.id, correctionsSources.sources[f.id] ? { ...f, ...correctionsSources.sources[f.id] } : f]));
+const key = (scene, id) => `${scene}/${id}`;
+const placeByKey = new Map(SCENES.flatMap(({ scene }) => scene.places.map((l) => [key(scene.id, l.id), { l, scene }])));
+const objectsByScene = new Map(SCENES.map(({ scene }) => [scene.id, new Map(scene.objects.map((o) => [o.id, o]))]));
+const findObject = (scene, id) => objectsByScene.get(scene.id)?.get(id);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WINDOW = cityRaw.window;
+
+const $ = (s) => document.querySelector(s);
+const create = (tag, attr = {}, ...children) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of children.flat()) if (f != null && f !== false) el.append(f);
+  return el;
+};
+
+/** Collect milestones from the active scene, or from all detailed scenes at city scale. */
+function milestonesBy(idScene) {
+  const list = (scene) => computeMilestones(scene, entries.filter((v) => scene.places.some((l) => l.entries.includes(v.id)))).filter((t) => t.year >= WINDOW.from && t.year <= WINDOW.a);
+  if (idScene !== CITY) return list(sceneById.get(idScene));
+  const union = new Map();
+  for (const { scene } of SCENES) {
+    if (scene.layer) continue;
+    for (const t of list(scene)) {
+      const u = union.get(t.year) ?? { year: t.year, entries: [], labels: [] };
+      u.entries.push(...t.entries);
+      u.labels.push(...t.labels.filter((e) => !u.labels.includes(e)));
+      union.set(t.year, u);
+    }
+  }
+  return [...union.values()].sort((a, b) => a.year - b.year);
+}
+
+// Track the active scene and the close-up place separately.
+const ui = { year: cityRaw.initial_year, focus: CITY, nearby: null, place: null, playing: false, camera: "fixed" };
+readAddress();
+let axis = createAxis(sceneById.get(ui.focus).axis);
+let listMilestones = milestonesBy(ui.focus);
+const stateAll = (year) => Object.fromEntries(SCENES.map(({ scene }) => [scene.id, stateAt(scene, year)]));
+
+// Create the 3D view.
+window.__loading?.step('Costruisco edifici, strade e alberi…');
+{
+  const sample = document.createElement('canvas');
+  if (!sample.getContext('webgl2') && !sample.getContext('webgl')) {
+    window.__loading?.failure('WebGL non disponibile');
+    throw new Error('WebGL non disponibile');
+  }
+}
+const view = createView({
+  origin: [baseCity.origin_wgs84.lon, baseCity.origin_wgs84.lat],
+  container: $("#scene"),
+  compass: $("#compass-rose"),
+  base: baseCity,
+  urbanFabric,
+  vegetation,
+  tramways,
+  scenes: SCENES.map(({ scene, osm }) => ({ scene, osm, excluded: scene.excluded_base ?? [] })),
+  reducedMotion,
+  onSelect: (hit) => {
+    if (!hit) return closeDetails();
+    openPlace(key(hit.scene, hit.place));
+  },
+  getState: stateAll,
+  onEvent: (e) => directionEvent(e),
+});
+
+// Use scene markers at city scale and place labels at detail scale.
+const labels = new Map();
+const marker = new Map();
+/** Choose the name appropriate to the selected year. */
+const nameScene = (scene, year) => scene.pin?.names?.find((n) => year <= n.until)?.label ?? scene.pin?.label ?? scene.title;
+/** Before the present site exists, its scene marker can stand for an earlier place. */
+/** Labels, meshes and list entries all open the same place. Background layers open their details in place. */
+function openPlace(k) {
+  const found = placeByKey.get(k);
+  if (!found) return;
+  const { l, scene } = found;
+  const layer = l.objects.length > 0 && l.objects.every((id) => ["mapSheet", "land_use"].includes(findObject(scene, id)?.material));
+  layer ? openDetails(k) : exploreFromNearby(k);
+}
+/** A scene marker opens the scene or the place it represents in the selected year. */
+function openScene(scene) {
+  const k = placeOfMarker(scene, ui.year);
+  k ? exploreFromNearby(k) : enterIn(scene.id);
+}
+const placeOfMarker = (scene, year) => {
+  const id = scene.pin?.names?.find((n) => year <= n.until)?.place;
+  return id ? key(scene.id, id) : null;
+};
+/** A scene exists when a structure is present or under construction. Water and gravel alone do not count. */
+function sceneExists(scene) {
+  const st = stateCurrent[scene.id];
+  return scene.objects.some((o) => o.material !== "water" && o.material !== 'ghiaia' && st.objects[o.id]?.visible);
+}
+for (const { scene } of SCENES) {
+  if (scene.pin) {
+    const b = create('button', { type: 'button', class: "label marker", onclick: () => openScene(scene) }, create('span', { class: "name" }, scene.pin.label, ' ›'), create('span', { class: "note" }, 'Esplora da vicino'));
+    b._name = b.querySelector(".name");
+    marker.set(scene.id, b);
+    $("#labels").append(b);
+    view.registerLabel(b, { scene: scene.id, point: scene.pin.point, scale: "city" });
+  }
+  for (const l of scene.places) {
+    const part = l.part || l.id === 'tiburio-duomo' || l.id === 'coronamento-battistero';
+    const b = create('button', { type: 'button', class: `label${part ? ' parte' : ''}${scene.layer ? ' minor' : ''}${l.objects.length && !l.informational ? '' : ' informational'}`, onclick: () => openPlace(key(scene.id, l.id)) }, create('span', { class: "name" }, l.short_name ?? l.name.replace(' della Cattedrale', '').replace(' del Battistero', '')), create('span', { class: "note" }));
+    $("#labels").append(b);
+    const scale = scene.id === CITY ? (l.scale ?? "mixed") : scene.layer ? "nearby" : "place";
+    b._note = b.querySelector(".note");
+    view.registerLabel(b, { scene: scene.id, point: l.point_label, objects: l.objects.map((id) => key(scene.id, id)), scale });
+    labels.set(key(scene.id, l.id), b);
+  }
+}
+
+// Build the timeline.
+const elAxis = $("#axis");
+const PALETTE = ['#b59a6d', '#c2786a', "#a8641c", '#6b5638', '#8f7c62', '#9e4f42', '#5d7a8c', '#7b8a4a', '#a3743c', '#6b4f5c', '#4f7a6a', '#b0623e'];
+/** Select documented entry and phase years inside the active window. */
+function placeYears(k) {
+  const { l, scene } = placeByKey.get(k);
+  const years = [];
+  for (const v of l.entries.map((id) => entryById.get(id)).filter(Boolean)) years.push(v.time.year_from, v.time.end_year);
+  for (const o of l.objects.map((id) => findObject(scene, id)).filter(Boolean)) for (const f of o.phases) years.push(f.year, f.from, f.a);
+  for (const e of scene.events ?? []) if (e.place_id === l.id) years.push(e.year);
+  return years.filter((a) => a != null && a >= WINDOW.from && a <= WINDOW.a);
+}
+/** Expand the years in which the selected place changes. */
+function axisNearby(k) {
+  const { l } = placeByKey.get(k);
+  const years = placeYears(k);
+  let [f0, f1] = years.length ? [Math.min(...years) - 15, Math.max(...years) + 15] : [WINDOW.from, WINDOW.a];
+  if (f1 - f0 < 40) [f0, f1] = [f0 - (40 - (f1 - f0)) / 2, f1 + (40 - (f1 - f0)) / 2];
+  f0 = Math.max(WINDOW.from, Math.round(f0));
+  f1 = Math.min(WINDOW.a, Math.round(f1));
+  const axisSections = [];
+  if (f0 > WINDOW.from) axisSections.push({ from: WINDOW.from, a: f0, weight: 14, label: `prima del ${f0}` });
+  axisSections.push({ from: f0, a: f1, weight: 72, label: l.short_name ?? l.name, focus: true });
+  if (f1 < WINDOW.a) axisSections.push({ from: f1, a: WINDOW.a, weight: 14, label: `dopo il ${f1}` });
+  return axisSections;
+}
+function milestonesNearby(k) {
+  const { l, scene } = placeByKey.get(k);
+  return computeMilestones({ events: (scene.events ?? []).filter((e) => e.place_id === l.id) }, l.entries.map((id) => entryById.get(id)).filter(Boolean)).filter((t) => t.year >= WINDOW.from && t.year <= WINDOW.a);
+}
+
+function buildAxis() {
+  axis = createAxis(ui.nearby ? axisNearby(ui.nearby) : sceneById.get(ui.focus).axis);
+  listMilestones = ui.nearby ? milestonesNearby(ui.nearby) : milestonesBy(ui.focus);
+  for (const id of ["#track", "#axisSections", "#marks", "#lanes"]) $(id).replaceChildren();
+  for (const t of axis.axisSections) {
+    $("#track").append(create('div', { class: `segment${t.focus ? ' focus' : ''}`, style: `left:${t.p0 * 100}%;width:${(t.p1 - t.p0) * 100}%` }));
+    $("#axisSections").append(create('div', { class: `label-segment${t.focus ? ' focus' : ''}`, style: `left:${t.p0 * 100}%;width:${(t.p1 - t.p0) * 100}%` }, t.label));
+  }
+  // Use decade ticks in short or expanded segments and century ticks elsewhere, adapting to available space.
+  const STEPS = [10, 25, 50, 100, 200, 250, 500, 1000];
+  const marks = new Map();
+  for (const t of axis.axisSections) {
+    const pxYear = ((t.p1 - t.p0) * 900) / (t.a - t.from);
+    const step = STEPS.find((p) => p * pxYear >= 14) ?? 1000;
+    const stepLabel = STEPS.find((p) => p * pxYear >= 48 && p % step === 0) ?? 1000;
+    for (let a = Math.ceil(t.from / step) * step; a <= t.a; a += step) marks.set(a, marks.get(a) || a % stepLabel === 0);
+  }
+  let latestLabel = -Infinity;
+  for (const [a, withLabel] of [...marks].sort((x, y) => x[0] - y[0])) {
+    const pos = axis.position(a);
+    const show = withLabel && pos - latestLabel > 0.045;
+    if (show) latestLabel = pos;
+    $("#marks").append(create('span', { class: `tick${withLabel ? ' major' : ''}`, style: `left:${pos * 100}%` }, show ? create('b', {}, formatYear(a)) : null));
+  }
+  // Label the milestone nearest the displayed year or the one under the pointer.
+  for (const t of listMilestones) {
+    const b = create('button', { type: 'button', class: "milestone-mark", tabindex: '-1', "data-Year": t.year, style: `left:${axis.position(t.year) * 100}%`, 'aria-label': `${formatYear(t.year)}: ${t.labels.join(' · ')}` });
+    b.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      stopPlayback();
+      setYear(t.year);
+    });
+    b.addEventListener('pointerenter', () => showMilestone(t, true));
+    b.addEventListener('pointerleave', () => showMilestone(milestoneCurrent()));
+    $("#marks").append(b);
+  }
+  // Use one lane for construction and transformation intervals, merging overlaps.
+  const BACKGROUND_LAYERS = new Set(["mapSheet", "land_use"]);
+  const phasesOf = (scene, l) => l.objects.flatMap((id) => (BACKGROUND_LAYERS.has(findObject(scene, id)?.material) ? [] : (findObject(scene, id)?.phases ?? [])).filter((f) => f.from != null && f.a != null && f.a > f.from && !(id === 'tiburio-quadrato' && f.type === "fade")).map((f) => ({ f, name: l.short_name ?? l.name })));
+  let phases = [];
+  if (ui.nearby) {
+    const { l, scene } = placeByKey.get(ui.nearby);
+    phases = phasesOf(scene, l);
+  } else if (ui.focus === CITY) {
+    const city = sceneById.get(CITY);
+    for (const l of city.places) if (l.id !== 'costruito') phases.push(...phasesOf(city, l));
+    for (const scene of detailScenes()) phases.push(...scene.places.flatMap((l) => phasesOf(scene, l)).map((x) => ({ ...x, name: nameScene(scene, x.f.from) })));
+  } else {
+    const scene = sceneById.get(ui.focus);
+    phases = scene.places.flatMap((l) => phasesOf(scene, l));
+  }
+  barsConstruction = phases.map(({ f, name }) => {
+    const sx = axis.position(f.from);
+    const el = create('span', { class: `barra ${f.precision ?? ''}`, style: `left:${sx * 100}%;width:${Math.max(axis.position(f.a) - sx, 0.004) * 100}%`, title: `${name}: ${f.from}–${f.a}${f.precision === "conventional" ? ' (estremi convenzionali)' : ''}` });
+    $("#lanes").append(el);
+    return { el, from: f.from, a: f.a, name, sx, active: null };
+  });
+  $("#lanes").append(create('span', { class: "sites-names", id: "sites-names" }));
+}
+let barsConstruction = [];
+
+/** Find the latest milestone reached in the selected year. */
+const milestoneCurrent = () => listMilestones.findLast((t) => t.year <= ui.year) ?? null;
+function showMilestone(t, underPointer = false) {
+  const el = $("#milestone-nearby");
+  if (!t) return void (el.textContent = '');
+  const p = axis.position(t.year) * 100;
+  el.textContent = `${formatYear(t.year)} · ${t.labels[0]}${t.labels.length > 1 ? ` +${t.labels.length - 1}` : ''}`;
+  // Keep the label anchored to the tick and inside the slider.
+  el.style.left = `${p}%`;
+  el.style.transform = `translateX(-${p}%)`;
+  el.classList.toggle('exact', t.year === ui.year);
+  el.classList.toggle('hovered', underPointer);
+}
+function updateSites() {
+  const active = [];
+  for (const b of barsConstruction) {
+    const active = ui.year >= b.from && ui.year <= b.a;
+    if (active) active.push(b);
+    if (b.active === active) continue;
+    b.active = active;
+    b.el.classList.toggle("active", active);
+  }
+  const el = $("#sites-names");
+  if (!el) return;
+  const names = [...new Set(active.map((b) => b.name))];
+  el.classList.toggle('empty', !names.length);
+  if (!names.length) {
+    el.textContent = barsConstruction.length ? 'Cantieri e trasformazioni: nessuno in corso' : '';
+    el.style.left = '0%';
+    el.style.transform = 'none';
+    return;
+  }
+  const p = Math.min(...active.map((b) => b.sx)) * 100;
+  el.textContent = `In cantiere: ${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`;
+  el.style.left = `${p}%`;
+  el.style.transform = `translateX(-${p}%)`;
+}
+
+// Handle slider input.
+let drag = false;
+const yearFromPointer = (e) => {
+  const r = $("#track").getBoundingClientRect();
+  return axis.year((e.clientX - r.left) / r.width);
+};
+elAxis.addEventListener('pointerdown', (e) => {
+  drag = true;
+  elAxis.setPointerCapture(e.pointerId);
+  stopPlayback();
+  setYear(yearFromPointer(e));
+});
+elAxis.addEventListener('pointermove', (e) => drag && setYear(yearFromPointer(e)));
+elAxis.addEventListener('pointerup', () => (drag = false));
+elAxis.addEventListener('pointercancel', () => (drag = false));
+elAxis.addEventListener('keydown', (e) => {
+  const step = e.shiftKey ? 10 : 1;
+  const map = {
+    ArrowRight: () => ui.year + step,
+    ArrowUp: () => ui.year + step,
+    ArrowLeft: () => ui.year - step,
+    ArrowDown: () => ui.year - step,
+    PageUp: () => ui.year + 10,
+    PageDown: () => ui.year - 10,
+    Home: () => axis.from,
+    End: () => axis.a,
+  };
+  if (map[e.key]) {
+    e.preventDefault();
+    stopPlayback();
+    setYear(map[e.key]());
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('input, textarea')) return;
+  if (e.key === '[') goToMilestone(-1);
+  else if (e.key === ']') goToMilestone(1);
+  else if (e.key === 'Escape') {
+    if (!$("#legend").hidden) $("#btn-legend").click();
+    else if ($("#levels").open) $("#levels").open = false;
+    else if (ui.nearby) exitFromNearby();
+    else if (ui.focus !== CITY) enterIn(CITY);
+    else if (ui.place) closeDetails();
+  }
+  else if (e.key === ' ' && (e.target === elAxis || e.target === document.body)) {
+    e.preventDefault();
+    togglePlayback();
+  }
+});
+$("#btn-prior").addEventListener('click', () => goToMilestone(-1));
+$("#btn-succ").addEventListener('click', () => goToMilestone(1));
+$("#btn-play").addEventListener('click', togglePlayback);
+
+function goToMilestone(direction) {
+  stopPlayback();
+  const years = listMilestones.map((t) => t.year);
+  const next = direction > 0 ? years.find((a) => a > ui.year) : years.findLast((a) => a < ui.year);
+  if (next != null) setYear(next);
+}
+
+// Playback covers the expanded period in a detail scene and the full timeline in the city view.
+let playbackTimer = null;
+function togglePlayback() {
+  ui.playing ? stopPlayback() : startPlayback();
+}
+function playbackInterval() {
+  if (ui.focus === CITY) return { from: axis.from, a: axis.a };
+  const focus = axis.axisSections.filter((t) => t.focus);
+  const next = focus.find((t) => ui.year < t.a) ?? focus[0];
+  return { from: next.from, a: next.a };
+}
+/** Find physical changes, events and milestones in the current view. */
+function changeYears() {
+  const years = new Set(listMilestones.map((t) => t.year));
+  const add = (scene, ids) => {
+    for (const o of scene.objects) {
+      if (ids && !ids.includes(o.id)) continue;
+      // Map and land-use editions compare surveys without adding playback stops.
+      if (o.material === "mapSheet" || o.material === "land_use") continue;
+      for (const f of o.phases) for (const a of [f.year, f.from, f.a]) if (a != null) years.add(a);
+    }
+    for (const e of scene.events ?? []) if (!ids || ids.includes(e.place_id)) years.add(e.year);
+  };
+  if (ui.nearby) {
+    const { l, scene } = placeByKey.get(ui.nearby);
+    add(scene, l.objects);
+  } else if (ui.focus === CITY) for (const { scene } of SCENES) add(scene);
+  else add(sceneById.get(ui.focus));
+  return [...years].filter((a) => a >= axis.from && a <= axis.a).sort((x, y) => x - y);
+}
+
+// Vary playback speed with proximity to the next change.
+const SPEED = {
+  city: { min: 5, max: 160, construction: 7 },
+  scene: { min: 2.5, max: 90, construction: 3.2 },
+};
+const PAUSE_MILESTONE = 1.1; // secondi di sosta su una tappa documentata
+function startPlayback() {
+  const { from, a } = playbackInterval();
+  if (ui.year >= a || ui.year < from) setYear(from);
+  ui.playing = true;
+  updatePlay();
+  if (reducedMotion) {
+    playbackTimer = setInterval(() => {
+      const next = listMilestones.find((t) => t.year > ui.year && t.year <= a);
+      next ? setYear(next.year) : stopPlayback();
+    }, 2200);
+    return;
+  }
+  const years = changeYears();
+  const milestones = new Set(listMilestones.map((t) => t.year));
+  const v = ui.focus === CITY && !ui.nearby ? SPEED.city : SPEED.scene;
+  let last = performance.now();
+  let yearContinuous = ui.year;
+  let speed = v.min;
+  let pause = 0;
+  const step = (t) => {
+    if (!ui.playing) return;
+    // Cap the per-frame advance to keep changes visible on slower machines.
+    const dt = Math.min(0.25, (t - last) / 1000);
+    last = t;
+    // Pause at milestones and while a scene transition is running.
+    if (pause > 0 || view.transitioning) {
+      pause -= dt;
+      speed = v.min;
+      playbackTimer = requestAnimationFrame(step);
+      return;
+    }
+    const next = years.find((x) => x > yearContinuous) ?? a;
+    const previous = years.findLast((x) => x <= yearContinuous) ?? from;
+    const sites = (ui.focus === CITY ? SCENES.map((s) => s.scene.id) : [ui.focus]).some((id) => Object.values(stateCurrent[id].objects).some((o) => o.condition === "under_construction" || o.condition === "in_transition"));
+    // Slow down around each transition and accelerate in the gaps.
+    const proximity = Math.min(next - yearContinuous, (yearContinuous - previous) * 2.5);
+    let target = v.min + (v.max - v.min) * THREE_smooth(proximity, 2, 60);
+    if (sites) target = Math.min(target, v.construction);
+    speed += (target - speed) * Math.min(1, dt * 4);
+    let nextValue = yearContinuous + dt * speed;
+    // Stop on the year of a change and pause if it is a milestone.
+    if (nextValue >= next && next <= a) {
+      nextValue = next;
+      if (milestones.has(next)) pause = PAUSE_MILESTONE;
+    }
+    yearContinuous = nextValue;
+    if (yearContinuous >= a) {
+      setYear(a);
+      return stopPlayback();
+    }
+    if (Math.floor(yearContinuous) !== ui.year) setYear(Math.floor(yearContinuous), yearContinuous);
+    else {
+      view.portA(yearContinuous, true);
+      $("#cursor").style.left = `${axis.position(yearContinuous) * 100}%`;
+    }
+    playbackTimer = requestAnimationFrame(step);
+  };
+  playbackTimer = requestAnimationFrame(step);
+}
+const THREE_smooth = (x, a, b) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+// Coordinate event captions with animation progress, including the flood of 1177.
+const elCaption = $("#caption-event");
+let captionsEvent = [];
+let timerCaption = null;
+function directionEvent({ phase, key, progress, captions, jump }) {
+  clearTimeout(timerCaption);
+  // Close the caption on a distant or backward jump.
+  if (jump) {
+    if (!elCaption.hidden) closeCaption();
+    return;
+  }
+  if (phase === "start") {
+    captionsEvent = captions ?? [];
+    if (!captionsEvent.length) return;
+    elCaption.hidden = false;
+    elCaption.classList.remove('exiting');
+    if (ui.playing && ui.camera === "fixed" && !ui.nearby) {
+      const idScene = key.split('/')[0];
+      if (sceneById.has(idScene)) view.goTo(view.cameraScene(idScene, "oblique"));
+    }
+  }
+  if (!captionsEvent.length) return;
+  const d = captionsEvent.filter((x) => progress >= x.from).at(-1) ?? captionsEvent[0];
+  if ($("#de-title").textContent !== d.title) {
+    $("#de-title").textContent = d.title;
+    $("#de-text").textContent = d.text;
+    $("#de-sources").textContent = `Fonti: ${d.sources.map((id) => sourcesById.get(id)?.title ?? id).join('; ')}`;
+  }
+  $("#de-progress").style.width = `${Math.round(progress * 100)}%`;
+  if (phase === "end") {
+    // After playing forwards, leave the completed caption visible briefly.
+    if (progress < 0.5) closeCaption();
+    else timerCaption = setTimeout(closeCaption, 3500);
+  }
+}
+function closeCaption() {
+  elCaption.classList.add('exiting');
+  timerCaption = setTimeout(() => {
+    elCaption.hidden = true;
+    captionsEvent = [];
+  }, 400);
+}
+
+function stopPlayback() {
+  if (!ui.playing) return;
+  ui.playing = false;
+  clearInterval(playbackTimer);
+  cancelAnimationFrame(playbackTimer);
+  updatePlay();
+}
+function updatePlay() {
+  const b = $("#btn-play");
+  b.textContent = ui.playing ? '❚❚' : '▶';
+  b.setAttribute('aria-label', ui.playing ? "Pause" : 'Riproduci');
+  b.title = ui.playing ? 'Pausa (Spazio)' : 'Riproduci (Spazio)';
+}
+
+// Update the displayed year.
+let stateCurrent = null;
+// Continuous playback supplies a fractional display year that the scene follows directly.
+function setYear(year, displayYear = null) {
+  ui.year = Math.min(axis.a, Math.max(axis.from, Math.round(year)));
+  stateCurrent = stateAll(ui.year);
+  if (displayYear != null) view.portA(displayYear, true);
+  else view.portA(ui.year);
+  updateYear(displayYear ?? ui.year);
+  scheduleInterface();
+}
+
+// Update the cursor immediately during dragging. Throttle the more expensive scene summaries.
+const INTERVAL_UI = 120;
+let latestInterface = -Infinity;
+let timerInterface = null;
+function scheduleInterface() {
+  const wait = INTERVAL_UI - (performance.now() - latestInterface);
+  if (wait <= 0) runInterface();
+  else if (timerInterface == null) timerInterface = setTimeout(runInterface, wait);
+}
+function runInterface() {
+  clearTimeout(timerInterface);
+  timerInterface = null;
+  latestInterface = performance.now();
+  updateInterface();
+  if (ui.place) fillDetails(ui.place);
+  writeAddress();
+}
+
+/** Refresh the lightweight year and cursor indicators. */
+function updateYear(yearCursor) {
+  const a = ui.year;
+  $("#cursor").style.left = `${axis.position(yearCursor) * 100}%`;
+  $("#year").textContent = formatYear(a);
+  $("#state-year").textContent = formatYear(a);
+  $("#list-year").textContent = formatYear(a);
+  elAxis.setAttribute('aria-valuenow', a);
+}
+
+/** Summarise the state of a place in the selected year. */
+function statePlace(scene, l) {
+  const st = stateCurrent[scene.id];
+  const states = l.objects.map((id) => st.objects[id]).filter(Boolean);
+  const ev = st.places[l.id].lastEvent;
+  if (!states.length) {
+    // A standalone information marker follows its declared date bounds.
+    const visible = (l.visible_from == null || ui.year >= l.visible_from) && (l.visible_until == null || ui.year <= l.visible_until);
+    return { visible, gone: false, construction: false, informational: true, text: ev ? ev.state : 'Punto informativo', badge: "informational" };
+  }
+  // A marker for an event can remain visible independently of its associated geometry.
+  const withinLimits = (l.visible_from == null || ui.year >= l.visible_from) && (l.visible_until == null || ui.year <= l.visible_until);
+  const visible = l.informational ? withinLimits : states.some((s) => s.visible);
+  const gone = !l.informational && !visible && states.every((s) => s.condition === "gone");
+  const inConstruction = states.filter((s) => s.condition === "under_construction");
+  const main = states.find((s) => s.condition !== "present" && s.visible) ?? states.find((s) => s.visible) ?? states[0];
+  const hypothetical = findObject(scene, l.objects[0])?.rendering?.shape === "hypothetical" && main === states[0];
+  return {
+    visible,
+    gone,
+    construction: inConstruction.length > 0 || states.some((s) => s.condition === "in_transition"),
+    progress: inConstruction.length ? Math.max(...inConstruction.map((s) => s.value)) : null,
+    text: ev && ev.year === ui.year ? ev.state : main.label,
+    badge: gone ? "gone" : main.estimated ? "estimate" : hypothetical ? "hypothesis" : "documented",
+  };
+}
+
+function updateInterface() {
+  const a = ui.year;
+  updateYear(a);
+  updatePath();
+  const segment = axis.axisSections.find((t) => a >= t.from && a <= t.a);
+  $("#period").textContent = `${century(a)}${segment?.focus ? ' · periodo ingrandito' : ''}`;
+  // Use the latest available population estimate and show its source.
+  const series = (cityRaw.population ?? []).filter((p) => p.year <= a);
+  const count = series.filter((p) => p.type !== "clue").at(-1);
+  const latest = series.at(-1);
+  const clue = latest?.type === "clue" ? latest : null;
+  const parts = [];
+  if (count) {
+    const note = clue ? `ultimo dato disponibile: ${formatYear(count.year)}` : `${count.type === "estimate" ? "estimate" : 'dato'} del ${formatYear(count.year)}`;
+    parts.push(count.text, ' ', create('small', {}, note));
+  }
+  if (clue) parts.push(create('span', { class: "clue" }, `${clue.label ?? formatYear(clue.year)}: ${clue.text}`));
+  $("#inhabitants").replaceChildren(...parts);
+  const titleSource = (p) => sourcesById.get(p.source)?.title ?? p.source;
+  $("#inhabitants").title = [count && `Cifra: ${titleSource(count)}`, clue && `Indizio: ${titleSource(clue)}`].filter(Boolean).join('\n');
+
+  // Display the event for this year or the last milestone in the active scene.
+  const scenesActive = ui.focus === CITY ? SCENES.map((s) => s.scene).filter((s) => !s.layer) : [sceneById.get(ui.focus)];
+  const nearby = ui.nearby ? placeByKey.get(ui.nearby) : null;
+  const events = (nearby ? (nearby.scene.events ?? []).filter((e) => e.place_id === nearby.l.id) : scenesActive.flatMap((s) => s.events ?? [])).sort((x, y) => x.year - y.year);
+  const eventsYear = events.filter((e) => e.year === a);
+  const yearMilestone = listMilestones.find((t) => t.year === a);
+  const last = events.filter((e) => e.year <= a).at(-1);
+  const textEvent = eventsYear.length ? eventsYear.map((e) => e.title).join(' · ') : yearMilestone ? yearMilestone.labels.join(' · ') : null;
+  $("#event").replaceChildren(textEvent ? create('strong', {}, `${a} · ${textEvent}`) : last ? create('span', {}, `Ultima tappa: ${last.year} · ${last.title}`) : create('span', {}, 'Prima delle tappe documentate'));
+  for (const b of document.querySelectorAll(".milestone-mark")) b.classList.toggle("active", Number(b.dataset.year) === a);
+  showMilestone(milestoneCurrent());
+  updateSites();
+  elAxis.setAttribute('aria-valuetext', `${formatYear(a)}${textEvent ? `, ${textEvent}` : ''}`);
+
+  // Show gaps explicitly when the current scene does not model a period.
+  const outside = (sceneById.get(ui.focus).unmodelled_periods ?? []).find((p) => a >= p.from && a <= p.a);
+  $("#notice-period").hidden = !outside;
+  if (outside) $("#notice-period").textContent = outside.text;
+
+  // Show a scene marker only when the scene exists and use its contemporary name.
+  for (const [id, b] of marker) {
+    const scene = sceneById.get(id);
+    const name = nameScene(scene, a);
+    const hidden = !sceneExists(scene);
+    if (b._signature === `${name}|${hidden}`) continue;
+    b._signature = `${name}|${hidden}`;
+    // Anchor a marker representing a place to that place.
+    const kl = placeOfMarker(scene, a);
+    view.moveLabel(b, kl ? placeByKey.get(kl).l.point_label : scene.pin.point);
+    b.hidden = hidden;
+    b._name.textContent = `${name} ›`;
+    view.labelChanged(b);
+  }
+
+  // Refresh place labels.
+  const represented = new Set(SCENES.map(({ scene }) => !marker.get(scene.id)?.hidden && placeOfMarker(scene, a)).filter(Boolean));
+  for (const { scene } of SCENES) {
+    for (const l of scene.places) {
+      const k = key(scene.id, l.id);
+      const s = { ...statePlace(scene, l) };
+      // Avoid duplicating the place already represented by a scene marker.
+      if (represented.has(k) && ui.place !== k) s.visible = false;
+      const et = labels.get(k);
+      // Update DOM labels only when their state changes.
+      const showGone = s.gone && ui.place === k;
+      const note = s.gone ? "gone" : s.progress != null ? `construction ${Math.round(s.progress * 100)}%` : '';
+      const signature = `${!s.visible && !showGone}|${s.gone}|${s.construction}|${ui.place === k}|${note}`;
+      if (et._signature === signature) continue;
+      et._signature = signature;
+      // Keep a vanished place in the scene when it is selected.
+      et.hidden = !s.visible && !showGone;
+      et.classList.toggle("gone", s.gone);
+      et.classList.toggle("construction", s.construction);
+      et.classList.toggle("selected", ui.place === k);
+      et._note.textContent = note;
+      view.labelChanged(et);
+    }
+  }
+
+  // Skip rebuilding the year panel while it is closed.
+  if (!$("#panel-state").open) return;
+  const row = (k, name, s) =>
+    create('li', {}, create('button', { type: 'button', class: ui.place === k ? "active" : null, onclick: () => openPlace(k) }, create('span', { class: `pallino ${s.badge}`, title: TEXT_BADGE[s.badge] }), create('span', { class: "name" }, name), create('span', { class: 'condition' }, s.text)));
+  const list = [];
+  if (ui.focus === CITY) {
+    list.push(create('li', { class: "section" }, 'Luoghi da esplorare'));
+    for (const scene of detailScenes()) {
+      if (!sceneExists(scene)) continue;
+      const states = scene.places.map((l) => statePlace(scene, l));
+      const sites = states.filter((s) => s.construction).length;
+      const lastEv = (scene.events ?? []).filter((e) => e.year <= a).sort((x, y) => x.year - y.year).at(-1);
+      list.push(create('li', {}, create('button', { type: 'button', class: "enter", onclick: () => openScene(scene) }, create('span', { class: "dot enter" }), create('span', { class: "name" }, `${nameScene(scene, a)} ›`), create('span', { class: 'condition' }, sites ? `${sites} ${sites === 1 ? 'cantiere aperto' : 'cantieri aperti'}` : lastEv ? `${lastEv.year} · ${lastEv.title}` : scene.subtitle))));
+    }
+    // Summarise the dated heritage layer.
+    for (const layer of SCENES.map((s) => s.scene).filter((s) => s.layer)) {
+      const states = layer.places.map((l) => statePlace(layer, l));
+      const present = states.filter((s) => s.visible).length;
+      const vanished = states.filter((s) => s.gone).length;
+      list.push(create('li', {}, create('button', { type: 'button', onclick: () => $("#btn-legend").click() }, create('span', { class: "dot estimate" }), create('span', { class: "name" }, layer.title), create('span', { class: 'condition' }, `${present} edifici presenti · date Wikidata da verificare; avvicinati per i nomi`))));
+    }
+    list.push(create('li', { class: "section" }, 'In città'));
+  }
+  const scenePanel = sceneById.get(ui.focus);
+  const vanished = [];
+  for (const l of scenePanel.places) {
+    const s = statePlace(scenePanel, l);
+    if (s.visible) list.push(row(key(scenePanel.id, l.id), l.name, s));
+    else if (s.gone) vanished.push(row(key(scenePanel.id, l.id), l.name, s));
+  }
+  // Keep vanished places accessible in a collapsed section at the bottom.
+  if (vanished.length) {
+    const d = create('details', { class: "vanished", open: openVanished }, create('summary', {}, `Scomparsi (${vanished.length})`), create('ul', {}, vanished));
+    d.addEventListener('toggle', () => (openVanished = d.open));
+    list.push(create('li', {}, d));
+  }
+  $("#state-list").replaceChildren(...list);
+}
+let openVanished = false;
+const TEXT_BADGE = { estimate: 'Quota o data stimata', hypothesis: 'Volume ipotetico', documented: 'Stato coerente con le date documentate', gone: 'Non più presente', informational: 'Punto informativo, senza geometria', enter: 'Scena di dettaglio' };
+
+// Navigate between city and detail scenes.
+/** Show the city, current scene and selected place in the breadcrumb. */
+let signaturePath = null;
+function updatePath() {
+  const el = $("#path");
+  const snapped = ui.focus !== CITY || Boolean(ui.nearby);
+  // The scene name follows its history, including the monastery preceding Teatro Regio.
+  const title = nameScene(sceneById.get(ui.focus), ui.year);
+  const signature = `${ui.focus}|${ui.nearby}|${title}`;
+  if (signature === signaturePath) return;
+  signaturePath = signature;
+  el.classList.toggle("snapped", snapped);
+  if (!snapped) return el.replaceChildren(create('span', { class: 'current' }, 'Parma'), create('span', { class: "under" }, 'vista della città'));
+  const scene = sceneById.get(ui.focus);
+  const nearby = ui.nearby ? placeByKey.get(ui.nearby) : null;
+  const parts = [create('button', { type: 'button', class: "breadcrumb back", onclick: () => enterIn(CITY), title: 'Torna alla vista della città (Esc)' }, '← Parma')];
+  // Omit the repeated scene name when the selected place represents it.
+  const represents = nearby && placeOfMarker(scene, ui.year) === ui.nearby;
+  if (ui.focus !== CITY && !represents) parts.push(create('span', { class: 'sep' }, '›'), nearby ? create('button', { type: 'button', class: 'breadcrumb', onclick: () => enterIn(scene.id) }, title) : create('span', { class: 'current' }, title));
+  if (nearby && (ui.focus === CITY || represents || (nearby.l.short_name ?? nearby.l.name) !== title)) parts.push(create('span', { class: 'sep' }, '›'), create('span', { class: 'current' }, nearby.l.short_name ?? nearby.l.name));
+  parts.push(create('button', { type: 'button', class: 'detach', onclick: () => enterIn(CITY), 'aria-label': 'Esci e torna alla vista della città', title: 'Esci e torna alla vista della città' }, '×'));
+  el.replaceChildren(...parts);
+}
+
+function enterIn(idScene, { immediate = false, withoutCamera = false } = {}) {
+  ui.focus = idScene;
+  ui.nearby = null;
+  document.body.dataset.focus = idScene === CITY ? "city" : "place";
+  buildAxis();
+  const framing = view.cameraScene(idScene, "oblique");
+  distanceAnchor = framing.position.distanceTo(framing.target);
+  if (!withoutCamera) view.goTo(framing, immediate);
+  const scene = sceneById.get(idScene);
+  updatePath();
+  // Returning to the city closes the close-up place details.
+  if (idScene === CITY && ui.place) closeDetails();
+  if (ui.place && !ui.place.startsWith(`${idScene}/`) && idScene !== CITY) closeDetails();
+  // Enable cutaways only in scenes that declare them and reset them on exit.
+  const b = $("#btn-cutaway");
+  b.hidden = !scene.cutaway;
+  if (scene.cutaway) b.title = scene.cutaway.description;
+  b.setAttribute('aria-pressed', 'false');
+  view.setCutaway(false);
+  setYear(ui.year);
+}
+
+/** Focus the camera, expand the timeline and open the details for a selected structure. */
+function exploreFromNearby(k, { immediate = false } = {}) {
+  const found = placeByKey.get(k);
+  if (!found) return;
+  const { l, scene } = found;
+  const detail = scene.id !== CITY && !scene.layer;
+  if (detail && ui.focus !== scene.id) enterIn(scene.id, { immediate: true });
+  if (!detail && ui.focus !== CITY) enterIn(CITY, { immediate: true });
+  ui.nearby = k;
+  document.body.dataset.focus = "place";
+  buildAxis();
+  const framing = view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label);
+  distanceAnchor = framing.position.distanceTo(framing.target);
+  view.goTo(framing, immediate);
+  updatePath();
+  // Start at the earliest known date if the place does not yet exist.
+  const years = placeYears(k);
+  const year = years.length && ui.year < Math.min(...years) ? Math.min(...years) : ui.year;
+  openDetails(k);
+  setYear(year);
+}
+// Zooming away from a selected place returns to the city view.
+let distanceAnchor = Infinity;
+view._debug.controls.addEventListener('end', () => {
+  if (ui.focus === CITY && !ui.nearby) return;
+  if (view.distance() > Math.max(distanceAnchor * 2.6, 700)) enterIn(CITY, { withoutCamera: true });
+});
+
+function exitFromNearby() {
+  const { scene } = placeByKey.get(ui.nearby);
+  const detail = scene.id !== CITY && !scene.layer && placeOfMarker(scene, ui.year) !== ui.nearby;
+  enterIn(detail ? scene.id : CITY);
+}
+
+// Display the selected place details.
+const elDetails = $("#details");
+function openDetails(k) {
+  if (!placeByKey.has(k)) return;
+  ui.place = k;
+  view.highlight(k);
+  fillDetails(k);
+  elDetails.hidden = false;
+  document.body.classList.add("with-details");
+  updateInterface();
+  writeAddress();
+  elDetails.scrollTop = 0;
+}
+function closeDetails() {
+  ui.place = null;
+  view.highlight(null);
+  elDetails.hidden = true;
+  document.body.classList.remove("with-details");
+  updateInterface();
+  writeAddress();
+}
+
+const LABELS_RENDERING = {
+  shape: { schematic: 'Forma schematica, modellata per il progetto', hypothetical: 'Forma ipotetica', measured: 'Sagoma misurata' },
+  position: { current_outline: 'Posizione dalla sagoma attuale (OSM)', estimated: 'Posizione stimata', hypothetical: 'Posizione ipotetica nella zona indicata dalla fonte', schematic: 'Tracciato schematico', documented: 'Posizione da cartografia datata' },
+  height: { estimated: 'Altezza indicativa, nessuna misura nelle fonti', measured: 'Altezza misurata (Database topografico regionale, rilievo 2012)', documented_final: 'Altezza finale documentata (F009)', hypothetical: 'Altezza ipotetica', unrepresented: 'Altezza non rappresentata' },
+};
+const CATEGORIES = { history: 'Evidenza storica', graphic_example: 'Esempio di resa', modern_survey: 'Rilievo moderno' };
+
+function fillDetails(k) {
+  const { l, scene } = placeByKey.get(k);
+  const a = ui.year;
+  const st = stateCurrent[scene.id];
+  const ogg = l.objects.map((oid) => ({ o: findObject(scene, oid), s: st.objects[oid] })).filter(({ o }) => o);
+  const entriesPlace = l.entries.map((v) => entryById.get(v)).filter(Boolean);
+  const sl = statePlace(scene, l);
+
+  // Describe the current state and identify estimates.
+  const rowsYear = ogg.length
+    ? ogg.filter(({ s }) => s.visible || l.objects.length <= 3).map(({ o, s }) => create('li', {}, create('b', {}, o.name), ': ', s.label.charAt(0).toLowerCase() + s.label.slice(1)))
+    : [create('li', {}, sl.text)];
+  const notices = [];
+  for (const { o, s } of ogg) {
+    if (s.condition !== "under_construction" && s.condition !== "in_transition") continue;
+    const f = s.phase;
+    const entry = entryById.get(f.entry);
+    if (f.type === "construction" && f.start_value != null && f.start_value === f.end_value) {
+      // An alteration of an existing building keeps the existing body present.
+      notices.push(`Lavori documentati tra il ${f.from} e il ${f.a} su un edificio esistente: i ponteggi indicano il cantiere, il volume resta la sagoma attuale.`);
+    } else if (f.precision === "conventional") {
+      notices.push(`La fonte data questa fase come «${entry?.time.label}». Gli estremi ${f.from}–${f.a} sono convenzionali e servono solo alla navigazione. ${s.condition === "in_transition" ? 'La dissolvenza è un confronto fra due stati: la sua durata non rappresenta il cambiamento reale.' : `Quello che vedi nel ${a} è una stima grafica.`}`);
+    } else if (entry?.time.precision === "interval" && entry.time.end_year != null && f.precision !== "documented") {
+      notices.push(`Il cantiere è documentato tra il ${entry.time.year_from} e il ${entry.time.end_year}. L’altezza che vedi per il ${a} è una stima grafica: avanzamento lineare del ${Math.round(s.value * 100)}%.${f.note ? ` ${f.note}` : ''}`);
+    } else if (f.precision === "documented") {
+      notices.push(`Il cantiere è documentato tra il ${f.from} e il ${f.a}. L’avanzamento del ${Math.round(s.value * 100)}% è una resa lineare: le quote intermedie non sono documentate.`);
+    } else {
+      notices.push(`${f.note ?? ''} L’altezza che vedi per il ${a} è una stima grafica (${Math.round(s.value * 100)}%).`.trim());
+    }
+    if (o.construction && s.condition === "under_construction") notices.push(o.construction.note ?? 'Ponteggi di pali, gru a ruota calcatoia e operai illustrano un cantiere medievale tipico: non sono documentati per questo edificio.');
+  }
+  const gone = !l.existing && sl.gone;
+  const lastVisible = gone ? Math.max(...ogg.map(({ o }) => lastVisibleYear(o, WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
+
+  // Explain the certainty of the rendering.
+  const rendering = ogg.map(({ o }) => o.rendering).filter(Boolean);
+  const badge = [
+    ...new Set([
+      ...entriesPlace.filter((v) => v.category === "history").slice(0, 4).map((v) => `Data: ${v.described_precision.toLowerCase()} (${v.time.label})`),
+      ...rendering.flatMap((r) => [LABELS_RENDERING.shape[r.shape], LABELS_RENDERING.position[r.position], LABELS_RENDERING.height[r.height]]),
+      ...(ogg.length ? [] : ['Punto informativo: nessuna geometria']),
+    ]),
+  ].filter(Boolean);
+  const notesRendering = [...new Set(rendering.map((r) => r.note))];
+
+  // List the supporting sources.
+  const idSources = [...new Set([...entriesPlace.flatMap((v) => v.sources), ...(rendering.some((r) => r.position === "current_outline") ? ['OSM'] : [])])];
+
+  const parts = [
+    create(
+      'header',
+      { class: "details-head" },
+      create('div', {}, create('p', { class: 'eyebrow' }, scene.id === CITY ? 'Parma' : nameScene(scene, a), ' · ', l.existing ? 'Luogo esistente' : 'Elemento scomparso', ' · ', l.period), create('h2', { id: "details-title" }, l.name)),
+      create('button', { type: 'button', class: "close", 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×'),
+    ),
+    create('section', { class: "In-year" }, create('h3', {}, `Nel ${formatYear(a)}`), create('ul', {}, rowsYear), ...notices.map((t) => create('p', { class: "notice-estimate" }, t)), gone && Number.isFinite(lastVisible) ? create('p', { class: "returnValue" }, `Ultima fase visibile: ${lastVisible}. `, create('button', { type: 'button', onclick: () => setYear(lastVisible) }, `Torna al ${lastVisible}`)) : null),
+    create(
+      'p',
+      { class: "detail-actions" },
+      ui.nearby === k ? create('button', { type: 'button', class: 'jump', onclick: exitFromNearby }, scene.id !== CITY && !scene.layer && placeOfMarker(scene, a) !== k ? `‹ Tutta la scena: ${nameScene(scene, a)}` : '‹ Torna alla città') : null,
+    ),
+    create('p', { class: "description" }, l.description),
+    l.trivia ? create('p', { class: "trivia" }, l.trivia) : null,
+    create('section', {}, create('h3', {}, 'Attendibilità'), create('ul', { class: 'badge' }, badge.map((b) => create('li', {}, b))), ...notesRendering.map((n) => create('p', { class: "note-rendering" }, n))),
+    create(
+      'section',
+      {},
+      create('h3', {}, 'Trasformazioni'),
+      create(
+        'ol',
+        { class: "timeline" },
+        entriesPlace.map((v) =>
+          create(
+            'li',
+            { class: `cat-${v.category}` },
+            create('div', { class: "cr-head" }, create('span', { class: "cr-time" }, v.time.label), create('span', { class: `cr-cat ${v.category}` }, CATEGORIES[v.category] ?? v.category), v.validate || v.origin?.sheet === 'supplement di sviluppo' ? create('span', { class: "cr-cat supplement", title: v.validate ?? 'Integrazione di sviluppo' }, 'Da verificare') : null),
+            create('p', {}, v.evidence_or_hypothesis),
+            create('p', { class: 'cr-meta' }, `${v.described_precision} · ${v.reference}`),
+            v.time.year_from != null ? create('button', { type: 'button', class: 'jump', onclick: () => setYear(v.time.year_from) }, `Vai al ${v.time.year_from}`) : create('span', { class: 'cr-meta' }, 'Datazione per periodo: nessun anno preciso'),
+            v.time.end_year != null && v.time.end_year !== v.time.year_from ? create('button', { type: 'button', class: 'jump', onclick: () => setYear(v.time.end_year) }, `Vai al ${v.time.end_year}`) : null,
+          ),
+        ),
+      ),
+    ),
+    create(
+      'section',
+      {},
+      create('h3', {}, "Sources"),
+      create(
+        'ul',
+        { class: "sources" },
+        idSources.map((fid) => {
+          const f = sourcesById.get(fid);
+          if (!f) return null;
+          return create('li', { id: `source-${fid}` }, create('p', { class: "f-title" }, create('span', { class: 'f-id' }, fid), ' ', f.title), create('p', { class: 'f-meta' }, `${f.type} · ${f.represented_period}`), create('p', {}, f.content), create('p', { class: "f-use" }, f.access_and_reuse), f.note ? create('p', { class: "f-use" }, `Nota di verifica: ${f.note}`) : null, create('a', { href: f.url, target: '_blank', rel: 'noopener' }, 'Apri la fonte ↗'));
+        }),
+      ),
+    ),
+  ];
+  elDetails.replaceChildren(...parts.filter(Boolean));
+}
+
+// Switch between orbiting the selected site and moving freely across the city.
+for (const b of document.querySelectorAll("[data-Mode]")) {
+  b.addEventListener('click', () => {
+    ui.camera = b.dataset.mode;
+    view.setModeCamera(ui.camera);
+    // Restore the active place or scene framing when returning to the fixed camera.
+    if (ui.camera === "fixed") {
+      if (ui.nearby) {
+        const { l, scene } = placeByKey.get(ui.nearby);
+        view.goTo(view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label));
+      } else view.goTo(view.cameraScene(ui.focus, "oblique"));
+    }
+    updateCameraButtons();
+    writeAddress();
+  });
+}
+function updateCameraButtons() {
+  for (const b of document.querySelectorAll("[data-Mode]")) b.setAttribute('aria-pressed', String(b.dataset.mode === ui.camera));
+  document.body.dataset.camera = ui.camera;
+}
+$("#btn-context").addEventListener('click', (e) => {
+  const v = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(v));
+  view.showBase(v);
+});
+$("#btn-maps").addEventListener('click', (e) => {
+  const v = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(v));
+  view.showMaps(v);
+});
+$("#btn-cutaway").addEventListener('click', (e) => {
+  const v = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(v));
+  view.setCutaway(v);
+});
+$("#btn-legend").addEventListener('click', (e) => {
+  const open = $("#legend").hidden;
+  $("#legend").hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('pointerdown', (e) => {
+  if ($("#levels").open && !e.target.closest("#levels")) $("#levels").open = false;
+});
+if (window.matchMedia('(max-width: 720px)').matches) $("#panel-state").open = false;
+$("#panel-state").addEventListener('toggle', () => $("#panel-state").open && stateCurrent && updateInterface());
+
+// Read modern links and bookmarks shared by the original Parma pilot.
+function readAddress() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const year = p.get("year") ?? p.get("anno");
+  if (year !== null) ui.year = Number(year);
+  // Legacy overhead-view bookmarks use the fixed camera.
+  ui.camera = ['free', 'libera'].includes(p.get('camera')) ? "free" : "fixed";
+  let place = p.get("place") ?? p.get("luogo");
+  let scene = p.get("scene") ?? p.get("scena");
+  // Resolve unqualified place IDs from early pilot links.
+  if (place && !place.includes('/')) {
+    const found = SCENES.find(({ scene: s }) => s.places.some((l) => l.id === place))?.scene;
+    if (found) {
+      place = key(found.id, place);
+      scene ??= found.id;
+    }
+  }
+  ui.focus = sceneById.has(scene) ? scene : CITY;
+  ui.initialPlace = place;
+  const nearby = p.get("nearby") ?? p.get("vicino");
+  ui.initialNearby = placeByKey.has(nearby) ? nearby : null;
+}
+// Debounce writes to browser history during timeline scrubbing.
+let timerAddress = null;
+function writeAddress() {
+  clearTimeout(timerAddress);
+  timerAddress = setTimeout(writeAddressNow, 300);
+}
+function writeAddressNow() {
+  const p = new URLSearchParams({ year: ui.year });
+  if (ui.focus !== CITY) p.set("scene", ui.focus);
+  if (ui.nearby) p.set("nearby", ui.nearby);
+  if (ui.place) p.set("place", ui.place);
+  if (ui.camera !== "fixed") p.set('camera', ui.camera);
+  history.replaceState(null, '', `#${p}`);
+}
+window.addEventListener('hashchange', () => {
+  readAddress();
+  updateCameraButtons();
+  view.setModeCamera(ui.camera);
+  enterIn(ui.focus);
+  if (ui.initialNearby) exploreFromNearby(ui.initialNearby);
+  else if (ui.initialPlace) openDetails(ui.initialPlace);
+  else if (ui.place) closeDetails();
+});
+
+updateCameraButtons();
+view.setModeCamera(ui.camera);
+// Start with urban fabric visible, historical maps off and the fixed camera.
+view.showMaps($("#btn-maps").getAttribute('aria-pressed') === 'true');
+stateCurrent = stateAll(ui.year);
+enterIn(ui.focus, { immediate: true });
+if (ui.initialNearby) exploreFromNearby(ui.initialNearby, { immediate: true });
+else if (ui.initialPlace) openDetails(ui.initialPlace);
+
+// Expose the view for development inspection.
+if (import.meta.env.DEV) window.__view = view;
+
+// Dismiss the loading screen after shaders and the first frame are ready.
+window.__loading?.step('Preparo la grafica…');
+view.ready.then(() => window.__loading?.end());
+
+// Expose the public controls used for browser checks.
+window.parmaInTime = { setYear, openDetails, enterIn, exploreFromNearby, state: () => stateCurrent, ui, view };

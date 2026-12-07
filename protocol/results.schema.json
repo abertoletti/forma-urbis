@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "City protocol 2.0 query results",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/state"
+    },
+    {
+      "$ref": "#/definitions/impact"
+    },
+    {
+      "$ref": "#/definitions/details"
+    }
+  ],
+  "definitions": {
+    "objectState": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "schema.json#/definitions/id"
+        },
+        "condition": {
+          "enum": [
+            "presence_unknown",
+            "under_construction",
+            "under_demolition",
+            "gone",
+            "present"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "$ref": "schema.json#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "schema.json#/definitions/id"
+          }
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "$ref": "schema.json#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "condition",
+        "value",
+        "visible",
+        "phase",
+        "events",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "$ref": "schema.json#/definitions/year"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "schema.json#/definitions/id"
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/objectState"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "objects"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "year",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    "impact": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "schema.json#/definitions/id"
+          }
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "schema.json#/definitions/id"
+          }
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "$ref": "schema.json#/definitions/id"
+              },
+              "object": {
+                "$ref": "schema.json#/definitions/id"
+              },
+              "field": {
+                "type": "string"
+              },
+              "revision": {
+                "$ref": "schema.json#/definitions/id"
+              }
+            },
+            "required": [
+              "scene",
+              "object",
+              "field",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "claims",
+        "revisions",
+        "uses"
+      ],
+      "additionalProperties": false
+    },
+    "details": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "$ref": "schema.json#/definitions/year"
+        },
+        "scene": {
+          "$ref": "schema.json#/definitions/id"
+        },
+        "object": {
+          "$ref": "schema.json#/definitions/id"
+        },
+        "state": {
+          "$ref": "#/definitions/objectState"
+        },
+        "geometry": {
+          "$ref": "schema.json#/definitions/geometry"
+        },
+        "bases": {
+          "$ref": "schema.json#/definitions/bases"
+        },
+        "transformation": {
+          "anyOf": [
+            {
+              "$ref": "schema.json#/definitions/configuration/properties/base"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "schema.json#/definitions/phase"
+          }
+        },
+        "historicalNotes": {
+          "$ref": "schema.json#/definitions/object/properties/historicalNotes"
+        }
+      },
+      "required": [
+        "year",
+        "scene",
+        "object",
+        "state",
+        "geometry",
+        "bases",
+        "transformation",
+        "phases",
+        "historicalNotes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
