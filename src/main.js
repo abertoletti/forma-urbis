@@ -1,3 +1,4 @@
+import { bindYearSlider } from './time/slider.js';
 import cityRaw from "../scenes/parma-city.json";
 import duomoRaw from "../scenes/piazza-duomo.json";
 import ghiaiaRaw from "../scenes/piazza-ghiaia.json";
@@ -293,38 +294,7 @@ function updateSites() {
 }
 
 // Handle slider input.
-let drag = false;
-const yearFromPointer = (e) => {
-  const r = $("#track").getBoundingClientRect();
-  return axis.year((e.clientX - r.left) / r.width);
-};
-elAxis.addEventListener('pointerdown', (e) => {
-  drag = true;
-  elAxis.setPointerCapture(e.pointerId);
-  stopPlayback();
-  setYear(yearFromPointer(e));
-});
-elAxis.addEventListener('pointermove', (e) => drag && setYear(yearFromPointer(e)));
-elAxis.addEventListener('pointerup', () => (drag = false));
-elAxis.addEventListener('pointercancel', () => (drag = false));
-elAxis.addEventListener('keydown', (e) => {
-  const step = e.shiftKey ? 10 : 1;
-  const map = {
-    ArrowRight: () => ui.year + step,
-    ArrowUp: () => ui.year + step,
-    ArrowLeft: () => ui.year - step,
-    ArrowDown: () => ui.year - step,
-    PageUp: () => ui.year + 10,
-    PageDown: () => ui.year - 10,
-    Home: () => axis.from,
-    End: () => axis.a,
-  };
-  if (map[e.key]) {
-    e.preventDefault();
-    stopPlayback();
-    setYear(map[e.key]());
-  }
-});
+bindYearSlider(elAxis, $('#track'), () => axis, () => ui.year, setYear, stopPlayback);
 document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea')) return;
   if (e.key === '[') goToMilestone(-1);

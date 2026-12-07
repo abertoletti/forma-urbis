@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Parma nel tempo</title>
-    <meta name="description" content="Esplora l’evoluzione di Parma trascinando il cursore del tempo: la città dall’alto, Piazza Duomo, Piazza Ghiaia e i luoghi che cambiano insieme." />
+    <!-- atlas:metadata --><title>Parma nel tempo</title>
+    <meta name="description" content="Esplora l’evoluzione di Parma trascinando il cursore del tempo: la città dall’alto, Piazza Duomo, Piazza Ghiaia e i luoghi che cambiano insieme." /><!-- /atlas -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3eee4'/%3E%3Cpath d='M9 26V12l4-4 4 4v14zM19 26V6h4v20z' fill='%23a8641c'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -12,7 +12,7 @@
     <!-- Loader: resta finché la città non è disegnata e navigabile (main.js → vista.pronta). -->
     <div class="loading" id="loading" role="status" aria-live="polite">
       <div class="loading-details">
-        <svg class="loading-profile" viewBox="0 0 260 96" aria-hidden="true">
+        <!-- atlas:loading --><svg class="loading-profile" viewBox="0 0 260 96" aria-hidden="true">
           <!-- Profilo di Piazza Duomo: campanile, facciata a capanna con le logge, Battistero ottagonale. -->
           <path class="ground" d="M8 88h244" />
           <path d="M44 88V30l6-10 6 10v58M42 30h16M46 36h8M46 44v6M54 44v6M50 20V10" />
@@ -21,7 +21,7 @@
           <path d="M178 88V44l12-8h20l12 8v44M178 44h44M182 52h36M182 62h36M186 72h28M190 36l2-6h16l2 6M200 30v-8" />
         </svg>
         <h2 class="loading-title">Parma nel tempo</h2>
-        <p class="loading-subtitle">dal 183 a.C. a oggi</p>
+        <p class="loading-subtitle">dal 183 a.C. a oggi</p><!-- /atlas -->
         <div class="loading-axis" aria-hidden="true">
           <span class="loading-tick" style="left: 0%"></span>
           <span class="loading-tick" style="left: 33%"></span>
@@ -68,9 +68,9 @@
     <a class="skip-link" href="#axis">Vai al cursore del tempo</a>
     <header class="page-header">
       <div class="badge">
-        <h1>Parma nel tempo</h1>
+        <!-- atlas:badge --><h1>Parma nel tempo</h1>
         <a class="contributor-link" href="./">Tutte le città</a>
-        <a class="contributor-link" href="./contribuire.html">Partecipa</a>
+        <a class="contributor-link" href="./contribuire.html">Partecipa</a><!-- /atlas -->
       </div>
       <div class="controls" role="toolbar" aria-label="Vista">
         <div class="camera" role="group" aria-labelledby="label-camera">
@@ -89,9 +89,9 @@
         <details class="levels" id="levels">
           <summary class="toggle">Livelli</summary>
           <div class="levels-menu">
-            <button type="button" id="btn-maps" class="entry-level" aria-pressed="false" title="Carte storiche e foto aeree datate (1853, 1943–44, 1954–55)">Carte storiche</button>
+            <!-- atlas:layers --><button type="button" id="btn-maps" class="entry-level" aria-pressed="false" title="Carte storiche e foto aeree datate (1853, 1943–44, 1954–55)">Carte storiche</button>
             <button type="button" id="btn-context" class="entry-level" aria-pressed="true" title="Edifici e strade anonimi datati per epoca, piazze, parchi e comparse. Torrenti e territorio restano sempre visibili.">Tessuto della città</button>
-            <button type="button" id="btn-cutaway" class="entry-level" aria-pressed="false" hidden>Spaccato</button>
+            <button type="button" id="btn-cutaway" class="entry-level" aria-pressed="false" hidden>Spaccato</button><!-- /atlas -->
           </div>
         </details>
         <button type="button" id="btn-legend" class="toggle round" aria-expanded="false" aria-controls="legend" aria-label="Come leggere la scena" title="Come leggere la scena">?</button>
@@ -127,7 +127,7 @@
 
       <section id="legend" class="legend" hidden aria-label="Come leggere la scena">
         <h2>Come leggere la scena</h2>
-        <ul>
+        <!-- atlas:legend --><ul>
           <li><i class="swatch volume"></i>Volume schematico costruito per il progetto, su sagoma attuale</li>
           <li><i class="swatch estimate"></i>In costruzione: quota stimata con interpolazione</li>
           <li><i class="swatch shell"></i>Ingombro finale del volume in cantiere</li>
@@ -141,14 +141,14 @@
           <li><i class="swatch mapSheet"></i>Carte storiche e foto aeree datate sul terreno (1853, 1943–44, 1954–55)</li>
           <li><i class="swatch heritage"></i>Patrimonio datato: edifici con date in Wikidata (da verificare), sagome attuali OSM; i nomi compaiono avvicinandosi</li>
         </ul>
-        <p>Le date vengono dalle fonti citate in ogni scheda. Forme e altezze sono schematiche: i volumi della città sono sagome attuali estruse a quote indicative. Fra due edizioni dell’uso del suolo la dissolvenza è un confronto, non la crescita reale.</p>
+        <p>Le date vengono dalle fonti citate in ogni scheda. Forme e altezze sono schematiche: i volumi della città sono sagome attuali estruse a quote indicative. Fra due edizioni dell’uso del suolo la dissolvenza è un confronto, non la crescita reale.</p><!-- /atlas -->
         <p class="keyboard-hints">Tastiera sul cursore: <kbd>←</kbd> <kbd>→</kbd> un anno, <kbd>Maiusc</kbd>+frecce o <kbd>PagSu</kbd>/<kbd>PagGiù</kbd> dieci anni, <kbd>[</kbd> <kbd>]</kbd> tappe, <kbd>Spazio</kbd> riproduci.</p>
         <p class="keyboard-hints">Telecamera libera: trascina per spostarti, tasto destro per ruotare, rotella per avvicinarti al punto indicato. La bussola in basso a destra indica il nord.</p>
       </section>
 
       <aside id="details" class="details" hidden aria-labelledby="details-title" tabindex="-1"></aside>
 
-      <p class="attribution">Sagome © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · Carte, foto aeree e uso del suolo © <a href="https://geoportale.regione.emilia-romagna.it/approfondimenti/database-uso-del-suolo" target="_blank" rel="noopener">Regione Emilia-Romagna</a> (CC BY 4.0) · volumi schematici del progetto</p>
+      <!-- atlas:attribution --><p class="attribution">Sagome © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · Carte, foto aeree e uso del suolo © <a href="https://geoportale.regione.emilia-romagna.it/approfondimenti/database-uso-del-suolo" target="_blank" rel="noopener">Regione Emilia-Romagna</a> (CC BY 4.0) · volumi schematici del progetto</p><!-- /atlas -->
     </main>
 
     <footer class="dock" id="dock">
@@ -175,6 +175,6 @@
       <p id="notice-period" class="notice-period" hidden></p>
     </footer>
 
-    <script type="module" src="/src/main.js"></script>
+    <!-- atlas:entry --><script type="module" src="/src/main.js"></script><!-- /atlas -->
   </body>
 </html>

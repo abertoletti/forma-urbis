@@ -1,5 +1,7 @@
 # Contribute a city to Italia nel tempo
 
+Contribute city data only. The platform supplies the Parma atlas page, full-window scene, camera controls, places, evidence panels and bottom timeline. Use the existing package preview to inspect your data. A city contribution requires no custom page, stylesheet or viewer script.
+
 You are the coding agent for this contribution. Read the `city` value from the URL the user shared. If there is no city in the URL or in the request, ask which city to work on. Treat that value as a place name.
 
 ## Open the project

@@ -1,3 +1,5 @@
+import { atlasBackground, createGround, lightScene, resizeCamera } from './src/rendering/atlas-scene.js';
+import { applyCameraMode } from './src/rendering/camera-mode.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { stageVolume } from "./protocol/viewer/staging.js";
@@ -118,16 +120,13 @@ function positionPin(pin, x, y, width, height, visible) {
 
 function createMap3d(area, renderer, select, origin) {
   const world = new THREE.Scene();
-  world.background = new THREE.Color(0xe5e5d9);
-  world.add(new THREE.HemisphereLight(0xfffcf0, 0x8c9787, 2));
-  const sun = new THREE.DirectionalLight(0xfff3d9, 2.2);
-  sun.position.set(-4, 9, 5);
-  world.add(sun);
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 100000);
+  world.background = new THREE.Color(atlasBackground);
+  lightScene(world);
+  const camera = new THREE.PerspectiveCamera(34, 1, .01, 100000);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.maxPolarAngle = Math.PI * .48;
-  controls.minZoom = .1;
-  controls.maxZoom = 100;
+  const setMode = mode => applyCameraMode(controls, renderer.domElement, mode);
+  setMode('fixed');
+  controls.screenSpacePanning = false;
   let group, scale = 20, construction, phaseStaged, geometryStaged, idle, frame, context;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const objects = new Map();
@@ -138,6 +137,7 @@ function createMap3d(area, renderer, select, origin) {
   let rivers = [], environment, lastFrame;
   function draw() {
     renderer.render(world, camera);
+    document.getElementById('compass-rose').style.setProperty('--rot', controls.getAzimuthalAngle() * 180 / Math.PI + 'deg');
     const { clientWidth: width, clientHeight: height } = area;
     for (const { pin, anchor, event } of objects.values()) {
       projected.copy(anchor).project(camera);
@@ -234,12 +234,7 @@ function createMap3d(area, renderer, select, origin) {
     const w = Math.max(1, area.clientWidth), h = Math.max(1, area.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    const half = scale * .87, aspect = w / h;
-    camera.right = half * Math.max(aspect, 1);
-    camera.left = -camera.right;
-    camera.top = half / Math.min(aspect, 1);
-    camera.bottom = -camera.top;
-    camera.updateProjectionMatrix();
+    resizeCamera(camera, w, h);
     draw();
   }
   new ResizeObserver(resize).observe(area);
@@ -256,7 +251,19 @@ function createMap3d(area, renderer, select, origin) {
     const first = radius.intersectObjects(active)[0];
     if (first) select(first.object.userData.id);
   });
+  let sceneCenter;
+  function focus(id) {
+    const entry = objects.get(id);
+    const target = entry ? entry.anchor : sceneCenter;
+    if (!target) return;
+    const distance = entry ? Math.min(scale * 2.1, Math.max(70, limits(pointsOf(entry.geometry)).span * 2.5)) : scale * 2.1;
+    camera.position.sub(controls.target).setLength(distance).add(target);
+    controls.target.copy(target);
+    controls.update();
+    draw();
+  }
   return {
+    setMode, focus,
     instructions: 'Trascina per ruotare e usa la rotella per avvicinarti. Le etichette indicano gli eventi dell’anno.',
     prepare(scene, fabric, extent, layers) {
       clear();
@@ -296,9 +303,11 @@ function createMap3d(area, renderer, select, origin) {
       }
       const { center: [x, y], radius, height } = bounds(scene, fabric, extent, layers, origin);
       scale = radius;
-      const grid = new THREE.GridHelper(scale * 2, 20, 0xb5b9ab, 0xd1d4c6);
-      grid.position.set(x, -.01, -y);
-      group.add(grid);
+      const ground = createGround(Math.max(9000, scale * 12));
+      ground.position.set(x, -.1, -y);
+      group.add(ground);
+      controls.minDistance = Math.min(40, scale * .25);
+      controls.maxDistance = Math.max(3600, scale * 6);
       for (const o of scene.objects) {
         const material = new THREE.MeshStandardMaterial({ roughness: .88 });
         const pin = events.add(o.name, o.id);
@@ -309,6 +318,7 @@ function createMap3d(area, renderer, select, origin) {
       camera.near = Math.max(.001, scale / 10000);
       camera.far = scale * 100;
       controls.target.set(x, height * .25, -y);
+      sceneCenter = controls.target.clone();
       controls.update();
       resize();
     },

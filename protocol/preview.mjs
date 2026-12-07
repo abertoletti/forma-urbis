@@ -1,11 +1,15 @@
+import { packagePage } from './viewer/page.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 // Serve the validated package and the explicit list of viewer modules.
 const files = new Map(Object.entries({
-  '/': "./viewer/index.html", "/viewer.js": "./viewer/viewer.js", "/map.js": "./viewer/map.js", "/styles.css": "./viewer/styles.css",
+  '/': "../parma.html", "/viewer.js": "./viewer/viewer.js", "/map.js": "./viewer/map.js", "/styles.css": "./viewer/styles.css",
   "/staging.js": "./viewer/staging.js",
-  "/src/landing/landing.css": "../src/landing/landing.css",
+  "/src/rendering/atlas-scene.js": "../src/rendering/atlas-scene.js",
+  "/src/styles.css": "../src/styles.css",
+  "/src/time/slider.js": "../src/time/slider.js",
+  "/src/rendering/camera-mode.js": "../src/rendering/camera-mode.js",
   "/protocol/engine.mjs": "./engine.mjs", "/protocol/viewer/staging.js": "./viewer/staging.js",
   "/engine.mjs": "./engine.mjs", "/src/time/engine.js": "../src/time/engine.js",
   "/src/rendering/construction.js": "../src/rendering/construction.js",
@@ -46,7 +50,7 @@ export function previewHandler(cityPackage, context = null, layers = {}, atlasLi
       const file = files.get(path);
       const type = file.endsWith('.html') ? 'text/html' : file.endsWith('.css') ? 'text/css' : 'text/javascript';
       let body = await readFile(new URL(file, import.meta.url));
-      if (path === "/" && atlasLink) body = body.toString().replace('<a id="atlas-back" hidden', '<a id="atlas-back" href="' + atlasLink + '"');
+      if (path === "/") body = packagePage(body.toString(), cityPackage.manifest, atlasLink);
       res.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' }).end(body);
     } catch (e) {
       res.writeHead(500).end('Could not load viewer module.');

@@ -1,3 +1,4 @@
+import { bindYearSlider } from './src/time/slider.js';
 import { configurationFor, prepareCity, cityStateAt, yearIndex, yearFromIndex } from "./protocol/engine.mjs";
 import { createMap } from "./map.js";
 
@@ -9,10 +10,9 @@ function node(tag, text, category) {
   return el;
 }
 const format = year => year < 0 ? `${-year} a.C.` : `${year} d.C.`;
-const options = record => record.map(r => new Option(r.name, r.id));
 const names = {
-  event: "Event", appearance: "Appearance", construction: "Construction", demolition: "Demolition", disappearance: "Disappearance",
-  point: "Point", volume: 'Volume', line: "Line",
+  event: "Evento", appearance: "Comparsa", construction: "Costruzione", demolition: "Demolizione", disappearance: "Scomparsa",
+  point: "Punto", volume: "Volume", line: "Linea",
 };
 const meters = new Intl.NumberFormat('it', { maximumFractionDigits: 2 });
 function describeValue(a) {
@@ -93,12 +93,13 @@ function phasesForYear(object, state) {
 }
 
 function showResearch(cityPackage, indices) {
-  $("legend").textContent = 'Il pacchetto contiene la ricerca. Nessuna scena da visualizzare.';
-  $("drawing").hidden = true;
-  document.querySelector(".panel-time").hidden = true;
-  $("scenes").disabled = true;
-  const selector = $("objects");
-  document.querySelector("label[for=\"objects\"]").textContent = 'Catalogo della ricerca';
+  $("dock").hidden = true;
+  $("bounds").hidden = true;
+  $("legend").hidden = true;
+  $("btn-legend").hidden = true;
+  $("levels").hidden = true;
+  document.querySelector(".camera").hidden = true;
+  $("panel-state").querySelector("summary").textContent = "Catalogo della ricerca";
   const supersededIds = new Set(cityPackage.revisions.map(r => r.previous));
   const entries = [];
   const current = new Map(cityPackage.revisions.filter(r => !supersededIds.has(r.id)).map(r => [r.claim, r]));
@@ -120,11 +121,36 @@ function showResearch(cityPackage, indices) {
       },
     });
   }
-  selector.replaceChildren(...entries.map((v, i) => new Option(v.name, i)));
-  selector.disabled = !entries.length;
-  const update = () => $("detail").replaceChildren(entries[selector.value]?.show() ?? node('p', 'Il catalogo è vuoto.'));
-  selector.addEventListener('change', update);
-  update();
+  for (const entry of entries) addPlace(entry.name, () => {
+    $("detail").replaceChildren(entry.show());
+    openDetails(entry.name);
+  });
+  if (!entries.length) $("state-list").append(node('li', 'Il catalogo è vuoto.'));
+
+}
+
+let detailTrigger;
+function openDetails(name) {
+  if ($("details").hidden) detailTrigger = document.activeElement;
+  $("details-title").textContent = name;
+  $("details").hidden = false;
+  document.body.classList.add('with-details');
+  $("details").focus();
+}
+function closeDetails() {
+  $("details").hidden = true;
+  document.body.classList.remove('with-details');
+  detailTrigger?.focus();
+}
+function addPlace(name, activate) {
+  const button = node('button');
+  button.type = 'button';
+  button.append(node('i', undefined, 'dot informational'), node('span', name, 'name'));
+  button.onclick = activate;
+  const item = node('li');
+  item.append(button);
+  $("state-list").append(item);
+  return button;
 }
 
 function start(cityPackage, context, { maps = [], vegetation = null, rivers = [] } = {}) {
@@ -135,15 +161,97 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
   const city = prepareCity(cityPackage);
   const indices = Object.fromEntries(["sources", "evidence", "claims", "revisions"].map(name =>
     [name, new Map(cityPackage[name].map(r => [r.id, r]))]));
-  const atlasLink = $("atlas-back");
-  const name = atlasLink.hidden ? manifest.name : new URL(atlasLink.href).searchParams.get('city') ?? manifest.name;
-  $("city").textContent = name;
-  document.title = `${name} · Italia nel tempo`;
-  if (!scenes.length) {
-    return showResearch(cityPackage, indices);
+  const heading = node('div', undefined, 'details-head');
+  const title = node('h2');
+  title.id = 'details-title';
+  const close = node('button', '×', 'close');
+  close.setAttribute('aria-label', 'Chiudi scheda');
+  close.onclick = closeDetails;
+  heading.append(title, close);
+  const detail = node('article');
+  detail.id = 'detail';
+  $("details").append(heading, detail);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('legend').hidden) $('btn-legend').click();
+    else if ($('levels').open) $('levels').open = false;
+    else if (!$('details').hidden) close.click();
+  });
+  if (!scenes.length) return showResearch(cityPackage, indices);
+  const map = createMap($("scene"), selectObject, manifest.origin);
+  for (const button of document.querySelectorAll('.camera button')) {
+    button.disabled = !map.setMode;
+    button.onclick = () => {
+      map.setMode(button.dataset.mode);
+      document.body.dataset.camera = button.dataset.mode;
+      for (const item of document.querySelectorAll('.camera button')) item.setAttribute('aria-pressed', String(item === button));
+    };
   }
-  const map = createMap($("drawing"), id => { $("objects").value = id; update(); }, manifest.origin);
-  let year = start, scene, milestones, writingAddress;
+  $('btn-legend').onclick = () => {
+    $('legend').hidden = !$('legend').hidden;
+    $('btn-legend').setAttribute('aria-expanded', String(!$('legend').hidden));
+  };
+  let year = start, scene, milestones, writingAddress, selected, timer;
+  const placeButtons = new Map();
+  close.onclick = () => {
+    closeDetails();
+    selected = undefined;
+    map.focus?.();
+    update();
+  };
+  const cityName = document.querySelector('.badge h1').textContent.replace(/ nel tempo$/, '');
+  const overview = { name: cityName, objects: scenes.flatMap(item => item.objects) };
+  function showPath() {
+    const path = $('path');
+    path.replaceChildren();
+    if (scene === overview) {
+      path.append(node('span', cityName, 'current'), node('span', 'vista della città', 'under'));
+    } else {
+      const back = node('button', '← ' + cityName, 'breadcrumb back');
+      back.onclick = () => selectScene(overview);
+      path.append(back, node('span', scene.name, 'current'));
+    }
+    path.classList.toggle('snapped', scene !== overview);
+  }
+  function selectObject(id) {
+    selected = id;
+    update();
+    map.focus?.(id);
+    openDetails(scene.objects.find(item => item.id === id).name);
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = undefined;
+    $('btn-play').textContent = '▶';
+    $('btn-play').setAttribute('aria-label', 'Riproduci');
+  }
+  function play() {
+    if (timer) return stop();
+    if (year === end) setIndex(yearIndex(start));
+    $('btn-play').textContent = 'Ⅱ';
+    $('btn-play').setAttribute('aria-label', 'Pausa');
+    timer = setInterval(() => {
+      setIndex(yearIndex(year) + 1);
+      if (year === end) stop();
+    }, 500);
+  }
+  function setIndex(index) {
+    year = yearFromIndex(Math.max(yearIndex(start), Math.min(yearIndex(end), index)));
+    update();
+  }
+  const span = yearIndex(end) - yearIndex(start);
+  const axis = { from: yearIndex(start), a: yearIndex(end), year: p => yearIndex(start) + Math.round(p * span) };
+  const position = value => span ? (yearIndex(value) - yearIndex(start)) * 100 / span : 0;
+  bindYearSlider($('axis'), $('track'), () => axis, () => yearIndex(year), setIndex, stop);
+  $('axis').setAttribute('aria-valuemin', start);
+  $('axis').setAttribute('aria-valuemax', end);
+  $('btn-play').onclick = play;
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('select, input, textarea')) return;
+    if (e.key === '[') $('btn-prior').click();
+    if (e.key === ']') $('btn-succ').click();
+    if (e.key === ' ' && (e.target === $('axis') || e.target === document.body)) { e.preventDefault(); play(); }
+  });
   const layers = $("urban-context");
   const mapSheets = $("map-sheet");
   const mapCredit = $("map-sheet-credit");
@@ -190,26 +298,29 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
     });
     $("context-sources").hidden = mode !== 'historical';
     $("water-sources").hidden = modern || !rivers.length;
-    $("context-note").textContent = modern && context
+    $("inhabitants").textContent = modern && context
       ? `Base contemporanea (${context.dataDate ?? context.snapshotDate}). Altezze, verde e larghezze prive di misura sono schematici. La base non segue l’anno storico.`
       : mode === 'historical' ? 'Volumi, strade e verde illustrativi seguono la cronologia selezionata.' : '';
     mapCredit.replaceChildren();
     if (sheet) mapCredit.append(creditItem(sheet), document.createTextNode(' · Carta di riferimento, indipendente dall’anno della scena.'));
   }
-  $("scenes").replaceChildren(...options(scenes));
-  $("time").min = yearIndex(start);
-  $("time").max = yearIndex(end);
-  $("year").min = start;
-  $("year").max = end;
-
+  $('levels').hidden = !context && !maps.length && !vegetation && !rivers.length;
+  if (context) {
+    const link = node('a', '© OpenStreetMap contributors');
+    link.href = 'https://www.openstreetmap.org/copyright';
+    $('attribution').append(link, ' · ODbL 1.0');
+  }
   function update() {
-    const state = cityStateAt(city, year).scenes.find(s => s.id === scene.id) ?? { objects: [] };
-    const id = $("objects").value;
+    const states = cityStateAt(city, year).scenes;
+    const state = scene === overview ? { objects: states.flatMap(s => s.objects) } :
+      states.find(s => s.id === scene.id) ?? { objects: [] };
+    const id = selected;
     const drawYear = layers.value === 'modern' && context ? Number(context.snapshotDate.slice(0, 4)) + 2 : year;
     const noticeStaging = map.update(state.objects, id, drawYear, year);
     const object = scene.objects.find(o => o.id === id);
     const s = state.objects.find(o => o.id === id);
-    const address = new URLSearchParams({ year: String(year), scene: scene.id });
+    const address = new URLSearchParams({ year: String(year) });
+    if (scene !== overview) address.set("scene", scene.id);
     if (layers.value !== "none") address.set("layer", layers.value);
     if (object) address.set("object", object.id);
     clearTimeout(writingAddress);
@@ -219,21 +330,43 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
     const visible = state.objects.filter(o => o.visible).length;
     const events = state.objects.reduce((n, o) => n + o.events.length, 0);
     const summary = `${format(year)} · Oggetti visibili: ${visible}. Eventi: ${events}.`;
-    $("drawing").setAttribute('aria-label', summary);
-    $("legend").textContent = `${summary} ${map.instructions}`;
-    $("date").textContent = format(year);
-    $("year").value = year;
-    $("time").value = yearIndex(year);
-    $("time").setAttribute('aria-valuetext', format(year));
-    $("previous").disabled = year <= milestones[0];
-    $("next").disabled = year >= milestones.at(-1);
-    if (!object) {
-      $("detail").replaceChildren(node('p', 'Questa scena non contiene ancora oggetti.'));
-      $("notices").replaceChildren();
-      return;
+    $("scene").setAttribute('aria-label', summary);
+    for (const field of ['year', 'list-year', 'state-year']) $(field).textContent = format(year);
+    $("event").textContent = state.objects.filter(o => o.events.length).map(o => scene.objects.find(item => item.id === o.id).name).join(' · ');
+    $("axis").setAttribute('aria-valuenow', year);
+    $("axis").setAttribute('aria-valuetext', format(year));
+    $("cursor").style.left = position(year) + '%';
+    $("btn-prior").disabled = year <= milestones[0];
+    $("btn-succ").disabled = year >= milestones.at(-1);
+    const notices = [];
+    for (const [i, o] of scene.objects.entries()) {
+      const current = state.objects[i];
+      const bases = phasesForYear(o, current).map(f => f.base);
+      if (current.visible || current.events.length) {
+        const activeConfiguration = configurationFor(o, current);
+        bases.push(...Object.values(activeConfiguration.bases));
+        if (current.configuration) bases.push(activeConfiguration.base);
+      }
+      if (current.visible || current.events.length || o.id === id) bases.push(...(o.historicalNotes ?? []));
+      const revisions = new Set(bases.map(b => b.revision));
+      for (const rid of revisions) {
+        const revision = indices.revisions.get(rid);
+        if (revision?.state === "contested") {
+          notices.push(node('p', `${o.name} · Interpretazione contestata. ${revision.rationale}`, "notice"));
+        }
+      }
     }
+    $("notice-period").replaceChildren(...notices);
+    $("notice-period").hidden = !notices.length;
+    for (const item of state.objects) {
+      const row = placeButtons.get(item.id);
+      row.classList.toggle('active', item.id === selected);
+      row.querySelector('.condition').textContent = item.events.length ? 'Evento documentato' : item.description;
+    }
+    $('milestone-nearby').textContent = $('event').textContent;
+    if (!object) return;
     const phases = phasesForYear(object, s);
-    $("detail").replaceChildren(node('h2', object.name));
+    $("detail").replaceChildren();
     $("detail").append(node('p', s.description));
     if (s.events.length) $("detail").append(node('p', 'Evento registrato in questo anno.'));
     const configuration = configurationFor(object, s);
@@ -259,31 +392,28 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
       section.querySelector('h3').after(node('p', note.note));
       $("detail").append(section);
     }
-    const notices = [];
-    for (const [i, o] of scene.objects.entries()) {
-      const current = state.objects[i];
-      const bases = phasesForYear(o, current).map(f => f.base);
-      if (current.visible || current.events.length) {
-        const activeConfiguration = configurationFor(o, current);
-        bases.push(...Object.values(activeConfiguration.bases));
-        if (current.configuration) bases.push(activeConfiguration.base);
-      }
-      if (current.visible || current.events.length || o.id === id) bases.push(...(o.historicalNotes ?? []));
-      const revisions = new Set(bases.map(b => b.revision));
-      for (const rid of revisions) {
-        const revision = indices.revisions.get(rid);
-        if (revision?.state === "contested") {
-          notices.push(node('p', `${o.name} · Interpretazione contestata. ${revision.rationale}`, "notice"));
-        }
-      }
-    }
-    $("notices").replaceChildren(...notices);
+
   }
 
-  function selectScene(initialObject) {
-    scene = scenes.find(s => s.id === $("scenes").value);
-    $("objects").replaceChildren(...options(scene.objects));
-    if (initialObject) $("objects").value = initialObject;
+  function selectScene(nextScene, initialObject) {
+    scene = nextScene;
+    showPath();
+    selected = initialObject;
+    if (!$('details').hidden) closeDetails();
+    $('state-list').replaceChildren();
+    placeButtons.clear();
+    if (scene === overview) {
+      for (const item of scenes) {
+        const row = addPlace(item.name, () => selectScene(item));
+        row.className = 'enter';
+        row.querySelector('i').className = 'dot enter';
+      }
+    }
+    for (const object of scene.objects) {
+      const row = addPlace(object.name, () => selectObject(object.id));
+      row.append(node('span', undefined, 'condition'));
+      placeButtons.set(object.id, row);
+    }
     const years = new Set([start, end]);
     for (const object of scene.objects) {
       for (const f of object.phases) {
@@ -293,13 +423,27 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
       for (const configuration of object.configurations ?? []) years.add(configuration.year);
     }
     milestones = [...years].sort((a, b) => a - b);
+    $('marks').replaceChildren();
+    for (const milestone of milestones) {
+      const mark = node('button', undefined, 'milestone-mark');
+      mark.style.left = position(milestone) + '%';
+      mark.title = format(milestone);
+      mark.setAttribute('aria-label', format(milestone));
+      mark.onpointerdown = e => e.stopPropagation();
+      mark.onclick = () => { stop(); setIndex(yearIndex(milestone)); };
+      $('marks').append(mark);
+    }
+    const label = node('span', format(start) + ' – ' + format(end), 'label-segment');
+    label.style.width = '100%';
+    $('axisSections').replaceChildren(label);
     prepareScene();
     update();
+    if (initialObject) { map.focus?.(selected); openDetails(scene.objects.find(item => item.id === selected).name); }
   }
   function openAddress() {
     const address = new URLSearchParams(location.hash.slice(1));
     const destination = address.get("object") ?? address.get("oggetto");
-    let choice = scenes.find(s => s.id === (address.get("scene") ?? address.get("scena"))) ?? scenes[0];
+    let choice = scenes.find(s => s.id === (address.get("scene") ?? address.get("scena"))) ?? overview;
     let object;
     if (destination) {
       for (const candidate of scenes) {
@@ -311,21 +455,11 @@ function start(cityPackage, context, { maps = [], vegetation = null, rivers = []
     if (layer && [...layers.options].some(option => option.value === layer && !option.hidden)) layers.value = layer;
     const data = Number(address.get("year") ?? address.get("anno"));
     if (data !== 0 && Number.isSafeInteger(data) && data >= start && data <= end) year = data;
-    $("scenes").value = choice.id;
-    selectScene(object?.id);
+    selectScene(choice, object?.id);
   }
-  $("scenes").addEventListener('change', () => selectScene());
-  $("objects").addEventListener('change', update);
   for (const control of [layers, mapSheets]) control.addEventListener('change', () => { prepareScene(); update(); });
-  $("time").addEventListener('input', () => { year = yearFromIndex(Number($("time").value)); update(); });
-  $("year").addEventListener('input', () => $("year").setCustomValidity(''));
-  $("year").addEventListener('change', () => {
-    const selected = $("year").valueAsNumber;
-    $("year").setCustomValidity(selected === 0 ? 'Dopo 1 a.C. viene 1 d.C. Usa -1 o 1.' : '');
-    if ($("year").reportValidity()) { year = selected; update(); }
-  });
-  $("previous").addEventListener('click', () => { year = milestones.findLast(t => t < year) ?? year; update(); });
-  $("next").addEventListener('click', () => { year = milestones.find(t => t > year) ?? year; update(); });
+  $("btn-prior").onclick = () => { stop(); setIndex(yearIndex(milestones.findLast(t => t < year) ?? year)); };
+  $("btn-succ").onclick = () => { stop(); setIndex(yearIndex(milestones.find(t => t > year) ?? year)); };
   window.addEventListener('hashchange', openAddress);
   openAddress();
 }
@@ -336,7 +470,7 @@ try {
   if (failure) throw new Error(`HTTP ${failure.status}`);
   const [cityPackage, context, catalog] = await Promise.all(responses.map(response => response.json()));
   start(cityPackage, context, catalog ?? undefined);
+  window.__loading.end();
 } catch (failure) {
-  $("legend").textContent = `Impossibile aprire l’anteprima. ${failure.message}`;
-  $("legend").setAttribute('role', 'alert');
+  window.__loading.failure(failure.message);
 }
