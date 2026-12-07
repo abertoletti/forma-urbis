@@ -1,0 +1,31 @@
+[
+  {
+    "id": "lapide-data",
+    "source": "iccd-lapide",
+    "witness": "lapide-abside",
+    "locator": "Sezione DA, campo ISRI (Trascrizione), versi 9–11: «QUO FIERI CEPIT DEMONSTRAT LITTERA PRESENS / ANTE DIES QUINTUS IUNII TUNC FULSERAT IDUS / ANNI POST MILLE DOMINI NONAGINTA NOVEMQUE»",
+    "observation": "La trascrizione della scheda ICCD riporta che l'iscrizione indica quando l'opera cominciò: il quinto giorno prima delle idi di giugno dell'anno 1000 + 90 + 9, cioè 9 giugno 1099. Il verso precedente nomina Lanfranco «operis princeps huius».",
+    "limits": "Lettura pubblicata dalla scheda, non verificata sulla pietra né su un'edizione epigrafica critica. Il campo NSC della scheda riferisce la forma attuale della lapide agli interventi sull'abside dell'inizio del XIII secolo, mentre attribuisce la composizione in esametri alle prime fasi del cantiere: il supporto è quindi più tardo dell'evento datato. Il v. 6 è lacunoso nella trascrizione («[...]»). L'iscrizione data l'avvio, non l'avanzamento né la conclusione dei lavori."
+  },
+  {
+    "id": "comune-9-giugno",
+    "source": "comune-unesco-cattedrale",
+    "locator": "Primo capoverso della pagina «Cathedral»",
+    "observation": "La pagina del Comune afferma che il 9 giugno 1099 iniziò la costruzione della Cattedrale e cita la «Relatio de innovatione ecclesie sancti Geminiani» per l'affidamento del progetto a Lanfranco.",
+    "limits": "Testo divulgativo senza rimando puntuale al passo della Relatio o alla lapide. La Relatio non è stata consultata in questa bozza."
+  },
+  {
+    "id": "folia-23-maggio",
+    "source": "folia-cattedrale",
+    "locator": "Primo capoverso dell'articolo",
+    "observation": "L'articolo data al 23 maggio 1099 l'avvio ufficiale della costruzione e rinvia alla Relatio de innovatione ecclesie Sancti Geminiani.",
+    "limits": "Rivista divulgativa senza locatore nel manoscritto. Il giorno diverge dal 9 giugno dell'iscrizione; l'anno coincide. La divergenza potrebbe riflettere due momenti distinti del cantiere (scavo e posa delle fondazioni), ipotesi non verificata."
+  },
+  {
+    "id": "osm-centroide",
+    "source": "osm-duomo",
+    "locator": "Way 548995705 (building=cathedral, name=Duomo di Modena), anello esterno di 64 nodi",
+    "observation": "Centroide del poligono moderno proiettato rispetto all'origine [10.92562, 44.64594] con x = Δlon·111320·cos(lat0), y = Δlat·110540: [-7.0, 39.84] m. L'origine è il centroide dell'anello esterno della way 998769542 (Piazza Grande, place=square), 10.925619, 44.645942, arrotondato a 5 decimali.",
+    "limits": "Posizione dell'edificio attuale come mappato in OSM, non dell'impianto del 1099. Il segnaposto non ricostruisce il cantiere né l'impronta storica. L'origine deriva dalla fonte osm-piazza-grande ed è una proposta per la revisione di avvio della città."
+  }
+]

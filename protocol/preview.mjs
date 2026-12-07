@@ -25,6 +25,21 @@ const files = new Map(Object.entries({
   '/addons/controls/OrbitControls.js': '../node_modules/three/examples/jsm/controls/OrbitControls.js',
 }));
 
+// Emit the same allowlisted assets used by the local preview under a Pages subdirectory.
+export async function* staticDraftFiles(city, context, atlasLink) {
+  for (const [path, file] of files) {
+    const source = await readFile(new URL(file, import.meta.url));
+    if (path === '/') {
+      yield ['index.html', packagePage(source.toString(), city.manifest, atlasLink, true)];
+    } else {
+      yield [path.slice(1), source];
+    }
+  }
+  yield ['city-package.json', JSON.stringify(city)];
+  yield ['urban-context.json', JSON.stringify(context)];
+  yield ['scene-layers.json', 'null'];
+}
+
 export function previewHandler(cityPackage, context = null, layers = {}, atlasLink) {
   const data = JSON.stringify(cityPackage);
   const urban = JSON.stringify(context);
