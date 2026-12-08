@@ -12,9 +12,10 @@ import { distancePolyline as distanceLine } from '../src/rendering/paths.js';
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(resolve(toolDirectory, '..', p), 'utf8'));
 const osm = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-const urbanFabric = read("scenes/geometry/dated-urban-fabric.json");
-const use = read("scenes/geometry/parma-land-use.json");
-const heritage = read("scenes/dated-heritage.json");
+const urbanFabric = read("cities/parma/context/dated-urban-fabric.json");
+const use = read("cities/parma/context/parma-land-use.json");
+// Dated avenues of the heritage layer of the Parma package.
+const heritage = read("cities/parma/scenes.json").find((scene) => scene.id === "patrimonio");
 
 const hash = (n) => {
   const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
@@ -29,10 +30,10 @@ const bbox = (a) => {
 const withBbox = (polygons) => polygons.map((p) => ({ p, b: bbox(p[0]) }));
 const search = (list, x, y) => list.find(({ p, b }) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inside(x, y, p[0]) && !p.slice(1).some((f) => inside(x, y, f)));
 // Use current OSM outlines for Parco Ducale and Piazzale della Pace.
-const urbanBase = read("scenes/geometry/parma-city-osm.json");
+const urbanBase = read("cities/parma/context/parma-city-osm.json");
 const ringDucale = urbanBase.parks.find((p) => p.name === 'Parco Ducale')?.rings[0] ?? null;
 const ringPace = urbanBase.parks.find((p) => p.name === 'Piazza della Pace')?.rings[0] ?? null;
-const linesOf = (id) => heritage.objects.find((o) => o.id === id)?.geometry.map((g) => g.line) ?? [];
+const linesOf = (id) => heritage.objects.find((o) => o.id === id)?.geometry.parts.map((g) => g.line) ?? [];
 const avenues = linesOf('viali');
 const avenue = linesOf('stradone');
 const urb1853 = withBbox(use.editions.find((e) => e.year === 1853).classes.urbanized ?? []);
@@ -79,7 +80,7 @@ const { vegetationFeatures } = normalizeEnvironment(osm, [10.33065, 44.80345], {
 const { trees, lawns, woods } = generateVegetation(vegetationFeatures, yearOf);
 
 writeFileSync(
-  resolve(toolDirectory, "../scenes/geometry/dated-vegetation.json"),
+  resolve(toolDirectory, "../cities/parma/context/dated-vegetation.json"),
   JSON.stringify({
     description: 'Verde datato: alberi, filari, parchi, prati e boschi di oggi (OpenStreetMap) con un anno di comparsa. Parco Ducale 1561, Stradone 1759–1767 e viali 1889–1912 da fonti; il resto da uso del suolo e dal tessuto vicino, in modo illustrativo.',
     license: 'OpenStreetMap contributors (ODbL); uso del suolo Regione Emilia-Romagna (CC BY 4.0)',

@@ -3,18 +3,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { prepareScene, stateAt, linearProgress, lastVisibleYear, milestones } from "../src/time/engine.js";
+import { stateAt, linearProgress, lastVisibleYear, milestones } from "../src/time/engine.js";
 import { createAxis, formatYear } from "../src/time/axis.js";
 import { stepTowards } from "../src/time/tracking.js";
+import { cityStateAt, prepareCity } from "../protocol/engine.mjs";
+import { model, parmaPackage, scene } from "./helpers/parma-model.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
-const duomo = prepareScene(read("../scenes/piazza-duomo.json"));
-const ghiaia = prepareScene(read("../scenes/piazza-ghiaia.json"));
-const city = prepareScene(read("../scenes/parma-city.json"));
-const baseCity = read("../scenes/geometry/parma-city-osm.json");
-const osmGhiaia = read("../scenes/geometry/piazza-ghiaia-osm.json");
-const entries = read("../data/piazza-duomo.json").entries;
-const sources = read("../data/sources.json").sources;
+// Scenes as the atlas compiles them from cities/parma; entries and sources are already merged.
+const duomo = scene('piazza-duomo');
+const ghiaia = scene('piazza-ghiaia');
+const city = scene('parma');
+const baseCity = read("../cities/parma/context/parma-city-osm.json");
+const osmGhiaia = read("../cities/parma/context/piazza-ghiaia-osm.json");
+const entries = model.entries;
+const sources = model.sources;
 const s = (year, id) => stateAt(duomo, year).objects[id];
 
 test('The Baptistery appears under construction in 1196 and is in use in 1216', () => {
@@ -70,11 +73,11 @@ test('The 2018 survey provides the final reference', () => {
 });
 
 test('All scene entries and source references resolve', () => {
-  const idEntries = new Set([...entries, ...duomo.additional_entries].map((v) => v.id));
-  const idSources = new Set([...sources, ...duomo.scene_sources].map((f) => f.id));
+  const idEntries = new Set(entries.map((v) => v.id));
+  const idSources = new Set(sources.map((f) => f.id));
   for (const l of duomo.places) for (const v of l.entries) assert.ok(idEntries.has(v), `voce ${v}`);
   for (const o of duomo.objects) for (const f of o.phases) if (f.entry) assert.ok(idEntries.has(f.entry), `voce ${f.entry}`);
-  for (const v of [...entries, ...duomo.additional_entries]) for (const f of v.sources) assert.ok(idSources.has(f), `fonte ${f}`);
+  for (const v of entries) for (const f of v.sources) assert.ok(idSources.has(f), `fonte ${f}`);
 });
 
 test('Milestones include the documented pilot dates', () => {
@@ -133,7 +136,11 @@ test('Teatro Farnese is destroyed in 1944 and rebuilt in 1956–1965', () => {
 });
 
 test('Land-use editions fade between surveys', () => {
-  const c = (year, id) => stateAt(city, year).objects[id];
+  // The atlas withholds the land-use surveys from the city scene; the protocol engine still dates them.
+  const prepared = prepareCity(parmaPackage);
+  const index = parmaPackage.scenes.findIndex((s) => s.id === 'parma');
+  const ids = parmaPackage.scenes[index].objects.map((o) => o.id);
+  const c = (year, id) => cityStateAt(prepared, year).scenes[index].objects[ids.indexOf(id)];
   assert.equal(c(1852, 'uds-1853').visible, false);
   assert.equal(c(1853, 'uds-1853').value, 1);
   assert.equal(c(1915, 'uds-1853').value, 0.5);
@@ -143,18 +150,17 @@ test('Land-use editions fade between surveys', () => {
   assert.equal(c(2026, 'uds-2023').value, 1);
   // In ogni anno dal 1853 la somma delle opacità resta 1: nessun vuoto e nessuna sovrapposizione piena.
   for (let a = 1853; a <= 2026; a += 7) {
-    const sum = city.objects.filter((o) => o.id.startsWith('uds-')).reduce((s, o) => s + stateAt(city, a).objects[o.id].value, 0);
+    const sum = ids.filter((id) => id.startsWith('uds-')).reduce((s, id) => s + c(a, id).value, 0);
     assert.ok(Math.abs(sum - 1) < 1e-9, `${a}: ${sum}`);
   }
 });
 
 test('City and Ghiaia entries, sources and OSM footprints resolve', () => {
-  const allEntries = new Set([...entries, ...city.additional_entries, ...ghiaia.additional_entries, ...duomo.additional_entries].map((v) => v.id));
-  const allSources = new Set([...sources, ...city.scene_sources, ...ghiaia.scene_sources, ...duomo.scene_sources].map((f) => f.id));
+  const allEntries = new Set(entries.map((v) => v.id));
+  const allSources = new Set(sources.map((f) => f.id));
   const outlines = new Set([...baseCity.named_buildings, ...baseCity.references, ...baseCity.waterways, ...baseCity.squares, ...osmGhiaia.elements].map((e) => e.osm));
   for (const scene of [city, ghiaia]) {
     for (const l of scene.places) for (const v of l.entries) assert.ok(allEntries.has(v), `voce ${v}`);
-    for (const v of scene.additional_entries) for (const f of v.sources) assert.ok(allSources.has(f), `fonte ${f} in ${v.id}`);
     for (const o of scene.objects) for (const p of o.geometry ?? []) if (p.osm) assert.ok(outlines.has(p.osm), `sagoma ${p.osm} di ${o.id}`);
   }
 });
@@ -176,8 +182,8 @@ test('The animated year reaches its selected target', () => {
   }
 });
 
-const regio = prepareScene(read("../scenes/teatro-regio.json"));
-const heritage = prepareScene(read("../scenes/dated-heritage.json"));
+const regio = scene('teatro-regio');
+const heritage = scene('patrimonio');
 
 test('Teatro Regio follows the convent, construction and restoration phases', () => {
   const r = (year, id) => stateAt(regio, year).objects[id];
@@ -243,17 +249,17 @@ test('The citadel, north gate, moat and park follow the documented sequence', ()
 });
 
 test('Teatro Regio and heritage references resolve', () => {
-  const allEntries = new Set([...entries, ...city.additional_entries, ...regio.additional_entries, ...heritage.additional_entries].map((v) => v.id));
-  const allSources = new Set([...sources, ...city.scene_sources, ...regio.scene_sources, ...heritage.scene_sources].map((f) => f.id));
+  const allEntries = new Set(entries.map((v) => v.id));
+  const allSources = new Set(sources.map((f) => f.id));
+  for (const v of entries) for (const f of v.sources) assert.ok(allSources.has(f), `fonte ${f} in ${v.id}`);
   for (const scene of [regio, heritage]) {
     for (const l of scene.places) for (const v of l.entries) assert.ok(allEntries.has(v), `voce ${v} in ${l.id}`);
-    for (const v of scene.additional_entries) for (const f of v.sources) assert.ok(allSources.has(f), `fonte ${f} in ${v.id}`);
     for (const o of scene.objects) for (const f of o.phases) if (f.entry) assert.ok(allEntries.has(f.entry), `voce di fase ${f.entry} in ${o.id}`);
   }
 });
 
 test('Dated urban fabric expands from the Roman colony', () => {
-  const urbanFabric = read("../scenes/geometry/dated-urban-fabric.json");
+  const urbanFabric = read("../cities/parma/context/dated-urban-fabric.json");
   assert.ok(urbanFabric.buildings.every((e) => Number.isFinite(e.year) && e.h > 0));
   const count = (year) => urbanFabric.buildings.filter((e) => e.year <= year).length;
   const series = [-100, 1100, 1300, 1600, 1853, 1919, 1946, 1971, 2020].map(count);
@@ -266,8 +272,6 @@ test('Dated urban fabric expands from the Roman colony', () => {
 });
 
 test('Only the colony, Via Emilia, Roman bridge and river exist in 183 BCE', () => {
-  const regio = prepareScene(read("../scenes/teatro-regio.json"));
-  const heritage = prepareScene(read("../scenes/dated-heritage.json"));
   const visible = (scene) => Object.entries(stateAt(scene, -183).objects).filter(([, o]) => o.visible).map(([id]) => id).sort();
   assert.deepEqual(visible(duomo), []);
   assert.deepEqual(visible(regio), []);
@@ -299,7 +303,7 @@ test('The 1177 diversion moves the river and marks an informational event', () =
 });
 
 test('Trees respect their earliest documented dates', () => {
-  const vegetation = read("../scenes/geometry/dated-vegetation.json");
+  const vegetation = read("../cities/parma/context/dated-vegetation.json");
   const a = vegetation.trees;
   const inside = (x, y, r) => {
     let d = false;

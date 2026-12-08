@@ -1,0 +1,226 @@
+[
+ {
+  "year": -183,
+  "kind": "count",
+  "text": "2.000 coloni assegnatari (non sono contati famiglie e schiavi)",
+  "base": {
+   "revision": "population.bce-183.r1"
+  }
+ },
+ {
+  "year": 1,
+  "kind": "clue",
+  "text": "La città romana occupa circa 16–21 ettari: meno di Piacenza (43) e Modena (54).",
+  "label": "età augustea",
+  "base": {
+   "revision": "population.1.r1"
+  }
+ },
+ {
+  "year": 100,
+  "kind": "clue",
+  "text": "Le campagne attorno a Parma contano forse 40–50 abitanti per km² (stima di uno studioso).",
+  "label": "età di Traiano",
+  "base": {
+   "revision": "population.100.r1"
+  }
+ },
+ {
+  "year": 377,
+  "kind": "clue",
+  "text": "Prigionieri Goti e Taifali sono mandati a coltivare i campi attorno a Parma.",
+  "label": "377",
+  "base": {
+   "revision": "population.377.r1"
+  }
+ },
+ {
+  "year": 550,
+  "kind": "clue",
+  "text": "Dopo un’alluvione del V secolo la città si restringe: i quartieri sud-occidentali restano fuori dalle nuove mura.",
+  "label": "VI secolo",
+  "base": {
+   "revision": "population.550.r1"
+  }
+ },
+ {
+  "year": 650,
+  "kind": "clue",
+  "text": "Alcuni isolati periferici sono abbandonati, ma la città non scompare.",
+  "label": "età longobarda",
+  "base": {
+   "revision": "population.650.r1"
+  }
+ },
+ {
+  "year": 800,
+  "kind": "clue",
+  "text": "Gli scavi non hanno ancora trovato le case di questi secoli: per gli archeologi è «una città senza abitanti» documentati.",
+  "label": "alto Medioevo",
+  "base": {
+   "revision": "population.800.r1"
+  }
+ },
+ {
+  "year": 1000,
+  "kind": "clue",
+  "text": "Parma non è fra le città europee sopra i 15.000 abitanti; le case sono per lo più di legno.",
+  "label": "intorno al 1000",
+  "base": {
+   "revision": "population.1000.r1"
+  }
+ },
+ {
+  "year": 1230,
+  "kind": "estimate",
+  "text": "circa 11–12.000 abitanti (stima)",
+  "base": {
+   "revision": "population.1230.r1"
+  }
+ },
+ {
+  "year": 1258,
+  "kind": "estimate",
+  "text": "circa 20–30.000 abitanti (ipotesi)",
+  "base": {
+   "revision": "population.1258.r1"
+  }
+ },
+ {
+  "year": 1347,
+  "kind": "estimate",
+  "text": "circa 40.000 abitanti, prima della peste del 1348 (stima)",
+  "base": {
+   "revision": "population.1347.r1"
+  }
+ },
+ {
+  "year": 1349,
+  "kind": "clue",
+  "text": "La peste nera fa calare gli abitanti; non ci sono conteggi fino alla fine del Quattrocento.",
+  "label": "dopo il 1348",
+  "base": {
+   "revision": "population.1349.r1"
+  }
+ },
+ {
+  "year": 1483,
+  "kind": "estimate",
+  "text": "fra 15.000 e 22.000 abitanti (fascia di stima)",
+  "base": {
+   "revision": "population.1483.r1"
+  }
+ },
+ {
+  "year": 1545,
+  "kind": "count",
+  "text": "circa 19.500 abitanti in città (censimento farnesiano)",
+  "base": {
+   "revision": "population.1545.r1"
+  }
+ },
+ {
+  "year": 1596,
+  "kind": "count",
+  "text": "23.910 abitanti in città",
+  "base": {
+   "revision": "population.1596.r1"
+  }
+ },
+ {
+  "year": 1627,
+  "kind": "count",
+  "text": "circa 30.000 abitanti in città",
+  "base": {
+   "revision": "population.1627.r1"
+  }
+ },
+ {
+  "year": 1630,
+  "kind": "estimate",
+  "text": "la peste uccide 16–18.000 dei circa 30.000 abitanti",
+  "base": {
+   "revision": "population.1630.r1"
+  }
+ },
+ {
+  "year": 1833,
+  "kind": "count",
+  "text": "38.279 abitanti (comune storico)",
+  "base": {
+   "revision": "population.1833.r1"
+  }
+ },
+ {
+  "year": 1861,
+  "kind": "count",
+  "text": "47.428 abitanti (comune storico; 68.284 ai confini attuali)",
+  "base": {
+   "revision": "population.1861.r1"
+  }
+ },
+ {
+  "year": 1901,
+  "kind": "count",
+  "text": "48.523 abitanti (comune storico)",
+  "base": {
+   "revision": "population.1901.r1"
+  }
+ },
+ {
+  "year": 1921,
+  "kind": "count",
+  "text": "58.469 abitanti (comune storico)",
+  "base": {
+   "revision": "population.1921.r1"
+  }
+ },
+ {
+  "year": 1931,
+  "kind": "count",
+  "text": "71.282 abitanti (comune storico)",
+  "base": {
+   "revision": "population.1931.r1"
+  }
+ },
+ {
+  "year": 1951,
+  "kind": "count",
+  "text": "122.978 abitanti (confini attuali: dal 1943 il comune include i comuni annessi)",
+  "base": {
+   "revision": "population.1951.r1"
+  }
+ },
+ {
+  "year": 1971,
+  "kind": "count",
+  "text": "175.228 abitanti (ISTAT, confini attuali)",
+  "base": {
+   "revision": "population.1971.r1"
+  }
+ },
+ {
+  "year": 2001,
+  "kind": "count",
+  "text": "163.457 abitanti (censimento ISTAT)",
+  "base": {
+   "revision": "population.2001.r1"
+  }
+ },
+ {
+  "year": 2011,
+  "kind": "count",
+  "text": "175.895 abitanti (censimento ISTAT)",
+  "base": {
+   "revision": "population.2011.r1"
+  }
+ },
+ {
+  "year": 2021,
+  "kind": "count",
+  "text": "195.436 abitanti (censimento permanente ISTAT)",
+  "base": {
+   "revision": "population.2021.r1"
+  }
+ }
+]

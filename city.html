@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Template of every city page. tools/site.mjs fills the atlas:* slots from the city manifest. -->
+    <!-- atlas:metadata --><title>Forma Urbis</title><!-- /atlas -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3eee4'/%3E%3Cpath d='M9 26V12l4-4 4 4v14zM19 26V6h4v20z' fill='%23a8641c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body aria-busy="true">
+    <!-- Loading screen: stays until the city is drawn and navigable (main.js → view.ready). -->
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="loading-details">
+        <svg class="loading-profile" viewBox="0 0 260 96" aria-hidden="true">
+          <!-- A generic townscape: tower, gabled church front, domed building and houses. -->
+          <path class="ground" d="M8 88h244" />
+          <path d="M40 88V32l7-10 7 10v56M38 32h18M43 40h8M43 50v6M51 50v6M47 22V12" />
+          <path d="M74 88V54l34-22 34 22v34M74 54h68M82 62h52M100 88V76a8 8 0 0 1 16 0v12" />
+          <circle cx="108" cy="46" r="4" />
+          <path d="M164 88V58h48v30M164 58h48M168 58a20 20 0 0 1 40 0M188 38v-8M172 68h32M176 76v6M188 76v6M200 76v6" />
+          <path d="M222 88V62h22v26M222 62l11-8 11 8M228 70h4M236 70h4" />
+        </svg>
+        <!-- atlas:loading --><h2 class="loading-title"></h2>
+        <p class="loading-subtitle"></p><!-- /atlas -->
+        <div class="loading-axis" aria-hidden="true">
+          <span class="loading-tick" style="left: 0%"></span>
+          <span class="loading-tick" style="left: 33%"></span>
+          <span class="loading-tick" style="left: 66%"></span>
+          <span class="loading-tick" style="left: 100%"></span>
+          <span class="loading-cursor"></span>
+        </div>
+        <p class="loading-state" id="loading-state">Carico i dati della città…</p>
+      </div>
+    </div>
+    <script>
+      // Loading state, updated by main.js; on failure the loading screen says so.
+      window.__loading = {
+        step(text) {
+          const el = document.getElementById("loading-state");
+          if (el) el.textContent = text;
+        },
+        end() {
+          const el = document.getElementById("loading");
+          if (!el) return;
+          document.body.removeAttribute('aria-busy');
+          el.classList.add("finished");
+          setTimeout(() => el.remove(), 700);
+        },
+        failure(detail) {
+          const el = document.getElementById("loading");
+          if (!el || el.classList.contains("finished") || el.classList.contains("failure")) return;
+          el.classList.add("failure");
+          const graphicsFailure = /WebGL/i.test(String(detail ?? ''));
+          this.step(
+            graphicsFailure
+              ? 'Il browser non riesce ad avviare la grafica 3D. Succede quando l’accelerazione grafica è disattivata o, dopo un blocco della scheda grafica, il browser la sospende per la pagina: chiudi del tutto il browser, riaprilo e ricarica la pagina.'
+              : 'Qualcosa non ha funzionato nel caricamento. Ricarica la pagina; se il problema resta, prova un altro browser.',
+          );
+          const d = document.createElement('small');
+          d.className = "loading-detail";
+          d.textContent = String(detail ?? '').slice(0, 240);
+          document.getElementById("loading-state")?.append(d);
+        },
+      };
+      window.addEventListener('error', (e) => window.__loading.failure(e.message));
+      window.addEventListener('unhandledrejection', (e) => window.__loading.failure(e.reason?.message ?? e.reason));
+    </script>
+    <a class="skip-link" href="#axis">Vai al cursore del tempo</a>
+    <header class="page-header">
+      <div class="badge">
+        <!-- atlas:badge --><h1>Forma Urbis</h1><!-- /atlas -->
+      </div>
+      <div class="controls" role="toolbar" aria-label="Vista">
+        <div class="camera" role="group" aria-labelledby="label-camera">
+          <span class="camera-title" id="label-camera">Telecamera</span>
+          <div class="camera-choices">
+            <button type="button" data-mode="fixed" aria-pressed="true" title="Inquadra la città o il luogo scelto e gli gira attorno">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><circle cx="10" cy="10" r="2" class="filled" /><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" /></svg>
+              <span>Fissa</span>
+            </button>
+            <button type="button" data-mode="free" aria-pressed="false" title="Trascina per spostarti sulla mappa, tasto destro per ruotare, rotella per avvicinarti al punto indicato">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" /><path d="M7.5 4.5 10 2l2.5 2.5M7.5 15.5 10 18l2.5-2.5M4.5 7.5 2 10l2.5 2.5M15.5 7.5 18 10l-2.5 2.5" /></svg>
+              <span>Libera</span>
+            </button>
+          </div>
+        </div>
+        <details class="levels" id="levels">
+          <summary class="toggle">Livelli</summary>
+          <div class="levels-menu">
+            <button type="button" id="btn-maps" class="entry-level" aria-pressed="false" title="Carte storiche datate" hidden>Carte storiche</button>
+            <button type="button" id="btn-context" class="entry-level" aria-pressed="true" title="Edifici e strade anonimi datati per epoca, piazze, parchi e comparse. Corsi d’acqua e territorio restano sempre visibili." hidden>Tessuto della città</button>
+            <button type="button" id="btn-cutaway" class="entry-level" aria-pressed="false" hidden>Spaccato</button>
+            <label class="map-sheet-controls" id="map-sheet-controls" hidden>Carta storica <select id="map-sheet"><option value="">Nessuna carta</option></select></label>
+            <p class="map-sheet-credit" id="map-sheet-credit" hidden></p>
+          </div>
+        </details>
+        <button type="button" id="btn-legend" class="toggle round" aria-expanded="false" aria-controls="legend" aria-label="Come leggere la scena" title="Come leggere la scena">?</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="scene" class="scene"></div>
+      <div id="labels" class="labels" aria-label="Luoghi nella scena"></div>
+      <div class="compass-rose" id="compass-rose" aria-hidden="true"><span>N</span></div>
+
+      <div class="left-column">
+        <nav id="path" class="navigation" aria-label="Dove sei" aria-live="polite"></nav>
+        <details class="panel-state" id="panel-state" open>
+          <summary><span>Luoghi nel</span> <strong id="list-year"></strong></summary>
+          <ul id="state-list"></ul>
+        </details>
+      </div>
+
+      <!-- Caption of animated events (for example a river changing course): follows the animation. -->
+      <section class="caption-event" id="caption-event" aria-live="polite" hidden>
+        <p class="de-title" id="de-title"></p>
+        <p class="de-text" id="de-text"></p>
+        <p class="de-sources" id="de-sources"></p>
+        <div class="event-bar"><span id="de-progress"></span></div>
+      </section>
+
+      <section class="bounds" id="bounds" aria-label="Anno mostrato">
+        <p class="rq-year"><strong id="state-year"></strong> <span id="period" class="period"></span></p>
+        <p id="inhabitants" class="inhabitants"></p>
+        <p id="event" class="event"></p>
+      </section>
+
+      <section id="legend" class="legend" hidden aria-label="Come leggere la scena">
+        <h2>Come leggere la scena</h2>
+        <ul id="legend-items"></ul>
+        <p id="legend-note"></p>
+        <p class="keyboard-hints">Tastiera sul cursore: <kbd>←</kbd> <kbd>→</kbd> un anno, <kbd>Maiusc</kbd>+frecce o <kbd>PagSu</kbd>/<kbd>PagGiù</kbd> dieci anni, <kbd>[</kbd> <kbd>]</kbd> tappe, <kbd>Spazio</kbd> riproduci.</p>
+        <p class="keyboard-hints">Telecamera libera: trascina per spostarti, tasto destro per ruotare, rotella per avvicinarti al punto indicato. La bussola in basso a destra indica il nord.</p>
+      </section>
+
+      <aside id="details" class="details" hidden aria-labelledby="details-title" tabindex="-1"></aside>
+
+      <p class="attribution" id="attribution"></p>
+    </main>
+
+    <footer class="dock" id="dock">
+      <div class="time-controls">
+        <div class="transport">
+          <button type="button" id="btn-prior" title="Tappa precedente ([)" aria-label="Tappa precedente">‹</button>
+          <button type="button" id="btn-play" class="play" aria-label="Riproduci" title="Riproduci (Spazio)">▶</button>
+          <button type="button" id="btn-succ" title="Tappa successiva (])" aria-label="Tappa successiva">›</button>
+        </div>
+        <output id="year" for="axis"></output>
+      </div>
+
+      <div class="axis-container">
+        <div class="row-milestone" aria-hidden="true"><span id="milestone-nearby"></span></div>
+        <div id="axis" class="axis" role="slider" tabindex="0" aria-label="Anno">
+          <div class="track" id="track"></div>
+          <div class="marks" id="marks"></div>
+          <div class="cursor" id="cursor"><span></span></div>
+        </div>
+        <div class="axisSections" id="axisSections" aria-hidden="true"></div>
+        <div id="lanes" class="lanes" aria-hidden="true"></div>
+      </div>
+
+      <p id="notice-period" class="notice-period" hidden></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

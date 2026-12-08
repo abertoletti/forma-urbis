@@ -1,0 +1,33 @@
+name: Contribution
+# Runs the checks from the base branch against the proposal as data. It never installs
+# or executes code from the pull request, so a proposal cannot weaken its own checks.
+on:
+  pull_request_target:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  boundaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Keep the contribution inside its area
+        env:
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+          TRUSTED: ${{ contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && '--trusted' || '' }}
+        run: node tools/check-contribution.mjs --root proposal --base "$BASE" $TRUSTED
+      - name: Validate every city package
+        run: node tools/check-cities.mjs --root proposal

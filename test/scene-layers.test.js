@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { normalizeOsm } from '../pipeline/osm.mjs';
 import { generateVegetation } from '../pipeline/vegetation.mjs';
 import { checkRivers, readSceneLayers } from '../pipeline/scene-layers.mjs';
 import { mapRequest } from '../pipeline/wms-map.mjs';
-import { createPreviewServer } from '../protocol/preview.mjs';
+import { cityFiles } from '../tools/site.mjs';
 import { createWatercourse, watercourseVisible } from '../src/rendering/water.js';
 
 test('OSM plants and downstream order survive import and schematic generation', () => {
@@ -49,21 +49,19 @@ test('WMS request uses longitude, latitude axis order', () => {
   assert.throws(() => mapRequest({ ...spec, width: 4097 }), /dimensions/);
 });
 
-test('preview serves only the enumerated map assets for the matching catalogue', async t => {
+test('A preview serves only the map assets of a matching catalogue', async t => {
   const manifest = JSON.parse(await readFile(new URL('../trials/parma/city.json', import.meta.url), 'utf8'));
-  const path = new URL('../parma-layers.json', import.meta.url);
+  const path = new URL('../cities/parma/layers.json', import.meta.url);
   await assert.rejects(readSceneLayers(path, { ...manifest, id: 'other' }), /match the city/);
   const layers = await readSceneLayers(path, manifest);
   assert.ok(layers.data.vegetation.trees.length > 4);
   assert.equal(layers.data.rivers.filter(river => watercourseVisible(river, 1177)).length, 1);
-  const server = createPreviewServer({ manifest }, null, layers).listen(0, '127.0.0.1');
-  t.after(() => new Promise(resolve => server.close(resolve)));
-  await once(server, 'listening');
-  const base = 'http://127.0.0.1:' + server.address().port;
-  const catalog = await (await fetch(base + '/scene-layers.json')).json();
-  const map = catalog.maps.find(entry => entry.year === 1853);
-  const response = await fetch(new URL(map.file, base), { method: 'HEAD' });
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type'), /^image\//);
-  assert.equal((await fetch(base + '/map-assets/unlisted.png', { method: 'HEAD' })).status, 404);
+  // A preview with --layers serves the catalogue and exactly the map sheets it lists.
+  const served = await cityFiles(fileURLToPath(new URL('../trials/parma/city.json', import.meta.url)), { layers: fileURLToPath(path) });
+  const snapshot = JSON.parse(served.snapshot);
+  assert.equal(snapshot.manifest.context.layers, 'preview/layers/layers.json');
+  const maps = [...served.files.keys()].filter((ref) => /\.(png|jpe?g|webp)$/.test(ref)).sort();
+  const catalogue = JSON.parse(await readFile(path, 'utf8'));
+  assert.deepEqual(maps, catalogue.maps.map((m) => 'preview/layers/' + m.file).sort());
+  for (const ref of maps) assert.match(served.files.get(ref), /cities\/parma\/maps\//);
 });

@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
-const destination = resolve(toolDirectory, "../scenes/geometry/parma-land-use.json");
+const destination = resolve(toolDirectory, "../cities/parma/context/parma-land-use.json");
 const ORIGIN = { lat: 44.80345, lon: 10.33065 };
 const BBOX = { s: 44.78, w: 10.29, n: 44.83, e: 10.37 };
 const WFS = 'https://servizigis.regione.emilia-romagna.it/wfs/uso_del_suolo';

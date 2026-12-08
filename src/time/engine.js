@@ -113,7 +113,7 @@ function labelObject(o, condition, phase, value) {
   const e = o.labels ?? {};
   switch (condition) {
     case "under_construction":
-      if (phase.start_value != null && phase.start_value === phase.end_value) return phase.label ?? "Restoration";
+      if (phase.start_value != null && phase.start_value === phase.end_value) return phase.label ?? "Restauro";
       return `${phase.label ?? e.under_construction ?? 'In costruzione'} · avanzamento grafico ${Math.round(value * 100)}%`;
     case "under_demolition":
       return e.under_demolition ?? 'In demolizione';
@@ -124,7 +124,7 @@ function labelObject(o, condition, phase, value) {
     case "not_yet_present":
       return e.not_yet_present ?? 'Non ancora costruito';
     default:
-      return e.present ?? "Present";
+      return e.present ?? "Presente";
   }
 }
 

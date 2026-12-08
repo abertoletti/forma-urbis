@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "City package 2.0",
+  "title": "City package 2.0 and 2.1",
   "type": "object",
   "properties": {
     "manifest": {
@@ -35,6 +35,13 @@
       "items": {
         "$ref": "#/definitions/scene"
       }
+    },
+    "population": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/populationItem"
+      },
+      "description": "2.1: city-level population series."
     }
   },
   "required": [
@@ -86,13 +93,66 @@
       "type": "object",
       "properties": {
         "protocol": {
-          "const": "2.0"
+          "enum": [
+            "2.0",
+            "2.1"
+          ],
+          "description": "Features marked 2.1 require \"2.1\"."
         },
         "id": {
           "$ref": "#/definitions/id"
         },
         "name": {
           "$ref": "#/definitions/text"
+        },
+        "istat": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "description": "2.1: ISTAT code of the municipality (six digits). The national map links the city through it; two packages cannot claim the same code."
+        },
+        "description": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: one or two sentences shown on the national map and in the page description."
+        },
+        "legend": {
+          "type": "object",
+          "description": "2.1: city-specific wording of the 'Come leggere la scena' legend. Each key replaces the default text of an item; an item is shown only when the atlas draws that feature. note replaces the closing paragraph.",
+          "properties": {
+            "volume": { "$ref": "#/definitions/text" },
+            "estimate": { "$ref": "#/definitions/text" },
+            "shell": { "$ref": "#/definitions/text" },
+            "hypothesis": { "$ref": "#/definitions/text" },
+            "scaffolding": { "$ref": "#/definitions/text" },
+            "outline": { "$ref": "#/definitions/text" },
+            "eras": { "$ref": "#/definitions/text" },
+            "vegetation": { "$ref": "#/definitions/text" },
+            "figures": { "$ref": "#/definitions/text" },
+            "informational": { "$ref": "#/definitions/text" },
+            "mapSheet": { "$ref": "#/definitions/text" },
+            "heritage": { "$ref": "#/definitions/text" },
+            "note": { "$ref": "#/definitions/text" }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "credits": {
+          "type": "array",
+          "description": "2.1: the attribution line under the scene, as 'label © holder (license)'. Without it the atlas credits OpenStreetMap for an OSM base and each map sheet's catalogue credit.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "$ref": "#/definitions/text", "description": "What is credited, for example 'Sagome'." },
+              "holder": { "$ref": "#/definitions/text" },
+              "url": { "type": "string", "pattern": "^https?://" },
+              "license": { "$ref": "#/definitions/text" }
+            },
+            "required": [
+              "label",
+              "holder"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
         },
         "origin": {
           "type": "array",
@@ -136,6 +196,10 @@
             },
             "scenes": {
               "$ref": "#/definitions/path"
+            },
+            "population": {
+              "$ref": "#/definitions/path",
+              "description": "2.1: optional population series."
             }
           },
           "required": [
@@ -145,6 +209,38 @@
             "revisions",
             "scenes"
           ],
+          "additionalProperties": false
+        },
+        "context": {
+          "type": "object",
+          "description": "2.1: context data files, as paths relative to the manifest.",
+          "properties": {
+            "osm": {
+              "$ref": "#/definitions/path",
+              "description": "Normalized contemporary OSM base (origin_wgs84, buildings, roads, squares, parks, waterways, references, named_buildings)."
+            },
+            "urbanFabric": {
+              "$ref": "#/definitions/path",
+              "description": "Dated anonymous fabric: buildings and roads with a first year."
+            },
+            "tramways": {
+              "$ref": "#/definitions/path",
+              "description": "Historical tram lines with opening and closing years."
+            },
+            "landUse": {
+              "$ref": "#/definitions/path",
+              "description": "Land-use survey editions referenced by land_use parts."
+            },
+            "layers": {
+              "$ref": "#/definitions/path",
+              "description": "Layer catalogue (maps, dated vegetation, rivers): the file that preview --layers accepts."
+            },
+            "urban": {
+              "$ref": "#/definitions/path",
+              "description": "Urban context written by the context command: the file that preview --context accepts."
+            }
+          },
+          "minProperties": 1,
           "additionalProperties": false
         }
       },
@@ -178,6 +274,26 @@
         },
         "reuse": {
           "$ref": "#/definitions/text"
+        },
+        "kind": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: type of source, as catalogued."
+        },
+        "period": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: period the source represents."
+        },
+        "coverage": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: area the source covers."
+        },
+        "description": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: what the source contains."
+        },
+        "note": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: verification note on the catalogue record."
         }
       },
       "required": [
@@ -210,6 +326,11 @@
         },
         "limits": {
           "$ref": "#/definitions/text"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://\\S+$",
+          "description": "2.1: direct link to the passage or record."
         }
       },
       "required": [
@@ -279,6 +400,43 @@
           "then": {
             "maxProperties": 1
           }
+        },
+        "title": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: short label of the subject for timelines."
+        },
+        "dating": {
+          "type": "object",
+          "description": "2.1: how the source dates the claim, for display.",
+          "properties": {
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "granularity": {
+              "enum": [
+                "year",
+                "interval",
+                "period"
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "granularity"
+          ],
+          "additionalProperties": false
+        },
+        "category": {
+          "enum": [
+            "history",
+            "graphicExample",
+            "modernSurvey"
+          ],
+          "description": "2.1: historical evidence, rendering example or modern survey."
+        },
+        "precisionNote": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: precision as the researcher described it."
         }
       },
       "required": [
@@ -349,6 +507,10 @@
         },
         "replacedBy": {
           "$ref": "#/definitions/id"
+        },
+        "openQuestions": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: what still needs checking."
         }
       },
       "required": [
@@ -403,7 +565,8 @@
           "enum": [
             "point",
             "volume",
-            "line"
+            "line",
+            "composite"
           ]
         },
         "position": {
@@ -430,6 +593,22 @@
         "width": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "description": "2.1: shape-kit parts or context references in the scene frame."
         }
       },
       "required": [
@@ -500,6 +679,33 @@
               ]
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "composite"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "parts"
+            ],
+            "propertyNames": {
+              "enum": [
+                "type",
+                "parts"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "parts"
+              ]
+            }
+          }
         }
       ]
     },
@@ -515,7 +721,8 @@
             "appearance",
             "construction",
             "demolition",
-            "disappearance"
+            "disappearance",
+            "fade"
           ]
         },
         "year": {
@@ -536,16 +743,46 @@
           "description": "Illustrative construction staging for a volume."
         },
         "base": {
-          "type": "object",
-          "properties": {
-            "revision": {
-              "$ref": "#/definitions/id"
-            }
-          },
-          "required": [
-            "revision"
+          "$ref": "#/definitions/phaseBase"
+        },
+        "direction": {
+          "enum": [
+            "appear",
+            "disappear"
           ],
-          "additionalProperties": false
+          "description": "2.1: fade direction."
+        },
+        "startValue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "2.1: presence at the start of a construction or demolition interval."
+        },
+        "endValue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "2.1: presence at the end of a construction interval."
+        },
+        "label": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: label while the phase is active."
+        },
+        "note": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: note shown with the phase."
+        },
+        "precision": {
+          "enum": [
+            "documented",
+            "estimated",
+            "conventional"
+          ],
+          "description": "2.1: precision of the phase years."
+        },
+        "showInTimeline": {
+          "type": "boolean",
+          "description": "2.1: false hides the interval bar on the timeline."
         }
       },
       "required": [
@@ -601,7 +838,8 @@
             "type": {
               "enum": [
                 "construction",
-                "demolition"
+                "demolition",
+                "fade"
               ]
             }
           },
@@ -612,6 +850,63 @@
           "not": {
             "required": [
               "year"
+            ]
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fade"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "direction"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "direction"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "endValue"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "construction"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "startValue"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "construction",
+                  "demolition"
+                ]
+              }
+            },
+            "required": [
+              "from"
             ]
           }
         }
@@ -640,7 +935,8 @@
           "items": {
             "$ref": "#/definitions/phase"
           },
-          "minItems": 1
+          "minItems": 0,
+          "description": "At least one phase. 2.1: may be empty when initialPresence states the presence for the whole period."
         },
         "configurations": {
           "type": "array",
@@ -666,6 +962,38 @@
             ],
             "additionalProperties": false
           }
+        },
+        "place": {
+          "$ref": "#/definitions/id",
+          "description": "2.1: place that groups this object."
+        },
+        "appearance": {
+          "$ref": "#/definitions/appearance"
+        },
+        "labels": {
+          "$ref": "#/definitions/stateLabels"
+        },
+        "certainty": {
+          "$ref": "#/definitions/certainty"
+        },
+        "initialPresence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "2.1: presence before the first physical phase."
+        },
+        "staging": {
+          "anyOf": [
+            {
+              "const": false
+            },
+            {
+              "$ref": "#/definitions/staging"
+            }
+          ]
+        },
+        "effect": {
+          "$ref": "#/definitions/effect"
         }
       },
       "required": [
@@ -697,6 +1025,108 @@
             "$ref": "#/definitions/object"
           },
           "minItems": 1
+        },
+        "subtitle": {
+          "$ref": "#/definitions/text"
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        },
+        "role": {
+          "enum": [
+            "city",
+            "detail",
+            "layer"
+          ],
+          "description": "2.1: city overview, explorable detail scene or background layer."
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "$ref": "#/definitions/point"
+            },
+            "rotation": {
+              "type": "number"
+            },
+            "note": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "required": [
+            "offset",
+            "rotation"
+          ],
+          "additionalProperties": false
+        },
+        "initialYear": {
+          "$ref": "#/definitions/year"
+        },
+        "timeline": {
+          "$ref": "#/definitions/timeline"
+        },
+        "cameras": {
+          "type": "object",
+          "properties": {
+            "oblique": {
+              "$ref": "#/definitions/camera"
+            },
+            "overhead": {
+              "$ref": "#/definitions/camera"
+            }
+          },
+          "required": [
+            "oblique"
+          ],
+          "additionalProperties": false
+        },
+        "marker": {
+          "$ref": "#/definitions/marker"
+        },
+        "cutaway": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "description": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "required": [
+            "label",
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "osm": {
+          "$ref": "#/definitions/path",
+          "description": "OSM elements used by footprint_osm and outline_osm parts of this scene."
+        },
+        "excludedBase": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/osmElement"
+          },
+          "uniqueItems": true
+        },
+        "rejectedCandidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/text"
+          }
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/place"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sceneEvent"
+          }
         }
       },
       "required": [
@@ -815,7 +1245,7 @@
           "$ref": "#/definitions/year"
         },
         "base": {
-          "$ref": "#/definitions/phase/properties/base"
+          "$ref": "#/definitions/phaseBase"
         },
         "geometry": {
           "$ref": "#/definitions/geometry"
@@ -845,6 +1275,653 @@
       },
       "minItems": 2,
       "maxItems": 2
+    },
+    "phaseBase": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "$ref": "#/definitions/id"
+        },
+        "illustrative": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: how the rendering departs from the claim (dates, type or subject)."
+        }
+      },
+      "required": [
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "point3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Local metres [east, north, height]."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "osmElement": {
+      "type": "string",
+      "pattern": "^(node|way|relation)/[0-9]+$"
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "growth",
+            "presence",
+            "opacity",
+            "outline"
+          ],
+          "description": "growth clips by height, presence animates in and out, opacity fades, outline draws a dashed reference."
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "roofColor": {
+          "$ref": "#/definitions/color"
+        },
+        "material": {
+          "enum": [
+            "water",
+            "gravel",
+            "ruin",
+            "brick",
+            "landUse",
+            "mapSheet"
+          ]
+        },
+        "facade": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "palace",
+                "church",
+                "wall"
+              ]
+            },
+            "brick": {
+              "type": "boolean"
+            },
+            "shutters": {
+              "type": "boolean"
+            },
+            "arches": {
+              "type": "number",
+              "minimum": 0
+            },
+            "roof": {
+              "enum": [
+                "flat"
+              ]
+            },
+            "windows": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "opacity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "dashedBorder": {
+          "type": "boolean"
+        },
+        "selectable": {
+          "type": "boolean"
+        },
+        "cutaway": {
+          "enum": [
+            "hide",
+            "show"
+          ]
+        },
+        "inAtlas": {
+          "type": "boolean",
+          "description": "false keeps a documented record out of the 3D scene."
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "stateLabels": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "$ref": "#/definitions/text"
+        },
+        "notYetPresent": {
+          "$ref": "#/definitions/text"
+        },
+        "gone": {
+          "$ref": "#/definitions/text"
+        },
+        "underConstruction": {
+          "$ref": "#/definitions/text"
+        },
+        "underDemolition": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "certainty": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "enum": [
+            "schematic",
+            "hypothetical",
+            "measured"
+          ]
+        },
+        "position": {
+          "enum": [
+            "currentOutline",
+            "estimated",
+            "hypothetical",
+            "schematic",
+            "documented"
+          ]
+        },
+        "height": {
+          "enum": [
+            "estimated",
+            "measured",
+            "documentedFinal",
+            "hypothetical",
+            "unrepresented"
+          ]
+        },
+        "heightNote": {
+          "$ref": "#/definitions/text",
+          "description": "2.1: where the height comes from, shown in brackets after the height certainty (for example a survey and its year)."
+        },
+        "positionSource": {
+          "$ref": "#/definitions/id",
+          "description": "2.1: source of the outline or position, listed with the place's sources (for example the OpenStreetMap extract)."
+        }
+      },
+      "required": [
+        "shape",
+        "position",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "staging": {
+      "type": "object",
+      "description": "Illustrative construction site: scaffolding, crane, workers and materials.",
+      "properties": {
+        "era": {
+          "enum": [
+            "medieval",
+            "earlyModern",
+            "twentiethCentury"
+          ]
+        },
+        "eraFromYear": {
+          "type": "boolean"
+        },
+        "crane": {
+          "type": "boolean"
+        },
+        "cranePosition": {
+          "$ref": "#/definitions/point"
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "stoneBlocks",
+                  "logs"
+                ]
+              },
+              "position": {
+                "$ref": "#/definitions/point"
+              },
+              "rotation": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "position"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "shed": {
+          "$ref": "#/definitions/point"
+        },
+        "shedRotation": {
+          "type": "number"
+        },
+        "stone": {
+          "enum": [
+            "light",
+            "pink",
+            "brick"
+          ]
+        },
+        "scaffoldingBase": {
+          "type": "number"
+        },
+        "cycleOffset": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "note": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "description": "Shared animated effect. channelShift moves a watercourse from the object ribbon to newLine when the object is removed.",
+      "properties": {
+        "type": {
+          "const": "channelShift"
+        },
+        "newLine": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 2,
+          "description": "New centre line in city coordinates."
+        },
+        "newWidths": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "newLineSource": {
+          "$ref": "#/definitions/text"
+        },
+        "riverbedWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "durationSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "captions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "title": {
+                "$ref": "#/definitions/text"
+              },
+              "text": {
+                "$ref": "#/definitions/text"
+              },
+              "base": {
+                "$ref": "#/definitions/phaseBase"
+              }
+            },
+            "required": [
+              "from",
+              "title",
+              "text",
+              "base"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "newLine"
+      ],
+      "additionalProperties": false
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "shortName": {
+          "$ref": "#/definitions/text"
+        },
+        "mapLabel": {
+          "$ref": "#/definitions/text",
+          "description": "Label drawn on the map when it differs from the short name."
+        },
+        "period": {
+          "$ref": "#/definitions/text"
+        },
+        "existing": {
+          "type": "boolean"
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        },
+        "trivia": {
+          "$ref": "#/definitions/text"
+        },
+        "label": {
+          "$ref": "#/definitions/point3"
+        },
+        "objects": {
+          "$ref": "#/definitions/references"
+        },
+        "claims": {
+          "$ref": "#/definitions/references"
+        },
+        "scale": {
+          "enum": [
+            "city",
+            "mixed",
+            "place",
+            "nearby"
+          ]
+        },
+        "informational": {
+          "type": "boolean"
+        },
+        "visibleFrom": {
+          "$ref": "#/definitions/year"
+        },
+        "visibleUntil": {
+          "$ref": "#/definitions/year"
+        },
+        "visibilityNote": {
+          "$ref": "#/definitions/text"
+        },
+        "part": {
+          "type": "boolean"
+        },
+        "category": {
+          "$ref": "#/definitions/text"
+        },
+        "wikidata": {
+          "type": "string",
+          "pattern": "^Q[0-9]+$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label",
+        "objects",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "sceneEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "place": {
+          "$ref": "#/definitions/id"
+        },
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "title": {
+          "$ref": "#/definitions/text"
+        },
+        "state": {
+          "$ref": "#/definitions/text"
+        },
+        "base": {
+          "$ref": "#/definitions/phaseBase"
+        }
+      },
+      "required": [
+        "id",
+        "place",
+        "year",
+        "title",
+        "base"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/definitions/text"
+        },
+        "position": {
+          "$ref": "#/definitions/point3"
+        },
+        "target": {
+          "$ref": "#/definitions/point3"
+        },
+        "shadowRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "position",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/definitions/year"
+            },
+            "to": {
+              "$ref": "#/definitions/year"
+            },
+            "note": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "axis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/definitions/year"
+              },
+              "to": {
+                "$ref": "#/definitions/year"
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "label": {
+                "$ref": "#/definitions/text"
+              },
+              "focus": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "weight",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unmodelled": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/definitions/year"
+              },
+              "to": {
+                "$ref": "#/definitions/year"
+              },
+              "text": {
+                "$ref": "#/definitions/text"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "planned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/definitions/year"
+              },
+              "to": {
+                "$ref": "#/definitions/year"
+              },
+              "label": {
+                "$ref": "#/definitions/text"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "marker": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/definitions/text"
+        },
+        "point": {
+          "$ref": "#/definitions/point3"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "until": {
+                "$ref": "#/definitions/year"
+              },
+              "label": {
+                "$ref": "#/definitions/text"
+              },
+              "place": {
+                "$ref": "#/definitions/id"
+              }
+            },
+            "required": [
+              "until",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "label",
+        "point"
+      ],
+      "additionalProperties": false
+    },
+    "populationItem": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "kind": {
+          "enum": [
+            "count",
+            "estimate",
+            "clue"
+          ]
+        },
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "label": {
+          "$ref": "#/definitions/text"
+        },
+        "base": {
+          "$ref": "#/definitions/phaseBase"
+        }
+      },
+      "required": [
+        "year",
+        "kind",
+        "text",
+        "base"
+      ],
+      "additionalProperties": false
     }
   }
 }

@@ -1,0 +1,59 @@
+{
+ "protocol": "2.1",
+ "id": "parma",
+ "name": "Parma",
+ "istat": "034027",
+ "description": "Dalla fondazione romana alla città di oggi, passando per Piazza Duomo e il corso della Parma.",
+ "origin": [
+  10.33065,
+  44.80345
+ ],
+ "years": [
+  -183,
+  2026
+ ],
+ "collections": {
+  "sources": "research/sources.json",
+  "evidence": "research/evidence.json",
+  "claims": "research/claims.json",
+  "revisions": "research/revisions.json",
+  "scenes": "scenes.json",
+  "population": "population.json"
+ },
+ "context": {
+  "osm": "context/parma-city-osm.json",
+  "urbanFabric": "context/dated-urban-fabric.json",
+  "tramways": "context/tramways-ohm.json",
+  "landUse": "context/parma-land-use.json",
+  "layers": "layers.json"
+ },
+ "legend": {
+  "volume": "Volume schematico costruito per il progetto, su sagoma attuale",
+  "estimate": "In costruzione: quota stimata con interpolazione",
+  "shell": "Ingombro finale del volume in cantiere",
+  "hypothesis": "Forma e posizione ipotetiche",
+  "scaffolding": "Ponteggi, gru a ruota e operai: illustrazione di un cantiere medievale, non documentata per questi edifici",
+  "outline": "Sagoma attuale rilevata (dal 2018)",
+  "eras": "Tessuto anonimo: sagome attuali che compaiono quando il loro quartiere è documentato (cinte storiche, borghi fuori le mura come Capo di Ponte, 1853, censimento ISTAT 2011, uso del suolo). Intonaci, finestre, persiane e tetti seguono l’epoca di ogni edificio; strade di terra, poi selciate nella città storica, poi asfaltate dagli anni Venti: resa illustrativa",
+  "vegetation": "Alberi, prati e parchi di oggi (OSM) con una data: Parco Ducale dal 1561, Stradone dal 1759, viali dal 1889; gli altri secondo uso del suolo e quartiere, in modo illustrativo",
+  "figures": "Persone e mezzi: comparse illustrative coerenti con l’epoca, visibili da vicino",
+  "informational": "Punto informativo senza geometria",
+  "mapSheet": "Carte storiche e foto aeree datate sul terreno (1853, 1943–44, 1954–55)",
+  "heritage": "Patrimonio datato: edifici con date in Wikidata (da verificare), sagome attuali OSM; i nomi compaiono avvicinandosi",
+  "note": "Le date vengono dalle fonti citate in ogni scheda. Forme e altezze sono schematiche: i volumi della città sono sagome attuali estruse a quote indicative. Fra due edizioni dell’uso del suolo la dissolvenza è un confronto, non la crescita reale."
+ },
+ "credits": [
+  {
+   "label": "Sagome",
+   "holder": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL"
+  },
+  {
+   "label": "Carte, foto aeree e uso del suolo",
+   "holder": "Regione Emilia-Romagna",
+   "url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/database-uso-del-suolo",
+   "license": "CC BY 4.0"
+  }
+ ]
+}

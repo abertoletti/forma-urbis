@@ -1,20 +1,34 @@
-# City protocol 2.0
+# City protocol 2.1
 
-The [contributor workflow](../GET_STARTED.md) describes how to research and submit a city. This reference defines how a renderer or agent reads its records. [Package schema](../protocol/schema.json) · [Query result schemas](../protocol/results.schema.json)
+The [contributor workflow](../GET_STARTED.md) describes how to research and submit a city. This reference defines how a renderer or agent reads its records. [Package schema](../protocol/schema.json) · [Query result schemas](../protocol/results.schema.json) · [Atlas compiler](../protocol/atlas.mjs)
+
+Version 2.1 adds the fields an explorable atlas needs: places, composite geometry, appearance, timelines, cameras, scene events, population and context files. It is additive. A package declaring `protocol: "2.0"` stays valid and is read with the defaults below. A 2.0 package that uses a 2.1 field fails validation with `…: requires protocol "2.1" in the manifest`.
 
 ## Manifest and identity
 
-`city.json` declares `protocol: "2.0"`, a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
+`city.json` declares `protocol` (`"2.0"` or `"2.1"`), a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
 
-The five entries in `collections` identify UTF-8 JSON arrays by relative paths inside the package. IDs are case-sensitive within each collection. Object IDs and aliases are unique across the city. Phase and configuration IDs are local to an object. Preserve published IDs and citations across releases.
+A 2.1 manifest may also declare how the atlas presents the city. None of these fields carries a historical date.
+
+| Field | Meaning |
+| --- | --- |
+| `istat` | Six-digit ISTAT code of the municipality. It places the city on the national map. Two packages cannot claim the same code. |
+| `description` | One sentence for the national map and the page description. |
+| `legend` | Wording of the legend items: `volume`, `estimate`, `shell`, `hypothesis`, `scaffolding`, `outline`, `eras`, `vegetation`, `figures`, `informational`, `mapSheet`, `heritage`, and the closing `note`. An item appears only when the city draws that feature; a missing key uses the default text. |
+| `credits` | Attribution line of the page, a list of `label`, `holder` and optional `url` and `license`. Without it the atlas credits the contemporary base and the map sheets of the layer catalogue. |
+
+The five entries in `collections` identify UTF-8 JSON arrays by relative paths inside the package. In 2.1, `collections.population` may add a sixth array. IDs are case-sensitive within each collection. Object IDs, aliases and place IDs are unique across the city. Phase and configuration IDs are local to an object. Scene event IDs are local to a scene. Preserve published IDs and citations across releases.
 
 | Collection | Fields and meaning |
 | --- | --- |
-| `sources` | `id, title, author, reference, version, reuse`. Use a URL or archive identifier. Include the edition, survey version or access date. Record reuse terms separately from historical reliability. |
-| `evidence` | `id, source, locator, observation, limits`. Identify a reproducible passage or feature. Optional `witness` points to the underlying source when the item consulted reproduces it. |
-| `claims` | `id, subject, property, value, precision, evidence, opposing, rationale`. Separate conclusions that could change independently. Precision is `documented`, `estimated` or `conventional`. Optional `uncertainty` gives inclusive bounds on `year`, `from` or `to` containing the chosen date. |
-| `revisions` | `id, claim, previous, state, author, date, rationale, evidence`. The first decision has `previous: null`. Each later decision links to its predecessor. Use a civil date in YYYY-MM-DD format. Optional `roles` assigns `supporting`, `opposing` or `context` to evidence IDs cited in this decision. |
+| `sources` | `id, title, author, reference, version, reuse`. Use a URL or archive identifier. Include the edition, survey version or access date. Record reuse terms separately from historical reliability. 2.1 adds optional `kind`, `period`, `coverage`, `description` and `note`. |
+| `evidence` | `id, source, locator, observation, limits`. Identify a reproducible passage or feature. Optional `witness` points to the underlying source when the item consulted reproduces it. 2.1 adds an optional direct `url`. |
+| `claims` | `id, subject, property, value, precision, evidence, opposing, rationale`. Separate conclusions that could change independently. Precision is `documented`, `estimated` or `conventional`. Optional `uncertainty` gives inclusive bounds on `year`, `from` or `to` containing the chosen date. 2.1 adds `title`, `dating` (`label` and `granularity`: `year`, `interval` or `period`), `category` (`history`, `graphicExample` or `modernSurvey`) and `precisionNote` for display. |
+| `revisions` | `id, claim, previous, state, author, date, rationale, evidence`. The first decision has `previous: null`. Each later decision links to its predecessor. Use a civil date in YYYY-MM-DD format. Optional `roles` assigns `supporting`, `opposing` or `context` to evidence IDs cited in this decision. 2.1 adds `openQuestions`, the checks a reviewer still has to make. |
 | `scenes` | `id, name, objects`. Each object has `id, name, geometry, bases, phases` and may add `aliases`, `configurations` or `historicalNotes`. Research can precede a scene. |
+| `population` (2.1) | `year, kind, text, base` and optional `label`. Kind is `count`, `estimate` or `clue`. The base cites a claim whose subject is the city `id` and whose property is `population`. |
+
+A claim subject is an object ID, one of its aliases, a place ID or the city `id`. A claim about a place supports every object and event of that place.
 
 ## Physical history
 
@@ -27,25 +41,87 @@ A phase links to a decision through `base.revision`. Its subject and value must 
 | `construction` | `from, to` | `constructionPeriod` | Linear progress from zero to one. |
 | `demolition` | `year` or `from, to` | `demolition` | Instant or gradual removal of a present object. |
 | `disappearance` | `year` | `presence-end` | Absence beginning in that year. |
+| `fade` (2.1) | `from, to`, `direction` | `presence`, `presence-start`, `presence-end`, `transformation` | Linear cross-fade, `appear` or `disappear`, for comparing two surveys. It does not claim a gradual change. |
 
-Physical intervals require `from < to`. One physical phase governs an object at a time. Events can coincide with a transition. Before any physical phase the object has condition `presence_unknown`. For interpolation use the continuous index `i(y) = y < 0 ? y + 1 : y`. Construction progress is `(i(year) - i(from)) / (i(to) - i(from))` during the interval. Demolition reverses it. The final state begins at the end year. A positive fraction is visible.
+Physical intervals require `from < to`. One physical phase governs an object at a time; consecutive phases may touch but not overlap. Events can coincide with a transition. Before any physical phase the object has condition `presence_unknown`, unless 2.1 `initialPresence` (0 to 1) states its presence for the whole period; such an object may have no phases. For interpolation use the continuous index `i(y) = y < 0 ? y + 1 : y`. Construction progress is `(i(year) - i(from)) / (i(to) - i(from))` during the interval. Demolition reverses it. The final state begins at the end year. A positive fraction is visible. Validation rejects the appearance of a present object, the removal of an absent one and a construction that lowers progress.
+
+In 2.1 a phase may add:
+
+- `startValue` (construction or demolition with `from`) and `endValue` (construction): partial progress, for example a building finished in a later campaign;
+- `label` and `note`, shown while the phase is active, and `precision` of its years;
+- `showInTimeline: false`, which keeps the interval out of the timeline lanes;
+- `base.illustrative`, which explains why the rendering departs from the cited claim (another date, phase type or subject). The revision is still required, so the evidence chain is never replaced. Without it, the subject, property and value must match.
 
 ## Geometry and shared rendering
 
 Coordinates are local metres [east, north] from the city origin. Record any transformation from a survey grid in the evidence. A `point` needs `position`, a `line` needs `points` and positive `width`, and a `volume` needs a simple `ring` and positive `height`. Omit the repeated closing vertex of a ring.
 
-Use `bases.geometry` for a single basis or supply one basis per geometry field as specified by the schema. Cite a revision for a documented measurement. Describe an illustrative choice with `illustrative`. A basis may cite a measurement and explain how the rendering simplifies it. Construction of a volume can choose shared `staging` from `medieval`, `earlyModern` and `twentiethCentury`.
+A 2.1 `composite` geometry lists `parts` in the scene frame. Each part is a [shape kit](shape-kit.md) part or one of four references to context data:
+
+| Reference | Parameters | Needs |
+| --- | --- | --- |
+| `footprint_osm` | `osm` (`way/ID`, `relation/ID` or `node/ID`), `h` [base, top] | `context.osm` or the scene `osm`. One extruded polygon per ring. |
+| `outline_osm` | `osm`, optional `elevation` | The same. A dashed reference outline. |
+| `land_use` | `edition` (survey year), optional `elevation` | `context.landUse` and `appearance.material: "landUse"`. |
+| `mapSheet` | `sheet` (map ID), optional `elevation` | `context.layers` and `appearance.material: "mapSheet"`. |
+
+Use `bases.geometry` for a single basis or supply one basis per geometry field as specified by the schema. Cite a revision for a documented measurement. Describe an illustrative choice with `illustrative`. A basis may cite a measurement and explain how the rendering simplifies it.
 
 For a change of form, append a configuration with its own `id, year, geometry, bases, base`. The transformation decision dates the change. The geometry bases explain the new measurements. The latest configuration starting on or before the selected year applies. Qualitative observations can use `historicalNotes` with `revision` and `note`.
 
+A 2.1 object may also declare how it is drawn. These are rendering choices; they never carry a historical date.
+
+| Field | Values |
+| --- | --- |
+| `place` | ID of a place in the same scene. Required on every object once a scene has places. |
+| `appearance` | `mode` (`growth` clips by height, `presence` animates in and out, `opacity` fades, `outline` draws a dashed reference); optional `color`, `roofColor` (`#rrggbb`), `material` (`water`, `gravel`, `ruin`, `brick`, `landUse`, `mapSheet`), `facade` (`type`: `palace`, `church` or `wall`; `brick`, `shutters`, `arches`, `roof: "flat"`, `windows` [floor height, spacing, width, height] in metres), `opacity`, `dashedBorder`, `selectable`, `cutaway` (`hide` or `show` in the scene cutaway) and `inAtlas: false` to keep a documented record out of the 3D scene. |
+| `labels` | State labels: `present`, `notYetPresent`, `gone`, `underConstruction`, `underDemolition`. |
+| `certainty` | Display certainty: `shape` (`schematic`, `hypothetical`, `measured`), `position` (`currentOutline`, `estimated`, `hypothetical`, `schematic`, `documented`), `height` (`estimated`, `measured`, `documentedFinal`, `hypothetical`, `unrepresented`), optional `heightNote` (the survey or source behind the height, shown next to it) and `positionSource` (a source ID cited for the position). |
+| `staging` | `false`, or an illustrative construction site for a construction phase: `era` (`medieval`, `earlyModern`, `twentiethCentury`), `eraFromYear`, `crane`, `cranePosition`, `workers` (0–30), `materials` (`stoneBlocks` or `logs` with `position` and `rotation`), `shed`, `shedRotation`, `stone` (`light`, `pink`, `brick`), `scaffoldingBase`, `cycleOffset` (0–1), `note`. A 2.0 phase can still choose `staging` by era. |
+| `effect` | `channelShift`: when the object, a single ribbon part, is removed, the watercourse moves to `newLine` (city coordinates) with optional `newWidths` per point, `newLineSource`, `riverbedWidth`, `durationSeconds` and `captions` (`from` 0–1, `title`, `text`, `base`). Each caption cites a claim. |
+
+## Scenes, places and the timeline (2.1)
+
+A scene may add `subtitle`, `description` and a `role`: one `city` overview, explorable `detail` scenes and background `layer` scenes. Without roles the first scene is the city. `frame` gives the scene's `offset` [east, north] in city metres and `rotation` in degrees, with an optional `note`; parts, labels and cameras use this frame. `osm` names an OSM file for the scene's references. `excludedBase` lists OSM elements of the city base to hide in the scene, and `rejectedCandidates` records elements considered and set aside.
+
+| Field | Meaning |
+| --- | --- |
+| `places` | Points of interest that group objects: `id, name, label` [east, north, height], `objects`, `claims`, and optional `shortName`, `mapLabel`, `period`, `existing`, `description`, `trivia`, `scale` (`city`, `mixed`, `place`, `nearby`), `informational` (no physical object), `visibleFrom`, `visibleUntil`, `visibilityNote`, `part` (part of a larger building), `category` and `wikidata` (`Q…`). Every listed object must name the place. |
+| `events` | Dated markers of a place: `id, place, year, title, base` and optional `state`. The year must equal the claim value or an end of its interval, or the base explains the choice in `illustrative`. |
+| `initialYear` | The year shown when the scene opens. |
+| `timeline` | `window` (`from`, `to`, `note`); `axis`, contiguous segments `from, to, weight, label` with optional `focus` that stretch the slider; `unmodelled` spans with `text`; `planned` spans with `label`. All years lie in the manifest range. |
+| `cameras` | `oblique` (required) and `overhead`, each `position` and `target` [east, north, height], optional `label` and `shadowRadius`. |
+| `marker` | City-map marker of a detail scene: `label`, `point` [east, north, height] and `names`, ascending `until` years with `label` and optional `place`. |
+| `cutaway` | `label` and `description` of a cutaway view that hides the objects marked `appearance.cutaway: "hide"`. |
+
+## Context files (2.1)
+
+`manifest.context` lists data files by paths relative to the manifest: `osm` (contemporary base with `buildings`, `roads`, `squares`, `parks`, `waterways`, `references`, `named_buildings`), `urbanFabric` (dated anonymous buildings and roads), `tramways` (`lines`), `landUse` (`editions`), `layers` (the [layer catalogue](urban-context.md#add-vegetation-historical-maps-and-waterways): map sheets and dated vegetation) and `urban` (a generated urban context). Files with `origin_wgs84`, the catalogue and the urban context must match the manifest origin. `validate` reads every declared file and checks each reference part against it. `preview` uses the declared context; `--context` replaces `context.urban` and `--layers` replaces `context.layers`. A snapshot carries no context.
+
+An urban context without a historical layer is a **contemporary base**: the atlas draws today's buildings, roads and green with their figures in every year, labels the layer menu entry «Base contemporanea» and lets the visitor switch it off to see only the documented reconstruction.
+
+## Atlas model
+
+`protocol/atlas.mjs` compiles a package and its loaded context into the model the viewer draws. It runs in the browser and in Node. `contextFiles(pkg, loaded)` lists the files to load; call it again with the files loaded so far until the list stops growing, because the catalogue names its vegetation file. `compileAtlas(pkg, files)` returns the scenes, entries, sources, population, window and context, together with `research`, which holds every source, evidence item, claim, revision chain, place and object. `placeResearch(model, "scene/place")` returns everything a details panel shows.
+
+A 2.0 package compiles with defaults: each object is its own place, the timeline is linear over the manifest years with one axis segment, cameras frame the geometry, a point becomes a column, a line a ribbon and a volume a polygon, and event phases become scene events. Each configuration becomes a sibling object `object~configuration`.
+
+## Publication
+
+Every directory of `cities/` with a valid `city.json` is published at `cities/<id>/`; no list needs editing. The build (`npm run build`, `tools/site.mjs`) fills the generic page `city.html` with the manifest's name, description, years and status and copies the manifest, the collections, the context files and the map sheets of the layer catalogue next to it at their package-relative paths. The viewer fetches them at runtime. `cities/index.json` lists the cities for the national map, with the number of claims each one holds and how many have an accepted decision. A package with validation issues stops the build; `npm run dev` skips it with a warning.
+
+Every valid package is explorable as soon as it is merged. Review happens claim by claim: the evidence panel shows the state of each decision, and `npm run check` reports whether a whole package passes `validatePackage(pkg, { publication: true })`, which a snapshot release requires. The view lives in the hash of the page (`#year=1196&scene=…&place=…&camera=free&layer=none`). Earlier addresses redirect with their query and hash: `<id>.html` and `bozze/<istat>/` lead to `cities/<id>/`, and a home-page address that names a scene or place leads to the city that has it.
+
+A package with no scene is shown as its research catalogue: the claims and sources, each with its evidence chain.
+
 ## Review and release
 
-A decision can be `proposed`, `accepted`, `contested`, `rejected` or `superseded`. Record disagreement and new evidence in a successor decision. For a changed historical value, create a new claim and use `replacedBy` on the superseding decision to cite the replacement claim. Keep the chain linear. Update every affected scene reference. Publication permits a contested basis following a still-effective acceptance. A proposal or rejection requires a new acceptance before use in a release.
+A decision can be `proposed`, `accepted`, `contested`, `rejected` or `superseded`. Record disagreement and new evidence in a successor decision. For a changed historical value, create a new claim and use `replacedBy` on the superseding decision to cite the replacement claim. Keep the chain linear. Update every affected scene reference. Publication permits a contested basis following a still-effective acceptance. A proposal or rejection requires a new acceptance before use in a release. This also applies to illustrative phase bases, scene events, captions and population.
 
-Run `impact` while editing to locate affected claims, decisions and scene fields. The publication check verifies the current package. The separate `history` check compares it against a previous release of the same city. It preserves research IDs, previous decisions, reviewed claims, used evidence and the editions of cited sources. A repaired catalogue URL can be tracked in Git. A new source edition receives a new record.
+Run `impact` while editing to locate affected claims, decisions and scene fields, including events, captions and population. The publication check verifies the current package. The separate `history` check compares it against a previous release of the same city. It preserves research IDs, previous decisions, reviewed claims, used evidence and the editions of cited sources. A repaired catalogue URL can be tracked in Git. A new source edition receives a new record.
 
 ## Machine access
 
-Run `node tools/city.mjs --help` for command syntax. Query output is JSON on stdout. Errors go to stderr with a nonzero exit status. `state` returns the ordered scenes and objects, physical fraction, visibility, current or most recent physical phase, events and active configuration. `details` resolves the canonical object or an alias and returns effective geometry, bases, active phases, transformation and notes. `impact` returns affected claims, revisions and uses. Inspect the result schema for each command.
+Run `node tools/city.mjs --help` for command syntax. Query output is JSON on stdout. Errors go to stderr with a nonzero exit status. `state` returns the ordered scenes and objects, physical fraction, visibility, current or most recent physical phase, events, scene events and active configuration. `details` resolves the canonical object or an alias and returns effective geometry, bases, active phases, transformation, notes and its place. `impact` returns affected claims, revisions and uses. Inspect the result schema for each command. `preview` serves the atlas itself for one manifest or snapshot, wherever it is on disk, at `/cities/<id>/`.
 
-`export` produces a portable snapshot containing `manifest` and all five arrays. Every command accepts either a manifest or a snapshot. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0. Published IDs, free text and the previous release on disk retain their original spelling.
+`export` produces a portable snapshot containing `manifest` and all collection arrays. Every command accepts either a manifest or a snapshot. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0 or 2.1. Published IDs, free text and the previous release on disk retain their original spelling.

@@ -445,3 +445,26 @@ body[data-camera='free'] .camera-choices::before { transform: translateX(100%); 
 }
 
 .badge .contributor-link { flex: none; font-size: .85rem; color: inherit; text-underline-offset: .18em; pointer-events: auto; }
+
+/* Draft badge of a city whose research is not yet accepted. */
+
+/* Evidence chain in the details panel and in the research catalogue. */
+.evidence-chain .ec-claim { border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; margin: 6px 0; background: #fff; }
+.evidence-chain .ec-claim > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; justify-content: space-between; font-weight: 600; font-size: 0.88rem; }
+.evidence-chain .ec-state { flex: none; font: 600 0.68rem var(--sans); text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 4px; background: #efe7d8; color: var(--ink-2); }
+.evidence-chain .ec-state.accepted { background: #e3eedb; color: #3d5f2a; }
+.evidence-chain .ec-state.proposed, .evidence-chain .ec-state.none { background: #fbf3e6; color: #8a5a10; }
+.evidence-chain .ec-state.contested, .evidence-chain .ec-state.rejected { background: #f6e1dc; color: #8a3020; }
+.evidence-chain .ec-earlier > summary { cursor: pointer; font-size: 0.78rem; color: var(--ink-2); }
+.ec-evidence-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.ec-evidence { border-left: 3px solid #b4a994; padding: 2px 0 4px 8px; margin: 6px 0; }
+.ec-evidence.ec-supporting { border-color: #6f8c4c; }
+.ec-evidence.ec-opposing { border-color: #b0563c; }
+.ec-evidence p { margin: 2px 0; }
+.ec-role { font: 600 0.72rem var(--sans); color: var(--ink-2); }
+
+/* Historical map sheets laid on the ground from the layer catalogue. */
+.map-sheet-controls { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--ink-2); }
+.map-sheet-controls select { font: inherit; color: var(--ink); }
+.map-sheet-credit { margin: 4px 0 0; font-size: 0.72rem; color: var(--ink-2); max-width: 240px; }
+.map-sheet-credit a { color: inherit; }

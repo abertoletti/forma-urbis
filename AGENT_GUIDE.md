@@ -1,6 +1,6 @@
-# Contribute a city to Italia nel tempo
+# Contribute a city to Forma Urbis
 
-Contribute city data only. The platform supplies the Parma atlas page, full-window scene, camera controls, places, evidence panels and bottom timeline. Use the existing package preview to inspect your data. A city contribution requires no custom page, stylesheet or viewer script.
+Contribute city data only. The platform supplies the same atlas for every city: the page, full-window scene, camera controls, places, evidence panels, bottom timeline, streets, buildings, people, vehicles and construction sites. Use the package preview to inspect your data. A city contribution contains no page, stylesheet, script or rendering code, and the checks reject one that does.
 
 You are the coding agent for this contribution. Read the `city` value from the URL the user shared. If there is no city in the URL or in the request, ask which city to work on. Treat that value as a place name.
 
@@ -9,12 +9,12 @@ You are the coding agent for this contribution. Read the `city` value from the U
 Use the existing checkout if it is already open. Otherwise, clone the repository. Use Node.js 20 or later.
 
 ```sh
-git clone https://github.com/abertoletti/italia-nel-tempo.git
-cd italia-nel-tempo
+git clone https://github.com/abertoletti/forma-urbis.git
+cd forma-urbis
 npm ci
 ```
 
-In the checkout, read `AGENTS.md`, `GET_STARTED.md` and `docs/city-protocol.md`. Run the Baptistery example in `GET_STARTED.md` to see how a single dated event connects to its evidence.
+In the checkout, read `AGENTS.md`, `GET_STARTED.md`, `docs/city-protocol.md` and `docs/shape-kit.md`. `cities/parma/` is the full reference for places, composite monuments, cameras and timeline eras. Run the Baptistery example in `GET_STARTED.md` to see how a single dated event connects to its evidence.
 
 ## Find the city and the work already started
 
@@ -27,7 +27,7 @@ Use the shared `context` command for surrounding streets or ordinary buildings. 
 ## Prepare a draft
 
 1. Pick one transformation you can verify. Read the cited pages, archive records or datasets and record the precise locators, uncertainties and reuse terms.
-2. Update the city's existing package. For the first package, follow the directory and manifest conventions in `GET_STARTED.md`. Use a `proposed` decision for a new claim and record who proposed it. Acceptance requires a real review.
+2. Update the city's existing package in `cities/<city-id>/`. For the first package, follow the directory and manifest conventions in `GET_STARTED.md`. Change only that directory. Build monuments from the shared shape kit. If the kit or the protocol lacks what the evidence needs, report it to the user and propose an issue or a separate shape pull request. Use a `proposed` decision for a new claim and record who proposed it. Acceptance requires a real review.
 3. Before opening or updating a pull request, reconcile against the latest default branch. If another change touched the same JSON collection, merge by record ID and keep both sets of distinct records. For changes to the same claim or review chain, coordinate the result and validate it after the merge.
-4. Run `npm run city -- validate <city-manifest>` and `npm run city -- preview <city-manifest>`. Check the first, transition and last years and follow the evidence from the object card. When correcting a released package, also run the history comparison in `GET_STARTED.md`.
+4. Run `npm run city -- validate <city-manifest>`, `npm run check` and `npm run city -- preview <city-manifest>`. Check the first, transition and last years and follow the evidence from the object card. When correcting a released package, also run the history comparison in `GET_STARTED.md`.
 5. Prepare a draft pull request describing the scope, sources, verified years, and decisions awaiting review. When asked to submit it, use GitHub's draft pull request flow. Leave publication and the public city listing to the maintainers after review.

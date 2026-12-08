@@ -1,0 +1,25 @@
+{
+  "protocol": "2.1",
+  "id": "modena",
+  "name": "Modena",
+  "istat": "036023",
+  "description": "Il cantiere del Duomo nel 1099, sulla base contemporanea di Piazza Grande.",
+  "origin": [
+    10.92562,
+    44.64594
+  ],
+  "years": [
+    1098,
+    1100
+  ],
+  "collections": {
+    "sources": "research/sources.json",
+    "evidence": "research/evidence.json",
+    "claims": "research/claims.json",
+    "revisions": "research/revisions.json",
+    "scenes": "scenes.json"
+  },
+  "context": {
+    "urban": "urban-context.json"
+  }
+}

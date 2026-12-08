@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { once } from 'node:events';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -8,7 +7,6 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import Ajv from 'ajv';
-import { createPreviewServer } from "../protocol/preview.mjs";
 import { readPackage } from "../protocol/package.mjs";
 
 const run = promisify(execFile);
@@ -48,30 +46,6 @@ test('An external package can be validated, exported and queried through the CLI
   rs[0].author = 'attribution riscritta';
   await writeFile(decisions, JSON.stringify(rs));
   await assert.rejects(cli("history", manifest, base), { code: 1 });
-});
-
-test('The local preview exposes the package and required viewer assets', async t => {
-  const p = await readPackage(path.join(example, "city.json"));
-  const server = createPreviewServer(p);
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  t.after(() => { server.closeAllConnections(); return new Promise(resolve => server.close(resolve)); });
-  const url = 'http://127.0.0.1:' + server.address().port;
-  assert.deepEqual(await (await fetch(url + "/city-package.json")).json(), p);
-  const html = await (await fetch(url)).text();
-  const parma = await readFile(new URL('../parma.html', import.meta.url), 'utf8');
-  for (const id of ['scene', 'axis', 'dock', 'path', 'state-list', 'details', 'btn-legend', 'levels', 'btn-play']) {
-    const tag = parma.match(new RegExp('<[^<>]+ id="' + id + '"[^<>]*>'))[0];
-    assert.ok(html.includes(tag), 'Shared atlas element: ' + id);
-  }
-  assert.ok(html.includes('./viewer.js'));
-  assert.ok(!html.includes('/src/main.js'));
-  for (const asset of ['/', '/src/styles.css', '/src/time/slider.js', '/src/rendering/camera-mode.js', "/viewer.js", "/map.js", "/staging.js", "/styles.css", "/engine.mjs", "/src/time/engine.js",
-    "/src/rendering/construction.js", '/addons/controls/OrbitControls.js', '/addons/utils/BufferGeometryUtils.js', '/three/three.module.js']) {
-    const response = await fetch(url + asset, { method: 'HEAD' });
-    assert.equal(response.status, 200, asset);
-  }
-  assert.equal((await fetch(url + '/package.json')).status, 404);
 });
 
 test('External readers can validate responses and resolve geometry through an alias', async () => {

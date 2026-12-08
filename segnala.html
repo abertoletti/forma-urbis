@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Segnala un errore in una città di Forma Urbis: una data, una fonte o una ricostruzione che non torna.">
+  <!-- The address of the report service (services/report). Empty: the form hands the text to a public issue instead. -->
+  <meta name="report-endpoint" content="https://forma-urbis-report.forma-urbis.workers.dev">
+  <title>Segnala un errore · Forma Urbis</title>
+  <link rel="stylesheet" href="/src/landing/landing.css">
+  <link rel="stylesheet" href="/src/landing/guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./"><span class="seal" aria-hidden="true">✦</span> Forma Urbis</a>
+    <nav aria-label="Navigazione principale"><a id="back-to-map" href="./#mappa">Torna alla mappa</a><a href="./metodo.html">Metodo</a></nav>
+  </header>
+  <main class="guide" id="main">
+    <h1>Segnala un errore</h1>
+    <p class="lead">Una data che non torna, una fonte citata male, un edificio che non era così. Bastano due righe: la segnalazione diventa pubblica e chiunque può verificarla.</p>
+
+    <form class="report" id="report" novalidate>
+      <label>Città
+        <input name="city" list="report-cities" required maxlength="80" autocomplete="off">
+      </label>
+      <datalist id="report-cities"></datalist>
+      <label>Luogo o edificio <small>facoltativo</small>
+        <input name="place" maxlength="120" placeholder="Per esempio: Battistero">
+      </label>
+      <label>Che cosa non torna
+        <textarea name="problem" rows="4" required maxlength="3000" placeholder="L’anno, la forma, la fonte citata, una descrizione…"></textarea>
+      </label>
+      <label>Che cosa dicono le fonti <small>facoltativo</small>
+        <textarea name="sources" rows="3" maxlength="3000" placeholder="Titolo, autore, pagina o scheda. Un link, se esiste."></textarea>
+      </label>
+      <label>Come ti chiami <small>facoltativo, comparirà nella segnalazione pubblica</small>
+        <input name="name" maxlength="80" autocomplete="name">
+      </label>
+      <label class="report-trap" aria-hidden="true">Sito web <input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="button" type="submit">Invia la segnalazione</button>
+      <p class="copy-status" id="report-status" role="status"></p>
+    </form>
+
+    <section class="report-done" id="report-done" hidden tabindex="-1">
+      <h2>Grazie, segnalazione ricevuta.</h2>
+      <p>È pubblica e chiunque può leggerla e verificarla. <a id="report-issue" href="#" hidden>Guarda la segnalazione</a></p>
+      <p><a class="button" id="report-return" href="./#mappa">Torna alla mappa</a></p>
+    </section>
+
+    <section class="report-fallback" id="report-fallback" hidden tabindex="-1">
+      <h2>Ultimo passo</h2>
+      <p>Le segnalazioni sono raccolte su GitHub, dove restano pubbliche. Il testo è pronto: aprilo e conferma. Serve un account GitHub.</p>
+      <p><a class="button" id="report-open" href="#" target="_blank" rel="noopener">Apri la segnalazione su GitHub</a></p>
+      <p><button class="text-link" type="button" id="report-copy">Copia il testo</button> <span class="copy-status" id="report-copied" role="status"></span></p>
+    </section>
+
+    <noscript><p>Puoi segnalare un errore anche <a href="https://github.com/abertoletti/forma-urbis/issues/new?template=correction.md">aprendo una segnalazione su GitHub</a>.</p></noscript>
+  </main>
+  <footer class="frame site-footer"><a href="./">Forma Urbis</a><a href="./metodo.html">Metodo</a></footer>
+  <script type="module" src="/src/landing/report.js"></script>
+</body>
+</html>

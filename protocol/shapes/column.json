@@ -1,0 +1,58 @@
+{
+  "id": "column",
+  "title": "Column",
+  "description": "Single round (12-sided) column, pole, pillar or round tower. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "column part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "column",
+        "description": "Always \"column\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "radius": {
+        "description": "Radius.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "h": {
+        "description": "[base, top].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "column",
+    "center": [
+      16.2,
+      -8.2
+    ],
+    "radius": 0.45,
+    "h": [
+      0,
+      6.5
+    ]
+  }
+}

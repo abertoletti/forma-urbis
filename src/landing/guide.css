@@ -12,3 +12,24 @@
 .guide-document code { font-size: .9em; overflow-wrap: anywhere; }
 .guide-document pre { background: var(--surface); padding: 1rem; border: 1px solid var(--rule); border-radius: 8px; overflow-x: auto; }
 .guide-document pre code { overflow-wrap: normal; }
+.guide-document h3 { font-size: 1.2rem; margin-block: 1.4em .3em; }
+.guide-document .steps li { margin: 0; }
+.guide-document .steps strong { display: block; }
+.guide em { font-style: italic; }
+.chain { margin-block: 1.2rem; border-top: 1px solid var(--rule); }
+.chain > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: .2rem 1rem; padding-block: .8rem; border-bottom: 1px solid var(--rule); }
+.chain dt { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+.chain dd { margin: 0; }
+.report { display: grid; gap: 1.15rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.report label { display: grid; gap: .35rem; font-weight: 650; }
+.report small { font-weight: 400; color: var(--muted); }
+.report input, .report textarea { width: 100%; padding: .7rem .8rem; font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+.report textarea { resize: vertical; }
+.report input:focus-visible, .report textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.report .button { justify-self: start; }
+.report-trap { position: absolute; left: -200vw; }
+.report-done, .report-fallback { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); outline: 0; }
+.report-done h2, .report-fallback h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; margin-bottom: .6rem; }
+.report-done p, .report-fallback p { margin-top: .9rem; }
+.report-done a:not(.button), .report-fallback .text-link { color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .18em; min-height: 0; }
+@media (max-width: 560px) { .chain > div { grid-template-columns: 1fr; } }

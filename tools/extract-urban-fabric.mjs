@@ -17,7 +17,7 @@ if (file && !cached) {
 }
 
 const { buildings, roads } = normalizeOsm(raw, origin, { preserveOrder: true });
-await writeFile(new URL('../scenes/geometry/urban-fabric-osm.json', import.meta.url), JSON.stringify({
+await writeFile(new URL('../cities/parma/context/urban-fabric-osm.json', import.meta.url), JSON.stringify({
   description: 'Edifici e strade attuali di tutta Parma da OpenStreetMap, coordinate locali (x est, y nord, metri). Base del tessuto datato.',
   license: `Dati ${OSM_CREDIT}, ${OSM_LICENSE}`,
   extraction_date: raw.osm3s?.timestamp_osm_base?.slice(0, 10) ?? new Date().toISOString().slice(0, 10),

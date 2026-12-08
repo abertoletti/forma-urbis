@@ -50,7 +50,7 @@ test('The Parma production fabric regenerates with the shared implementation', a
   try {
     const file = join(dir, 'fabric.json');
     execFileSync(process.execPath, ['tools/generate-urban-fabric.mjs', file]);
-    const baseline = await read('scenes/geometry/dated-urban-fabric.json');
+    const baseline = await read('cities/parma/context/dated-urban-fabric.json');
     const actual = await read(file);
     assert.deepEqual(actual.roads, baseline.roads);
     assert.deepEqual(actual.rules, baseline.rules);

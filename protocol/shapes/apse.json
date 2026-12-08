@@ -1,0 +1,69 @@
+{
+  "id": "apse",
+  "title": "Apse",
+  "description": "Half-cylinder with a half-cone roof 3.2 m high on top, like a church apse. The curved side faces `direction`; the flat side lies on the line through `center`. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "apse part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "apse",
+        "description": "Always \"apse\"."
+      },
+      "center": {
+        "description": "Centre of the flat side, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "radius": {
+        "description": "Radius of the half-cylinder.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "direction": {
+        "description": "Direction the curved side faces.",
+        "enum": [
+          "+u",
+          "-u",
+          "+v",
+          "-v"
+        ]
+      },
+      "h": {
+        "description": "[base, eaves]: wall base and top of the wall; the roof cone rises 3.2 m above the eaves.",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "direction",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "apse",
+    "center": [
+      75.5,
+      16
+    ],
+    "radius": 6.5,
+    "direction": "+v",
+    "h": [
+      0,
+      15
+    ]
+  }
+}
