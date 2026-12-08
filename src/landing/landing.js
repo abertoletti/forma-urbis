@@ -1,24 +1,19 @@
 import cities from './cities.json';
 import geography from './italy-map.json';
 import { bindAgentLink } from './agent-link.js';
+import { availableCities, bookmarkTarget } from './explorable.js';
 
-const available = {
-  '034027': {
-    href: './parma.html',
-    description: 'Dalla fondazione romana alla città di oggi, passando per Piazza Duomo e il corso della Parma.',
-  },
-};
-const draft = __CITY_DRAFT__;
-if (draft) available[draft.id] = draft;
+// The explorable cities are the packages in cities/, listed at build time (tools/site.mjs).
+const index = await fetch('./cities/index.json').then(response => (response.ok ? response.json() : { cities: [] })).catch(() => ({ cities: [] }));
+const available = availableCities(index);
 
-function redirectParmaBookmark() {
-  const bookmark = new URLSearchParams(location.hash.slice(1));
-  if (['year', 'anno', 'place', 'luogo', 'scene', 'scena', 'camera', 'nearby', 'vicino'].some(key => bookmark.has(key))) {
-    location.replace('./parma.html' + location.search + location.hash);
-  }
+// Links from the first atlas carried the view in the address of the home page.
+function redirectBookmark() {
+  const target = bookmarkTarget(index, location.hash);
+  if (target) location.replace(target + location.search + location.hash);
 }
-redirectParmaBookmark();
-window.addEventListener('hashchange', redirectParmaBookmark);
+redirectBookmark();
+window.addEventListener('hashchange', redirectBookmark);
 
 const get = id => document.getElementById(id);
 const svg = get('city-map');
@@ -38,7 +33,8 @@ const height = 572;
 const levels = [1, 1.65, 2.65];
 let level = 0;
 let offset = [0, 0];
-const defaultCity = cities.find(city => city.id === '034027');
+// Preselect the first explorable city of the index (published first, then the most documented).
+const defaultCity = cities.find(city => city.id === index.cities[0]?.istat) ?? cities[0];
 const cityFromAddress = () => {
   const name = new URLSearchParams(location.search).get('city');
   return cities.find(city => city.name === name);
@@ -66,9 +62,18 @@ const land = get('land');
 svgElement('path', { class: 'country', d: geography.outline }, land);
 for (const d of geography.regions) svgElement('path', { class: 'region', d }, land);
 
+// Say plainly how far the atlas has come.
+{
+  const list = names => new Intl.ListFormat('it', { type: 'conjunction' }).format(names);
+  const ready = cities.filter(city => available[city.id]).map(city => city.name);
+  const missing = cities.length - ready.length;
+  get('atlas-status').textContent = `Un atlante aperto, costruito una città alla volta. ${ready.length ? `Oggi puoi esplorare ${list(ready)}. ` : ''}Le altre aspettano qualcuno che le racconti.`;
+  get('atlas-progress').textContent = `${missing} capoluoghi su ${cities.length} sono ancora da raccontare`;
+}
+
 function status(city) {
-  if (city.id === draft?.id) return 'Bozza esplorabile';
-  return available[city.id] ? 'Esplorabile' : 'Da aggiungere';
+  if (!available[city.id]) return 'Da aggiungere';
+  return 'Esplorabile';
 }
 
 for (const city of cities) {
@@ -239,6 +244,13 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
   get('city-name').textContent = city.name;
   get('city-description').textContent = release?.description ??
     city.region + ' · La scheda storica di questa città è ancora da costruire.';
+  // Every statement carries its source. Checking them is open to anyone and never finished.
+  const facts = get('city-facts');
+  facts.hidden = !release;
+  if (release) {
+    facts.firstChild.textContent = `${release.claims} ${release.claims === 1 ? 'voce' : 'voci'} con fonte` +
+      (release.verified ? ` · ${release.verified} già ${release.verified === 1 ? 'verificata' : 'verificate'}` : '') + ' · ';
+  }
   const action = get('city-action');
   action.hidden = !release;
   cityContribute.hidden = Boolean(release);

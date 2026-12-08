@@ -1,0 +1,72 @@
+{
+  "id": "dome",
+  "title": "Dome",
+  "description": "Cylindrical drum, half-ellipsoid dome and small lantern, drawn with the object's `dome_color`. The lantern is 0.45 × radius high; the dome shell takes the remaining height (at least 1 m). All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "dome part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "dome",
+        "description": "Always \"dome\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v], or \"centroid\" to centre the dome on the bounding box of the object's polygon-like parts (polygon, horseshoe, ribbon and resolved OSM footprints).",
+        "oneOf": [
+          {
+            "description": "[u, v].",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "const": "centroid"
+          }
+        ]
+      },
+      "radius": {
+        "description": "Radius of the drum and dome.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "drum": {
+        "description": "Height of the drum below the dome. Default 0.5 × radius.",
+        "type": "number",
+        "minimum": 0
+      },
+      "h": {
+        "description": "[base of the drum, top of the lantern].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "dome",
+    "center": [
+      -4.5,
+      -47
+    ],
+    "radius": 9.5,
+    "drum": 7,
+    "h": [
+      28,
+      52
+    ]
+  }
+}

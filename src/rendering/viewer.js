@@ -3,7 +3,6 @@ import { applyCameraMode } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createConstruction, createDust } from "./construction.js";
 import { createFigures } from "./street-life.js";
 import { stepTowards } from "../time/tracking.js";
@@ -11,6 +10,8 @@ import { GLSL_FACADES } from "./facades.js";
 import { createChannelShift } from "./channel-shift.js";
 import { surfaceRipples } from "./water.js";
 import { geometryMapSheet, materialMapSheet } from "./map-sheets.js";
+import { buildPart, locateParts, planRing, scaffoldFootprints, usesRoofMaterial } from "./shapes/index.js";
+import { buildLayer, isLayerReference, resolveReferences } from "./references.js";
 import { createUrbanSurface, URBAN_SURFACES } from "./urban-surfaces.js";
 import { createUrbanFabricDated } from "./urban-fabric.js";
 import { distancePolyline, ringInPoints } from "./paths.js";
@@ -27,15 +28,6 @@ const COLORS = {
   hypothesis: 0xd99a2b,
   outline: 0xb3261e,
 };
-const COLOR_PLACE = {
-  cattedrale: 0xeadfca,
-  'tiburio-duomo': 0xe6d8bf,
-  'protiro-duomo': 0xf1e3c6,
-  'campanile-duomo': 0xe4d4b8,
-  'torre-precedente': COLORS.hypothesis,
-  battistero: 0xebc7bb,
-  'coronamento-battistero': 0xe9bdb0,
-};
 const SPECIAL_MATERIALS = {
   water: { color: 0x8fb4c4, roughness: 0.35, metalness: 0.05 },
   ghiaia: { color: 0xd9cdb3, roughness: 1 },
@@ -46,8 +38,13 @@ const SPECIAL_MATERIALS = {
 /** Convert local east and north to world x and negative z. */
 const P = (u, h, v) => new THREE.Vector3(u, h, -v);
 
-/** Create a viewer from the OSM city base, dated land-use editions, prepared scenes and the year-state function. */
-export function createView({ origin, container, compass, base, landUse, urbanFabric, vegetation, tramways, scenes, reducedMotion, onSelect, getState, onEvent }) {
+/**
+ * Create a viewer from the OSM city base, dated land-use editions, prepared scenes and the year-state function.
+ * startYear is the first year of the city: roads dated to it may cross a former river channel.
+ * fabricYear, when set, draws the anonymous fabric, its vegetation and street life as in that year
+ * whatever the selected year (a contemporary base without dates).
+ */
+export function createView({ origin, container, compass, base, landUse, urbanFabric, vegetation, tramways, scenes, startYear = -Infinity, fabricYear = null, reducedMotion, onSelect, getState, onEvent }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -130,7 +127,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   if (!urbanFabric) layer(base.buildings.filter((_, i) => !excluded.has(base.buildings_id[i])), COLORS.urbanFabric, 0.08, true);
   // Hide buildings and roads occupying a former channel until the river moves.
   const channels = scenes.flatMap(({ scene }) => scene.objects.filter((o) => o.shift).map((o) => ({ line: o.geometry[0].line, radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4 })));
-  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, -183) : null;
+  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear) : null;
   if (dated) {
     groupBase.add(dated.buildings, dated.roads);
     // Keep buildings opaque over historical maps so their silhouettes remain legible.
@@ -189,7 +186,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       group.name = key;
       const hypothetical = o.rendering?.shape === "hypothetical";
       const special = SPECIAL_MATERIALS[o.material];
-      const color = o.color ? Number.parseInt(o.color.slice(1), 16) : special?.color ?? COLOR_PLACE[o.place_id] ?? 0xe8dcc6;
+      const color = o.color ? Number.parseInt(o.color.slice(1), 16) : special?.color ?? 0xe8dcc6;
       const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1000);
       const layer = o.material === "land_use" || o.material === "mapSheet";
       // Restrict picking to places and structures so flat terrain layers do not intercept clicks.
@@ -203,7 +200,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
               ? monumentMaterial(color, o.facade, [plane])
               : materialBase(color, hypothetical, [plane], special);
       // Domes use a separate roofing material.
-      const matDome = o.geometry?.some((p) => p.shape === "dome") ? materialBase(o.dome_color ? Number.parseInt(o.dome_color.slice(1), 16) : 0xb9775a, false, [plane]) : null;
+      const matDome = o.geometry?.some(usesRoofMaterial) ? materialBase(o.dome_color ? Number.parseInt(o.dome_color.slice(1), 16) : 0xb9775a, false, [plane]) : null;
       const shaderUniforms = { uElevation: { value: 1000 } };
       const matEstimate = materialConstruction(color, [plane], shaderUniforms, true);
       const matConstruction = materialConstruction(color, [plane], shaderUniforms, false);
@@ -213,7 +210,8 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const shell = new THREE.Group();
       let hMin = Infinity;
       let hMax = -Infinity;
-      const primitives = o.shift ? [] : resolvePrimitives(o.geometry, (id) => ringsOsm(id, osm).map((a) => a.map(fromCity)));
+      // Resolve external references first, then anchors relative to the object's plan.
+      const primitives = o.shift ? [] : locateParts(resolveReferences(o.geometry, { ringsOsm: (id) => ringsOsm(id, osm).map((a) => a.map(fromCity)) }));
       let shift = null;
       if (o.shift) {
         shift = createChannelShift(o.geometry[0].line, o.geometry[0].width, o.shift.new_line.map(fromCity), o.shift.new_widths);
@@ -233,7 +231,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       }
 
       for (const prim of primitives) {
-        if (prim.shape === "outline") {
+        if (prim.overlay === "outline") {
           for (const ring of prim.rings) {
             const g = new THREE.BufferGeometry().setFromPoints(ring.map(([u, v]) => P(u, prim.elevation ?? 0.4, v)));
             const line = new THREE.Line(g, new THREE.LineDashedMaterial({ color: COLORS.outline, dashSize: 2, gapSize: 1.2 }));
@@ -242,14 +240,15 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           }
           continue;
         }
-        const geometries = prim.shape === "land_use" ? [landUseGeometry(landUse, prim)] : prim.shape === "mapSheet" ? [geometryMapSheet(prim, origin)] : primitiveGeometries(prim);
+        const groundLayer = isLayerReference(prim);
+        const geometries = groundLayer ? buildLayer(prim, { landUse, origin }) : buildPart(prim);
         for (let g of geometries) {
           // Remove coincident bottom faces from ground-level volumes to prevent z-fighting when clipping construction.
-          if (prim.h?.[0] != null && prim.h[0] <= 0.05 && !["land_use", "mapSheet"].includes(prim.shape)) g = withoutBottom(g, prim.h[0]);
+          if (prim.h?.[0] != null && prim.h[0] <= 0.05 && !groundLayer) g = withoutBottom(g, prim.h[0]);
           g.computeBoundingBox();
           hMin = Math.min(hMin, g.boundingBox.min.y);
           hMax = Math.max(hMax, g.boundingBox.max.y);
-          const dome = prim.shape === "dome";
+          const dome = !groundLayer && usesRoofMaterial(prim);
           const m = new THREE.Mesh(g, dome ? matDome : mat);
           if (dome) m.userData.ownMaterial = matDome;
           m.castShadow = !hypothetical && !special && !layer;
@@ -278,17 +277,17 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       group.add(shell);
       // Provide the facade shader with the ridge, centre and building height in world coordinates.
       if (mat.userData.facade) {
-        const poli = primitives.filter((p) => p.shape === "polygon");
+        const rings = primitives.map(planRing).filter(Boolean);
         let long = 0;
         let axis = 0;
         let c = [0, 0];
         let n = 0;
         gScene.updateMatrixWorld(true);
         const W = (u, v) => P(u, 0, v).applyMatrix4(gScene.matrixWorld);
-        for (const p of poli)
-          for (let i = 0; i < p.points.length; i++) {
-            const a = W(...p.points[i]);
-            const b = W(...p.points[(i + 1) % p.points.length]);
+        for (const points of rings)
+          for (let i = 0; i < points.length; i++) {
+            const a = W(...points[i]);
+            const b = W(...points[(i + 1) % points.length]);
             const l = a.distanceTo(b);
             if (l > long) [long, axis] = [l, Math.atan2(b.z - a.z, b.x - a.x)];
             c = [c[0] + a.x, c[1] + a.z];
@@ -307,7 +306,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       // Prepare construction props for objects with building phases.
       let construction = null;
       if (o.mode === "growth" && o.construction !== false && o.phases.some((f) => f.type === "construction") && mesh.length) {
-        construction = createConstruction({ footprints: footprintsByConstruction(primitives, hMin), hMin, hMax, config: o.construction ?? {}, reducedMotion });
+        construction = createConstruction({ footprints: scaffoldFootprints(primitives, hMin), hMin, hMax, config: o.construction ?? {}, reducedMotion });
         container.add(construction.group);
       }
       gScene.updateMatrixWorld(true);
@@ -317,6 +316,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
 
   // Track the selected year with a damped display year.
   let selected = null;
+  let sheetMesh = null;
   let mapsVisible = true;
   let urbanFabricVisible = true;
   let activePresences = false;
@@ -383,7 +383,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     }
     // Pass the displayed year to the shader so buildings and streets observe their dates.
     const yearState = Object.values(states)[0]?.year;
-    if (dated && yearState != null) dated.shaderUniforms.uYear.value = yearState;
+    if (dated && yearState != null) dated.shaderUniforms.uYear.value = fabricYear ?? yearState;
     // Reduce the prominence of present-day context while historical maps are visible.
     let mapSheet = 0;
     for (const r of objects.values()) if (r.data.material === "mapSheet" && r.group.visible && mapsVisible) mapSheet = Math.max(mapSheet, r.mat.opacity);
@@ -707,7 +707,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     if (dust.update(dt)) dirty = true;
     // Isolate incidental figure errors so the city can still render.
     try {
-      if (figures && urbanFabricVisible && displayYear != null && figures.update({ year: displayYear, target: controls.target, distance, dt, t })) dirty = true;
+      if (figures && urbanFabricVisible && displayYear != null && figures.update({ year: fabricYear ?? displayYear, target: controls.target, distance, dt, t })) dirty = true;
     } catch (failure) {
       console.warn('Comparse disattivate:', failure);
       figures.group.visible = false;
@@ -811,6 +811,25 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       for (const r of objects.values()) if (r.data.material === "mapSheet") r.container.visible = v;
       if (displayYear != null) applyState(getState(displayYear));
     },
+    /** Lay a map sheet of the layer catalogue on the ground, or remove it with null. */
+    setSheet(sheet) {
+      if (sheetMesh) {
+        world3d.remove(sheetMesh);
+        sheetMesh.geometry.dispose();
+        sheetMesh.material.map?.dispose();
+        sheetMesh.material.dispose();
+        sheetMesh = null;
+      }
+      if (sheet) {
+        const part = { shape: 'mapSheet', file: sheet.url, bounds: sheet.bounds, ...(sheet.ink && { ink: sheet.ink }) };
+        const material = materialMapSheet(part, () => (dirty = true));
+        material.opacity = sheet.opacity ?? 0.85;
+        sheetMesh = new THREE.Mesh(geometryMapSheet(part, origin), material);
+        sheetMesh.renderOrder = -30;
+        world3d.add(sheetMesh);
+      }
+      shadowsDirty = dirty = true;
+    },
     showBase(v) {
       shadowsDirty = true;
       groupBase.visible = v;
@@ -821,46 +840,6 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     // Expose the view for browser checks.
     _debug: { camera, controls, objects, renderer, groupsScene, world3d, drawPresence, cycle },
   };
-}
-
-/** Batch dated buildings and roads into shared geometry with per-vertex year attributes. */
-const LAND_USE_COLORS = {
-  residential: new THREE.Color(0xe0a27a),
-  industrial: new THREE.Color(0x9fb0c2),
-  sites: new THREE.Color(0xd5b26a),
-  urban_vegetation: new THREE.Color(0xa9c08a),
-  urbanized: new THREE.Color(0xd39a74),
-  waterways: new THREE.Color(0x7fa9bd),
-};
-
-/** Batch one land-use survey into a flat geometry coloured by class. */
-function landUseGeometry(data, prim) {
-  const edition = data.editions.find((e) => e.year === prim.edition);
-  const geos = [];
-  for (const [category, polygons] of Object.entries(edition?.classes ?? {})) {
-    const color = LAND_USE_COLORS[category] ?? LAND_USE_COLORS.urbanized;
-    for (const rings of polygons) {
-      const points = (flat) => {
-        const out = [];
-        for (let i = 0; i < flat.length; i += 2) out.push(new THREE.Vector2(flat[i], flat[i + 1]));
-        return out;
-      };
-      const shape = new THREE.Shape(points(rings[0]));
-      for (const opening of rings.slice(1)) shape.holes.push(new THREE.Path(points(opening)));
-      const g = new THREE.ShapeGeometry(shape).toNonIndexed();
-      g.deleteAttribute('uv');
-      const n = g.attributes.position.count;
-      const c = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) color.toArray(c, i * 3);
-      g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-      geos.push(g);
-    }
-  }
-  const g = geos.length ? mergeGeometries(geos) : new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
-  g.rotateX(-Math.PI / 2);
-  g.translate(0, prim.elevation ?? 0.12, 0);
-  g.computeVertexNormals();
-  return g;
 }
 
 /** Draw monument facades procedurally from world coordinates. */
@@ -1036,272 +1015,3 @@ function centerObject(mesh) {
   for (const m of mesh) box.expandByObject(m);
   return box.isEmpty() ? new THREE.Vector3() : box.getCenter(new THREE.Vector3()).setY(box.min.y + 1);
 }
-
-/** Resolve external OSM references into drawable geometric primitives. */
-function resolvePrimitives(geometry, ringsOsm) {
-  const out = [];
-  for (const p of geometry) {
-    if (p.shape === "footprint_osm") {
-      for (const ring of ringsOsm(p.osm)) if (ring.length >= 3) out.push({ ...p, shape: "polygon", points: ring });
-    } else if (p.shape === "outline_osm") {
-      out.push({ shape: "outline", rings: ringsOsm(p.osm), elevation: p.elevation });
-    } else if (p.shape === "iron_of_horse") {
-      out.push({ ...p, shape: "polygon", points: horseshoe(p) });
-    } else if (p.shape === "ribbon") {
-      out.push({ ...p, shape: "polygon", points: ribbon(p.line, p.width) });
-    } else out.push(p);
-  }
-  // Place a centroid-based dome at the centre of its structure.
-  const points = out.flatMap((p) => (p.shape === "polygon" ? p.points : []));
-  for (const p of out) {
-    if (p.shape !== "dome" || p.center !== "centroid" || !points.length) continue;
-    const us = points.map((q) => q[0]);
-    const vs = points.map((q) => q[1]);
-    p.center = [(Math.min(...us) + Math.max(...us)) / 2, (Math.min(...vs) + Math.max(...vs)) / 2];
-  }
-  return out;
-}
-
-/** Build an elliptical horseshoe open toward the stage. */
-function horseshoe({ center: [cu, cv], semiaxes: [a, b], thickness, opening_degrees: A }) {
-  const n = 40;
-  const arch = (sa, sb) => {
-    const pts = [];
-    for (let k = 0; k <= n; k++) {
-      const t = THREE.MathUtils.degToRad(-A + (2 * A * k) / n);
-      pts.push([cu + sa * Math.cos(t), cv + sb * Math.sin(t)]);
-    }
-    return pts;
-  };
-  const external = arch(a, b);
-  if (!thickness) return external;
-  return [...external, ...arch(a - thickness, b - thickness).reverse()];
-}
-
-function ribbon(line, width) {
-  const sx = [];
-  const dx = [];
-  for (let i = 0; i < line.length; i++) {
-    const a = line[Math.max(0, i - 1)];
-    const b = line[Math.min(line.length - 1, i + 1)];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const [nu, nv] = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
-    const w = (Array.isArray(width) ? width[i] : width) / 2;
-    sx.push([line[i][0] + nu * w, line[i][1] + nv * w]);
-    dx.push([line[i][0] - nu * w, line[i][1] - nv * w]);
-  }
-  return [...sx, ...dx.reverse()];
-}
-
-/** Extract footprint perimeters for scaffolding. */
-function footprintsByConstruction(geometry, hMin) {
-  const footprints = [];
-  const summit = [];
-  for (const p of geometry ?? []) {
-    if (!p.h) continue;
-    const top = p.h[p.h.length - 1];
-    if (p.shape === "cuboid" || p.shape === "gable") {
-      summit.push({ u: (p.u[0] + p.u[1]) / 2, v: (p.v[0] + p.v[1]) / 2, top });
-    } else if (p.center) {
-      summit.push({ u: p.center[0], v: p.center[1], top: top + (p.shape === "apse" ? 3.2 : 0) });
-    } else if (p.shape === "grandstand") {
-      const n = p.external.length;
-      summit.push({ u: p.external.reduce((s, q) => s + q[0], 0) / n, v: p.external.reduce((s, q) => s + q[1], 0) / n, top });
-    } else if (p.points) {
-      const n = p.points.length;
-      summit.push({ u: p.points.reduce((s, q) => s + q[0], 0) / n, v: p.points.reduce((s, q) => s + q[1], 0) / n, top });
-    }
-    if (Math.abs(p.h[0] - hMin) > 0.01) continue;
-    if (p.shape === "cuboid") {
-      footprints.push({ points: [[p.u[0], p.v[0]], [p.u[1], p.v[0]], [p.u[1], p.v[1]], [p.u[0], p.v[1]]], closed: true });
-    } else if (p.shape === "polygon") {
-      footprints.push({ points: p.points, closed: true });
-    } else if (p.shape === "grandstand") {
-      footprints.push({ points: p.closed ? p.external : [...p.external, ...[...p.inner].reverse()], closed: true });
-    } else if (p.shape === "prism") {
-      const points = [];
-      for (let k = 0; k < p.sides; k++) {
-        const a = THREE.MathUtils.degToRad((p.rotation ?? 0) + (k * 360) / p.sides);
-        points.push([p.center[0] + p.radius * Math.cos(a), p.center[1] + p.radius * Math.sin(a)]);
-      }
-      footprints.push({ points, closed: true });
-    } else if (p.shape === "apse") {
-      const middle = { '+u': 0, '-u': 180, '+v': 90, '-v': -90 }[p.direction];
-      const points = [];
-      for (let k = 0; k <= 8; k++) {
-        const a = THREE.MathUtils.degToRad(middle - 90 + (k * 180) / 8);
-        points.push([p.center[0] + p.radius * Math.cos(a), p.center[1] + p.radius * Math.sin(a)]);
-      }
-      footprints.push({ points, closed: false, center: p.center, areaInner: points, top: top + 3.2 });
-    }
-  }
-  // Use the tallest adjoining volume to set each scaffold height.
-  for (const imp of footprints) {
-    if (imp.top != null) continue;
-    const us = imp.points.map((q) => q[0]);
-    const vs = imp.points.map((q) => q[1]);
-    const inside = summit.filter((q) => q.u >= Math.min(...us) - 0.1 && q.u <= Math.max(...us) + 0.1 && q.v >= Math.min(...vs) - 0.1 && q.v <= Math.max(...vs) + 0.1);
-    imp.top = inside.length ? Math.max(...inside.map((q) => q.top)) : 10;
-  }
-  return footprints;
-}
-
-// Primitive angles are measured in degrees in the local horizontal plane.
-function primitiveGeometries(p) {
-  const [h0, h1] = p.h;
-  switch (p.shape) {
-    case "cuboid": {
-      const g = new THREE.BoxGeometry(p.u[1] - p.u[0], h1 - h0, p.v[1] - p.v[0]);
-      g.translate((p.u[0] + p.u[1]) / 2, (h0 + h1) / 2, -(p.v[0] + p.v[1]) / 2);
-      return [g];
-    }
-    case "dome": {
-      // Build the drum, dome and lantern from the declared schematic measurements.
-      const [cu, cv] = p.center;
-      const r = p.radius;
-      const drum = p.drum ?? r * 0.5;
-      const lantern = r * 0.45;
-      const domeShell = Math.max(1, h1 - h0 - drum - lantern);
-      const pieces = [
-        new THREE.CylinderGeometry(r, r, drum, 32).translate(0, h0 + drum / 2, 0),
-        new THREE.SphereGeometry(r, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, domeShell / r, 1).translate(0, h0 + drum, 0),
-        new THREE.CylinderGeometry(r * 0.16, r * 0.18, lantern * 0.7, 12).translate(0, h0 + drum + domeShell + lantern * 0.35, 0),
-        new THREE.ConeGeometry(r * 0.2, lantern * 0.3, 12).translate(0, h0 + drum + domeShell + lantern * 0.85, 0),
-      ].map((g) => (g.index ? g.toNonIndexed() : g));
-      for (const g of pieces) g.deleteAttribute('uv');
-      const g = mergeGeometries(pieces);
-      g.translate(cu, 0, -cv);
-      return [g];
-    }
-    case "polygon": {
-      const shape = new THREE.Shape(p.points.map(([u, v]) => new THREE.Vector2(u, v)));
-      // Pass inner rings as holes, including the space within bastions.
-      for (const opening of p.holes ?? []) shape.holes.push(new THREE.Path(opening.map(([u, v]) => new THREE.Vector2(u, v))));
-      const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.05, h1 - h0), bevelEnabled: false });
-      g.rotateX(-Math.PI / 2);
-      g.translate(0, h0, 0);
-      return [g];
-    }
-    case "colonnade": {
-      const out = [];
-      for (let k = 0; k < p.n; k++) {
-        const f = p.n === 1 ? 0.5 : k / (p.n - 1);
-        const g = new THREE.CylinderGeometry(p.radius, p.radius, h1 - h0, 10);
-        g.translate(p.from[0] + (p.a[0] - p.from[0]) * f, (h0 + h1) / 2, -(p.from[1] + (p.a[1] - p.from[1]) * f));
-        out.push(g);
-      }
-      return [mergeGeometries(out)];
-    }
-    case "gable": {
-      const [hb, hg, hc] = p.h;
-      const long = p.axis === 'u' ? p.u : p.v;
-      const wide = p.axis === 'u' ? p.v : p.u;
-      const w = wide[1] - wide[0];
-      const s = new THREE.Shape();
-      s.moveTo(-w / 2, hb);
-      s.lineTo(w / 2, hb);
-      s.lineTo(w / 2, hg);
-      s.lineTo(0, hc);
-      s.lineTo(-w / 2, hg);
-      s.closePath();
-      const g = new THREE.ExtrudeGeometry(s, { depth: long[1] - long[0], bevelEnabled: false });
-      const center = (wide[0] + wide[1]) / 2;
-      if (p.axis === 'u') {
-        // Rotate the local cross-section along the north axis.
-        g.rotateY(Math.PI / 2);
-        g.translate(long[0], 0, -center);
-      } else {
-        g.translate(center, 0, -long[1]);
-      }
-      return [g];
-    }
-    case "apse": {
-      const start = { '+u': 0, '-u': Math.PI, '+v': Math.PI / 2, '-v': -Math.PI / 2 }[p.direction];
-      const [cu, cv] = p.center;
-      const body = new THREE.CylinderGeometry(p.radius, p.radius, h1 - h0, 28, 1, false, start, Math.PI);
-      body.translate(cu, (h0 + h1) / 2, -cv);
-      const roof = new THREE.ConeGeometry(p.radius * 1.04, 3.2, 28, 1, false, start, Math.PI);
-      roof.translate(cu, h1 + 1.6, -cv);
-      return [body, roof];
-    }
-    case "grandstand":
-      return [geometryGrandstand(p)];
-    case "prism":
-    case "band": {
-      const g = new THREE.CylinderGeometry(p.radius, p.radius, h1 - h0, p.sides, 1, false, angleThree(p.rotation ?? 0));
-      g.translate(p.center[0], (h0 + h1) / 2, -p.center[1]);
-      return [g];
-    }
-    case "pyramid": {
-      const g = new THREE.ConeGeometry(p.radius, h1 - h0, p.sides, 1, false, angleThree(p.rotation ?? 0));
-      g.translate(p.center[0], (h0 + h1) / 2, -p.center[1]);
-      return [g];
-    }
-    case "column": {
-      const g = new THREE.CylinderGeometry(p.radius, p.radius, h1 - h0, 12);
-      g.translate(p.center[0], (h0 + h1) / 2, -p.center[1]);
-      return [g];
-    }
-    case "pinnacles": {
-      const out = [];
-      for (let k = 0; k < p.sides; k++) {
-        const a = THREE.MathUtils.degToRad((p.rotation ?? 0) + (k * 360) / p.sides);
-        const u = p.center[0] + p.radius * Math.cos(a);
-        const v = p.center[1] + p.radius * Math.sin(a);
-        const g = new THREE.ConeGeometry(p.side * 0.75, h1 - h0, 4, 1, false, Math.PI / 4);
-        g.translate(u, (h0 + h1) / 2, -v);
-        out.push(g);
-      }
-      return out;
-    }
-    default:
-      throw new Error(`Primitiva sconosciuta: ${p.shape}`);
-  }
-}
-
-/** Build stepped seating between corresponding inner and outer polylines. */
-function geometryGrandstand({ inner, external, steps = 10, h: [h0, hi, he], closed = false }) {
-  const pos = [];
-  const n = inner.length;
-  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const quad = (a, b, c, d) => {
-    // Order each quad counterclockwise as seen from its outward normal.
-    for (const q of [a, b, c, a, c, d]) pos.push(q[0], q[1], -q[2]);
-  };
-  const sides = closed ? n : n - 1;
-  for (let i = 0; i < sides; i++) {
-    const j = (i + 1) % n;
-    for (let k = 0; k < steps; k++) {
-      const t0 = k / steps;
-      const t1 = (k + 1) / steps;
-      const y0 = k === 0 ? hi : hi + ((he - hi) * k) / steps;
-      const y1 = hi + ((he - hi) * (k + 1)) / steps;
-      const [a0, a1, b0, b1] = [lerp(inner[i], external[i], t0), lerp(inner[i], external[i], t1), lerp(inner[j], external[j], t0), lerp(inner[j], external[j], t1)];
-      // Generate a vertical riser and horizontal tread for each step.
-      quad([a0[0], y0 - (k === 0 ? 0 : 0), a0[1]], [b0[0], y0, b0[1]], [b0[0], y1, b0[1]], [a0[0], y1, a0[1]]);
-      quad([a0[0], y1, a0[1]], [b0[0], y1, b0[1]], [b1[0], y1, b1[1]], [a1[0], y1, a1[1]]);
-    }
-    // Close the field-side parapet and rear wall.
-    quad([inner[i][0], h0, inner[i][1]], [inner[j][0], h0, inner[j][1]], [inner[j][0], hi, inner[j][1]], [inner[i][0], hi, inner[i][1]]);
-    quad([external[j][0], h0, external[j][1]], [external[i][0], h0, external[i][1]], [external[i][0], he, external[i][1]], [external[j][0], he, external[j][1]]);
-  }
-  // Close the sawtooth side profile of an open grandstand down to the ground.
-  if (!closed) {
-    for (const i of [0, n - 1]) {
-      for (let k = 0; k < steps; k++) {
-        const t0 = k / steps;
-        const t1 = (k + 1) / steps;
-        const y1 = hi + ((he - hi) * (k + 1)) / steps;
-        const [a0, a1] = [lerp(inner[i], external[i], t0), lerp(inner[i], external[i], t1)];
-        quad([a0[0], h0, a0[1]], [a1[0], h0, a1[1]], [a1[0], y1, a1[1]], [a0[0], y1, a0[1]]);
-      }
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  return g;
-}
-
-/** Three.js cylinder angles use sine for x and cosine for z, requiring a quarter-turn from the local plane. */
-const angleThree = (degrees) => THREE.MathUtils.degToRad(degrees + 90);

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "City protocol 2.0 query results",
+  "title": "City protocol 2.0 and 2.1 query results",
   "oneOf": [
     {
       "$ref": "#/definitions/state"
@@ -25,8 +25,11 @@
             "under_construction",
             "under_demolition",
             "gone",
-            "present"
-          ]
+            "present",
+            "in_transition",
+            "not_yet_present"
+          ],
+          "description": "2.1 adds in_transition (fade) and not_yet_present (absent before a known first phase or after initialPresence 0)."
         },
         "value": {
           "type": "number",
@@ -96,6 +99,13 @@
                 "items": {
                   "$ref": "#/definitions/objectState"
                 }
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "$ref": "schema.json#/definitions/id"
+                },
+                "description": "2.1: scene events dated to this year."
               }
             },
             "required": [
@@ -133,10 +143,24 @@
             "type": "object",
             "properties": {
               "scene": {
-                "$ref": "schema.json#/definitions/id"
+                "anyOf": [
+                  {
+                    "$ref": "schema.json#/definitions/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "object": {
-                "$ref": "schema.json#/definitions/id"
+                "anyOf": [
+                  {
+                    "$ref": "schema.json#/definitions/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "field": {
                 "type": "string"
@@ -201,6 +225,17 @@
         },
         "historicalNotes": {
           "$ref": "schema.json#/definitions/object/properties/historicalNotes"
+        },
+        "place": {
+          "anyOf": [
+            {
+              "$ref": "schema.json#/definitions/place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "2.1: the place that groups the object."
         }
       },
       "required": [

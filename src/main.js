@@ -1,56 +1,32 @@
 import { bindYearSlider } from './time/slider.js';
-import cityRaw from "../scenes/parma-city.json";
-import duomoRaw from "../scenes/piazza-duomo.json";
-import ghiaiaRaw from "../scenes/piazza-ghiaia.json";
-import regioRaw from "../scenes/teatro-regio.json";
-import heritageRaw from "../scenes/dated-heritage.json";
-import baseCity from "../scenes/geometry/parma-city-osm.json";
-import urbanFabric from "../scenes/geometry/dated-urban-fabric.json";
-import vegetation from "../scenes/geometry/dated-vegetation.json";
-import tramways from "../scenes/geometry/tramways-ohm.json";
-import osmDuomo from "../scenes/geometry/piazza-duomo-osm.json";
-import osmGhiaia from "../scenes/geometry/piazza-ghiaia-osm.json";
-import dataEntries from "../data/piazza-duomo.json";
-import dataSources from "../data/sources.json";
-import correctionsSources from "../scenes/research/source-corrections.json";
-import { prepareScene, stateAt, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
+import { stateAt, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
 import { createAxis, formatYear, century } from "./time/axis.js";
 import { createView } from "./rendering/viewer.js";
+import { loadAtlas } from "./atlas-loader.js";
+import { claimResearch, placeResearch } from "../protocol/atlas.mjs";
 
+// The page lives next to its city package (city.json) and draws whatever the package describes.
+window.__loading?.step('Carico i dati della città…');
+const model = await loadAtlas(new URL('./', location.href), (text) => window.__loading?.step(text)).catch((failure) => {
+  window.__loading?.failure(failure.message);
+  throw failure;
+});
 // The city and its detailed scenes share one coordinate system.
-const CITY = 'parma';
-/** Regional land-use surveys date the urban fabric. Hide their clickable polygons in the main view so they do not obscure the river. */
-function withoutBuiltUpLand(scene) {
-  const hidden = new Set(scene.objects.filter((o) => o.material === "land_use").map((o) => o.id));
-  return {
-    ...scene,
-    objects: scene.objects.filter((o) => !hidden.has(o.id)),
-    places: scene.places.filter((l) => !l.objects.length || l.objects.some((id) => !hidden.has(id))),
-    events: (scene.events ?? []).filter((e) => e.place_id !== 'costruito'),
-  };
-}
-const SCENES = [
-  { scene: prepareScene(withoutBuiltUpLand(cityRaw)), osm: null },
-  { scene: prepareScene(duomoRaw), osm: osmDuomo },
-  { scene: prepareScene(ghiaiaRaw), osm: osmGhiaia },
-  { scene: prepareScene(regioRaw), osm: null },
-  // Use OSM and Wikidata for dated buildings outside the detailed scenes.
-  { scene: prepareScene(heritageRaw), osm: null },
-];
+const CITY = model.cityScene;
+const SCENES = model.scenes;
 const isLayer = (id) => Boolean(sceneById.get(id)?.layer);
 const detailScenes = () => SCENES.map((s) => s.scene).filter((s) => s.id !== CITY && !s.layer);
 const sceneById = new Map(SCENES.map(({ scene }) => [scene.id, scene]));
-// Apply later research notes over the original entries.
-const entries = [...dataEntries.entries, ...SCENES.flatMap(({ scene }) => scene.additional_entries ?? [])].map((v) => (correctionsSources.entries?.[v.id] ? { ...v, ...correctionsSources.entries[v.id] } : v));
+const entries = model.entries;
 const entryById = new Map(entries.map((v) => [v.id, v]));
-// Apply catalogue corrections on top of the original sources.
-const sourcesById = new Map([...dataSources.sources, ...SCENES.flatMap(({ scene }) => scene.scene_sources ?? [])].map((f) => [f.id, correctionsSources.sources[f.id] ? { ...f, ...correctionsSources.sources[f.id] } : f]));
+const sourcesById = new Map(model.sources.map((f) => [f.id, f]));
 const key = (scene, id) => `${scene}/${id}`;
 const placeByKey = new Map(SCENES.flatMap(({ scene }) => scene.places.map((l) => [key(scene.id, l.id), { l, scene }])));
 const objectsByScene = new Map(SCENES.map(({ scene }) => [scene.id, new Map(scene.objects.map((o) => [o.id, o]))]));
 const findObject = (scene, id) => objectsByScene.get(scene.id)?.get(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WINDOW = cityRaw.window;
+const WINDOW = model.window;
+const CITY_NAME = model.city.name;
 
 const $ = (s) => document.querySelector(s);
 const create = (tag, attr = {}, ...children) => {
@@ -83,7 +59,7 @@ function milestonesBy(idScene) {
 }
 
 // Track the active scene and the close-up place separately.
-const ui = { year: cityRaw.initial_year, focus: CITY, nearby: null, place: null, playing: false, camera: "fixed" };
+const ui = { year: model.initialYear, focus: CITY, nearby: null, place: null, playing: false, camera: "fixed", base: true };
 readAddress();
 let axis = createAxis(sceneById.get(ui.focus).axis);
 let listMilestones = milestonesBy(ui.focus);
@@ -99,13 +75,16 @@ window.__loading?.step('Costruisco edifici, strade e alberi…');
   }
 }
 const view = createView({
-  origin: [baseCity.origin_wgs84.lon, baseCity.origin_wgs84.lat],
+  origin: model.city.origin,
   container: $("#scene"),
   compass: $("#compass-rose"),
-  base: baseCity,
-  urbanFabric,
-  vegetation,
-  tramways,
+  base: model.context.base,
+  landUse: model.context.landUse,
+  urbanFabric: model.context.urbanFabric,
+  vegetation: model.context.vegetation,
+  tramways: model.context.tramways,
+  startYear: model.city.years[0],
+  fabricYear: model.context.fabricYear ?? null,
   scenes: SCENES.map(({ scene, osm }) => ({ scene, osm, excluded: scene.excluded_base ?? [] })),
   reducedMotion,
   onSelect: (hit) => {
@@ -153,8 +132,7 @@ for (const { scene } of SCENES) {
     view.registerLabel(b, { scene: scene.id, point: scene.pin.point, scale: "city" });
   }
   for (const l of scene.places) {
-    const part = l.part || l.id === 'tiburio-duomo' || l.id === 'coronamento-battistero';
-    const b = create('button', { type: 'button', class: `label${part ? ' parte' : ''}${scene.layer ? ' minor' : ''}${l.objects.length && !l.informational ? '' : ' informational'}`, onclick: () => openPlace(key(scene.id, l.id)) }, create('span', { class: "name" }, l.short_name ?? l.name.replace(' della Cattedrale', '').replace(' del Battistero', '')), create('span', { class: "note" }));
+    const b = create('button', { type: 'button', class: `label${l.part ? ' parte' : ''}${scene.layer ? ' minor' : ''}${l.objects.length && !l.informational ? '' : ' informational'}`, onclick: () => openPlace(key(scene.id, l.id)) }, create('span', { class: "name" }, l.short_name ?? l.map_label ?? l.name), create('span', { class: "note" }));
     $("#labels").append(b);
     const scale = scene.id === CITY ? (l.scale ?? "mixed") : scene.layer ? "nearby" : "place";
     b._note = b.querySelector(".note");
@@ -232,14 +210,14 @@ function buildAxis() {
   }
   // Use one lane for construction and transformation intervals, merging overlaps.
   const BACKGROUND_LAYERS = new Set(["mapSheet", "land_use"]);
-  const phasesOf = (scene, l) => l.objects.flatMap((id) => (BACKGROUND_LAYERS.has(findObject(scene, id)?.material) ? [] : (findObject(scene, id)?.phases ?? [])).filter((f) => f.from != null && f.a != null && f.a > f.from && !(id === 'tiburio-quadrato' && f.type === "fade")).map((f) => ({ f, name: l.short_name ?? l.name })));
+  const phasesOf = (scene, l) => l.objects.flatMap((id) => (BACKGROUND_LAYERS.has(findObject(scene, id)?.material) ? [] : (findObject(scene, id)?.phases ?? [])).filter((f) => f.from != null && f.a != null && f.a > f.from && f.show_in_timeline !== false).map((f) => ({ f, name: l.short_name ?? l.name })));
   let phases = [];
   if (ui.nearby) {
     const { l, scene } = placeByKey.get(ui.nearby);
     phases = phasesOf(scene, l);
   } else if (ui.focus === CITY) {
     const city = sceneById.get(CITY);
-    for (const l of city.places) if (l.id !== 'costruito') phases.push(...phasesOf(city, l));
+    for (const l of city.places) phases.push(...phasesOf(city, l));
     for (const scene of detailScenes()) phases.push(...scene.places.flatMap((l) => phasesOf(scene, l)).map((x) => ({ ...x, name: nameScene(scene, x.f.from) })));
   } else {
     const scene = sceneById.get(ui.focus);
@@ -271,11 +249,11 @@ function showMilestone(t, underPointer = false) {
 function updateSites() {
   const active = [];
   for (const b of barsConstruction) {
-    const active = ui.year >= b.from && ui.year <= b.a;
-    if (active) active.push(b);
-    if (b.active === active) continue;
-    b.active = active;
-    b.el.classList.toggle("active", active);
+    const on = ui.year >= b.from && ui.year <= b.a;
+    if (on) active.push(b);
+    if (b.active === on) continue;
+    b.active = on;
+    b.el.classList.toggle("active", on);
   }
   const el = $("#sites-names");
   if (!el) return;
@@ -475,7 +453,7 @@ function stopPlayback() {
 function updatePlay() {
   const b = $("#btn-play");
   b.textContent = ui.playing ? '❚❚' : '▶';
-  b.setAttribute('aria-label', ui.playing ? "Pause" : 'Riproduci');
+  b.setAttribute('aria-label', ui.playing ? 'Pausa' : 'Riproduci');
   b.title = ui.playing ? 'Pausa (Spazio)' : 'Riproduci (Spazio)';
 }
 
@@ -553,7 +531,7 @@ function updateInterface() {
   const segment = axis.axisSections.find((t) => a >= t.from && a <= t.a);
   $("#period").textContent = `${century(a)}${segment?.focus ? ' · periodo ingrandito' : ''}`;
   // Use the latest available population estimate and show its source.
-  const series = (cityRaw.population ?? []).filter((p) => p.year <= a);
+  const series = model.population.filter((p) => p.year <= a);
   const count = series.filter((p) => p.type !== "clue").at(-1);
   const latest = series.at(-1);
   const clue = latest?.type === "clue" ? latest : null;
@@ -563,6 +541,8 @@ function updateInterface() {
     parts.push(count.text, ' ', create('small', {}, note));
   }
   if (clue) parts.push(create('span', { class: "clue" }, `${clue.label ?? formatYear(clue.year)}: ${clue.text}`));
+  // A contemporary base does not follow the selected year: say so where the population would be.
+  if (!parts.length && model.context.fabricYear && ui.base) parts.push(create('small', {}, `Base contemporanea (${model.context.urbanDate}): edifici, strade e verde di oggi, schematici e uguali in ogni anno.`));
   $("#inhabitants").replaceChildren(...parts);
   const titleSource = (p) => sourcesById.get(p.source)?.title ?? p.source;
   $("#inhabitants").title = [count && `Cifra: ${titleSource(count)}`, clue && `Indizio: ${titleSource(clue)}`].filter(Boolean).join('\n');
@@ -612,7 +592,7 @@ function updateInterface() {
       const et = labels.get(k);
       // Update DOM labels only when their state changes.
       const showGone = s.gone && ui.place === k;
-      const note = s.gone ? "gone" : s.progress != null ? `construction ${Math.round(s.progress * 100)}%` : '';
+      const note = s.gone ? "scomparso" : s.progress != null ? `cantiere ${Math.round(s.progress * 100)}%` : '';
       const signature = `${!s.visible && !showGone}|${s.gone}|${s.construction}|${ui.place === k}|${note}`;
       if (et._signature === signature) continue;
       et._signature = signature;
@@ -626,8 +606,8 @@ function updateInterface() {
     }
   }
 
-  // Skip rebuilding the year panel while it is closed.
-  if (!$("#panel-state").open) return;
+  // Skip rebuilding the year panel while it is closed. The research catalogue does not change by year.
+  if (!$("#panel-state").open || model.catalogue) return;
   const row = (k, name, s) =>
     create('li', {}, create('button', { type: 'button', class: ui.place === k ? "active" : null, onclick: () => openPlace(k) }, create('span', { class: `pallino ${s.badge}`, title: TEXT_BADGE[s.badge] }), create('span', { class: "name" }, name), create('span', { class: 'condition' }, s.text)));
   const list = [];
@@ -645,7 +625,7 @@ function updateInterface() {
       const states = layer.places.map((l) => statePlace(layer, l));
       const present = states.filter((s) => s.visible).length;
       const vanished = states.filter((s) => s.gone).length;
-      list.push(create('li', {}, create('button', { type: 'button', onclick: () => $("#btn-legend").click() }, create('span', { class: "dot estimate" }), create('span', { class: "name" }, layer.title), create('span', { class: 'condition' }, `${present} edifici presenti · date Wikidata da verificare; avvicinati per i nomi`))));
+      list.push(create('li', {}, create('button', { type: 'button', onclick: () => $("#btn-legend").click() }, create('span', { class: "dot estimate" }), create('span', { class: "name" }, layer.title), create('span', { class: 'condition' }, `${present} edifici presenti${layer.subtitle ? ` · ${layer.subtitle}` : ''}`))));
     }
     list.push(create('li', { class: "section" }, 'In città'));
   }
@@ -679,10 +659,10 @@ function updatePath() {
   if (signature === signaturePath) return;
   signaturePath = signature;
   el.classList.toggle("snapped", snapped);
-  if (!snapped) return el.replaceChildren(create('span', { class: 'current' }, 'Parma'), create('span', { class: "under" }, 'vista della città'));
+  if (!snapped) return el.replaceChildren(create('span', { class: 'current' }, CITY_NAME), create('span', { class: "under" }, 'vista della città'));
   const scene = sceneById.get(ui.focus);
   const nearby = ui.nearby ? placeByKey.get(ui.nearby) : null;
-  const parts = [create('button', { type: 'button', class: "breadcrumb back", onclick: () => enterIn(CITY), title: 'Torna alla vista della città (Esc)' }, '← Parma')];
+  const parts = [create('button', { type: 'button', class: "breadcrumb back", onclick: () => enterIn(CITY), title: 'Torna alla vista della città (Esc)' }, `← ${CITY_NAME}`)];
   // Omit the repeated scene name when the selected place represents it.
   const represents = nearby && placeOfMarker(scene, ui.year) === ui.nearby;
   if (ui.focus !== CITY && !represents) parts.push(create('span', { class: 'sep' }, '›'), nearby ? create('button', { type: 'button', class: 'breadcrumb', onclick: () => enterIn(scene.id) }, title) : create('span', { class: 'current' }, title));
@@ -772,7 +752,15 @@ function closeDetails() {
 const LABELS_RENDERING = {
   shape: { schematic: 'Forma schematica, modellata per il progetto', hypothetical: 'Forma ipotetica', measured: 'Sagoma misurata' },
   position: { current_outline: 'Posizione dalla sagoma attuale (OSM)', estimated: 'Posizione stimata', hypothetical: 'Posizione ipotetica nella zona indicata dalla fonte', schematic: 'Tracciato schematico', documented: 'Posizione da cartografia datata' },
-  height: { estimated: 'Altezza indicativa, nessuna misura nelle fonti', measured: 'Altezza misurata (Database topografico regionale, rilievo 2012)', documented_final: 'Altezza finale documentata (F009)', hypothetical: 'Altezza ipotetica', unrepresented: 'Altezza non rappresentata' },
+  height: { estimated: 'Altezza indicativa, nessuna misura nelle fonti', measured: 'Altezza misurata', documented_final: 'Altezza finale documentata', hypothetical: 'Altezza ipotetica', unrepresented: 'Altezza non rappresentata' },
+};
+/** The height label, with the survey or source the package names for it. */
+const heightLabel = (r) => LABELS_RENDERING.height[r.height] && (r.height_note ? `${LABELS_RENDERING.height[r.height]} (${r.height_note})` : LABELS_RENDERING.height[r.height]);
+// Default note on illustrative construction sites, by the era of the staging.
+const STAGING_NOTES = {
+  medieval: 'Ponteggi di pali, gru a ruota calcatoia e operai illustrano un cantiere medievale tipico: non sono documentati per questo edificio.',
+  earlyModern: 'Ponteggi in legno e operai illustrano un cantiere di età moderna tipico: non sono documentati per questo edificio.',
+  twentiethCentury: 'Ponteggi metallici e operai illustrano un cantiere del Novecento tipico: non sono documentati per questo edificio.',
 };
 const CATEGORIES = { history: 'Evidenza storica', graphic_example: 'Esempio di resa', modern_survey: 'Rilievo moderno' };
 
@@ -805,7 +793,7 @@ function fillDetails(k) {
     } else {
       notices.push(`${f.note ?? ''} L’altezza che vedi per il ${a} è una stima grafica (${Math.round(s.value * 100)}%).`.trim());
     }
-    if (o.construction && s.condition === "under_construction") notices.push(o.construction.note ?? 'Ponteggi di pali, gru a ruota calcatoia e operai illustrano un cantiere medievale tipico: non sono documentati per questo edificio.');
+    if (o.construction && s.condition === "under_construction") notices.push(o.construction.note ?? STAGING_NOTES[o.construction.era] ?? STAGING_NOTES.medieval);
   }
   const gone = !l.existing && sl.gone;
   const lastVisible = gone ? Math.max(...ogg.map(({ o }) => lastVisibleYear(o, WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
@@ -815,20 +803,20 @@ function fillDetails(k) {
   const badge = [
     ...new Set([
       ...entriesPlace.filter((v) => v.category === "history").slice(0, 4).map((v) => `Data: ${v.described_precision.toLowerCase()} (${v.time.label})`),
-      ...rendering.flatMap((r) => [LABELS_RENDERING.shape[r.shape], LABELS_RENDERING.position[r.position], LABELS_RENDERING.height[r.height]]),
+      ...rendering.flatMap((r) => [LABELS_RENDERING.shape[r.shape], LABELS_RENDERING.position[r.position], heightLabel(r)]),
       ...(ogg.length ? [] : ['Punto informativo: nessuna geometria']),
     ]),
   ].filter(Boolean);
   const notesRendering = [...new Set(rendering.map((r) => r.note))];
 
   // List the supporting sources.
-  const idSources = [...new Set([...entriesPlace.flatMap((v) => v.sources), ...(rendering.some((r) => r.position === "current_outline") ? ['OSM'] : [])])];
+  const idSources = [...new Set([...entriesPlace.flatMap((v) => v.sources), ...rendering.map((r) => r.position_source).filter(Boolean)])];
 
   const parts = [
     create(
       'header',
       { class: "details-head" },
-      create('div', {}, create('p', { class: 'eyebrow' }, scene.id === CITY ? 'Parma' : nameScene(scene, a), ' · ', l.existing ? 'Luogo esistente' : 'Elemento scomparso', ' · ', l.period), create('h2', { id: "details-title" }, l.name)),
+      create('div', {}, create('p', { class: 'eyebrow' }, scene.id === CITY ? CITY_NAME : nameScene(scene, a), ' · ', l.existing ? 'Luogo esistente' : 'Elemento scomparso', ' · ', l.period), create('h2', { id: "details-title" }, l.name)),
       create('button', { type: 'button', class: "close", 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×'),
     ),
     create('section', { class: "In-year" }, create('h3', {}, `Nel ${formatYear(a)}`), create('ul', {}, rowsYear), ...notices.map((t) => create('p', { class: "notice-estimate" }, t)), gone && Number.isFinite(lastVisible) ? create('p', { class: "returnValue" }, `Ultima fase visibile: ${lastVisible}. `, create('button', { type: 'button', onclick: () => setYear(lastVisible) }, `Torna al ${lastVisible}`)) : null),
@@ -851,7 +839,7 @@ function fillDetails(k) {
           create(
             'li',
             { class: `cat-${v.category}` },
-            create('div', { class: "cr-head" }, create('span', { class: "cr-time" }, v.time.label), create('span', { class: `cr-cat ${v.category}` }, CATEGORIES[v.category] ?? v.category), v.validate || v.origin?.sheet === 'supplement di sviluppo' ? create('span', { class: "cr-cat supplement", title: v.validate ?? 'Integrazione di sviluppo' }, 'Da verificare') : null),
+            create('div', { class: "cr-head" }, create('span', { class: "cr-time" }, v.time.label), create('span', { class: `cr-cat ${v.category}` }, CATEGORIES[v.category] ?? v.category), v.validate ? create('span', { class: "cr-cat supplement", title: v.validate }, 'Da verificare') : null),
             create('p', {}, v.evidence_or_hypothesis),
             create('p', { class: 'cr-meta' }, `${v.described_precision} · ${v.reference}`),
             v.time.year_from != null ? create('button', { type: 'button', class: 'jump', onclick: () => setYear(v.time.year_from) }, `Vai al ${v.time.year_from}`) : create('span', { class: 'cr-meta' }, 'Datazione per periodo: nessun anno preciso'),
@@ -860,10 +848,11 @@ function fillDetails(k) {
         ),
       ),
     ),
+    evidenceChain(k),
     create(
       'section',
       {},
-      create('h3', {}, "Sources"),
+      create('h3', {}, 'Fonti'),
       create(
         'ul',
         { class: "sources" },
@@ -876,6 +865,226 @@ function fillDetails(k) {
     ),
   ];
   elDetails.replaceChildren(...parts.filter(Boolean));
+}
+
+// The evidence chain of a place: every claim it rests on, the review decision in force, earlier
+// decisions and the cited evidence with its role, witness, source and reuse terms.
+const STATE_TEXT = { proposed: 'proposta', accepted: 'accettata', contested: 'contestata', rejected: 'respinta', superseded: 'superata' };
+const ROLE_TEXT = { supporting: 'A favore', opposing: 'Contraria', context: 'Contesto', discussed: 'Discussa nella revisione' };
+const PRECISION_CLAIM = { documented: 'documentata', estimated: 'stimata', conventional: 'convenzionale' };
+const BOUND_TEXT = { year: 'della data', from: 'dell’inizio', to: 'della fine' };
+const TEMPORAL = new Set(['event', 'attestation', 'work-start', 'presence', 'presence-start', 'presence-end', 'constructionPeriod', 'demolition', 'transformation']);
+const meters = new Intl.NumberFormat('it', { maximumFractionDigits: 2 });
+const openClaims = new Set();
+
+function claimValue(c) {
+  if (c.dating?.label) return c.dating.label;
+  const v = c.value;
+  const year = (y) => (y === null ? '…' : formatYear(y));
+  if (TEMPORAL.has(c.property) && typeof v === 'number') return formatYear(v);
+  if (TEMPORAL.has(c.property) && Array.isArray(v) && v.length === 2) return `${year(v[0])}–${year(v[1])}`;
+  if (typeof v === 'number') return ['height', 'width'].includes(c.property) ? `${meters.format(v)} m` : meters.format(v);
+  if (c.property === 'position' && Array.isArray(v)) return `${meters.format(v[0])} m est, ${meters.format(v[1])} m nord`;
+  if (Array.isArray(v)) return `${v.length} vertici`;
+  if (v && typeof v === 'object') return v.type ?? JSON.stringify(v);
+  return String(v);
+}
+function claimTitle(c) {
+  const value = claimValue(c);
+  return `${c.title ?? c.subject} · ${value.length <= 40 ? value : c.property}`;
+}
+function sourceLink(reference) {
+  return /^https?:\/\//i.test(reference ?? '') ? create('a', { href: reference, target: '_blank', rel: 'noopener' }, 'Apri la fonte ↗') : reference ? create('p', { class: 'cr-meta' }, reference) : null;
+}
+function evidenceItem({ role, evidence, source, witness }) {
+  if (!evidence) return null;
+  return create(
+    'li',
+    { class: `ec-evidence ec-${role}` },
+    create('p', { class: 'ec-role' }, `${ROLE_TEXT[role] ?? role} · ${source?.title ?? evidence.source}`),
+    create('p', {}, evidence.observation),
+    create('p', { class: 'cr-meta' }, `Passo: ${evidence.locator}`),
+    create('p', { class: 'cr-meta' }, `Limiti: ${evidence.limits}`),
+    witness ? create('p', { class: 'cr-meta' }, `Testimone originale: ${witness.title} · ${witness.reference}`) : null,
+    source ? create('p', { class: 'cr-meta' }, `${source.author} · ${source.version}`) : null,
+    source ? create('p', { class: 'f-use' }, `Riuso: ${source.reuse}`) : null,
+    sourceLink(evidence.url ?? source?.reference),
+  );
+}
+function claimBlock({ claim, revisions, current, citations }) {
+  const earlier = revisions.slice(0, -1).reverse();
+  const d = create(
+    'details',
+    { class: 'ec-claim', open: openClaims.has(claim.id) },
+    create('summary', {}, create('span', { class: 'ec-title' }, claimTitle(claim)), create('span', { class: `ec-state ${current?.state ?? 'none'}` }, current ? STATE_TEXT[current.state] ?? current.state : 'senza revisione')),
+    create('p', { class: 'cr-meta' }, `${claim.id} · ${claim.property} · valore ${claimValue(claim)} · precisione ${PRECISION_CLAIM[claim.precision] ?? claim.precision}`),
+    ...Object.entries(claim.uncertainty ?? {}).map(([bound, [min, max]]) => create('p', { class: 'cr-meta' }, `Margine di incertezza ${BOUND_TEXT[bound] ?? bound}: da ${formatYear(min)} a ${formatYear(max)}`)),
+    create('p', {}, claim.rationale),
+    current
+      ? create('p', { class: current.state === 'accepted' ? 'cr-meta' : 'notice-estimate' }, `Revisione ${STATE_TEXT[current.state] ?? current.state} (${current.id}) · ${current.author} · ${current.date}. ${current.rationale}`)
+      : create('p', { class: 'notice-estimate' }, 'In attesa della prima revisione.'),
+    current?.openQuestions ? create('p', { class: 'cr-meta' }, `Da verificare: ${current.openQuestions}`) : null,
+    earlier.length
+      ? create('details', { class: 'ec-earlier' }, create('summary', {}, `Revisioni precedenti (${earlier.length})`), earlier.map((r) => create('p', { class: 'cr-meta' }, `${r.date} · ${r.author} · ${STATE_TEXT[r.state] ?? r.state} (${r.id}). ${r.rationale}`)))
+      : null,
+    create('ul', { class: 'ec-evidence-list' }, citations.map(evidenceItem)),
+  );
+  d.addEventListener('toggle', () => (d.open ? openClaims.add(claim.id) : openClaims.delete(claim.id)));
+  return d;
+}
+function evidenceChain(k) {
+  const research = placeResearch(model, k);
+  if (!research?.claims.length) return null;
+  return create('section', { class: 'evidence-chain' }, create('h3', {}, 'Prove e revisioni'), ...research.claims.map(claimBlock));
+}
+
+// A package with research and no scene yet: the places list becomes the research catalogue.
+function catalogueList() {
+  const rows = [create('li', { class: 'section' }, 'Affermazioni')];
+  for (const claim of model.research.claims.values()) {
+    const current = model.research.chains.get(claim.id)?.at(-1);
+    rows.push(create('li', {}, create('button', { type: 'button', onclick: () => openCatalogue('claim', claim.id) }, create('span', { class: 'pallino informational' }), create('span', { class: 'name' }, claimTitle(claim)), create('span', { class: 'condition' }, current ? `Revisione ${STATE_TEXT[current.state] ?? current.state}` : 'Senza revisione'))));
+  }
+  rows.push(create('li', { class: 'section' }, 'Fonti'));
+  for (const source of model.research.sources.values()) {
+    rows.push(create('li', {}, create('button', { type: 'button', onclick: () => openCatalogue('source', source.id) }, create('span', { class: 'pallino informational' }), create('span', { class: 'name' }, source.title), create('span', { class: 'condition' }, source.author))));
+  }
+  if (rows.length === 2) rows.push(create('li', {}, 'Il catalogo è vuoto.'));
+  return rows;
+}
+function openCatalogue(kind, id) {
+  let title;
+  let body;
+  if (kind === 'claim') {
+    const research = claimResearch(model.research, id);
+    title = claimTitle(research.claim);
+    openClaims.add(id);
+    body = create('section', { class: 'evidence-chain' }, claimBlock(research));
+  } else {
+    const source = model.research.sources.get(id);
+    title = source.title;
+    const items = [...model.research.evidence.values()].filter((e) => e.source === id || e.witness === id);
+    body = create(
+      'section',
+      {},
+      create('p', { class: 'cr-meta' }, `${source.author} · ${source.version}`),
+      sourceLink(source.reference),
+      create('p', { class: 'f-use' }, `Riuso: ${source.reuse}`),
+      create('h3', {}, 'Prove tratte dalla fonte'),
+      create('ul', { class: 'ec-evidence-list' }, items.map((evidence) => evidenceItem({ role: evidence.source === id ? 'context' : 'discussed', evidence, source, witness: evidence.witness ? model.research.sources.get(evidence.witness) : null }))),
+    );
+  }
+  ui.place = null;
+  elDetails.replaceChildren(create('header', { class: 'details-head' }, create('div', {}, create('p', { class: 'eyebrow' }, `${CITY_NAME} · Catalogo della ricerca`), create('h2', { id: 'details-title' }, title)), create('button', { type: 'button', class: 'close', 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×')), body);
+  elDetails.hidden = false;
+  document.body.classList.add('with-details');
+  elDetails.scrollTop = 0;
+}
+
+// Legend, credits and layer menu follow what the package draws; the manifest may word them.
+const LEGEND = {
+  volume: 'Volume schematico costruito per il progetto',
+  estimate: 'In costruzione: quota stimata con interpolazione',
+  shell: 'Ingombro finale del volume in cantiere',
+  hypothesis: 'Forma e posizione ipotetiche',
+  scaffolding: 'Ponteggi, gru e operai: illustrazione di un cantiere d’epoca, non documentata per questi edifici',
+  outline: 'Sagoma attuale rilevata',
+  eras: 'Tessuto anonimo: sagome attuali che compaiono quando il loro quartiere è documentato; facciate, tetti e strade seguono l’epoca in modo illustrativo',
+  vegetation: 'Alberi, prati e parchi datati in modo illustrativo',
+  figures: 'Persone e mezzi: comparse illustrative coerenti con l’epoca, visibili da vicino',
+  informational: 'Punto informativo senza geometria',
+  mapSheet: 'Carte storiche datate sul terreno',
+  heritage: 'Strato di sfondo: edifici datati; i nomi compaiono avvicinandosi',
+  note: 'Le date vengono dalle fonti citate in ogni scheda. Forme e altezze sono schematiche.',
+};
+const LEGEND_CONTEMPORARY = {
+  eras: 'Base contemporanea: edifici e strade di oggi, uguali in ogni anno; facciate e altezze schematiche',
+  figures: 'Persone e mezzi di oggi: comparse illustrative, visibili da vicino',
+};
+const catalogueSheets = () => {
+  const used = new Set(SCENES.flatMap(({ scene }) => scene.objects.flatMap((o) => (o.geometry ?? []).filter((p) => p.shape === 'mapSheet').map((p) => p.file))));
+  const info = new Map((model.context.layers?.maps ?? []).map((m) => [m.id, m]));
+  return model.context.maps.filter((m) => !used.has(m.url)).map((m) => ({ ...info.get(m.id), url: m.url, creditUrl: info.get(m.id)?.url }));
+};
+function drawnFeatures() {
+  const objects = SCENES.flatMap(({ scene }) => scene.objects);
+  const construction = objects.some((o) => o.phases.some((f) => f.type === 'construction'));
+  const base = model.context.base;
+  return {
+    volume: objects.some((o) => !['land_use', 'mapSheet'].includes(o.material)),
+    estimate: construction,
+    shell: construction,
+    hypothesis: objects.some((o) => o.rendering?.shape === 'hypothetical'),
+    scaffolding: objects.some((o) => o.mode === 'growth' && o.construction !== false && o.phases.some((f) => f.type === 'construction')),
+    outline: objects.some((o) => (o.geometry ?? []).some((p) => p.shape === 'outline_osm')),
+    eras: Boolean(model.context.urbanFabric),
+    vegetation: Boolean(model.context.vegetation),
+    figures: Boolean(model.context.urbanFabric?.roads?.length),
+    informational: SCENES.some(({ scene }) => scene.places.some((l) => !l.objects.length || l.informational)),
+    mapSheet: objects.some((o) => o.material === 'mapSheet') || catalogueSheets().length > 0,
+    heritage: SCENES.some(({ scene }) => scene.layer),
+    base: Boolean(model.context.urbanFabric || base.buildings.length || base.roads?.length || base.squares.length || base.parks.length),
+  };
+}
+function defaultCredits() {
+  const credits = [];
+  const source = model.context.urbanSource;
+  if (source) credits.push({ label: 'Base contemporanea', holder: source.credit.replace(/^©\s*/, ''), url: source.url, license: source.license });
+  else if (drawnFeatures().base || SCENES.some(({ osm }) => osm)) credits.push({ label: 'Sagome', holder: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL' });
+  const seen = new Set();
+  for (const m of model.context.layers?.maps ?? []) {
+    const id = `${m.credit}|${m.license}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    credits.push({ label: 'Carte storiche', holder: m.credit, url: m.url, license: m.license });
+  }
+  return credits;
+}
+function setupPage() {
+  const features = drawnFeatures();
+  const contemporary = Boolean(model.context.fabricYear);
+  const wording = model.city.legend ?? {};
+  const text = (k) => wording[k] ?? (contemporary ? LEGEND_CONTEMPORARY[k] : undefined) ?? LEGEND[k];
+  const sources = model.context.fabricSources?.length ? ` Fonti: ${model.context.fabricSources.join('; ')}.` : '';
+  $("#legend-items").replaceChildren(...Object.keys(LEGEND).filter((k) => k !== 'note' && features[k]).map((k) => create('li', {}, create('i', { class: `swatch ${k}` }), k === 'eras' ? text(k) + sources : text(k))));
+  $("#legend-note").textContent = text('note');
+  const credits = model.city.credits ?? defaultCredits();
+  const attribution = [];
+  for (const c of credits) {
+    attribution.push(attribution.length ? ' · ' : '', `${c.label} © `, c.url ? create('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.holder) : c.holder, c.license ? ` (${c.license})` : '');
+  }
+  if (features.volume) attribution.push(attribution.length ? ' · ' : '', 'volumi schematici del progetto');
+  $("#attribution").replaceChildren(...attribution);
+  $("#attribution").hidden = !attribution.length;
+  // Layer menu: dated map sheets drawn by the scenes, the anonymous fabric or contemporary base, and
+  // the sheets of the catalogue that no scene draws, to lay on the ground at any year.
+  const years = [...new Set((model.context.layers?.maps ?? []).map((m) => m.year))].sort((x, y) => x - y);
+  $("#btn-maps").hidden = !SCENES.some(({ scene }) => scene.objects.some((o) => o.material === 'mapSheet'));
+  $("#btn-maps").title = `Carte storiche datate${years.length ? ` (${years.map(formatYear).join(', ')})` : ''}`;
+  $("#btn-context").hidden = !features.base;
+  if (contemporary) {
+    $("#btn-context").textContent = 'Base contemporanea';
+    $("#btn-context").title = `Edifici, strade e verde di oggi (${model.context.urbanDate}), uguali in ogni anno. Spegnila per vedere solo la ricostruzione documentata.`;
+  }
+  const sheets = catalogueSheets();
+  $("#map-sheet-controls").hidden = !sheets.length;
+  for (const sheet of sheets) $("#map-sheet").append(create('option', { value: sheet.id }, `${sheet.name ?? sheet.id} · ${formatYear(sheet.year)}`));
+  $("#map-sheet").addEventListener('change', () => {
+    const sheet = sheets.find((m) => m.id === $("#map-sheet").value) ?? null;
+    view.setSheet(sheet);
+    const credit = $("#map-sheet-credit");
+    credit.hidden = !sheet;
+    credit.replaceChildren(...(sheet ? [sheet.creditUrl ? create('a', { href: sheet.creditUrl, target: '_blank', rel: 'noopener' }, sheet.credit) : sheet.credit, ` · ${sheet.license} · carta di riferimento, indipendente dall’anno della scena.`] : []));
+  });
+  $("#levels").hidden = [$("#btn-maps"), $("#btn-context"), $("#btn-cutaway"), $("#map-sheet-controls")].every((el) => el.hidden) && !SCENES.some(({ scene }) => scene.cutaway);
+  elAxis.setAttribute('aria-valuemin', WINDOW.from);
+  elAxis.setAttribute('aria-valuemax', WINDOW.a);
+  if (model.catalogue) {
+    $("#panel-state summary span").textContent = 'Catalogo della ricerca';
+    $("#list-year").hidden = true;
+    $("#state-list").replaceChildren(...catalogueList());
+    if (!features.base) for (const el of [$("#dock"), $("#bounds"), $("#btn-legend"), $("#levels"), document.querySelector('.camera')]) el.hidden = true;
+  }
 }
 
 // Switch between orbiting the selected site and moving freely across the city.
@@ -898,11 +1107,14 @@ function updateCameraButtons() {
   for (const b of document.querySelectorAll("[data-Mode]")) b.setAttribute('aria-pressed', String(b.dataset.mode === ui.camera));
   document.body.dataset.camera = ui.camera;
 }
-$("#btn-context").addEventListener('click', (e) => {
-  const v = e.currentTarget.getAttribute('aria-pressed') !== 'true';
-  e.currentTarget.setAttribute('aria-pressed', String(v));
+$("#btn-context").addEventListener('click', (e) => setBase(e.currentTarget.getAttribute('aria-pressed') !== 'true'));
+function setBase(v) {
+  ui.base = v;
+  $("#btn-context").setAttribute('aria-pressed', String(v));
   view.showBase(v);
-});
+  if (stateCurrent) updateInterface();
+  writeAddress();
+}
 $("#btn-maps").addEventListener('click', (e) => {
   const v = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', String(v));
@@ -924,9 +1136,11 @@ document.addEventListener('pointerdown', (e) => {
 if (window.matchMedia('(max-width: 720px)').matches) $("#panel-state").open = false;
 $("#panel-state").addEventListener('toggle', () => $("#panel-state").open && stateCurrent && updateInterface());
 
-// Read modern links and bookmarks shared by the original Parma pilot.
+// Read links and bookmarks, including those of the first atlas (Italian keys) and of the first
+// package preview (object, layer).
 function readAddress() {
   const p = new URLSearchParams(location.hash.slice(1));
+  ui.base = p.get('layer') !== 'none';
   const year = p.get("year") ?? p.get("anno");
   if (year !== null) ui.year = Number(year);
   // Legacy overhead-view bookmarks use the fixed camera.
@@ -939,6 +1153,17 @@ function readAddress() {
     if (found) {
       place = key(found.id, place);
       scene ??= found.id;
+    }
+  }
+  const object = p.get('object') ?? p.get('oggetto');
+  if (!place && object) {
+    for (const { scene: s } of SCENES) {
+      const l = s.places.find((x) => x.objects.includes(object));
+      if (l) {
+        place = key(s.id, l.id);
+        scene ??= s.id;
+        break;
+      }
     }
   }
   ui.focus = sceneById.has(scene) ? scene : CITY;
@@ -958,10 +1183,12 @@ function writeAddressNow() {
   if (ui.nearby) p.set("nearby", ui.nearby);
   if (ui.place) p.set("place", ui.place);
   if (ui.camera !== "fixed") p.set('camera', ui.camera);
+  if (!ui.base) p.set('layer', 'none');
   history.replaceState(null, '', `#${p}`);
 }
 window.addEventListener('hashchange', () => {
   readAddress();
+  setBase(ui.base);
   updateCameraButtons();
   view.setModeCamera(ui.camera);
   enterIn(ui.focus);
@@ -970,10 +1197,12 @@ window.addEventListener('hashchange', () => {
   else if (ui.place) closeDetails();
 });
 
+setupPage();
 updateCameraButtons();
 view.setModeCamera(ui.camera);
 // Start with urban fabric visible, historical maps off and the fixed camera.
 view.showMaps($("#btn-maps").getAttribute('aria-pressed') === 'true');
+if (!ui.base) setBase(false);
 stateCurrent = stateAll(ui.year);
 enterIn(ui.focus, { immediate: true });
 if (ui.initialNearby) exploreFromNearby(ui.initialNearby, { immediate: true });
@@ -987,4 +1216,4 @@ window.__loading?.step('Preparo la grafica…');
 view.ready.then(() => window.__loading?.end());
 
 // Expose the public controls used for browser checks.
-window.parmaInTime = { setYear, openDetails, enterIn, exploreFromNearby, state: () => stateCurrent, ui, view };
+window.atlas = { setYear, openDetails, enterIn, exploreFromNearby, state: () => stateCurrent, ui, view, model, cityScene: CITY };

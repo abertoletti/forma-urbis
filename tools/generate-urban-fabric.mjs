@@ -7,17 +7,19 @@ import { generateDatedFabric } from '../pipeline/urban-fabric.mjs';
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(resolve(toolDirectory, '..', p), 'utf8'));
-const urbanFabric = read("scenes/geometry/urban-fabric-osm.json");
-const use = read("scenes/geometry/parma-land-use.json");
-const walls = existsSync(resolve(toolDirectory, "../scenes/research/historical-walls.json")) ? read("scenes/research/historical-walls.json") : { walls: [] };
-const istat = existsSync(resolve(toolDirectory, "../scenes/geometry/parma-census-sections.json")) ? read("scenes/geometry/parma-census-sections.json") : null;
-const profile = read('scenes/research/parma-fabric-profile.json');
-const channels = read('scenes/piazza-ghiaia.json').objects.filter(o => o.shift).map(o => ({
-  line: o.geometry[0].line,
-  radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4,
+const urbanFabric = read("cities/parma/context/urban-fabric-osm.json");
+const use = read("cities/parma/context/parma-land-use.json");
+const walls = existsSync(resolve(toolDirectory, "../cities/parma/context/historical-walls.json")) ? read("cities/parma/context/historical-walls.json") : { walls: [] };
+const istat = existsSync(resolve(toolDirectory, "../cities/parma/context/parma-census-sections.json")) ? read("cities/parma/context/parma-census-sections.json") : null;
+const profile = read('cities/parma/context/fabric-profile.json');
+// Former river channels of the package (objects with a channelShift effect) stay free of buildings
+// until the year after the river leaves them.
+const channels = read('cities/parma/scenes.json').flatMap(scene => scene.objects).filter(o => o.effect?.type === 'channelShift').map(o => ({
+  line: o.geometry.parts[0].line,
+  radius: (o.effect.riverbedWidth ?? o.geometry.parts[0].width) / 2 + 4,
   year: o.phases.find(f => f.type === 'demolition').year + 1,
 }));
-const base = read('scenes/geometry/parma-city-osm.json');
+const base = read('cities/parma/context/parma-city-osm.json');
 const constraints = (walls.constraints ?? []).map(v => {
   const feature = [...base.references, ...base.named_buildings].find(e => e.osm === v.osm);
   if (!feature) throw new Error(`Missing reference footprint ${v.osm}`);
@@ -29,7 +31,7 @@ const { buildings, roads, rules } = generateDatedFabric(urbanFabric, {
   ...profile, use, walls, istat, constraints, channels,
 });
 writeFileSync(
-  process.argv[2] ?? resolve(toolDirectory, "../scenes/geometry/dated-urban-fabric.json"),
+  process.argv[2] ?? resolve(toolDirectory, "../cities/parma/context/dated-urban-fabric.json"),
   JSON.stringify({
     description: 'Tessuto anonimo datato: sagome OSM attuali con un’epoca di comparsa ricavata da cinte storiche, uso del suolo 1853–2023 e censimento ISTAT 2011. Forme e altezze illustrative; le proporzioni per periodo seguono le fonti.',
     rules: { ...rules, u1853: rules.survey, survey: undefined },

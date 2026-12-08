@@ -1,0 +1,18 @@
+import * as THREE from 'three';
+
+/** Regular pyramid (spires, tower caps, polygonal roofs). Contract: protocol/shapes/pyramid.json */
+export const id = 'pyramid';
+
+/** Three.js cylinder angles use sine for x and cosine for z, requiring a quarter-turn from the local plane. */
+const angleThree = (degrees) => THREE.MathUtils.degToRad(degrees + 90);
+
+export function build(p) {
+  const [h0, h1] = p.h;
+  const g = new THREE.ConeGeometry(p.radius, h1 - h0, p.sides, 1, false, angleThree(p.rotation ?? 0));
+  g.translate(p.center[0], (h0 + h1) / 2, -p.center[1]);
+  return [g];
+}
+
+export function summit(p, top) {
+  return { u: p.center[0], v: p.center[1], top };
+}

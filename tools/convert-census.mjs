@@ -24,7 +24,7 @@ for (const f of gj.features) {
   sections.push({ id: String(p.SEZ2011), polygons, data: Object.fromEntries(FIELDS.map((c) => [c, Number(p[c]) || 0])) });
 }
 writeFileSync(
-  resolve(toolDirectory, "../scenes/geometry/parma-census-sections.json"),
+  resolve(toolDirectory, "../cities/parma/context/parma-census-sections.json"),
   JSON.stringify({
     source: 'ISTAT, censimento 2011: sezioni di censimento e variabili sull’età degli edifici residenziali (CC BY 4.0)',
     legend: { E8: 'prima del 1919', E9: '1919–1945', E10: '1946–1960', E11: '1961–1970', E12: '1971–1980', E13: '1981–1990', E14: '1991–2000', E15: '2001–2005', E16: 'dopo il 2005', P1: 'popolazione residente', E3: 'edifici a uso residenziale' },

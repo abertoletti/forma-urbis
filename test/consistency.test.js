@@ -3,13 +3,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { prepareScene, stateAt } from "../src/time/engine.js";
+import { stateAt } from "../src/time/engine.js";
+import { scene } from "./helpers/parma-model.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
-const ghiaia = prepareScene(read("../scenes/piazza-ghiaia.json"));
-const walls = read("../scenes/research/historical-walls.json");
-const base = read("../scenes/geometry/parma-city-osm.json");
-const urbanFabric = read("../scenes/geometry/dated-urban-fabric.json");
+const ghiaia = scene('piazza-ghiaia');
+const walls = read("../cities/parma/context/historical-walls.json");
+const base = read("../cities/parma/context/parma-city-osm.json");
+const urbanFabric = read("../cities/parma/context/dated-urban-fabric.json");
 
 const channel = ghiaia.objects.find((o) => o.id === 'alveo-antico');
 const old = channel.geometry[0].line;

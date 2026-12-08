@@ -1,0 +1,86 @@
+{
+  "id": "ribbon",
+  "title": "Ribbon",
+  "description": "Band of constant or varying width along a centre line, extruded vertically: canals, riverbeds, embankments, wall circuits, roads. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "ribbon part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "ribbon",
+        "description": "Always \"ribbon\"."
+      },
+      "line": {
+        "description": "Centre line, [[u, v], …].",
+        "type": "array",
+        "items": {
+          "description": "[u, v] vertex.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 2
+      },
+      "width": {
+        "description": "Total width, either one value or one value per line vertex.",
+        "oneOf": [
+          {
+            "description": "Constant width.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2
+          }
+        ]
+      },
+      "h": {
+        "description": "[base, top].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "line",
+      "width",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "ribbon",
+    "line": [
+      [
+        0,
+        0
+      ],
+      [
+        40,
+        10
+      ],
+      [
+        80,
+        5
+      ]
+    ],
+    "width": 12,
+    "h": [
+      0,
+      0.5
+    ]
+  }
+}

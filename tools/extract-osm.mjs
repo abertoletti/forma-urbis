@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
-const destination = resolve(toolDirectory, "../scenes/geometry/piazza-duomo-osm.json");
+const destination = resolve(toolDirectory, "../cities/parma/context/piazza-duomo-osm.json");
 
 // Use the WGS84 centre of Piazza Duomo as the origin.
 const ORIGIN = { lat: 44.80345, lon: 10.33065 };

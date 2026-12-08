@@ -1,0 +1,16 @@
+name = "forma-urbis-report"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPOSITORY = "abertoletti/forma-urbis"
+ALLOWED_ORIGINS = "https://abertoletti.github.io,https://www.forma-urbis.it,https://forma-urbis.it"
+
+# At most five reports a minute from one address.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

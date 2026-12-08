@@ -1,8 +1,8 @@
 {
-  "name": "parma-nel-tempo",
+  "name": "forma-urbis",
   "version": "0.1.0",
   "private": true,
-  "description": "Explore the history of Parma and develop evidence-based city packages.",
+  "description": "Explore Italian cities through time and develop evidence-based city packages.",
   "type": "module",
   "scripts": {
     "city": "node tools/city.mjs",
@@ -10,9 +10,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"test/*.test.js\"",
+    "check": "node tools/check-contribution.mjs && node tools/check-cities.mjs",
     "geometry:osm": "node tools/extract-osm.mjs",
-    "start": "node server.mjs",
-    "sources": "node tools/verify-sources.mjs --link"
+    "start": "node server.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",

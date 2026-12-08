@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
-const destination = resolve(toolDirectory, "../scenes/geometry/parma-city-osm.json");
+const destination = resolve(toolDirectory, "../cities/parma/context/parma-city-osm.json");
 const ORIGIN = { lat: 44.80345, lon: 10.33065 };
 const BBOX = [44.7885, 10.3115, 44.8135, 10.3445]; // sud, ovest, nord, est
 // City landmarks with OSM identifiers checked on 11 November 2026.

@@ -1,0 +1,75 @@
+{
+  "id": "gable",
+  "title": "Gable roof",
+  "description": "Pitched roof with two slopes over a rectangle, the ridge running along `axis` through the middle of the other extent. Put it on top of a cuboid with the same u and v. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "gable part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "gable",
+        "description": "Always \"gable\"."
+      },
+      "u": {
+        "description": "[min, max] extent along u.",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "v": {
+        "description": "[min, max] extent along v.",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "axis": {
+        "description": "Direction of the ridge.",
+        "enum": [
+          "u",
+          "v"
+        ]
+      },
+      "h": {
+        "description": "[base, eaves, ridge]: bottom of the volume, top of the side walls, ridge height. Use base = eaves for a plain roof.",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "required": [
+      "shape",
+      "u",
+      "v",
+      "axis",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "gable",
+    "u": [
+      21,
+      66
+    ],
+    "v": [
+      -11.5,
+      0.5
+    ],
+    "axis": "u",
+    "h": [
+      13,
+      22,
+      27
+    ]
+  }
+}

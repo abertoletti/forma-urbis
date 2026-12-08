@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "city": "parma",
+  "origin": [
+    10.33065,
+    44.80345
+  ],
+  "maps": [
+    {
+      "id": "carta-1853",
+      "name": "Carta storica regionale",
+      "year": 1853,
+      "file": "maps/carta-storica-1853.png",
+      "bounds": {
+        "west": 10.3,
+        "south": 44.784,
+        "east": 10.356,
+        "north": 44.822
+      },
+      "ink": "#6b5540",
+      "opacity": 0.8,
+      "credit": "Regione Emilia-Romagna",
+      "license": "CC BY 4.0",
+      "url": "https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-25"
+    },
+    {
+      "id": "carta-1943",
+      "name": "Fotografie aeree RAF",
+      "year": 1943,
+      "file": "maps/foto-raf-1943.jpg",
+      "bounds": {
+        "west": 10.3,
+        "south": 44.784,
+        "east": 10.356,
+        "north": 44.822
+      },
+      "opacity": 1,
+      "credit": "Regione Emilia-Romagna",
+      "license": "CC BY 4.0",
+      "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=r_emiro:2025-09-01T174539"
+    },
+    {
+      "id": "carta-1954",
+      "name": "Volo GAI",
+      "year": 1954,
+      "file": "maps/volo-gai-1954.jpg",
+      "bounds": {
+        "west": 10.3,
+        "south": 44.784,
+        "east": 10.356,
+        "north": 44.822
+      },
+      "opacity": 1,
+      "credit": "Regione Emilia-Romagna",
+      "license": "CC BY 4.0",
+      "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=r_emiro:2017-09-11T141705"
+    }
+  ],
+  "vegetation": {
+    "file": "context/dated-vegetation.json",
+    "credit": "OpenStreetMap contributors · Regione Emilia-Romagna · interpretazione illustrativa del progetto",
+    "license": "ODbL 1.0 e CC BY 4.0 per le rispettive fonti",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "rivers": [
+    {
+      "id": "parma-old-channel",
+      "name": "Torrente Parma · alveo antico schematico",
+      "points": [
+        [
+          -576,
+          -600
+        ],
+        [
+          -562,
+          -470
+        ],
+        [
+          -536,
+          -360
+        ],
+        [
+          -503,
+          -255
+        ],
+        [
+          -462.3,
+          -148.7
+        ],
+        [
+          -450,
+          -70
+        ],
+        [
+          -433,
+          10
+        ],
+        [
+          -420,
+          90
+        ],
+        [
+          -420,
+          170
+        ],
+        [
+          -432,
+          250
+        ],
+        [
+          -448.5,
+          320
+        ]
+      ],
+      "width": 70,
+      "until": 1177,
+      "speed": 5,
+      "credit": "Ricostruzione illustrativa del progetto da fonti di Piazza Ghiaia",
+      "license": "Ricostruzione del progetto, termini di riuso da confermare"
+    },
+    {
+      "id": "parma-current-channel",
+      "name": "Torrente Parma · corso successivo alla deviazione",
+      "points": [
+        [
+          -576,
+          -600
+        ],
+        [
+          -573.5,
+          -582
+        ],
+        [
+          -573.5,
+          -566.5
+        ],
+        [
+          -570.5,
+          -546
+        ],
+        [
+          -565.5,
+          -511
+        ],
+        [
+          -568,
+          -481.5
+        ],
+        [
+          -576,
+          -436
+        ],
+        [
+          -576,
+          -369.5
+        ],
+        [
+          -546.5,
+          -40.5
+        ],
+        [
+          -504,
+          156.5
+        ],
+        [
+          -482.5,
+          214
+        ],
+        [
+          -478,
+          225.5
+        ],
+        [
+          -469,
+          244.5
+        ],
+        [
+          -460.5,
+          270
+        ],
+        [
+          -448.5,
+          320
+        ]
+      ],
+      "width": 30,
+      "from": 1177,
+      "speed": 3.5,
+      "credit": "OpenStreetMap contributors · tracciato e larghezza semplificati dal progetto",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

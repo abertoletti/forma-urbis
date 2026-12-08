@@ -1,0 +1,3 @@
+# The shared platform, the protocol and the checks change only with a maintainer review.
+# City packages in cities/ are reviewed for their historical evidence.
+*                   @abertoletti

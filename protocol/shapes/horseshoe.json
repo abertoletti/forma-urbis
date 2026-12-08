@@ -1,0 +1,80 @@
+{
+  "id": "horseshoe",
+  "title": "Horseshoe",
+  "description": "Elliptical horseshoe band, e.g. theatre box tiers or an exedra, extruded vertically. The arc runs from −arc_half_angle to +arc_half_angle around `center`, so the opening faces −u. With thickness 0 or absent, the arc and its chord form a filled floor. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "horseshoe part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "horseshoe",
+        "description": "Always \"horseshoe\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "semiaxes": {
+        "description": "[a, b]: outer semi-axis along u and along v.",
+        "type": "array",
+        "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "thickness": {
+        "description": "Radial width of the band, subtracted from both semi-axes. 0 or absent for a filled shape.",
+        "type": "number",
+        "minimum": 0
+      },
+      "arc_half_angle": {
+        "description": "Half of the arc's angular extent, in degrees from +u. 180 closes the ring; 125 leaves a 110° opening toward −u.",
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 180
+      },
+      "h": {
+        "description": "[base, top].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "semiaxes",
+      "arc_half_angle",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "horseshoe",
+    "center": [
+      -6.5,
+      0
+    ],
+    "semiaxes": [
+      11.5,
+      8.5
+    ],
+    "thickness": 2.2,
+    "arc_half_angle": 125,
+    "h": [
+      3,
+      5.4
+    ]
+  }
+}

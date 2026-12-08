@@ -1,0 +1,55 @@
+name: Review
+# An advisory review of outside pull requests by a language model. It starts when Verify or
+# Contribution finishes and goes ahead only once both have passed for the commit. Verify
+# needs a maintainer's approval for outside contributors, so no review runs before that.
+# Everything here runs from the default branch: the pull request is read as text through
+# the API and is never checked out. The model's answer is posted by a separate job.
+on:
+  workflow_run:
+    workflows: [Verify, Contribution]
+    types: [completed]
+permissions: {}
+concurrency:
+  group: review-${{ github.event.workflow_run.head_sha }}
+jobs:
+  review:
+    if: contains(fromJSON('["pull_request","pull_request_target"]'), github.event.workflow_run.event) && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    outputs:
+      number: ${{ steps.review.outputs.number }}
+      body: ${{ steps.review.outputs.body }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          OPENAI_API_KEY: ${{ secrets.FORMA_URBIS_OPENAI_API_KEY }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+        run: node tools/review-pull-request.mjs
+
+  comment:
+    needs: review
+    if: needs.review.outputs.number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post the review as one comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ needs.review.outputs.number }}
+          BODY: ${{ needs.review.outputs.body }}
+        run: |
+          echo "$BODY" | base64 --decode > review.md
+          gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file review.md

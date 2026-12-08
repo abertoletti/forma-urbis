@@ -1,0 +1,77 @@
+{
+  "id": "pinnacles",
+  "title": "Pinnacles",
+  "description": "Ring of small square pyramids (pinnacles or spires) on the vertices of a regular polygon, e.g. around a baptistery crown. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "pinnacles part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "pinnacles",
+        "description": "Always \"pinnacles\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "radius": {
+        "description": "Distance from the centre to each pinnacle.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "sides": {
+        "description": "Number of pinnacles.",
+        "type": "integer",
+        "minimum": 1
+      },
+      "rotation": {
+        "description": "Angle of the first vertex from +u toward +v, in degrees. Default 0.",
+        "type": "number"
+      },
+      "base_width": {
+        "description": "Approximate base width of each pinnacle (its base circumradius is 0.75 × base_width).",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "h": {
+        "description": "[base, tip].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "sides",
+      "base_width",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "pinnacles",
+    "center": [
+      -4.5,
+      -47
+    ],
+    "radius": 12.1,
+    "sides": 8,
+    "rotation": 22.5,
+    "base_width": 1.5,
+    "h": [
+      27.5,
+      32
+    ]
+  }
+}

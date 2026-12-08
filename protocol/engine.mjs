@@ -15,11 +15,20 @@ export function configurationFor(object, state) {
   return object.configurations?.find(a => a.id === state.configuration) ?? object;
 }
 
+// Map a protocol phase to the atlas engine on the continuous year index. 2.1 adds fades,
+// partial construction progress (startValue, endValue) and a starting value for demolition.
 function physicalPhase(phase) {
   const type = phase.type === "disappearance" ? "demolition" : phase.type;
-  return phase.year === undefined
-    ? { id: phase.id, type, from: yearIndex(phase.from), a: yearIndex(phase.to) }
-    : { id: phase.id, type, year: yearIndex(phase.year) };
+  const timing = phase.year === undefined
+    ? { from: yearIndex(phase.from), a: yearIndex(phase.to) }
+    : { year: yearIndex(phase.year) };
+  return {
+    id: phase.id, type, ...timing,
+    ...(phase.direction && { direction: phase.direction }),
+    ...(phase.startValue !== undefined && { start_value: phase.startValue }),
+    ...(phase.endValue !== undefined && { end_value: phase.endValue }),
+    ...(phase.precision && { precision: phase.precision }),
+  };
 }
 
 /** Prepare the phases of each scene once, using a validated package. */
@@ -40,14 +49,20 @@ export function prepareCity(cityPackage) {
             phases.push(physicalPhase(phase));
           }
         }
-        return { id: String(index), phases };
+        return { id: String(index), phases, ...(object.initialPresence !== undefined && { initial_value: object.initialPresence }) };
       });
+      const sceneEvents = new Map();
+      for (const e of scene.events ?? []) {
+        if (!sceneEvents.has(e.year)) sceneEvents.set(e.year, []);
+        sceneEvents.get(e.year).push(e.id);
+      }
       return {
         id: scene.id,
-        descriptions: scene.objects.map(({ id, configurations }) => ({
-          id, configurations: configurations?.slice().sort((x, y) => x.year - y.year),
+        descriptions: scene.objects.map(({ id, configurations, initialPresence }) => ({
+          id, configurations: configurations?.slice().sort((x, y) => x.year - y.year), known: initialPresence !== undefined,
         })),
         events,
+        sceneEvents: scene.events ? sceneEvents : null,
         engine: prepareScene({ places: [], objects }),
       };
     }),
@@ -65,17 +80,19 @@ export function cityStateAt(city, year) {
       const eventsYear = scene.events.get(year);
       return {
         id: scene.id,
-        objects: scene.descriptions.map(({ id, configurations }, i) => {
+        ...(scene.sceneEvents && { events: [...(scene.sceneEvents.get(year) ?? [])] }),
+        objects: scene.descriptions.map(({ id, configurations, known }, i) => {
           const physical = state.objects[i];
+          const modelled = Boolean(physical.phase) || known;
           return {
             id,
-            condition: physical.phase ? physical.condition : "presence_unknown",
+            condition: modelled ? physical.condition : "presence_unknown",
             value: physical.value,
             visible: physical.value > 0,
             phase: physical.phase?.id ?? null,
             events: [...(eventsYear?.get(id) ?? [])],
             ...(configurations && { configuration: configurations.findLast(a => a.year <= year)?.id ?? null }),
-            description: physical.phase ? physical.label : 'Presenza fisica non modellata per questo anno.',
+            description: modelled ? physical.label : 'Presenza fisica non modellata per questo anno.',
           };
         }),
       };

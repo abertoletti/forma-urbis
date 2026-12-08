@@ -1,0 +1,5843 @@
+[
+ {
+  "id": "duomo-cantiere.r1",
+  "claim": "duomo-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 5). Resa suggerita nella voce: «Mostrare una fase iniziale su pianta presunta. Conservare in ambiente di lavoro le diverse ipotesi.»",
+  "evidence": [
+   "duomo-cantiere.F006",
+   "duomo-cantiere.F005"
+  ],
+  "roles": {
+   "duomo-cantiere.F006": "supporting",
+   "duomo-cantiere.F005": "supporting"
+  }
+ },
+ {
+  "id": "duomo-consacrazione.r1",
+  "claim": "duomo-consacrazione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 6). Resa suggerita nella voce: «Segnalare la consacrazione. Tenere distinti consacrazione e completamento architettonico.» Nota di verifica aggiornata il 2026-11-13 (correzioni v1).",
+  "evidence": [
+   "duomo-consacrazione.F005"
+  ],
+  "roles": {
+   "duomo-consacrazione.F005": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026: data precisa 31 ottobre 1106, alla presenza di Matilde di Canossa (Coïsson 2005)."
+ },
+ {
+  "id": "terremoto-1117.r1",
+  "claim": "terremoto-1117",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 7). Resa suggerita nella voce: «Inserire un punto informativo. Per animare un crollo specifico servirebbe evidenza aggiuntiva.»",
+  "evidence": [
+   "terremoto-1117.F042"
+  ],
+  "roles": {
+   "terremoto-1117.F042": "supporting"
+  }
+ },
+ {
+  "id": "battistero-cantiere.r1",
+  "claim": "battistero-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 8). Resa suggerita nella voce: «Avviare il cantiere del Battistero. Usare un volume schematico nelle fasi senza documentazione.»",
+  "evidence": [
+   "battistero-cantiere.F008"
+  ],
+  "roles": {
+   "battistero-cantiere.F008": "supporting"
+  }
+ },
+ {
+  "id": "battistero-in-uso.r1",
+  "claim": "battistero-in-uso",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 9). Resa suggerita nella voce: «Mostrare un edificio già in funzione. L’apertura è compatibile con lavori successivi.»",
+  "evidence": [
+   "battistero-in-uso.F008"
+  ],
+  "roles": {
+   "battistero-in-uso.F008": "supporting"
+  }
+ },
+ {
+  "id": "battistero-consacrazione.r1",
+  "claim": "battistero-consacrazione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 10). Resa suggerita nella voce: «Inserire l’evento nella scheda. Rappresentare a parte l’aggiunta del coronamento successivo.» Nota di verifica aggiornata il 2026-11-13 (correzioni v1).",
+  "evidence": [
+   "battistero-consacrazione.F008"
+  ],
+  "roles": {
+   "battistero-consacrazione.F008": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026: 25 maggio 1270 (Structurae)."
+ },
+ {
+  "id": "duomo-protiro.r1",
+  "claim": "duomo-protiro",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 11). Resa suggerita nella voce: «Aggiungere il volume del portico d’ingresso alla fase pertinente.»",
+  "evidence": [
+   "duomo-protiro.F009"
+  ],
+  "roles": {
+   "duomo-protiro.F009": "supporting"
+  }
+ },
+ {
+  "id": "torre-sostituzione.r1",
+  "claim": "torre-sostituzione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 12). Resa suggerita nella voce: «Separare vecchia e nuova torre. Interpolare l’avanzamento del nuovo fusto entro l’intervallo e dichiararne ipotetiche le quote intermedie.»",
+  "evidence": [
+   "torre-sostituzione.F009"
+  ],
+  "roles": {
+   "torre-sostituzione.F009": "supporting"
+  }
+ },
+ {
+  "id": "campanile-esempio-1289.r1",
+  "claim": "campanile-esempio-1289",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 13). Resa suggerita nella voce: «Con un modello lineare, avanzamento visivo 50% nel decennio. Non assegnare a questa quota valore di misura storica.»",
+  "evidence": [
+   "campanile-esempio-1289.F009"
+  ],
+  "roles": {
+   "campanile-esempio-1289.F009": "supporting"
+  }
+ },
+ {
+  "id": "battistero-coronamento.r1",
+  "claim": "battistero-coronamento",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 14). Resa suggerita nella voce: «Tenere il coronamento come oggetto distinto. Durante la transizione visualizzare l’intervallo sulla scheda.»",
+  "evidence": [
+   "battistero-coronamento.F009"
+  ],
+  "roles": {
+   "battistero-coronamento.F009": "supporting"
+  }
+ },
+ {
+  "id": "duomo-rilievo-2018.r1",
+  "claim": "duomo-rilievo-2018",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Piazza Duomo», riga 15). Resa suggerita nella voce: «Usare piante, sezioni e proporzioni attuali come confronto. Registrare quali elementi erano presenti nella fase ricostruita.»",
+  "evidence": [
+   "duomo-rilievo-2018.F036"
+  ],
+  "roles": {
+   "duomo-rilievo-2018.F036": "supporting"
+  }
+ },
+ {
+  "id": "c-uds.r1",
+  "claim": "c-uds",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-uds.RER-UDS"
+  ],
+  "roles": {
+   "c-uds.RER-UDS": "supporting"
+  }
+ },
+ {
+  "id": "c-pilotta-1583.r1",
+  "claim": "c-pilotta-1583",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-pilotta-1583.C01",
+   "c-pilotta-1583.C-ITALIA-PILOTTA"
+  ],
+  "roles": {
+   "c-pilotta-1583.C01": "supporting",
+   "c-pilotta-1583.C-ITALIA-PILOTTA": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-pilotta-1944.r1",
+  "claim": "c-pilotta-1944",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-pilotta-1944.C02"
+  ],
+  "roles": {
+   "c-pilotta-1944.C02": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-farnese-cantiere.r1",
+  "claim": "c-farnese-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-farnese-cantiere.C03",
+   "c-farnese-cantiere.C04"
+  ],
+  "roles": {
+   "c-farnese-cantiere.C03": "supporting",
+   "c-farnese-cantiere.C04": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-farnese-1628.r1",
+  "claim": "c-farnese-1628",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-farnese-1628.C03"
+  ],
+  "roles": {
+   "c-farnese-1628.C03": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-farnese-1944.r1",
+  "claim": "c-farnese-1944",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-farnese-1944.C03"
+  ],
+  "roles": {
+   "c-farnese-1944.C03": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-farnese-ricostruzione.r1",
+  "claim": "c-farnese-ricostruzione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-farnese-ricostruzione.C03",
+   "c-farnese-ricostruzione.C04"
+  ],
+  "roles": {
+   "c-farnese-ricostruzione.C03": "supporting",
+   "c-farnese-ricostruzione.C04": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-cittadella-1589.r1",
+  "claim": "c-cittadella-1589",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-cittadella-1589.C05"
+  ],
+  "roles": {
+   "c-cittadella-1589.C05": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-cittadella-cantiere.r1",
+  "claim": "c-cittadella-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-cittadella-cantiere.C05",
+   "c-cittadella-cantiere.C06"
+  ],
+  "roles": {
+   "c-cittadella-cantiere.C05": "supporting",
+   "c-cittadella-cantiere.C06": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-cittadella-1596.r1",
+  "claim": "c-cittadella-1596",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-cittadella-1596.C05"
+  ],
+  "roles": {
+   "c-cittadella-1596.C05": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-cittadella-parco.r1",
+  "claim": "c-cittadella-parco",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-cittadella-parco.C05",
+   "c-cittadella-parco.C06"
+  ],
+  "roles": {
+   "c-cittadella-parco.C05": "supporting",
+   "c-cittadella-parco.C06": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-steccata.r1",
+  "claim": "c-steccata",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-steccata.C07",
+   "c-steccata.C08"
+  ],
+  "roles": {
+   "c-steccata.C07": "supporting",
+   "c-steccata.C08": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-sangiovanni-981.r1",
+  "claim": "c-sangiovanni-981",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-sangiovanni-981.C09",
+   "c-sangiovanni-981.C10"
+  ],
+  "roles": {
+   "c-sangiovanni-981.C09": "supporting",
+   "c-sangiovanni-981.C10": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-sangiovanni-cantiere.r1",
+  "claim": "c-sangiovanni-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-sangiovanni-cantiere.C09"
+  ],
+  "roles": {
+   "c-sangiovanni-cantiere.C09": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-giardino-cantiere.r1",
+  "claim": "c-giardino-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-giardino-cantiere.C14"
+  ],
+  "roles": {
+   "c-giardino-cantiere.C14": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-giardino-1767.r1",
+  "claim": "c-giardino-1767",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-giardino-1767.C14"
+  ],
+  "roles": {
+   "c-giardino-1767.C14": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-giardino-1865.r1",
+  "claim": "c-giardino-1865",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-giardino-1865.C14"
+  ],
+  "roles": {
+   "c-giardino-1865.C14": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-governatore.r1",
+  "claim": "c-governatore",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-governatore.C12"
+  ],
+  "roles": {
+   "c-governatore.C12": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-governatore-torre.r1",
+  "claim": "c-governatore-torre",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-governatore-torre.C12",
+   "c-governatore-torre.C-W-GOVERNATORE"
+  ],
+  "roles": {
+   "c-governatore-torre.C12": "supporting",
+   "c-governatore-torre.C-W-GOVERNATORE": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-governatore-1829.r1",
+  "claim": "c-governatore-1829",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-governatore-1829.C12"
+  ],
+  "roles": {
+   "c-governatore-1829.C12": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-ospedale-1201.r1",
+  "claim": "c-ospedale-1201",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-ospedale-1201.C19"
+  ],
+  "roles": {
+   "c-ospedale-1201.C19": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-ospedale-1471.r1",
+  "claim": "c-ospedale-1471",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-ospedale-1471.C19",
+   "c-ospedale-1471.C-W-OSPEDALE"
+  ],
+  "roles": {
+   "c-ospedale-1471.C19": "supporting",
+   "c-ospedale-1471.C-W-OSPEDALE": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-ospedale-1926.r1",
+  "claim": "c-ospedale-1926",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-ospedale-1926.C19"
+  ],
+  "roles": {
+   "c-ospedale-1926.C19": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-pace-1944.r1",
+  "claim": "c-pace-1944",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-pace-1944.C02"
+  ],
+  "roles": {
+   "c-pace-1944.C02": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-carte.r1",
+  "claim": "c-carte",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-carte.R-1853",
+   "c-carte.R-RAF",
+   "c-carte.R-GAI"
+  ],
+  "roles": {
+   "c-carte.R-1853": "supporting",
+   "c-carte.R-RAF": "supporting",
+   "c-carte.R-GAI": "supporting"
+  }
+ },
+ {
+  "id": "t-cantiere.r1",
+  "claim": "t-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-cantiere.T-CZ",
+   "t-cantiere.T-WEN"
+  ],
+  "roles": {
+   "t-cantiere.T-CZ": "supporting",
+   "t-cantiere.T-WEN": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti secondarie; da verificare in redazione."
+ },
+ {
+  "id": "t-1923.r1",
+  "claim": "t-1923",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-1923.T-PARMACALCIO",
+   "t-1923.T-SGUIDE"
+  ],
+  "roles": {
+   "t-1923.T-PARMACALCIO": "supporting",
+   "t-1923.T-SGUIDE": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "t-1935.r1",
+  "claim": "t-1935",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-1935.T-WEN"
+  ],
+  "roles": {
+   "t-1935.T-WEN": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti secondarie; da verificare in redazione."
+ },
+ {
+  "id": "t-1990.r1",
+  "claim": "t-1990",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-1990.T-SDB",
+   "t-1990.T-WEN"
+  ],
+  "roles": {
+   "t-1990.T-SDB": "supporting",
+   "t-1990.T-WEN": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti secondarie; da verificare in redazione."
+ },
+ {
+  "id": "t-1997.r1",
+  "claim": "t-1997",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-1997.T-SDB"
+  ],
+  "roles": {
+   "t-1997.T-SDB": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti secondarie; da verificare in redazione."
+ },
+ {
+  "id": "t-2019.r1",
+  "claim": "t-2019",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "t-2019.T-TSB-2021",
+   "t-2019.T-CZ"
+  ],
+  "roles": {
+   "t-2019.T-TSB-2021": "supporting",
+   "t-2019.T-CZ": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-tram-0.r1",
+  "claim": "c-tram-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-tram-0.OHM-TRAM"
+  ],
+  "roles": {
+   "c-tram-0.OHM-TRAM": "supporting"
+  },
+  "openQuestions": "Dato collaborativo OpenHistoricalMap: da verificare in redazione."
+ },
+ {
+  "id": "c-tram-1.r1",
+  "claim": "c-tram-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-tram-1.OHM-TRAM"
+  ],
+  "roles": {
+   "c-tram-1.OHM-TRAM": "supporting"
+  },
+  "openQuestions": "Dato collaborativo OpenHistoricalMap: da verificare in redazione."
+ },
+ {
+  "id": "c-tram-2.r1",
+  "claim": "c-tram-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-tram-2.OHM-TRAM",
+   "c-tram-2.C-W-TRAVERSETOLO"
+  ],
+  "roles": {
+   "c-tram-2.OHM-TRAM": "supporting",
+   "c-tram-2.C-W-TRAVERSETOLO": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-tram-3.r1",
+  "claim": "c-tram-3",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-tram-3.OHM-TRAM"
+  ],
+  "roles": {
+   "c-tram-3.OHM-TRAM": "supporting"
+  },
+  "openQuestions": "Dato collaborativo OpenHistoricalMap: da verificare in redazione."
+ },
+ {
+  "id": "c-tram-4.r1",
+  "claim": "c-tram-4",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-tram-4.OHM-TRAM"
+  ],
+  "roles": {
+   "c-tram-4.OHM-TRAM": "supporting"
+  },
+  "openQuestions": "Dato collaborativo OpenHistoricalMap: da verificare in redazione."
+ },
+ {
+  "id": "ci-colonia-romana.r1",
+  "claim": "ci-colonia-romana",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ci-colonia-romana.CI-TRECCANI-EAA",
+   "ci-colonia-romana.CI-TRECCANI-1935",
+   "ci-colonia-romana.CI-MARCHI-SERCHIA",
+   "ci-colonia-romana.CI-POLIMI"
+  ],
+  "roles": {
+   "ci-colonia-romana.CI-TRECCANI-EAA": "supporting",
+   "ci-colonia-romana.CI-TRECCANI-1935": "supporting",
+   "ci-colonia-romana.CI-MARCHI-SERCHIA": "supporting",
+   "ci-colonia-romana.CI-POLIMI": "supporting"
+  },
+  "openQuestions": "Perimetro ricostruito da descrizioni: da verificare con Conforti, Le mura di Parma (1979)."
+ },
+ {
+  "id": "ci-cinta-1169.r1",
+  "claim": "ci-cinta-1169",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ci-cinta-1169.CI-TRECCANI-1935",
+   "ci-cinta-1169.CI-VESCOVI"
+  ],
+  "roles": {
+   "ci-cinta-1169.CI-TRECCANI-1935": "supporting",
+   "ci-cinta-1169.CI-VESCOVI": "supporting"
+  },
+  "openQuestions": "Perimetro ricostruito da descrizioni: da verificare con Conforti, Le mura di Parma (1979)."
+ },
+ {
+  "id": "ci-cinta-1178.r1",
+  "claim": "ci-cinta-1178",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ci-cinta-1178.CI-TRECCANI-1935",
+   "ci-cinta-1178.CI-VESCOVI"
+  ],
+  "roles": {
+   "ci-cinta-1178.CI-TRECCANI-1935": "supporting",
+   "ci-cinta-1178.CI-VESCOVI": "supporting"
+  },
+  "openQuestions": "Perimetro ricostruito da descrizioni: da verificare con Conforti, Le mura di Parma (1979)."
+ },
+ {
+  "id": "ci-oltretorrente.r1",
+  "claim": "ci-oltretorrente",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ci-oltretorrente.CI-TRECCANI-1935",
+   "ci-oltretorrente.CI-W-URBANISTICA"
+  ],
+  "roles": {
+   "ci-oltretorrente.CI-TRECCANI-1935": "supporting",
+   "ci-oltretorrente.CI-W-URBANISTICA": "supporting"
+  },
+  "openQuestions": "Perimetro ricostruito da descrizioni: da verificare con Conforti, Le mura di Parma (1979)."
+ },
+ {
+  "id": "c-pilotta-cantiere.r1",
+  "claim": "c-pilotta-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-12",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 12/11/2026»).",
+  "evidence": [
+   "c-pilotta-cantiere.C-MIC-PILOTTA",
+   "c-pilotta-cantiere.C-ITALIA-PILOTTA"
+  ],
+  "roles": {
+   "c-pilotta-cantiere.C-MIC-PILOTTA": "supporting",
+   "c-pilotta-cantiere.C-ITALIA-PILOTTA": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-cittadella-dopoguerra.r1",
+  "claim": "c-cittadella-dopoguerra",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "c-cittadella-dopoguerra.C05",
+   "c-cittadella-dopoguerra.C06"
+  ],
+  "roles": {
+   "c-cittadella-dopoguerra.C05": "supporting",
+   "c-cittadella-dopoguerra.C06": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 sulle schede Samira 224887 e 197001 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-cittadella-restauro.r1",
+  "claim": "c-cittadella-restauro",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "c-cittadella-restauro.C06",
+   "c-cittadella-restauro.C05"
+  ],
+  "roles": {
+   "c-cittadella-restauro.C06": "supporting",
+   "c-cittadella-restauro.C05": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 sulle schede Samira 224887 e 197001 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "c-cittadella-caserma.r1",
+  "claim": "c-cittadella-caserma",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "c-cittadella-caserma.C05"
+  ],
+  "roles": {
+   "c-cittadella-caserma.C05": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 sulle schede Samira 224887 e 197001 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "t-1954.r1",
+  "claim": "t-1954",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "t-1954.T-WEN"
+  ],
+  "roles": {
+   "t-1954.T-WEN": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 su fonti divulgative (Wikipedia, StadiumGuide): manca una fonte istituzionale."
+ },
+ {
+  "id": "t-petitot.r1",
+  "claim": "t-petitot",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "t-petitot.T-WEN",
+   "t-petitot.T-SGUIDE"
+  ],
+  "roles": {
+   "t-petitot.T-WEN": "supporting",
+   "t-petitot.T-SGUIDE": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 su fonti divulgative (Wikipedia, StadiumGuide): manca una fonte istituzionale."
+ },
+ {
+  "id": "t-curve.r1",
+  "claim": "t-curve",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-18",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 18/11/2026»).",
+  "evidence": [
+   "t-curve.T-WIT",
+   "t-curve.T-SGUIDE"
+  ],
+  "roles": {
+   "t-curve.T-WIT": "supporting",
+   "t-curve.T-SGUIDE": "supporting"
+  },
+  "openQuestions": "Riverificata il 18/11/2026 su fonti divulgative (Wikipedia, StadiumGuide): manca una fonte istituzionale."
+ },
+ {
+  "id": "duomo-tiburio.r1",
+  "claim": "duomo-tiburio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «integrazione di sviluppo»). Resa suggerita nella voce: «Dissolvenza di confronto fra i due tiburi su estremi convenzionali. La durata non rappresenta il cantiere.» Nota di verifica aggiornata il 2026-11-13 (correzioni v1).",
+  "evidence": [
+   "duomo-tiburio.F005"
+  ],
+  "roles": {
+   "duomo-tiburio.F005": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026: la sostituzione del tiburio quadrato con uno ottagonale a fine Duecento è solo nella fonte della Fabbriceria; secondo Coïsson (2005) la cupola era in origine coperta di coppi fino al rifacimento in legno e rame del 1524 (Marcantonio Zucchi). Da verificare."
+ },
+ {
+  "id": "g-ponte.r1",
+  "claim": "g-ponte",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-ponte.E01",
+   "g-ponte.E02",
+   "g-ponte.C13"
+  ],
+  "roles": {
+   "g-ponte.E01": "supporting",
+   "g-ponte.E02": "supporting",
+   "g-ponte.C13": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "g-1177.r1",
+  "claim": "g-1177",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-1177.E01",
+   "g-1177.E02",
+   "g-1177.C13"
+  ],
+  "roles": {
+   "g-1177.E01": "supporting",
+   "g-1177.E02": "supporting",
+   "g-1177.C13": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "g-beccherie-cantiere.r1",
+  "claim": "g-beccherie-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-beccherie-cantiere.C16",
+   "g-beccherie-cantiere.E03"
+  ],
+  "roles": {
+   "g-beccherie-cantiere.C16": "supporting",
+   "g-beccherie-cantiere.E03": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "g-beccherie-1838.r1",
+  "claim": "g-beccherie-1838",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-beccherie-1838.C16"
+  ],
+  "roles": {
+   "g-beccherie-1838.C16": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "g-iconografia.r1",
+  "claim": "g-iconografia",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-iconografia.E05",
+   "g-iconografia.C-ICCD-DRUGMAN"
+  ],
+  "roles": {
+   "g-iconografia.E05": "supporting",
+   "g-iconografia.C-ICCD-DRUGMAN": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-mercato-1851.r1",
+  "claim": "g-mercato-1851",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-mercato-1851.C17"
+  ],
+  "roles": {
+   "g-mercato-1851.C17": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "g-beccherie-1928.r1",
+  "claim": "g-beccherie-1928",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-beccherie-1928.E03",
+   "g-beccherie-1928.C-ICCD-DRUGMAN",
+   "g-beccherie-1928.C18"
+  ],
+  "roles": {
+   "g-beccherie-1928.E03": "supporting",
+   "g-beccherie-1928.C-ICCD-DRUGMAN": "supporting",
+   "g-beccherie-1928.C18": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-box-1996.r1",
+  "claim": "g-box-1996",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "g-box-1996.C17",
+   "g-box-1996.C18"
+  ],
+  "roles": {
+   "g-box-1996.C17": "supporting",
+   "g-box-1996.C18": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-ponte-misure.r1",
+  "claim": "g-ponte-misure",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-12",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 12/11/2026»).",
+  "evidence": [
+   "g-ponte-misure.E06",
+   "g-ponte-misure.E08",
+   "g-ponte-misure.C13"
+  ],
+  "roles": {
+   "g-ponte-misure.E06": "supporting",
+   "g-ponte-misure.E08": "supporting",
+   "g-ponte-misure.C13": "supporting"
+  },
+  "openQuestions": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-ponte-interramento.r1",
+  "claim": "g-ponte-interramento",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-12",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 12/11/2026»).",
+  "evidence": [
+   "g-ponte-interramento.C13",
+   "g-ponte-interramento.E01"
+  ],
+  "roles": {
+   "g-ponte-interramento.C13": "supporting",
+   "g-ponte-interramento.E01": "supporting"
+  },
+  "openQuestions": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-ponte-ritrovamento.r1",
+  "claim": "g-ponte-ritrovamento",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-12",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 12/11/2026»).",
+  "evidence": [
+   "g-ponte-ritrovamento.E08",
+   "g-ponte-ritrovamento.E06",
+   "g-ponte-ritrovamento.C13"
+  ],
+  "roles": {
+   "g-ponte-ritrovamento.E08": "supporting",
+   "g-ponte-ritrovamento.E06": "supporting",
+   "g-ponte-ritrovamento.C13": "supporting"
+  },
+  "openQuestions": "Raccolta il 12/11/2026, riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "g-fiera-1227.r1",
+  "claim": "g-fiera-1227",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-16",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 16/11/2026»).",
+  "evidence": [
+   "g-fiera-1227.C18",
+   "g-fiera-1227.E09",
+   "g-fiera-1227.E06"
+  ],
+  "roles": {
+   "g-fiera-1227.C18": "supporting",
+   "g-fiera-1227.E09": "supporting",
+   "g-fiera-1227.E06": "supporting"
+  },
+  "openQuestions": "Riverificata il 16/11/2026: solo fonti secondarie (Wikipedia rimanda a piazzaghiaia.it); manca un documento medievale. Statuti del 1255 da controllare."
+ },
+ {
+  "id": "r-convento-835.r1",
+  "claim": "r-convento-835",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-convento-835.R-SA"
+  ],
+  "roles": {
+   "r-convento-835.R-SA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-convento-1810.r1",
+  "claim": "r-convento-1810",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-convento-1810.R-SA"
+  ],
+  "roles": {
+   "r-convento-1810.R-SA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-convento-1821.r1",
+  "claim": "r-convento-1821",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-convento-1821.R-SA",
+   "r-convento-1821.C11"
+  ],
+  "roles": {
+   "r-convento-1821.R-SA": "supporting",
+   "r-convento-1821.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-chiesa-1784.r1",
+  "claim": "r-chiesa-1784",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-chiesa-1784.R-SA"
+  ],
+  "roles": {
+   "r-chiesa-1784.R-SA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-misure.r1",
+  "claim": "r-misure",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-misure.R-F"
+  ],
+  "roles": {
+   "r-misure.R-F": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-1849.r1",
+  "claim": "r-1849",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-1849.R-W",
+   "r-1849.R-O"
+  ],
+  "roles": {
+   "r-1849.R-W": "supporting",
+   "r-1849.R-O": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "r-1853.r1",
+  "claim": "r-1853",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-1853.C11",
+   "r-1853.R-O"
+  ],
+  "roles": {
+   "r-1853.C11": "supporting",
+   "r-1853.R-O": "supporting"
+  },
+  "openQuestions": "Riverificata il 13/11/2026 (docs/fonti/verifica-manuale.md)."
+ },
+ {
+  "id": "r-elettrico.r1",
+  "claim": "r-elettrico",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-elettrico.R-W",
+   "r-elettrico.C11"
+  ],
+  "roles": {
+   "r-elettrico.R-W": "supporting",
+   "r-elettrico.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-1926.r1",
+  "claim": "r-1926",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-1926.C11"
+  ],
+  "roles": {
+   "r-1926.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-1944.r1",
+  "claim": "r-1944",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-1944.R-ICCD"
+  ],
+  "roles": {
+   "r-1944.R-ICCD": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-1983.r1",
+  "claim": "r-1983",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-1983.R-W"
+  ],
+  "roles": {
+   "r-1983.R-W": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-restauri.r1",
+  "claim": "r-restauri",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-restauri.C11"
+  ],
+  "roles": {
+   "r-restauri.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "r-2000.r1",
+  "claim": "r-2000",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "r-2000.R-T"
+  ],
+  "roles": {
+   "r-2000.R-T": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-regio-cantiere.r1",
+  "claim": "c-regio-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-regio-cantiere.C11"
+  ],
+  "roles": {
+   "c-regio-cantiere.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-regio-1829.r1",
+  "claim": "c-regio-1829",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-regio-1829.C11"
+  ],
+  "roles": {
+   "c-regio-1829.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "c-regio-1853.r1",
+  "claim": "c-regio-1853",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "c-regio-1853.C11"
+  ],
+  "roles": {
+   "c-regio-1853.C11": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026 da fonti citate; da verificare in redazione."
+ },
+ {
+  "id": "q21208521-inizio.r1",
+  "claim": "q21208521-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21208521-inizio.W-Q21208521"
+  ],
+  "roles": {
+   "q21208521-inizio.W-Q21208521": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q56508163-inizio.r1",
+  "claim": "q56508163-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q56508163-inizio.W-Q56508163"
+  ],
+  "roles": {
+   "q56508163-inizio.W-Q56508163": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106083781-inizio.r1",
+  "claim": "q106083781-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106083781-inizio.W-Q106083781"
+  ],
+  "roles": {
+   "q106083781-inizio.W-Q106083781": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106083781-ric-0.r1",
+  "claim": "q106083781-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q106083781-ric-0.R-S-W-SCOMPARSI"
+  ],
+  "roles": {
+   "q106083781-ric-0.R-S-W-SCOMPARSI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194484-inizio.r1",
+  "claim": "q21194484-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194484-inizio.W-Q21194484"
+  ],
+  "roles": {
+   "q21194484-inizio.W-Q21194484": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194484-ric-0.r1",
+  "claim": "q21194484-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194484-ric-0.R-S-W-PROVINCIA"
+  ],
+  "roles": {
+   "q21194484-ric-0.R-S-W-PROVINCIA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3671665-inizio.r1",
+  "claim": "q3671665-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671665-inizio.W-Q3671665"
+  ],
+  "roles": {
+   "q3671665-inizio.W-Q3671665": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671665-inizio-1.r1",
+  "claim": "q3671665-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671665-inizio-1.W-Q3671665"
+  ],
+  "roles": {
+   "q3671665-inizio-1.W-Q3671665": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671665-ric-0.r1",
+  "claim": "q3671665-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671665-ric-0.R-S-W-SPIETRO"
+  ],
+  "roles": {
+   "q3671665-ric-0.R-S-W-SPIETRO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3671665-ric-1.r1",
+  "claim": "q3671665-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671665-ric-1.R-S-W-SPIETRO"
+  ],
+  "roles": {
+   "q3671665-ric-1.R-S-W-SPIETRO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q25303374-inizio.r1",
+  "claim": "q25303374-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q25303374-inizio.W-Q25303374"
+  ],
+  "roles": {
+   "q25303374-inizio.W-Q25303374": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077376-inizio.r1",
+  "claim": "q106077376-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077376-inizio.W-Q106077376"
+  ],
+  "roles": {
+   "q106077376-inizio.W-Q106077376": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077359-inizio.r1",
+  "claim": "q106077359-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077359-inizio.W-Q106077359"
+  ],
+  "roles": {
+   "q106077359-inizio.W-Q106077359": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673796-inizio.r1",
+  "claim": "q3673796-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673796-inizio.W-Q3673796"
+  ],
+  "roles": {
+   "q3673796-inizio.W-Q3673796": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672108-inizio.r1",
+  "claim": "q3672108-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672108-inizio.W-Q3672108"
+  ],
+  "roles": {
+   "q3672108-inizio.W-Q3672108": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672108-inizio-1.r1",
+  "claim": "q3672108-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672108-inizio-1.W-Q3672108"
+  ],
+  "roles": {
+   "q3672108-inizio-1.W-Q3672108": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669603-inizio.r1",
+  "claim": "q3669603-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669603-inizio.W-Q3669603"
+  ],
+  "roles": {
+   "q3669603-inizio.W-Q3669603": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669603-ric-0.r1",
+  "claim": "q3669603-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3669603-ric-0.R-S-W-SBENEDETTO"
+  ],
+  "roles": {
+   "q3669603-ric-0.R-S-W-SBENEDETTO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3669603-ric-1.r1",
+  "claim": "q3669603-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3669603-ric-1.R-S-W-SBENEDETTO"
+  ],
+  "roles": {
+   "q3669603-ric-1.R-S-W-SBENEDETTO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3629506-inizio.r1",
+  "claim": "q3629506-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3629506-inizio.W-Q3629506"
+  ],
+  "roles": {
+   "q3629506-inizio.W-Q3629506": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3629506-inizio-1.r1",
+  "claim": "q3629506-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3629506-inizio-1.W-Q3629506"
+  ],
+  "roles": {
+   "q3629506-inizio-1.W-Q3629506": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3629506-ric-0.r1",
+  "claim": "q3629506-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3629506-ric-0.R-S-RPBW-PAGANINI"
+  ],
+  "roles": {
+   "q3629506-ric-0.R-S-RPBW-PAGANINI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3669176-inizio.r1",
+  "claim": "q3669176-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669176-inizio.W-Q3669176"
+  ],
+  "roles": {
+   "q3669176-inizio.W-Q3669176": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669176-ric-0.r1",
+  "claim": "q3669176-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3669176-ric-0.R-S-ICCD-ANNUNZIATA",
+   "q3669176-ric-0.R-S-W-ANNUNZIATA"
+  ],
+  "roles": {
+   "q3669176-ric-0.R-S-ICCD-ANNUNZIATA": "supporting",
+   "q3669176-ric-0.R-S-W-ANNUNZIATA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q25303378-inizio.r1",
+  "claim": "q25303378-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q25303378-inizio.W-Q25303378"
+  ],
+  "roles": {
+   "q25303378-inizio.W-Q25303378": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q25303378-inizio-1.r1",
+  "claim": "q25303378-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q25303378-inizio-1.W-Q25303378"
+  ],
+  "roles": {
+   "q25303378-inizio-1.W-Q25303378": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q25303378-ric-0.r1",
+  "claim": "q25303378-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q25303378-ric-0.R-S-W-PORTASC"
+  ],
+  "roles": {
+   "q25303378-ric-0.R-S-W-PORTASC": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670168-inizio.r1",
+  "claim": "q3670168-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670168-inizio.W-Q3670168"
+  ],
+  "roles": {
+   "q3670168-inizio.W-Q3670168": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670985-inizio.r1",
+  "claim": "q3670985-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670985-inizio.W-Q3670985"
+  ],
+  "roles": {
+   "q3670985-inizio.W-Q3670985": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670985-ric-0.r1",
+  "claim": "q3670985-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670985-ric-0.R-S-W-SMARCELLINO"
+  ],
+  "roles": {
+   "q3670985-ric-0.R-S-W-SMARCELLINO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670985-ric-1.r1",
+  "claim": "q3670985-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670985-ric-1.R-S-W-SMARCELLINO"
+  ],
+  "roles": {
+   "q3670985-ric-1.R-S-W-SMARCELLINO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673443-inizio.r1",
+  "claim": "q3673443-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673443-inizio.W-Q3673443"
+  ],
+  "roles": {
+   "q3673443-inizio.W-Q3673443": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671237-inizio.r1",
+  "claim": "q3671237-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671237-inizio.W-Q3671237"
+  ],
+  "roles": {
+   "q3671237-inizio.W-Q3671237": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671237-inizio-1.r1",
+  "claim": "q3671237-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671237-inizio-1.W-Q3671237"
+  ],
+  "roles": {
+   "q3671237-inizio-1.W-Q3671237": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671237-ric-0.r1",
+  "claim": "q3671237-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671237-ric-0.R-S-W-SMICHELE"
+  ],
+  "roles": {
+   "q3671237-ric-0.R-S-W-SMICHELE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3884727-inizio.r1",
+  "claim": "q3884727-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3884727-inizio.W-Q3884727"
+  ],
+  "roles": {
+   "q3884727-inizio.W-Q3884727": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3884727-inizio-1.r1",
+  "claim": "q3884727-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3884727-inizio-1.W-Q3884727"
+  ],
+  "roles": {
+   "q3884727-inizio-1.W-Q3884727": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106084144-inizio.r1",
+  "claim": "q106084144-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106084144-inizio.W-Q106084144"
+  ],
+  "roles": {
+   "q106084144-inizio.W-Q106084144": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672124-inizio.r1",
+  "claim": "q3672124-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672124-inizio.W-Q3672124"
+  ],
+  "roles": {
+   "q3672124-inizio.W-Q3672124": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671978-inizio.r1",
+  "claim": "q3671978-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671978-inizio.W-Q3671978"
+  ],
+  "roles": {
+   "q3671978-inizio.W-Q3671978": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077471-inizio.r1",
+  "claim": "q106077471-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077471-inizio.W-Q106077471"
+  ],
+  "roles": {
+   "q106077471-inizio.W-Q106077471": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194382-inizio.r1",
+  "claim": "q21194382-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194382-inizio.W-Q21194382"
+  ],
+  "roles": {
+   "q21194382-inizio.W-Q21194382": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669518-inizio.r1",
+  "claim": "q3669518-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669518-inizio.W-Q3669518"
+  ],
+  "roles": {
+   "q3669518-inizio.W-Q3669518": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669518-inizio-1.r1",
+  "claim": "q3669518-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669518-inizio-1.W-Q3669518"
+  ],
+  "roles": {
+   "q3669518-inizio-1.W-Q3669518": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671834-inizio.r1",
+  "claim": "q3671834-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671834-inizio.W-Q3671834"
+  ],
+  "roles": {
+   "q3671834-inizio.W-Q3671834": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671834-ric-0.r1",
+  "claim": "q3671834-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671834-ric-0.R-S-W-SQUINTINO"
+  ],
+  "roles": {
+   "q3671834-ric-0.R-S-W-SQUINTINO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670956-inizio.r1",
+  "claim": "q3670956-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670956-inizio.W-Q3670956"
+  ],
+  "roles": {
+   "q3670956-inizio.W-Q3670956": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672638-inizio.r1",
+  "claim": "q3672638-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672638-inizio.W-Q3672638"
+  ],
+  "roles": {
+   "q3672638-inizio.W-Q3672638": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672638-inizio-1.r1",
+  "claim": "q3672638-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672638-inizio-1.W-Q3672638"
+  ],
+  "roles": {
+   "q3672638-inizio-1.W-Q3672638": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673041-inizio.r1",
+  "claim": "q3673041-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673041-inizio.W-Q3673041"
+  ],
+  "roles": {
+   "q3673041-inizio.W-Q3673041": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673041-inizio-1.r1",
+  "claim": "q3673041-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673041-inizio-1.W-Q3673041"
+  ],
+  "roles": {
+   "q3673041-inizio-1.W-Q3673041": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673041-ric-0.r1",
+  "claim": "q3673041-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673041-ric-0.R-S-W-SELISABETTA"
+  ],
+  "roles": {
+   "q3673041-ric-0.R-S-W-SELISABETTA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3884489-inizio.r1",
+  "claim": "q3884489-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3884489-inizio.W-Q3884489"
+  ],
+  "roles": {
+   "q3884489-inizio.W-Q3884489": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3884489-ric-0.r1",
+  "claim": "q3884489-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3884489-ric-0.R-S-W-IMMACOLATA"
+  ],
+  "roles": {
+   "q3884489-ric-0.R-S-W-IMMACOLATA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21076808-inizio.r1",
+  "claim": "q21076808-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21076808-inizio.W-Q21076808"
+  ],
+  "roles": {
+   "q21076808-inizio.W-Q21076808": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21076808-ric-0.r1",
+  "claim": "q21076808-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21076808-ric-0.R-S-ER-VERDI"
+  ],
+  "roles": {
+   "q21076808-ric-0.R-S-ER-VERDI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670776-inizio.r1",
+  "claim": "q3670776-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670776-inizio.W-Q3670776"
+  ],
+  "roles": {
+   "q3670776-inizio.W-Q3670776": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q29016614-inizio.r1",
+  "claim": "q29016614-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q29016614-inizio.W-Q29016614"
+  ],
+  "roles": {
+   "q29016614-inizio.W-Q29016614": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q29016614-inizio-1.r1",
+  "claim": "q29016614-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q29016614-inizio-1.W-Q29016614"
+  ],
+  "roles": {
+   "q29016614-inizio-1.W-Q29016614": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3891602-inizio.r1",
+  "claim": "q3891602-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3891602-inizio.W-Q3891602"
+  ],
+  "roles": {
+   "q3891602-inizio.W-Q3891602": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3891602-ric-0.r1",
+  "claim": "q3891602-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3891602-ric-0.R-S-W-RISERVA"
+  ],
+  "roles": {
+   "q3891602-ric-0.R-S-W-RISERVA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3674238-inizio.r1",
+  "claim": "q3674238-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3674238-inizio.W-Q3674238"
+  ],
+  "roles": {
+   "q3674238-inizio.W-Q3674238": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3674238-inizio-1.r1",
+  "claim": "q3674238-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3674238-inizio-1.W-Q3674238"
+  ],
+  "roles": {
+   "q3674238-inizio-1.W-Q3674238": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3674238-ric-0.r1",
+  "claim": "q3674238-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3674238-ric-0.R-S-W-STERESA"
+  ],
+  "roles": {
+   "q3674238-ric-0.R-S-W-STERESA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q56508047-inizio.r1",
+  "claim": "q56508047-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q56508047-inizio.W-Q56508047"
+  ],
+  "roles": {
+   "q56508047-inizio.W-Q56508047": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q56508047-ric-0.r1",
+  "claim": "q56508047-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q56508047-ric-0.R-S-CAT-TORRIONE"
+  ],
+  "roles": {
+   "q56508047-ric-0.R-S-CAT-TORRIONE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106083371-inizio.r1",
+  "claim": "q106083371-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106083371-inizio.W-Q106083371"
+  ],
+  "roles": {
+   "q106083371-inizio.W-Q106083371": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670244-inizio.r1",
+  "claim": "q3670244-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670244-inizio.W-Q3670244"
+  ],
+  "roles": {
+   "q3670244-inizio.W-Q3670244": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670244-inizio-1.r1",
+  "claim": "q3670244-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670244-inizio-1.W-Q3670244"
+  ],
+  "roles": {
+   "q3670244-inizio-1.W-Q3670244": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670244-ric-0.r1",
+  "claim": "q3670244-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670244-ric-0.R-S-W-SGIACOMO",
+   "q3670244-ric-0.R-S-TRECCANI-EAM"
+  ],
+  "roles": {
+   "q3670244-ric-0.R-S-W-SGIACOMO": "supporting",
+   "q3670244-ric-0.R-S-TRECCANI-EAM": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670244-ric-1.r1",
+  "claim": "q3670244-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670244-ric-1.R-S-ICCD-SGIACOMO"
+  ],
+  "roles": {
+   "q3670244-ric-1.R-S-ICCD-SGIACOMO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673732-inizio.r1",
+  "claim": "q3673732-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673732-inizio.W-Q3673732"
+  ],
+  "roles": {
+   "q3673732-inizio.W-Q3673732": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673732-inizio-1.r1",
+  "claim": "q3673732-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673732-inizio-1.W-Q3673732"
+  ],
+  "roles": {
+   "q3673732-inizio-1.W-Q3673732": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673977-inizio.r1",
+  "claim": "q3673977-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673977-inizio.W-Q3673977"
+  ],
+  "roles": {
+   "q3673977-inizio.W-Q3673977": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673977-inizio-1.r1",
+  "claim": "q3673977-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673977-inizio-1.W-Q3673977"
+  ],
+  "roles": {
+   "q3673977-inizio-1.W-Q3673977": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673977-ric-0.r1",
+  "claim": "q3673977-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673977-ric-0.R-S-W-GRAZIE"
+  ],
+  "roles": {
+   "q3673977-ric-0.R-S-W-GRAZIE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21208559-inizio.r1",
+  "claim": "q21208559-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21208559-inizio.W-Q21208559"
+  ],
+  "roles": {
+   "q21208559-inizio.W-Q21208559": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21208559-ric-0.r1",
+  "claim": "q21208559-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21208559-ric-0.R-S-SAM-197002"
+  ],
+  "roles": {
+   "q21208559-ric-0.R-S-SAM-197002": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077444-inizio.r1",
+  "claim": "q106077444-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077444-inizio.W-Q106077444"
+  ],
+  "roles": {
+   "q106077444-inizio.W-Q106077444": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670636-inizio.r1",
+  "claim": "q3670636-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670636-inizio.W-Q3670636"
+  ],
+  "roles": {
+   "q3670636-inizio.W-Q3670636": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670636-ric-0.r1",
+  "claim": "q3670636-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670636-ric-0.R-S-W-SGIUSEPPE"
+  ],
+  "roles": {
+   "q3670636-ric-0.R-S-W-SGIUSEPPE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3672414-inizio.r1",
+  "claim": "q3672414-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672414-inizio.W-Q3672414"
+  ],
+  "roles": {
+   "q3672414-inizio.W-Q3672414": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672414-ric-0.r1",
+  "claim": "q3672414-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3672414-ric-0.R-S-W-SANDREA"
+  ],
+  "roles": {
+   "q3672414-ric-0.R-S-W-SANDREA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3669444-inizio.r1",
+  "claim": "q3669444-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669444-inizio.W-Q3669444"
+  ],
+  "roles": {
+   "q3669444-inizio.W-Q3669444": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669444-inizio-1.r1",
+  "claim": "q3669444-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669444-inizio-1.W-Q3669444"
+  ],
+  "roles": {
+   "q3669444-inizio-1.W-Q3669444": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669444-ric-0.r1",
+  "claim": "q3669444-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3669444-ric-0.R-S-W-OGNISSANTI"
+  ],
+  "roles": {
+   "q3669444-ric-0.R-S-W-OGNISSANTI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3669444-ric-1.r1",
+  "claim": "q3669444-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3669444-ric-1.R-S-W-OGNISSANTI"
+  ],
+  "roles": {
+   "q3669444-ric-1.R-S-W-OGNISSANTI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3672879-inizio.r1",
+  "claim": "q3672879-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672879-inizio.W-Q3672879"
+  ],
+  "roles": {
+   "q3672879-inizio.W-Q3672879": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672879-inizio-1.r1",
+  "claim": "q3672879-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672879-inizio-1.W-Q3672879"
+  ],
+  "roles": {
+   "q3672879-inizio-1.W-Q3672879": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672879-inizio-2.r1",
+  "claim": "q3672879-inizio-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672879-inizio-2.W-Q3672879"
+  ],
+  "roles": {
+   "q3672879-inizio-2.W-Q3672879": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672879-ric-0.r1",
+  "claim": "q3672879-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3672879-ric-0.R-S-W-ULDARICO"
+  ],
+  "roles": {
+   "q3672879-ric-0.R-S-W-ULDARICO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3672987-inizio.r1",
+  "claim": "q3672987-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672987-inizio.W-Q3672987"
+  ],
+  "roles": {
+   "q3672987-inizio.W-Q3672987": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672987-inizio-1.r1",
+  "claim": "q3672987-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672987-inizio-1.W-Q3672987"
+  ],
+  "roles": {
+   "q3672987-inizio-1.W-Q3672987": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672987-ric-0.r1",
+  "claim": "q3672987-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3672987-ric-0.R-S-W-SCRISTINA"
+  ],
+  "roles": {
+   "q3672987-ric-0.R-S-W-SCRISTINA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673661-inizio.r1",
+  "claim": "q3673661-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673661-inizio.W-Q3673661"
+  ],
+  "roles": {
+   "q3673661-inizio.W-Q3673661": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673661-ric-0.r1",
+  "claim": "q3673661-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673661-ric-0.R-S-W-ANGELI"
+  ],
+  "roles": {
+   "q3673661-ric-0.R-S-W-ANGELI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194396-inizio.r1",
+  "claim": "q21194396-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194396-inizio.W-Q21194396"
+  ],
+  "roles": {
+   "q21194396-inizio.W-Q21194396": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194396-ric-0.r1",
+  "claim": "q21194396-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194396-ric-0.R-S-ICCD-TORRE"
+  ],
+  "roles": {
+   "q21194396-ric-0.R-S-ICCD-TORRE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21208598-inizio.r1",
+  "claim": "q21208598-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21208598-inizio.W-Q21208598"
+  ],
+  "roles": {
+   "q21208598-inizio.W-Q21208598": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106084150-inizio.r1",
+  "claim": "q106084150-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106084150-inizio.W-Q106084150"
+  ],
+  "roles": {
+   "q106084150-inizio.W-Q106084150": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106084150-ric-0.r1",
+  "claim": "q106084150-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q106084150-ric-0.R-S-POLITO"
+  ],
+  "roles": {
+   "q106084150-ric-0.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21208466-inizio.r1",
+  "claim": "q21208466-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21208466-inizio.W-Q21208466"
+  ],
+  "roles": {
+   "q21208466-inizio.W-Q21208466": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21208466-ric-0.r1",
+  "claim": "q21208466-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21208466-ric-0.R-S-W-SLAZZARO"
+  ],
+  "roles": {
+   "q21208466-ric-0.R-S-W-SLAZZARO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q738463-inizio.r1",
+  "claim": "q738463-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q738463-inizio.W-Q738463"
+  ],
+  "roles": {
+   "q738463-inizio.W-Q738463": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q738463-inizio-1.r1",
+  "claim": "q738463-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q738463-inizio-1.W-Q738463"
+  ],
+  "roles": {
+   "q738463-inizio-1.W-Q738463": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q22071373-inizio.r1",
+  "claim": "q22071373-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q22071373-inizio.W-Q22071373"
+  ],
+  "roles": {
+   "q22071373-inizio.W-Q22071373": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q22071373-ric-0.r1",
+  "claim": "q22071373-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q22071373-ric-0.R-S-W-CASSA"
+  ],
+  "roles": {
+   "q22071373-ric-0.R-S-W-CASSA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194476-inizio.r1",
+  "claim": "q21194476-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194476-inizio.W-Q21194476"
+  ],
+  "roles": {
+   "q21194476-inizio.W-Q21194476": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194476-ric-0.r1",
+  "claim": "q21194476-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194476-ric-0.R-S-W-PODESTA"
+  ],
+  "roles": {
+   "q21194476-ric-0.R-S-W-PODESTA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3889976-inizio.r1",
+  "claim": "q3889976-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3889976-inizio.W-Q3889976"
+  ],
+  "roles": {
+   "q3889976-inizio.W-Q3889976": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3889976-ric-0.r1",
+  "claim": "q3889976-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3889976-ric-0.R-S-W-DALLAROSA"
+  ],
+  "roles": {
+   "q3889976-ric-0.R-S-W-DALLAROSA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q25303371-inizio.r1",
+  "claim": "q25303371-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q25303371-inizio.W-Q25303371"
+  ],
+  "roles": {
+   "q25303371-inizio.W-Q25303371": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3884662-inizio.r1",
+  "claim": "q3884662-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3884662-inizio.W-Q3884662"
+  ],
+  "roles": {
+   "q3884662-inizio.W-Q3884662": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669468-inizio.r1",
+  "claim": "q3669468-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669468-inizio.W-Q3669468"
+  ],
+  "roles": {
+   "q3669468-inizio.W-Q3669468": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672943-inizio.r1",
+  "claim": "q3672943-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672943-inizio.W-Q3672943"
+  ],
+  "roles": {
+   "q3672943-inizio.W-Q3672943": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672943-inizio-1.r1",
+  "claim": "q3672943-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672943-inizio-1.W-Q3672943"
+  ],
+  "roles": {
+   "q3672943-inizio-1.W-Q3672943": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673111-inizio.r1",
+  "claim": "q3673111-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673111-inizio.W-Q3673111"
+  ],
+  "roles": {
+   "q3673111-inizio.W-Q3673111": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673111-inizio-1.r1",
+  "claim": "q3673111-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673111-inizio-1.W-Q3673111"
+  ],
+  "roles": {
+   "q3673111-inizio-1.W-Q3673111": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669223-inizio.r1",
+  "claim": "q3669223-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669223-inizio.W-Q3669223"
+  ],
+  "roles": {
+   "q3669223-inizio.W-Q3669223": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3669223-inizio-1.r1",
+  "claim": "q3669223-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3669223-inizio-1.W-Q3669223"
+  ],
+  "roles": {
+   "q3669223-inizio-1.W-Q3669223": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672178-inizio.r1",
+  "claim": "q3672178-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672178-inizio.W-Q3672178"
+  ],
+  "roles": {
+   "q3672178-inizio.W-Q3672178": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672178-inizio-1.r1",
+  "claim": "q3672178-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3672178-inizio-1.W-Q3672178"
+  ],
+  "roles": {
+   "q3672178-inizio-1.W-Q3672178": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3672178-ric-0.r1",
+  "claim": "q3672178-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3672178-ric-0.R-S-CAT-SVITALE"
+  ],
+  "roles": {
+   "q3672178-ric-0.R-S-CAT-SVITALE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3884810-inizio.r1",
+  "claim": "q3884810-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3884810-inizio.W-Q3884810"
+  ],
+  "roles": {
+   "q3884810-inizio.W-Q3884810": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673015-inizio.r1",
+  "claim": "q3673015-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673015-inizio.W-Q3673015"
+  ],
+  "roles": {
+   "q3673015-inizio.W-Q3673015": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673015-inizio-1.r1",
+  "claim": "q3673015-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673015-inizio-1.W-Q3673015"
+  ],
+  "roles": {
+   "q3673015-inizio-1.W-Q3673015": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673015-ric-0.r1",
+  "claim": "q3673015-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673015-ric-0.R-S-W-SANTACROCE"
+  ],
+  "roles": {
+   "q3673015-ric-0.R-S-W-SANTACROCE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673015-ric-1.r1",
+  "claim": "q3673015-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673015-ric-1.R-S-W-SANTACROCE"
+  ],
+  "roles": {
+   "q3673015-ric-1.R-S-W-SANTACROCE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673762-inizio.r1",
+  "claim": "q3673762-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673762-inizio.W-Q3673762"
+  ],
+  "roles": {
+   "q3673762-inizio.W-Q3673762": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673762-inizio-1.r1",
+  "claim": "q3673762-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673762-inizio-1.W-Q3673762"
+  ],
+  "roles": {
+   "q3673762-inizio-1.W-Q3673762": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673762-ric-0.r1",
+  "claim": "q3673762-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673762-ric-0.R-S-W-QUARTIERE"
+  ],
+  "roles": {
+   "q3673762-ric-0.R-S-W-QUARTIERE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670156-inizio.r1",
+  "claim": "q3670156-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670156-inizio.W-Q3670156"
+  ],
+  "roles": {
+   "q3670156-inizio.W-Q3670156": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670156-inizio-1.r1",
+  "claim": "q3670156-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670156-inizio-1.W-Q3670156"
+  ],
+  "roles": {
+   "q3670156-inizio-1.W-Q3670156": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3670156-ric-0.r1",
+  "claim": "q3670156-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3670156-ric-0.R-S-CDS-PRATO"
+  ],
+  "roles": {
+   "q3670156-ric-0.R-S-CDS-PRATO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077417-inizio.r1",
+  "claim": "q106077417-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077417-inizio.W-Q106077417"
+  ],
+  "roles": {
+   "q106077417-inizio.W-Q106077417": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077461-inizio.r1",
+  "claim": "q106077461-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077461-inizio.W-Q106077461"
+  ],
+  "roles": {
+   "q106077461-inizio.W-Q106077461": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3908135-inizio.r1",
+  "claim": "q3908135-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3908135-inizio.W-Q3908135"
+  ],
+  "roles": {
+   "q3908135-inizio.W-Q3908135": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3908135-ric-0.r1",
+  "claim": "q3908135-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3908135-ric-0.R-S-W-PONTEMEZZO"
+  ],
+  "roles": {
+   "q3908135-ric-0.R-S-W-PONTEMEZZO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3908135-ric-1.r1",
+  "claim": "q3908135-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3908135-ric-1.R-S-W-PONTEMEZZO"
+  ],
+  "roles": {
+   "q3908135-ric-1.R-S-W-PONTEMEZZO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3908135-ric-2.r1",
+  "claim": "q3908135-ric-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3908135-ric-2.R-S-W-PONTEMEZZO"
+  ],
+  "roles": {
+   "q3908135-ric-2.R-S-W-PONTEMEZZO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3908135-ric-3.r1",
+  "claim": "q3908135-ric-3",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3908135-ric-3.R-S-W-PONTEMEZZO"
+  ],
+  "roles": {
+   "q3908135-ric-3.R-S-W-PONTEMEZZO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106084137-inizio.r1",
+  "claim": "q106084137-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106084137-inizio.W-Q106084137"
+  ],
+  "roles": {
+   "q106084137-inizio.W-Q106084137": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q7419291-inizio.r1",
+  "claim": "q7419291-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q7419291-inizio.W-Q7419291"
+  ],
+  "roles": {
+   "q7419291-inizio.W-Q7419291": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q7419291-ric-0.r1",
+  "claim": "q7419291-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q7419291-ric-0.R-S-W-SCATERINA"
+  ],
+  "roles": {
+   "q7419291-ric-0.R-S-W-SCATERINA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106081862-inizio.r1",
+  "claim": "q106081862-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106081862-inizio.W-Q106081862"
+  ],
+  "roles": {
+   "q106081862-inizio.W-Q106081862": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q25053367-inizio.r1",
+  "claim": "q25053367-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q25053367-inizio.W-Q25053367"
+  ],
+  "roles": {
+   "q25053367-inizio.W-Q25053367": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194436-inizio.r1",
+  "claim": "q21194436-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194436-inizio.W-Q21194436"
+  ],
+  "roles": {
+   "q21194436-inizio.W-Q21194436": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194503-inizio.r1",
+  "claim": "q21194503-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194503-inizio.W-Q21194503"
+  ],
+  "roles": {
+   "q21194503-inizio.W-Q21194503": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194503-ric-0.r1",
+  "claim": "q21194503-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194503-ric-0.R-S-W-TARASCONI"
+  ],
+  "roles": {
+   "q21194503-ric-0.R-S-W-TARASCONI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077360-inizio.r1",
+  "claim": "q106077360-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077360-inizio.W-Q106077360"
+  ],
+  "roles": {
+   "q106077360-inizio.W-Q106077360": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194405-inizio.r1",
+  "claim": "q21194405-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194405-inizio.W-Q21194405"
+  ],
+  "roles": {
+   "q21194405-inizio.W-Q21194405": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194438-inizio.r1",
+  "claim": "q21194438-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194438-inizio.W-Q21194438"
+  ],
+  "roles": {
+   "q21194438-inizio.W-Q21194438": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3889708-inizio.r1",
+  "claim": "q3889708-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3889708-inizio.W-Q3889708"
+  ],
+  "roles": {
+   "q3889708-inizio.W-Q3889708": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q22263746-inizio.r1",
+  "claim": "q22263746-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q22263746-inizio.W-Q22263746"
+  ],
+  "roles": {
+   "q22263746-inizio.W-Q22263746": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3831950-inizio.r1",
+  "claim": "q3831950-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3831950-inizio.W-Q3831950"
+  ],
+  "roles": {
+   "q3831950-inizio.W-Q3831950": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194376-inizio.r1",
+  "claim": "q21194376-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194376-inizio.W-Q21194376"
+  ],
+  "roles": {
+   "q21194376-inizio.W-Q21194376": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q16268601-inizio.r1",
+  "claim": "q16268601-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q16268601-inizio.W-Q16268601"
+  ],
+  "roles": {
+   "q16268601-inizio.W-Q16268601": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q16268601-ric-0.r1",
+  "claim": "q16268601-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q16268601-ric-0.R-S-W-PALLAVICINO"
+  ],
+  "roles": {
+   "q16268601-ric-0.R-S-W-PALLAVICINO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q16268601-ric-1.r1",
+  "claim": "q16268601-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q16268601-ric-1.R-S-ICCD-PALLAVICINO"
+  ],
+  "roles": {
+   "q16268601-ric-1.R-S-ICCD-PALLAVICINO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q93117215-inizio.r1",
+  "claim": "q93117215-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q93117215-inizio.W-Q93117215"
+  ],
+  "roles": {
+   "q93117215-inizio.W-Q93117215": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3890843-inizio.r1",
+  "claim": "q3890843-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3890843-inizio.W-Q3890843"
+  ],
+  "roles": {
+   "q3890843-inizio.W-Q3890843": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3890843-ric-0.r1",
+  "claim": "q3890843-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3890843-ric-0.R-S-W-SANVITALE"
+  ],
+  "roles": {
+   "q3890843-ric-0.R-S-W-SANVITALE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3890843-ric-1.r1",
+  "claim": "q3890843-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3890843-ric-1.R-S-W-SANVITALE"
+  ],
+  "roles": {
+   "q3890843-ric-1.R-S-W-SANVITALE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077388-inizio.r1",
+  "claim": "q106077388-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077388-inizio.W-Q106077388"
+  ],
+  "roles": {
+   "q106077388-inizio.W-Q106077388": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077502-inizio.r1",
+  "claim": "q106077502-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077502-inizio.W-Q106077502"
+  ],
+  "roles": {
+   "q106077502-inizio.W-Q106077502": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194508-inizio.r1",
+  "claim": "q21194508-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194508-inizio.W-Q21194508"
+  ],
+  "roles": {
+   "q21194508-inizio.W-Q21194508": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194508-ric-0.r1",
+  "claim": "q21194508-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194508-ric-0.R-S-W-TRIBUNALE"
+  ],
+  "roles": {
+   "q21194508-ric-0.R-S-W-TRIBUNALE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3890984-inizio.r1",
+  "claim": "q3890984-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3890984-inizio.W-Q3890984"
+  ],
+  "roles": {
+   "q3890984-inizio.W-Q3890984": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194498-inizio.r1",
+  "claim": "q21194498-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194498-inizio.W-Q21194498"
+  ],
+  "roles": {
+   "q21194498-inizio.W-Q21194498": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194498-ric-0.r1",
+  "claim": "q21194498-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194498-ric-0.R-S-W-SORAGNA"
+  ],
+  "roles": {
+   "q21194498-ric-0.R-S-W-SORAGNA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194498-ric-1.r1",
+  "claim": "q21194498-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194498-ric-1.R-S-W-SORAGNA"
+  ],
+  "roles": {
+   "q21194498-ric-1.R-S-W-SORAGNA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194378-inizio.r1",
+  "claim": "q21194378-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194378-inizio.W-Q21194378"
+  ],
+  "roles": {
+   "q21194378-inizio.W-Q21194378": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q20008381-inizio.r1",
+  "claim": "q20008381-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q20008381-inizio.W-Q20008381"
+  ],
+  "roles": {
+   "q20008381-inizio.W-Q20008381": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q20008381-ric-0.r1",
+  "claim": "q20008381-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q20008381-ric-0.R-S-CAT-UNIVERSITA",
+   "q20008381-ric-0.R-S-W-UNIVERSITA"
+  ],
+  "roles": {
+   "q20008381-ric-0.R-S-CAT-UNIVERSITA": "supporting",
+   "q20008381-ric-0.R-S-W-UNIVERSITA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q90413122-inizio.r1",
+  "claim": "q90413122-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q90413122-inizio.W-Q90413122"
+  ],
+  "roles": {
+   "q90413122-inizio.W-Q90413122": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077515-inizio.r1",
+  "claim": "q106077515-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077515-inizio.W-Q106077515"
+  ],
+  "roles": {
+   "q106077515-inizio.W-Q106077515": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3860500-inizio.r1",
+  "claim": "q3860500-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3860500-inizio.W-Q3860500"
+  ],
+  "roles": {
+   "q3860500-inizio.W-Q3860500": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3860500-ric-0.r1",
+  "claim": "q3860500-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3860500-ric-0.R-S-W-SPAOLO"
+  ],
+  "roles": {
+   "q3860500-ric-0.R-S-W-SPAOLO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q21194486-inizio.r1",
+  "claim": "q21194486-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q21194486-inizio.W-Q21194486"
+  ],
+  "roles": {
+   "q21194486-inizio.W-Q21194486": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q21194486-ric-0.r1",
+  "claim": "q21194486-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q21194486-ric-0.R-S-W-RANGONI"
+  ],
+  "roles": {
+   "q21194486-ric-0.R-S-W-RANGONI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3671909-inizio.r1",
+  "claim": "q3671909-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671909-inizio.W-Q3671909"
+  ],
+  "roles": {
+   "q3671909-inizio.W-Q3671909": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671909-inizio-1.r1",
+  "claim": "q3671909-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671909-inizio-1.W-Q3671909"
+  ],
+  "roles": {
+   "q3671909-inizio-1.W-Q3671909": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671909-ric-0.r1",
+  "claim": "q3671909-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671909-ric-0.R-S-W-SROCCO"
+  ],
+  "roles": {
+   "q3671909-ric-0.R-S-W-SROCCO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3671909-ric-1.r1",
+  "claim": "q3671909-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3671909-ric-1.R-S-W-SROCCO"
+  ],
+  "roles": {
+   "q3671909-ric-1.R-S-W-SROCCO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3673711-inizio.r1",
+  "claim": "q3673711-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673711-inizio.W-Q3673711"
+  ],
+  "roles": {
+   "q3673711-inizio.W-Q3673711": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673711-ric-0.r1",
+  "claim": "q3673711-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3673711-ric-0.R-S-W-CARMINE"
+  ],
+  "roles": {
+   "q3673711-ric-0.R-S-W-CARMINE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3670965-inizio.r1",
+  "claim": "q3670965-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3670965-inizio.W-Q3670965"
+  ],
+  "roles": {
+   "q3670965-inizio.W-Q3670965": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673688-inizio.r1",
+  "claim": "q3673688-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673688-inizio.W-Q3673688"
+  ],
+  "roles": {
+   "q3673688-inizio.W-Q3673688": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3673688-inizio-1.r1",
+  "claim": "q3673688-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3673688-inizio-1.W-Q3673688"
+  ],
+  "roles": {
+   "q3673688-inizio-1.W-Q3673688": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671762-inizio.r1",
+  "claim": "q3671762-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671762-inizio.W-Q3671762"
+  ],
+  "roles": {
+   "q3671762-inizio.W-Q3671762": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671762-inizio-1.r1",
+  "claim": "q3671762-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671762-inizio-1.W-Q3671762"
+  ],
+  "roles": {
+   "q3671762-inizio-1.W-Q3671762": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q27913277-inizio.r1",
+  "claim": "q27913277-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q27913277-inizio.W-Q27913277"
+  ],
+  "roles": {
+   "q27913277-inizio.W-Q27913277": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q27913277-ric-0.r1",
+  "claim": "q27913277-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q27913277-ric-0.R-S-W-SEMINARIO"
+  ],
+  "roles": {
+   "q27913277-ric-0.R-S-W-SEMINARIO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q16268603-inizio.r1",
+  "claim": "q16268603-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q16268603-inizio.W-Q16268603"
+  ],
+  "roles": {
+   "q16268603-inizio.W-Q16268603": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q16268603-ric-0.r1",
+  "claim": "q16268603-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q16268603-ric-0.R-S-PD-VESCOVILE"
+  ],
+  "roles": {
+   "q16268603-ric-0.R-S-PD-VESCOVILE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q16268603-ric-1.r1",
+  "claim": "q16268603-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q16268603-ric-1.R-S-PD-VESCOVILE"
+  ],
+  "roles": {
+   "q16268603-ric-1.R-S-PD-VESCOVILE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077357-inizio.r1",
+  "claim": "q106077357-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077357-inizio.W-Q106077357"
+  ],
+  "roles": {
+   "q106077357-inizio.W-Q106077357": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077518-inizio.r1",
+  "claim": "q106077518-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077518-inizio.W-Q106077518"
+  ],
+  "roles": {
+   "q106077518-inizio.W-Q106077518": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q55177814-inizio.r1",
+  "claim": "q55177814-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q55177814-inizio.W-Q55177814"
+  ],
+  "roles": {
+   "q55177814-inizio.W-Q55177814": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3862666-inizio.r1",
+  "claim": "q3862666-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3862666-inizio.W-Q3862666"
+  ],
+  "roles": {
+   "q3862666-inizio.W-Q3862666": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3862666-inizio-1.r1",
+  "claim": "q3862666-inizio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3862666-inizio-1.W-Q3862666"
+  ],
+  "roles": {
+   "q3862666-inizio-1.W-Q3862666": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077451-inizio.r1",
+  "claim": "q106077451-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077451-inizio.W-Q106077451"
+  ],
+  "roles": {
+   "q106077451-inizio.W-Q106077451": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077451-ric-0.r1",
+  "claim": "q106077451-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q106077451-ric-0.R-S-W-PORTASF"
+  ],
+  "roles": {
+   "q106077451-ric-0.R-S-W-PORTASF": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q106077369-inizio.r1",
+  "claim": "q106077369-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q106077369-inizio.W-Q106077369"
+  ],
+  "roles": {
+   "q106077369-inizio.W-Q106077369": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q106077369-ric-0.r1",
+  "claim": "q106077369-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q106077369-ric-0.R-S-W-PORTASF"
+  ],
+  "roles": {
+   "q106077369-ric-0.R-S-W-PORTASF": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3671809-inizio.r1",
+  "claim": "q3671809-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671809-inizio.W-Q3671809"
+  ],
+  "roles": {
+   "q3671809-inizio.W-Q3671809": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3671809-fine.r1",
+  "claim": "q3671809-fine",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3671809-fine.W-Q3671809"
+  ],
+  "roles": {
+   "q3671809-fine.W-Q3671809": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3495876-fine.r1",
+  "claim": "q3495876-fine",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3495876-fine.W-Q3495876"
+  ],
+  "roles": {
+   "q3495876-fine.W-Q3495876": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3495876-ric-0.r1",
+  "claim": "q3495876-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3495876-ric-0.R-S-W-LANFRANCHI"
+  ],
+  "roles": {
+   "q3495876-ric-0.R-S-W-LANFRANCHI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3495876-ric-1.r1",
+  "claim": "q3495876-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3495876-ric-1.R-S-W-LANFRANCHI"
+  ],
+  "roles": {
+   "q3495876-ric-1.R-S-W-LANFRANCHI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3967849-inizio.r1",
+  "claim": "q3967849-inizio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3967849-inizio.W-Q3967849"
+  ],
+  "roles": {
+   "q3967849-inizio.W-Q3967849": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3967849-fine.r1",
+  "claim": "q3967849-fine",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3967849-fine.W-Q3967849"
+  ],
+  "roles": {
+   "q3967849-fine.W-Q3967849": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3982115-fine.r1",
+  "claim": "q3982115-fine",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-20",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «Wikidata»).",
+  "evidence": [
+   "q3982115-fine.W-Q3982115"
+  ],
+  "roles": {
+   "q3982115-fine.W-Q3982115": "supporting"
+  },
+  "openQuestions": "Dato collaborativo Wikidata: da verificare in redazione."
+ },
+ {
+  "id": "q3982115-ric-0.r1",
+  "claim": "q3982115-ric-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3982115-ric-0.R-S-W-REINACH"
+  ],
+  "roles": {
+   "q3982115-ric-0.R-S-W-REINACH": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "q3982115-ric-1.r1",
+  "claim": "q3982115-ric-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "q3982115-ric-1.R-S-W-REINACH"
+  ],
+  "roles": {
+   "q3982115-ric-1.R-S-W-REINACH": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-italia-0.r1",
+  "claim": "ponte-italia-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-italia-0.R-S-CRON",
+   "ponte-italia-0.R-S-POLITO"
+  ],
+  "roles": {
+   "ponte-italia-0.R-S-CRON": "supporting",
+   "ponte-italia-0.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-nazioni-0.r1",
+  "claim": "ponte-nazioni-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-nazioni-0.R-S-TCI-OLTRETORRENTE"
+  ],
+  "roles": {
+   "ponte-nazioni-0.R-S-TCI-OLTRETORRENTE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-nazioni-1.r1",
+  "claim": "ponte-nazioni-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-nazioni-1.R-S-PI-NAZIONI"
+  ],
+  "roles": {
+   "ponte-nazioni-1.R-S-PI-NAZIONI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-nord-0.r1",
+  "claim": "ponte-nord-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-nord-0.R-S-PI-NORD"
+  ],
+  "roles": {
+   "ponte-nord-0.R-S-PI-NORD": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-dattaro-0.r1",
+  "claim": "ponte-dattaro-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-dattaro-0.R-S-ICCD-DATTARO"
+  ],
+  "roles": {
+   "ponte-dattaro-0.R-S-ICCD-DATTARO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-galeria-0.r1",
+  "claim": "ponte-galeria-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-galeria-0.R-S-W-URBANISTICA",
+   "ponte-galeria-0.R-S-SAM-197002"
+  ],
+  "roles": {
+   "ponte-galeria-0.R-S-W-URBANISTICA": "supporting",
+   "ponte-galeria-0.R-S-SAM-197002": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "ponte-galeria-1.r1",
+  "claim": "ponte-galeria-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "ponte-galeria-1.R-S-POLITO",
+   "ponte-galeria-1.R-S-W-URBANISTICA"
+  ],
+  "roles": {
+   "ponte-galeria-1.R-S-POLITO": "supporting",
+   "ponte-galeria-1.R-S-W-URBANISTICA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "via-emilia-0.r1",
+  "claim": "via-emilia-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "via-emilia-0.R-S-TRECCANI-EMILIA"
+  ],
+  "roles": {
+   "via-emilia-0.R-S-TRECCANI-EMILIA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "via-emilia-1.r1",
+  "claim": "via-emilia-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "via-emilia-1.R-S-ISREC-MAZZINI"
+  ],
+  "roles": {
+   "via-emilia-1.R-S-ISREC-MAZZINI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "stradone-0.r1",
+  "claim": "stradone-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "stradone-0.R-S-FAI-STRADONE",
+   "stradone-0.R-S-POLITO"
+  ],
+  "roles": {
+   "stradone-0.R-S-FAI-STRADONE": "supporting",
+   "stradone-0.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "lungoparma-0.r1",
+  "claim": "lungoparma-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "lungoparma-0.R-S-W-GHIAIA"
+  ],
+  "roles": {
+   "lungoparma-0.R-S-W-GHIAIA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "via-pigorini-0.r1",
+  "claim": "via-pigorini-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "via-pigorini-0.R-S-POLITO"
+  ],
+  "roles": {
+   "via-pigorini-0.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "viali-0.r1",
+  "claim": "viali-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "viali-0.R-S-ICCD-MURA",
+   "viali-0.R-S-CRON",
+   "viali-0.R-S-POLITO",
+   "viali-0.R-S-W-PORTASF"
+  ],
+  "roles": {
+   "viali-0.R-S-ICCD-MURA": "supporting",
+   "viali-0.R-S-CRON": "supporting",
+   "viali-0.R-S-POLITO": "supporting",
+   "viali-0.R-S-W-PORTASF": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "mura-0.r1",
+  "claim": "mura-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "mura-0.R-S-ICCD-MURA"
+  ],
+  "roles": {
+   "mura-0.R-S-ICCD-MURA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "mura-1.r1",
+  "claim": "mura-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "mura-1.R-S-ICCD-MURA"
+  ],
+  "roles": {
+   "mura-1.R-S-ICCD-MURA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "porta-san-michele-0.r1",
+  "claim": "porta-san-michele-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "porta-san-michele-0.R-S-ICCD-MURA"
+  ],
+  "roles": {
+   "porta-san-michele-0.R-S-ICCD-MURA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "porta-san-michele-1.r1",
+  "claim": "porta-san-michele-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "porta-san-michele-1.R-S-ICCD-MURA"
+  ],
+  "roles": {
+   "porta-san-michele-1.R-S-ICCD-MURA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "porta-san-barnaba-0.r1",
+  "claim": "porta-san-barnaba-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "porta-san-barnaba-0.R-S-W-SCOMPARSI"
+  ],
+  "roles": {
+   "porta-san-barnaba-0.R-S-W-SCOMPARSI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "porta-nuova-0.r1",
+  "claim": "porta-nuova-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "porta-nuova-0.R-S-W-SCOMPARSI"
+  ],
+  "roles": {
+   "porta-nuova-0.R-S-W-SCOMPARSI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "torre-civica-0.r1",
+  "claim": "torre-civica-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "torre-civica-0.R-S-ICCD-TORRE"
+  ],
+  "roles": {
+   "torre-civica-0.R-S-ICCD-TORRE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "torre-civica-1.r1",
+  "claim": "torre-civica-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "torre-civica-1.R-S-ICCD-TORRE"
+  ],
+  "roles": {
+   "torre-civica-1.R-S-ICCD-TORRE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "torre-civica-2.r1",
+  "claim": "torre-civica-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "torre-civica-2.R-S-W-SCOMPARSI"
+  ],
+  "roles": {
+   "torre-civica-2.R-S-W-SCOMPARSI": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "palazzo-ducale-vecchio-0.r1",
+  "claim": "palazzo-ducale-vecchio-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "palazzo-ducale-vecchio-0.R-S-W-DUCALE"
+  ],
+  "roles": {
+   "palazzo-ducale-vecchio-0.R-S-W-DUCALE": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "palazzo-ducale-vecchio-1.r1",
+  "claim": "palazzo-ducale-vecchio-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "palazzo-ducale-vecchio-1.R-S-POLITO"
+  ],
+  "roles": {
+   "palazzo-ducale-vecchio-1.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "palazzo-ducale-vecchio-2.r1",
+  "claim": "palazzo-ducale-vecchio-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "palazzo-ducale-vecchio-2.R-S-ISREC-PILOTTA"
+  ],
+  "roles": {
+   "palazzo-ducale-vecchio-2.R-S-ISREC-PILOTTA": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "palazzo-ducale-vecchio-3.r1",
+  "claim": "palazzo-ducale-vecchio-3",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "palazzo-ducale-vecchio-3.R-S-POLITO"
+  ],
+  "roles": {
+   "palazzo-ducale-vecchio-3.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "teatro-riserva-0.r1",
+  "claim": "teatro-riserva-0",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "teatro-riserva-0.R-S-POLITO"
+  ],
+  "roles": {
+   "teatro-riserva-0.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "teatro-riserva-1.r1",
+  "claim": "teatro-riserva-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Voce importata dall’atlante v1 senza revisione formale (foglio «ricerca di sviluppo 11/11/2026»).",
+  "evidence": [
+   "teatro-riserva-1.R-S-POLITO"
+  ],
+  "roles": {
+   "teatro-riserva-1.R-S-POLITO": "supporting"
+  },
+  "openQuestions": "Raccolta l’11/11/2026; da verificare in redazione."
+ },
+ {
+  "id": "alveo-antico.caption-1.r1",
+  "claim": "alveo-antico.caption-1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Didascalia dell’animazione importata dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "alveo-antico.caption-1.E01",
+   "alveo-antico.caption-1.E06"
+  ],
+  "roles": {
+   "alveo-antico.caption-1.E01": "supporting",
+   "alveo-antico.caption-1.E06": "supporting"
+  }
+ },
+ {
+  "id": "alveo-antico.caption-2.r1",
+  "claim": "alveo-antico.caption-2",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Didascalia dell’animazione importata dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "alveo-antico.caption-2.E01",
+   "alveo-antico.caption-2.C13"
+  ],
+  "roles": {
+   "alveo-antico.caption-2.E01": "supporting",
+   "alveo-antico.caption-2.C13": "supporting"
+  }
+ },
+ {
+  "id": "alveo-antico.caption-3.r1",
+  "claim": "alveo-antico.caption-3",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Didascalia dell’animazione importata dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "alveo-antico.caption-3.E01",
+   "alveo-antico.caption-3.E06"
+  ],
+  "roles": {
+   "alveo-antico.caption-3.E01": "supporting",
+   "alveo-antico.caption-3.E06": "supporting"
+  }
+ },
+ {
+  "id": "population.bce-183.r1",
+  "claim": "population.bce-183",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.bce-183.POP-LIVIO"
+  ],
+  "roles": {
+   "population.bce-183.POP-LIVIO": "supporting"
+  }
+ },
+ {
+  "id": "population.1.r1",
+  "claim": "population.1",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1.POP-HANSON"
+  ],
+  "roles": {
+   "population.1.POP-HANSON": "supporting"
+  }
+ },
+ {
+  "id": "population.100.r1",
+  "claim": "population.100",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.100.POP-CRINITI"
+  ],
+  "roles": {
+   "population.100.POP-CRINITI": "supporting"
+  }
+ },
+ {
+  "id": "population.377.r1",
+  "claim": "population.377",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.377.POP-AMMIANO"
+  ],
+  "roles": {
+   "population.377.POP-AMMIANO": "supporting"
+  }
+ },
+ {
+  "id": "population.550.r1",
+  "claim": "population.550",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.550.CI-MARCHI-SERCHIA"
+  ],
+  "roles": {
+   "population.550.CI-MARCHI-SERCHIA": "supporting"
+  }
+ },
+ {
+  "id": "population.650.r1",
+  "claim": "population.650",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.650.POP-ZANICHELLI"
+  ],
+  "roles": {
+   "population.650.POP-ZANICHELLI": "supporting"
+  }
+ },
+ {
+  "id": "population.800.r1",
+  "claim": "population.800",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.800.POP-GELICHI"
+  ],
+  "roles": {
+   "population.800.POP-GELICHI": "supporting"
+  }
+ },
+ {
+  "id": "population.1000.r1",
+  "claim": "population.1000",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1000.POP-MCEVEDY"
+  ],
+  "roles": {
+   "population.1000.POP-MCEVEDY": "supporting"
+  }
+ },
+ {
+  "id": "population.1230.r1",
+  "claim": "population.1230",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1230.POP-MOGLIA"
+  ],
+  "roles": {
+   "population.1230.POP-MOGLIA": "supporting"
+  }
+ },
+ {
+  "id": "population.1258.r1",
+  "claim": "population.1258",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1258.POP-MOGLIA"
+  ],
+  "roles": {
+   "population.1258.POP-MOGLIA": "supporting"
+  }
+ },
+ {
+  "id": "population.1347.r1",
+  "claim": "population.1347",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1347.POP-MOGLIA"
+  ],
+  "roles": {
+   "population.1347.POP-MOGLIA": "supporting"
+  }
+ },
+ {
+  "id": "population.1349.r1",
+  "claim": "population.1349",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1349.POP-MOGLIA"
+  ],
+  "roles": {
+   "population.1349.POP-MOGLIA": "supporting"
+  }
+ },
+ {
+  "id": "population.1483.r1",
+  "claim": "population.1483",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1483.POP-MCEVEDY"
+  ],
+  "roles": {
+   "population.1483.POP-MCEVEDY": "supporting"
+  }
+ },
+ {
+  "id": "population.1545.r1",
+  "claim": "population.1545",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1545.POP-PODESTA"
+  ],
+  "roles": {
+   "population.1545.POP-PODESTA": "supporting"
+  }
+ },
+ {
+  "id": "population.1596.r1",
+  "claim": "population.1596",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1596.POP-PODESTA"
+  ],
+  "roles": {
+   "population.1596.POP-PODESTA": "supporting"
+  }
+ },
+ {
+  "id": "population.1627.r1",
+  "claim": "population.1627",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1627.POP-PODESTA"
+  ],
+  "roles": {
+   "population.1627.POP-PODESTA": "supporting"
+  }
+ },
+ {
+  "id": "population.1630.r1",
+  "claim": "population.1630",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1630.POP-MANFREDINI"
+  ],
+  "roles": {
+   "population.1630.POP-MANFREDINI": "supporting"
+  }
+ },
+ {
+  "id": "population.1833.r1",
+  "claim": "population.1833",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1833.CI-TRECCANI-1935"
+  ],
+  "roles": {
+   "population.1833.CI-TRECCANI-1935": "supporting"
+  }
+ },
+ {
+  "id": "population.1861.r1",
+  "claim": "population.1861",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1861.POP-W"
+  ],
+  "roles": {
+   "population.1861.POP-W": "supporting"
+  }
+ },
+ {
+  "id": "population.1901.r1",
+  "claim": "population.1901",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1901.CI-TRECCANI-1935"
+  ],
+  "roles": {
+   "population.1901.CI-TRECCANI-1935": "supporting"
+  }
+ },
+ {
+  "id": "population.1921.r1",
+  "claim": "population.1921",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1921.CI-TRECCANI-1935"
+  ],
+  "roles": {
+   "population.1921.CI-TRECCANI-1935": "supporting"
+  }
+ },
+ {
+  "id": "population.1931.r1",
+  "claim": "population.1931",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1931.CI-TRECCANI-1935"
+  ],
+  "roles": {
+   "population.1931.CI-TRECCANI-1935": "supporting"
+  }
+ },
+ {
+  "id": "population.1951.r1",
+  "claim": "population.1951",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1951.POP-ISTAT-SERIE"
+  ],
+  "roles": {
+   "population.1951.POP-ISTAT-SERIE": "supporting"
+  }
+ },
+ {
+  "id": "population.1971.r1",
+  "claim": "population.1971",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.1971.POP-ISTAT-SERIE"
+  ],
+  "roles": {
+   "population.1971.POP-ISTAT-SERIE": "supporting"
+  }
+ },
+ {
+  "id": "population.2001.r1",
+  "claim": "population.2001",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.2001.POP-ISTAT-2001"
+  ],
+  "roles": {
+   "population.2001.POP-ISTAT-2001": "supporting"
+  }
+ },
+ {
+  "id": "population.2011.r1",
+  "claim": "population.2011",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.2011.ISTAT-2011"
+  ],
+  "roles": {
+   "population.2011.ISTAT-2011": "supporting"
+  }
+ },
+ {
+  "id": "population.2021.r1",
+  "claim": "population.2021",
+  "previous": null,
+  "state": "proposed",
+  "author": "Italia nel tempo, atlante di Parma v1",
+  "date": "2026-11-11",
+  "rationale": "Dato demografico importato dall’atlante v1 senza revisione formale.",
+  "evidence": [
+   "population.2021.POP-ISTAT-SERIE"
+  ],
+  "roles": {
+   "population.2021.POP-ISTAT-SERIE": "supporting"
+  }
+ }
+]

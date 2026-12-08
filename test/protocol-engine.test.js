@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { yearFromIndex, configurationFor, yearIndex, prepareCity, cityStateAt } from "../protocol/engine.mjs";
-import { stageVolume } from "../protocol/viewer/staging.js";
+import { createConstruction } from "../src/rendering/construction.js";
 
 const prepare = (objects, years = [-5, 6]) => prepareCity({
   manifest: { years },
@@ -91,10 +91,10 @@ test('An object changes configuration without acquiring implicit presence', () =
   assert.equal(objectAt(city, -1).configuration, null);
 });
 
-test('Medieval staging reuses the pilot geometry and respects reduced motion', () => {
-  const geometry = { type: 'volume', ring: [[0, 0], [8.6, 0], [8.6, 8.6], [0, 8.6]], height: 51 };
+test('Medieval staging animates the crane wheel unless motion is reduced', () => {
+  const ring = [[0, 0], [8.6, 0], [8.6, 8.6], [0, 8.6]];
   for (const idle of [true, false]) {
-    const construction = stageVolume(geometry, "medieval", idle);
+    const construction = createConstruction({ footprints: [{ points: ring, closed: true, top: 51 }], hMin: 0, hMax: 51, config: { era: 'medieval' }, reducedMotion: idle });
     construction.set(25.5, true);
     construction.update(1000, 10);
     assert.ok(construction.group.visible);
@@ -109,5 +109,4 @@ test('Medieval staging reuses the pilot geometry and respects reduced motion', (
     assert.equal(wheel.rotation.z === angle, idle);
     construction.disposeResources();
   }
-  assert.equal(stageVolume({ ...geometry, height: 200000 }, "medieval", true), null);
 });

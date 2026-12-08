@@ -1,0 +1,79 @@
+{
+  "id": "colonnade",
+  "title": "Colonnade",
+  "description": "Row of `n` identical round columns (10-sided) evenly spaced from `from` to `to`, both ends included. A single column stands at the midpoint. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "colonnade part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "colonnade",
+        "description": "Always \"colonnade\"."
+      },
+      "from": {
+        "description": "Centre of the first column, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "to": {
+        "description": "Centre of the last column, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "n": {
+        "description": "Number of columns.",
+        "type": "integer",
+        "minimum": 1
+      },
+      "radius": {
+        "description": "Column radius.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "h": {
+        "description": "[base, top] of the columns.",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "from",
+      "to",
+      "n",
+      "radius",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "colonnade",
+    "from": [
+      43.6,
+      -11.2
+    ],
+    "to": [
+      43.6,
+      11.2
+    ],
+    "n": 10,
+    "radius": 0.45,
+    "h": [
+      0,
+      8.6
+    ]
+  }
+}

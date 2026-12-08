@@ -1,12 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { readPackage, impact } from "../protocol/package.mjs";
-import { validatePackage, validateStructure } from "../protocol/validate.mjs";
+import { readPackage, readContext, impact } from "../protocol/package.mjs";
+import { validateContext, validatePackage, validateStructure } from "../protocol/validate.mjs";
 import { configurationFor, prepareCity, cityStateAt } from "../protocol/engine.mjs";
-import { writeUrbanContext, validateUrbanContext } from '../pipeline/urban-context.mjs';
+import { writeUrbanContext } from '../pipeline/urban-context.mjs';
 import { fetchMapRaster } from "../pipeline/wms-map.mjs";
-import { readSceneLayers } from "../pipeline/scene-layers.mjs";
-import { createPreviewServer } from "../protocol/preview.mjs";
 
 const usage = `Usage: npm run city -- COMMAND MANIFEST_OR_SNAPSHOT [arguments]
   validate [--publication]    Validate a draft or check publication readiness
@@ -20,7 +18,8 @@ const usage = `Usage: npm run city -- COMMAND MANIFEST_OR_SNAPSHOT [arguments]
                               Optional: --history RECIPE or --dated FILE
   map WMS_SPEC OUTPUT         Download a georeferenced raster as PNG or JPEG
   preview [PORT] [--context FILE] [--layers CATALOG]
-                              Serve the local viewer
+                              Serve the atlas for this package, wherever it lives
+                              (default: the context its manifest declares)
 For machine-readable stdout, run node tools/city.mjs directly.`;
 
 function options(args, allowed) {
@@ -46,6 +45,11 @@ async function main([command, path, ...args]) {
   const p = await readPackage(path);
   const publication = command === "export" || (command === "validate" && args[0] === "--publication");
   const issues = validatePackage(p, { publication });
+  // A manifest can declare context files (2.1). A snapshot carries no context, so it is not checked.
+  const snapshot = Object.hasOwn(JSON.parse(await readFile(path, 'utf8')), 'manifest');
+  const declaresContext = p.manifest.context || p.scenes.some((scene) => scene.osm);
+  const context = !snapshot && declaresContext && !validateStructure(p).length ? await readContext(path, p) : null;
+  if (context) issues.push(...context.issues, ...validateContext(p, context.files));
   if (issues.length) {
     // During a correction, a phase may still refer to a superseded revision.
     // Impact analysis can still run when the record structure is valid.
@@ -95,6 +99,7 @@ async function main([command, path, ...args]) {
         const configuration = configurationFor(object, current);
         return show({
           year, scene: scene.id, object: object.id, state: current,
+          ...(object.place && { place: scene.places?.find(l => l.id === object.place) ?? null }),
           geometry: configuration.geometry, bases: configuration.bases, transformation: configuration.base ?? null,
           phases: object.phases.filter(f => f.id === current.phase || current.events.includes(f.id)),
           historicalNotes: object.historicalNotes ?? [],
@@ -120,13 +125,11 @@ async function main([command, path, ...args]) {
     case "preview": {
       const port = Number(args[0] && !args[0].startsWith('--') ? args.shift() : 0);
       if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid port');
-      const { context: file, layers } = options(args, ['context', 'layers']);
-      const context = file ? JSON.parse(await readFile(file, 'utf8')) : null;
-      if (file) validateUrbanContext(context, p.manifest);
-      const sceneLayers = layers ? await readSceneLayers(layers, p.manifest) : undefined;
-      const server = createPreviewServer(p, context, sceneLayers);
-      server.on('error', (err) => { console.error(err.message); process.exitCode = 1; });
-      server.listen(port, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${server.address().port}/`));
+      // Flags override the urban context and the layer catalogue the manifest declares.
+      const flags = options(args, ['context', 'layers']);
+      const { startPreview } = await import('./site.mjs');
+      const { url } = await startPreview(path, { port, ...flags });
+      console.log(`Preview: ${url}`);
       break;
     }
     default: throw new Error(usage);

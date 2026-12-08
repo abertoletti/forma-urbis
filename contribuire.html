@@ -3,28 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Come contribuire all’atlante storico delle città italiane.">
-  <title>Guida per contribuire · Italia nel tempo</title>
+  <meta name="description" content="Come aggiungere una città a Forma Urbis, l’atlante storico delle città italiane.">
+  <title>Guida per contribuire · Forma Urbis</title>
   <link rel="stylesheet" href="/src/landing/landing.css">
   <link rel="stylesheet" href="/src/landing/guide.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
   <header class="site-header frame">
-    <a class="wordmark" href="./"><span class="seal" aria-hidden="true">✦</span> Italia nel tempo</a>
+    <a class="wordmark" href="./"><span class="seal" aria-hidden="true">✦</span> Forma Urbis</a>
     <nav aria-label="Navigazione principale"><a id="back-to-map" href="./#mappa">Torna alla mappa</a></nav>
   </header>
   <main class="guide" id="main">
     <h1 id="guide-title">Contribuisci all’atlante</h1>
-    <p class="lead">Incolla il link in un assistente di programmazione, come Codex o Claude Code, e chiedigli di leggerlo.</p>
+    <p class="lead">Tu porti le fonti e il giudizio storico. Un assistente di programmazione, come Codex o Claude Code, scrive i dati seguendo le istruzioni del progetto.</p>
     <div class="guide-links agent-action" id="contribute-copy">
       <button class="button" type="button" data-agent-copy>Copia il link per l’assistente</button>
       <p class="copy-status" data-agent-status role="status"></p>
       <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
     </div>
     <noscript><p><a href="./AGENT_GUIDE.md">Apri il link per il coding agent</a></p></noscript>
+
+    <section class="guide-document">
+      <h2>Come si svolge</h2>
+      <ol class="steps">
+        <li><span><strong>Scegli un fatto che puoi dimostrare.</strong> Una data di fondazione, l’apertura di un cantiere, una demolizione. Basta un evento su un edificio.</span></li>
+        <li><span><strong>Passa il link all’assistente.</strong> Leggerà le istruzioni, scaricherà il progetto e ti chiederà su quale città lavorare. Indicagli le fonti da cui partire.</span></li>
+        <li><span><strong>Verifica quello che scrive.</strong> Ogni affermazione cita una fonte e il punto esatto in cui leggerla. Controlla che la pagina, la scheda o l’iscrizione dicano davvero quello.</span></li>
+        <li><span><strong>Guarda l’anteprima.</strong> La tua città ha la stessa pagina delle altre: barra del tempo, elenco dei luoghi, schede con le prove.</span></li>
+        <li><span><strong>Invia la proposta su GitHub.</strong> Partono i controlli automatici e una prima lettura delle fonti fatta da un’AI, che può sbagliare. Una volta accolta, la proposta è pubblica: chiunque può verificarne le fonti e correggerla.</span></li>
+      </ol>
+
+      <h2>Domande frequenti</h2>
+      <h3>Che cosa mi serve?</h3>
+      <p>Un assistente di programmazione, un account GitHub e almeno una fonte che si possa consultare. Non devi scrivere codice: una città contiene solo dati.</p>
+      <h3>Quali fonti vanno bene?</h3>
+      <p>Quelle che un’altra persona può ritrovare: un libro con la pagina, una scheda di catalogo, un documento d’archivio con la segnatura, un’iscrizione, una carta storica. Vanno indicati anche i limiti: una trascrizione letta su una scheda non è la lettura della pietra.</p>
+      <h3>Che cosa vuol dire «Proposta» accanto a una data?</h3>
+      <p>Che quella voce ha una fonte, ma nessun altro ha ancora registrato di averla controllata. Non è un difetto della città: ogni voce nasce così, e chiunque può verificarla. Il <a href="./metodo.html">metodo</a> spiega gli stati di una voce.</p>
+      <h3>Chi controlla che sia giusto?</h3>
+      <p>Tutti quelli che vogliono. I controlli automatici verificano la struttura dei dati e un’AI fa una prima lettura delle fonti, ma può sbagliare. Per questo ogni data porta con sé la fonte, il passo e i limiti dichiarati: chiunque può aprirli, controllarli e <a href="./segnala.html">segnalare un errore</a>, anche senza saper programmare.</p>
+      <h3>E se le fonti non sono d’accordo?</h3>
+      <p>Si registrano entrambe le letture. L’atlante conserva chi ha proposto una data, chi l’ha contestata e perché.</p>
+      <h3>Posso disegnare un edificio com’era?</h3>
+      <p>Sì, componendolo con le forme del kit comune: navate, tetti, absidi, cupole, torri. Se manca una forma tipica della tua zona, come un trullo, si propone per il kit e diventa disponibile per tutte le città. Misure e forme senza una fonte vanno dichiarate come illustrative.</p>
+      <h3>Con che licenza vengono pubblicati i dati?</h3>
+      <p>Ogni fonte mantiene i propri termini di riuso, che vanno indicati nel pacchetto. Il codice del progetto è distribuito con licenza MIT. I dettagli sono nel <a href="https://github.com/abertoletti/forma-urbis">repository</a>.</p>
+    </section>
   </main>
-  <footer class="frame site-footer"><a href="./">Italia nel tempo</a><a href="#main">Torna all’inizio <span aria-hidden="true">↑</span></a></footer>
+  <footer class="frame site-footer"><a href="./">Forma Urbis</a><a href="#main">Torna all’inizio <span aria-hidden="true">↑</span></a></footer>
   <script type="module" src="/src/landing/contribute.js"></script>
 </body>
 </html>

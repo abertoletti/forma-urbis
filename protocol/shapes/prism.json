@@ -1,0 +1,70 @@
+{
+  "id": "prism",
+  "title": "Prism",
+  "description": "Regular right prism: octagonal baptisteries, polygonal towers and drums. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "prism part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "prism",
+        "description": "Always \"prism\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "radius": {
+        "description": "Circumradius: distance from the centre to each vertex of the prism.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "sides": {
+        "description": "Number of sides (4 for square, 8 for octagonal).",
+        "type": "integer",
+        "minimum": 3
+      },
+      "rotation": {
+        "description": "Angle of the first vertex from +u toward +v, in degrees. Default 0.",
+        "type": "number"
+      },
+      "h": {
+        "description": "[base, top].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "sides",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "prism",
+    "center": [
+      -4.5,
+      -47
+    ],
+    "radius": 12.45,
+    "sides": 8,
+    "rotation": 22.5,
+    "h": [
+      0,
+      23
+    ]
+  }
+}

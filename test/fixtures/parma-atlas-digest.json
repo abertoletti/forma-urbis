@@ -1,0 +1,109 @@
+{
+ "description": "Fingerprint of the atlas model compiled from cities/parma. Written by node protocol/atlas-digest.mjs --write; checked by test/parma-package.test.js.",
+ "counts": {
+  "scenes": 5,
+  "objects": 191,
+  "places": 162,
+  "events": 160,
+  "entries": 330,
+  "sources": 308,
+  "population": 27,
+  "claims": 360,
+  "evidence": 421,
+  "revisions": 360
+ },
+ "model": {
+  "city": {
+   "id": "parma",
+   "name": "Parma",
+   "origin": [
+    10.33065,
+    44.80345
+   ],
+   "years": [
+    -183,
+    2026
+   ],
+   "istat": "034027",
+   "description": "Dalla fondazione romana alla città di oggi, passando per Piazza Duomo e il corso della Parma.",
+   "legend": {
+    "volume": "Volume schematico costruito per il progetto, su sagoma attuale",
+    "estimate": "In costruzione: quota stimata con interpolazione",
+    "shell": "Ingombro finale del volume in cantiere",
+    "hypothesis": "Forma e posizione ipotetiche",
+    "scaffolding": "Ponteggi, gru a ruota e operai: illustrazione di un cantiere medievale, non documentata per questi edifici",
+    "outline": "Sagoma attuale rilevata (dal 2018)",
+    "eras": "Tessuto anonimo: sagome attuali che compaiono quando il loro quartiere è documentato (cinte storiche, borghi fuori le mura come Capo di Ponte, 1853, censimento ISTAT 2011, uso del suolo). Intonaci, finestre, persiane e tetti seguono l’epoca di ogni edificio; strade di terra, poi selciate nella città storica, poi asfaltate dagli anni Venti: resa illustrativa",
+    "vegetation": "Alberi, prati e parchi di oggi (OSM) con una data: Parco Ducale dal 1561, Stradone dal 1759, viali dal 1889; gli altri secondo uso del suolo e quartiere, in modo illustrativo",
+    "figures": "Persone e mezzi: comparse illustrative coerenti con l’epoca, visibili da vicino",
+    "informational": "Punto informativo senza geometria",
+    "mapSheet": "Carte storiche e foto aeree datate sul terreno (1853, 1943–44, 1954–55)",
+    "heritage": "Patrimonio datato: edifici con date in Wikidata (da verificare), sagome attuali OSM; i nomi compaiono avvicinandosi",
+    "note": "Le date vengono dalle fonti citate in ogni scheda. Forme e altezze sono schematiche: i volumi della città sono sagome attuali estruse a quote indicative. Fra due edizioni dell’uso del suolo la dissolvenza è un confronto, non la crescita reale."
+   },
+   "credits": [
+    {
+     "label": "Sagome",
+     "holder": "OpenStreetMap contributors",
+     "url": "https://www.openstreetmap.org/copyright",
+     "license": "ODbL"
+    },
+    {
+     "label": "Carte, foto aeree e uso del suolo",
+     "holder": "Regione Emilia-Romagna",
+     "url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/database-uso-del-suolo",
+     "license": "CC BY 4.0"
+    }
+   ]
+  },
+  "cityScene": "parma",
+  "window": {
+   "from": -183,
+   "a": 2026,
+   "note": "Dalla fondazione della colonia romana (183 a.C.). Prima del 1828 l’estensione della città viene dalle cinte storiche descritte dalle fonti; dal 1853 dal costruito documentato e dal censimento ISTAT."
+  },
+  "initialYear": 1853,
+  "population": "bf3b6b345fa7691cf51a855686b38fa5da6fceb1a3506c8efc7c95ef47c91a60",
+  "entries": "b08d8f5f3fba8b6ed67d3efffa6502e9ef5910701bc497d668a72eb703274fc3",
+  "sources": "2afa77df3c4ec151efded01b9b6a20505a65edd702e909a6b09eab52cf52d8ae",
+  "scenes": {
+   "parma": {
+    "scene": "d56a2ca970601493f4d40596f6a0f374045f0392de4eade33507d97c4aeedb07",
+    "osm": null
+   },
+   "piazza-duomo": {
+    "scene": "5c5e911268137def78ac1f776e7c6cc697201e65c6305483262ad05669ba5ba4",
+    "osm": "de1f3144a4c018a64f3d8e38c8b88f8efe1606ffc8c5650ccc4a68fc58456bdc"
+   },
+   "piazza-ghiaia": {
+    "scene": "d7d41ddd2978d25722cb307ff874d32679cf5c80373fdba88c86d36fbe21a96d",
+    "osm": "f5009e590fb9d5fab78f7640505fd1f2f535420ea4a89da520989ca32a907cd6"
+   },
+   "teatro-regio": {
+    "scene": "981f92800fc299fb89ae8941d612598b5e15889aa10a6c0b799c8a4ce538fdc3",
+    "osm": null
+   },
+   "patrimonio": {
+    "scene": "029f411309bec5b56b4cfda8aa2e462a35366db9cbfb30c31f89caa4c89c8e07",
+    "osm": null
+   }
+  },
+  "context": {
+   "base": "b4973ba5c81351a637a5d9167234a4b1b23b3829abe9bedcebd614f686e530ea",
+   "urbanFabric": "6d11bbb17b05cd7e5cc6f9bc316c465150a8054ca395459a8d97c7e5972a7bec",
+   "vegetation": "2783601817dd5fe50ffe1948738445c0cd46a7fc2d56d03eb2db055b29d9c421",
+   "tramways": "beed51d34a49838b74031a6a4b334e1ebe53114b55a2a8bbadfd58dde73d30d2",
+   "landUse": "1547b6554214c534f8718b66a0a07620c9bf1a258c8417aae8392982f877d589",
+   "layers": "84536a8151d18740d545cff4ae55eb8a0a555c01d11e07c52d70f7ae23861059",
+   "maps": "677de1b0202194bc98db81896ed6a246ba58ed237fb3a19c8c45df0863ded2ef"
+  },
+  "research": "de34709bafca5cc68371a95dfda04e1160ef96fa89f9d53acaeb394dfd1cd70c"
+ },
+ "states": {
+  "parma": "579766102e01bb7934b4e3d1e7961aa2e4522ad38c75e5499c7c05451191a8ce",
+  "piazza-duomo": "2b6edeade1ff8a33c859c539c679ee3dba5815d54d155b06bf4f7050b620e10d",
+  "piazza-ghiaia": "8881885ed95c95dee339ebdbf3b9e987f89c234ebe805d989d61466e244591c9",
+  "teatro-regio": "7221fa110160b6c27c91a9002cc116efdca3ef0cf7fceec5bcb301bf9e2327d0",
+  "patrimonio": "ff1ee12c007f7c6844de57ed88776e8e52fdbc1a741da6685a1d6a8ad9227a49"
+ }
+}

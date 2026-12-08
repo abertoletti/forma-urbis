@@ -1,0 +1,70 @@
+{
+  "id": "pyramid",
+  "title": "Pyramid",
+  "description": "Regular pyramid: spires, tower caps and polygonal roofs. A square roof over a cuboid of side s uses sides 4, rotation 45 and radius s/√2. All lengths are metres in the scene's local frame: u is the horizontal x axis (east when the scene is not rotated), v the horizontal y axis (north), h the height above the scene ground. Angles are degrees, measured from +u toward +v.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "pyramid part",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "pyramid",
+        "description": "Always \"pyramid\"."
+      },
+      "center": {
+        "description": "Centre in plan, [u, v].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "radius": {
+        "description": "Circumradius: distance from the centre to each vertex of the base.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "sides": {
+        "description": "Number of sides (4 for square, 8 for octagonal).",
+        "type": "integer",
+        "minimum": 3
+      },
+      "rotation": {
+        "description": "Angle of the first vertex from +u toward +v, in degrees. Default 0.",
+        "type": "number"
+      },
+      "h": {
+        "description": "[base, apex].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "shape",
+      "center",
+      "radius",
+      "sides",
+      "h"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "pyramid",
+    "center": [
+      75.5,
+      -5.5
+    ],
+    "radius": 8.49,
+    "sides": 4,
+    "rotation": 45,
+    "h": [
+      31,
+      36
+    ]
+  }
+}

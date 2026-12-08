@@ -1,0 +1,6873 @@
+[
+ {
+  "id": "duomo-cantiere",
+  "subject": "cattedrale",
+  "property": "opening_construction",
+  "value": "Seconda metà XI secolo",
+  "precision": "estimated",
+  "evidence": [
+   "duomo-cantiere.F006",
+   "duomo-cantiere.F005"
+  ],
+  "opposing": [],
+  "rationale": "Avvio del cantiere della nuova cattedrale, con cronologia discussa.",
+  "title": "Cattedrale",
+  "dating": {
+   "label": "Seconda metà XI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Periodo indicativo"
+ },
+ {
+  "id": "duomo-consacrazione",
+  "subject": "cattedrale",
+  "property": "consacrazione",
+  "value": 1106,
+  "precision": "documented",
+  "evidence": [
+   "duomo-consacrazione.F005"
+  ],
+  "opposing": [],
+  "rationale": "Consacrazione da parte di Pasquale II.",
+  "title": "Cattedrale",
+  "dating": {
+   "label": "Autunno 1106",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "terremoto-1117",
+  "subject": "cattedrale",
+  "property": "terremoto",
+  "value": 1117,
+  "precision": "estimated",
+  "evidence": [
+   "terremoto-1117.F042"
+  ],
+  "opposing": [],
+  "rationale": "Terremoto. Gli effetti precisi sull’edificio sono incerti.",
+  "title": "Cattedrale",
+  "dating": {
+   "label": "1117",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato, danni incerti"
+ },
+ {
+  "id": "battistero-cantiere",
+  "subject": "battistero",
+  "property": "opening_construction",
+  "value": 1196,
+  "precision": "documented",
+  "evidence": [
+   "battistero-cantiere.F008"
+  ],
+  "opposing": [],
+  "rationale": "L’iscrizione sul portale documenta l’inizio dei lavori.",
+  "title": "Battistero",
+  "dating": {
+   "label": "1196",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato"
+ },
+ {
+  "id": "battistero-in-uso",
+  "subject": "battistero",
+  "property": "opening_at_culto",
+  "value": 1216,
+  "precision": "documented",
+  "evidence": [
+   "battistero-in-uso.F008"
+  ],
+  "opposing": [],
+  "rationale": "Prima apertura al culto battesimale.",
+  "title": "Battistero",
+  "dating": {
+   "label": "1216",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Uso documentato"
+ },
+ {
+  "id": "battistero-consacrazione",
+  "subject": "battistero",
+  "property": "consacrazione",
+  "value": 1270,
+  "precision": "documented",
+  "evidence": [
+   "battistero-consacrazione.F008"
+  ],
+  "opposing": [],
+  "rationale": "Consacrazione.",
+  "title": "Battistero",
+  "dating": {
+   "label": "1270",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "duomo-protiro",
+  "subject": "protiro-duomo",
+  "property": "aggiunta_architettonica",
+  "value": 1281,
+  "precision": "documented",
+  "evidence": [
+   "duomo-protiro.F009"
+  ],
+  "opposing": [],
+  "rationale": "Aggiunta del protiro alla facciata.",
+  "title": "Duomo, ingresso",
+  "dating": {
+   "label": "1281",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Intervento datato"
+ },
+ {
+  "id": "torre-sostituzione",
+  "subject": "campanile-duomo",
+  "property": "sostituzione_tower",
+  "value": [
+   1284,
+   1294
+  ],
+  "precision": "documented",
+  "evidence": [
+   "torre-sostituzione.F009"
+  ],
+  "opposing": [],
+  "rationale": "La torre precedente viene sostituita dal nuovo campanile.",
+  "title": "Duomo, campanile",
+  "dating": {
+   "label": "1284–1294",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "campanile-esempio-1289",
+  "subject": "campanile-duomo",
+  "property": "interpolazione",
+  "value": 1289,
+  "precision": "estimated",
+  "evidence": [
+   "campanile-esempio-1289.F009"
+  ],
+  "opposing": [],
+  "rationale": "Anno scelto per verificare il comportamento dello slider.",
+  "title": "Duomo, campanile",
+  "dating": {
+   "label": "1289, esempio di rendering",
+   "granularity": "year"
+  },
+  "category": "graphicExample",
+  "precisionNote": "Ipotesi di visualizzazione"
+ },
+ {
+  "id": "battistero-coronamento",
+  "subject": "coronamento-battistero",
+  "property": "aggiunta_architettonica",
+  "value": "Fine XIII–inizio XIV secolo",
+  "precision": "documented",
+  "evidence": [
+   "battistero-coronamento.F009"
+  ],
+  "opposing": [],
+  "rationale": "Ultimo piano, balaustra e ornamenti si aggiungono in una fase tarda.",
+  "title": "Battistero, coronamento",
+  "dating": {
+   "label": "Fine XIII–inizio XIV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "duomo-rilievo-2018",
+  "subject": "cattedrale",
+  "property": "state_rilevato",
+  "value": 2018,
+  "precision": "documented",
+  "evidence": [
+   "duomo-rilievo-2018.F036"
+  ],
+  "opposing": [],
+  "rationale": "Modello moderno, rilievi e schede degli elementi architettonici.",
+  "title": "Cattedrale",
+  "dating": {
+   "label": "Stato del 2018",
+   "granularity": "year"
+  },
+  "category": "modernSurvey",
+  "precisionNote": "Stato rilevato"
+ },
+ {
+  "id": "c-uds",
+  "subject": "costruito",
+  "property": "series_cartografica",
+  "value": [
+   1853,
+   2023
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-uds.RER-UDS"
+  ],
+  "opposing": [],
+  "rationale": "Le edizioni dell’uso del suolo regionale registrano i territori modellati artificialmente: tessuto residenziale, aree produttive e di servizio, cantieri, verde urbano. Il 1853 deriva dalla Carta Topografica Austriaca.",
+  "title": "Costruito documentato",
+  "dating": {
+   "label": "1853; 1976–2023",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Edizioni datate"
+ },
+ {
+  "id": "c-pilotta-1583",
+  "subject": "pilotta",
+  "property": "opening_construction",
+  "value": 1583,
+  "precision": "estimated",
+  "evidence": [
+   "c-pilotta-1583.C01",
+   "c-pilotta-1583.C-ITALIA-PILOTTA"
+  ],
+  "opposing": [],
+  "rationale": "Avvio dei lavori del complesso farnesiano attorno al «Corridore»; la fonte indica il 1583 come data probabile.",
+  "title": "Pilotta",
+  "dating": {
+   "label": "Intorno al 1583",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data probabile"
+ },
+ {
+  "id": "c-pilotta-1944",
+  "subject": "pilotta",
+  "property": "danno_bellico",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "c-pilotta-1944.C02"
+  ],
+  "opposing": [],
+  "rationale": "Bombardamento: le distruzioni e le demolizioni successive aprono il vuoto oggi occupato dal Piazzale della Pace.",
+  "title": "Pilotta",
+  "dating": {
+   "label": "13 maggio 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "c-farnese-cantiere",
+  "subject": "teatro-farnese",
+  "property": "constructionPeriod",
+  "value": [
+   1617,
+   1618
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-farnese-cantiere.C03",
+   "c-farnese-cantiere.C04"
+  ],
+  "opposing": [],
+  "rationale": "Costruzione del teatro di corte su progetto di Giovan Battista Aleotti.",
+  "title": "Teatro Farnese",
+  "dating": {
+   "label": "1617/18–1618",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-farnese-1628",
+  "subject": "teatro-farnese",
+  "property": "inaugurazione",
+  "value": 1628,
+  "precision": "documented",
+  "evidence": [
+   "c-farnese-1628.C03"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione. È la data della prima rappresentazione, non della fine dei lavori.",
+  "title": "Teatro Farnese",
+  "dating": {
+   "label": "1628",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "c-farnese-1944",
+  "subject": "teatro-farnese",
+  "property": "distruzione",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "c-farnese-1944.C03"
+  ],
+  "opposing": [],
+  "rationale": "Il teatro è quasi distrutto dai bombardamenti.",
+  "title": "Teatro Farnese",
+  "dating": {
+   "label": "Maggio 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "c-farnese-ricostruzione",
+  "subject": "teatro-farnese",
+  "property": "ricostruzione",
+  "value": [
+   1956,
+   1965
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-farnese-ricostruzione.C03",
+   "c-farnese-ricostruzione.C04"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione sul progetto originale.",
+  "title": "Teatro Farnese",
+  "dating": {
+   "label": "1956–1965",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-cittadella-1589",
+  "subject": "cittadella",
+  "property": "progetto",
+  "value": 1589,
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-1589.C05"
+  ],
+  "opposing": [],
+  "rationale": "Progetto della fortezza pentagonale voluta da Alessandro Farnese.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "1589",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "c-cittadella-cantiere",
+  "subject": "cittadella",
+  "property": "constructionPeriod",
+  "value": [
+   1591,
+   null
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-cantiere.C05",
+   "c-cittadella-cantiere.C06"
+  ],
+  "opposing": [],
+  "rationale": "Lavori dal 1591; la porta nord è del 1596; la fortezza è conclusa nei primi anni del Seicento. Per costruirla furono abbattuti interi isolati.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "Dal 1591 ai primi anni del Seicento",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato, fine per periodo"
+ },
+ {
+  "id": "c-cittadella-1596",
+  "subject": "cittadella",
+  "property": "aggiunta_architettonica",
+  "value": 1596,
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-1596.C05"
+  ],
+  "opposing": [],
+  "rationale": "Porta nord della fortezza.",
+  "title": "Cittadella, porta nord",
+  "dating": {
+   "label": "1596",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "c-cittadella-parco",
+  "subject": "cittadella",
+  "property": "change_use",
+  "value": "Dopo il 1946; dal 2009",
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-parco.C05",
+   "c-cittadella-parco.C06"
+  ],
+  "opposing": [],
+  "rationale": "Cessione al Comune e demolizione delle caserme dopo il 1946; dal 2009 restauro e parco pubblico.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "Dopo il 1946; dal 2009",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "c-steccata",
+  "subject": "steccata",
+  "property": "constructionPeriod",
+  "value": [
+   1521,
+   1539
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-steccata.C07",
+   "c-steccata.C08"
+  ],
+  "opposing": [],
+  "rationale": "Santuario a pianta centrale costruito dagli Zaccagni; prima pietra il 4 aprile 1521.",
+  "title": "Santa Maria della Steccata",
+  "dating": {
+   "label": "1521–1539",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-sangiovanni-981",
+  "subject": "san-giovanni",
+  "property": "foundation",
+  "value": 981,
+  "precision": "documented",
+  "evidence": [
+   "c-sangiovanni-981.C09",
+   "c-sangiovanni-981.C10"
+  ],
+  "opposing": [],
+  "rationale": "Fondazione del monastero benedettino dietro il Duomo. La forma della chiesa precedente non è documentata qui.",
+  "title": "San Giovanni Evangelista",
+  "dating": {
+   "label": "981",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "c-sangiovanni-cantiere",
+  "subject": "san-giovanni",
+  "property": "ricostruzione",
+  "value": [
+   1490,
+   1524
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "c-sangiovanni-cantiere.C09"
+  ],
+  "opposing": [],
+  "rationale": "Chiesa attuale iniziata nel 1490 da Bernardino Zaccagni. La fine dei lavori è incerta: il catalogo nazionale indica il 1524.",
+  "title": "San Giovanni Evangelista",
+  "dating": {
+   "label": "Dal 1490 al 1519–1524",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato, fine incerta"
+ },
+ {
+  "id": "c-giardino-cantiere",
+  "subject": "palazzo-giardino",
+  "property": "transformation",
+  "value": [
+   1561,
+   1564
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-giardino-cantiere.C14"
+  ],
+  "opposing": [],
+  "rationale": "Il palazzo è ricavato dal castello sforzesco oltre il torrente. La forma del castello non è modellata.",
+  "title": "Palazzo Ducale del Giardino",
+  "dating": {
+   "label": "1561–1564",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-giardino-1767",
+  "subject": "palazzo-giardino",
+  "property": "transformation",
+  "value": 1767,
+  "precision": "documented",
+  "evidence": [
+   "c-giardino-1767.C14"
+  ],
+  "opposing": [],
+  "rationale": "Completamento del giardino ridisegnato da Ennemond Petitot.",
+  "title": "Parco Ducale",
+  "dating": {
+   "label": "1767",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "c-giardino-1865",
+  "subject": "palazzo-giardino",
+  "property": "change_use",
+  "value": 1865,
+  "precision": "documented",
+  "evidence": [
+   "c-giardino-1865.C14"
+  ],
+  "opposing": [],
+  "rationale": "Il parco passa al Comune.",
+  "title": "Parco Ducale",
+  "dating": {
+   "label": "1865",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "c-governatore",
+  "subject": "governatore",
+  "property": "constructionPeriod",
+  "value": "XIII–XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "c-governatore.C12"
+  ],
+  "opposing": [],
+  "rationale": "Palazzo con torre sulla piazza principale, costruito fra XIII e XV secolo.",
+  "title": "Palazzo del Governatore",
+  "dating": {
+   "label": "XIII–XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "c-governatore-torre",
+  "subject": "governatore",
+  "property": "ricostruzione",
+  "value": [
+   1673,
+   1760
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-governatore-torre.C12",
+   "c-governatore-torre.C-W-GOVERNATORE"
+  ],
+  "opposing": [],
+  "rationale": "Dopo il crollo della torre civica del Palazzo del Comune (27 gennaio 1606), la torre del Governatore, costruita nel 1673 su progetto di G. B. Barattieri, ne assume le funzioni; Petitot la ammoderna nel 1760. Il catalogo indica «ricostruzione 1606–1762» per la torre.",
+  "title": "Palazzo del Governatore, torre",
+  "dating": {
+   "label": "1673; 1760",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-governatore-1829",
+  "subject": "governatore",
+  "property": "transformation",
+  "value": "1829; 1920–1939 circa",
+  "precision": "documented",
+  "evidence": [
+   "c-governatore-1829.C12"
+  ],
+  "opposing": [],
+  "rationale": "Interventi del 1829 e della prima metà del Novecento.",
+  "title": "Palazzo del Governatore",
+  "dating": {
+   "label": "1829; 1920–1939 circa",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Date e periodo"
+ },
+ {
+  "id": "c-ospedale-1201",
+  "subject": "ospedale-vecchio",
+  "property": "foundation",
+  "value": 1201,
+  "precision": "documented",
+  "evidence": [
+   "c-ospedale-1201.C19"
+  ],
+  "opposing": [],
+  "rationale": "Fondazione dell’ospedale di Rodolfo Tanzi.",
+  "title": "Ospedale Vecchio",
+  "dating": {
+   "label": "1201",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "c-ospedale-1471",
+  "subject": "ospedale-vecchio",
+  "property": "transformation",
+  "value": 1471,
+  "precision": "documented",
+  "evidence": [
+   "c-ospedale-1471.C19",
+   "c-ospedale-1471.C-W-OSPEDALE"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1471 cinquantanove ospedali minori sono riuniti in quello di Rodolfo Tanzi; il complesso attuale si costruisce dal 1476 al 1517 su progetto di Gian Antonio da Erba.",
+  "title": "Ospedale Vecchio",
+  "dating": {
+   "label": "1471",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "c-ospedale-1926",
+  "subject": "ospedale-vecchio",
+  "property": "change_use",
+  "value": 1926,
+  "precision": "documented",
+  "evidence": [
+   "c-ospedale-1926.C19"
+  ],
+  "opposing": [],
+  "rationale": "L’ospedale viene trasferito.",
+  "title": "Ospedale Vecchio",
+  "dating": {
+   "label": "1926",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "c-pace-1944",
+  "subject": "piazzale-pace",
+  "property": "formazione",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "c-pace-1944.C02"
+  ],
+  "opposing": [],
+  "rationale": "Il bombardamento del 13 maggio 1944 e le demolizioni successive creano lo spazio aperto davanti alla Pilotta.",
+  "title": "Piazzale della Pace",
+  "dating": {
+   "label": "Dal 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "c-carte",
+  "subject": "carte-storiche",
+  "property": "series_cartografica",
+  "value": [
+   1853,
+   1954
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-carte.R-1853",
+   "c-carte.R-RAF",
+   "c-carte.R-GAI"
+  ],
+  "opposing": [],
+  "rationale": "Tre attestazioni datate dello stato della città, georeferenziate dalla Regione Emilia-Romagna.",
+  "title": "Carte storiche e foto aeree",
+  "dating": {
+   "label": "1853; 1943–44; 1954–55",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Edizioni datate"
+ },
+ {
+  "id": "t-cantiere",
+  "subject": "stadio-tardini",
+  "property": "constructionPeriod",
+  "value": [
+   1922,
+   1924
+  ],
+  "precision": "documented",
+  "evidence": [
+   "t-cantiere.T-CZ",
+   "t-cantiere.T-WEN"
+  ],
+  "opposing": [],
+  "rationale": "Prima pietra a fine dicembre 1922; lavori conclusi nel 1924. Lo stadio, progettato come Stadio Municipale, prende il nome dell’avvocato Ennio Tardini, presidente del Parma morto il 16 agosto 1923.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "Dicembre 1922 – 1924",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo da fonti secondarie"
+ },
+ {
+  "id": "t-1923",
+  "subject": "stadio-tardini",
+  "property": "inaugurazione",
+  "value": 1924,
+  "precision": "documented",
+  "evidence": [
+   "t-1923.T-PARMACALCIO",
+   "t-1923.T-SGUIDE"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione ufficiale (il 1923 di alcune fonti non è confermato dalla società).",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "16 settembre 1924",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data da fonte secondaria"
+ },
+ {
+  "id": "t-1935",
+  "subject": "stadio-tardini",
+  "property": "transformation",
+  "value": 1935,
+  "precision": "documented",
+  "evidence": [
+   "t-1935.T-WEN"
+  ],
+  "opposing": [],
+  "rationale": "La pista ciclistica diventa una pista di atletica in terra battuta.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1935",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data da Wikipedia"
+ },
+ {
+  "id": "t-1990",
+  "subject": "stadio-tardini",
+  "property": "ristrutturazione",
+  "value": [
+   1990,
+   1993
+  ],
+  "precision": "documented",
+  "evidence": [
+   "t-1990.T-SDB",
+   "t-1990.T-WEN"
+  ],
+  "opposing": [],
+  "rationale": "Grande ristrutturazione: la pista viene eliminata e le tribune avvicinate al campo.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1990–1993",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo da fonti secondarie"
+ },
+ {
+  "id": "t-1997",
+  "subject": "stadio-tardini",
+  "property": "ristrutturazione",
+  "value": 1997,
+  "precision": "documented",
+  "evidence": [
+   "t-1997.T-SDB"
+  ],
+  "opposing": [],
+  "rationale": "Installazione dei seggiolini individuali: da allora la capienza conta solo i posti a sedere.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1997",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data da fonte secondaria"
+ },
+ {
+  "id": "t-2019",
+  "subject": "stadio-tardini",
+  "property": "progetto",
+  "value": [
+   2019,
+   2021
+  ],
+  "precision": "documented",
+  "evidence": [
+   "t-2019.T-TSB-2021",
+   "t-2019.T-CZ"
+  ],
+  "opposing": [],
+  "rationale": "Progetto di ricostruzione affidato a Studio Zoppini (febbraio 2021). L’accordo del 2019 su curve e tribuna est compare solo in un sito di tifosi e non è confermato; l’avvio dei lavori non è verificato.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "2019; dal 2021",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Fonti secondarie"
+ },
+ {
+  "id": "c-tram-0",
+  "subject": "tranvie",
+  "property": "service",
+  "value": [
+   1893,
+   1939
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-tram-0.OHM-TRAM"
+  ],
+  "opposing": [],
+  "rationale": "Tranvia Parma-Soragna-Busseto: in servizio dal 1893-06-17 al 1939-11-19.",
+  "title": "Tranvia Parma-Soragna-Busseto",
+  "dating": {
+   "label": "1893-06-17 – 1939-11-19",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Date registrate in OpenHistoricalMap"
+ },
+ {
+  "id": "c-tram-1",
+  "subject": "tranvie",
+  "property": "service",
+  "value": [
+   1893,
+   1939
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-tram-1.OHM-TRAM"
+  ],
+  "opposing": [],
+  "rationale": "Tranvia Parma-San Secondo-Busseto: in servizio dal 1893-05-27 al 1939-11-19.",
+  "title": "Tranvia Parma-San Secondo-Busseto",
+  "dating": {
+   "label": "1893-05-27 – 1939-11-19",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Date registrate in OpenHistoricalMap"
+ },
+ {
+  "id": "c-tram-2",
+  "subject": "tranvie",
+  "property": "service",
+  "value": [
+   1894,
+   1940
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-tram-2.OHM-TRAM",
+   "c-tram-2.C-W-TRAVERSETOLO"
+  ],
+  "opposing": [],
+  "rationale": "Tranvia Parma-Traversetolo in servizio dal 4 agosto 1894 al 1° giugno 1940; la diramazione Pilastrello–Montecchio funzionò solo dal 6 ottobre 1901 al 15 aprile 1934 (in scena il tracciato OHM non la separa).",
+  "title": "Tranvia Parma-Traversetolo/Montecchio",
+  "dating": {
+   "label": "1894-08-04 – 1940-06-01",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Date registrate in OpenHistoricalMap"
+ },
+ {
+  "id": "c-tram-3",
+  "subject": "tranvie",
+  "property": "service",
+  "value": [
+   1892,
+   1940
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-tram-3.OHM-TRAM"
+  ],
+  "opposing": [],
+  "rationale": "Tranvia Parma-Langhirano: in servizio dal 1892-11-15 al 1940-06-01.",
+  "title": "Tranvia Parma-Langhirano",
+  "dating": {
+   "label": "1892-11-15 – 1940-06-01",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Date registrate in OpenHistoricalMap"
+ },
+ {
+  "id": "c-tram-4",
+  "subject": "tranvie",
+  "property": "service",
+  "value": [
+   1892,
+   1940
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-tram-4.OHM-TRAM"
+  ],
+  "opposing": [],
+  "rationale": "Tranvia (tratto senza nome): in servizio dal 1892-11-15 al 1940-06-01.",
+  "title": "Tranvia (tratto senza nome)",
+  "dating": {
+   "label": "1892-11-15 – 1940-06-01",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Date registrate in OpenHistoricalMap"
+ },
+ {
+  "id": "ci-colonia-romana",
+  "subject": "colonia-romana",
+  "property": "wall_urbana",
+  "value": -183,
+  "precision": "estimated",
+  "evidence": [
+   "ci-colonia-romana.CI-TRECCANI-EAA",
+   "ci-colonia-romana.CI-TRECCANI-1935",
+   "ci-colonia-romana.CI-MARCHI-SERCHIA",
+   "ci-colonia-romana.CI-POLIMI"
+  ],
+  "opposing": [],
+  "rationale": "Castrum quadrato di circa 375–400 m di lato (14–16 ettari): decumano sulla via Emilia, cardo su strada Farini e strada Cavour, foro in piazza Garibaldi. In età tardoantica, dopo un’alluvione del V secolo, la città si restringe: i quartieri meridionali e sud-occidentali sono abbandonati e chiusi fuori da una nuova cinta (Marchi e Serchia 2021; Treccani EAA e 1935 parlano invece di un ampliamento sotto Teodorico).",
+  "title": "Colonia romana",
+  "dating": {
+   "label": "183 a.C.",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata, perimetro approssimato"
+ },
+ {
+  "id": "ci-cinta-1169",
+  "subject": "cinta-1169",
+  "property": "wall_urbana",
+  "value": 1169,
+  "precision": "estimated",
+  "evidence": [
+   "ci-cinta-1169.CI-TRECCANI-1935",
+   "ci-cinta-1169.CI-VESCOVI"
+  ],
+  "opposing": [],
+  "rationale": "Il vescovo Bernardo II allarga la città a nord fino a San Barnaba e a est: un rettangolo di circa 775 × 975 m.",
+  "title": "Cinta del 1169",
+  "dating": {
+   "label": "1169",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata, perimetro approssimato"
+ },
+ {
+  "id": "ci-cinta-1178",
+  "subject": "cinta-1178",
+  "property": "wall_urbana",
+  "value": 1178,
+  "precision": "estimated",
+  "evidence": [
+   "ci-cinta-1178.CI-TRECCANI-1935",
+   "ci-cinta-1178.CI-VESCOVI"
+  ],
+  "opposing": [],
+  "rationale": "Il fronte est avanza di circa 500 m e include San Sepolcro. Le fonti parlano di fossati: Treccani li colloca presso San Giacomo, Vescovi (2011) data al 1178 il fronte orientale già oltre San Sepolcro.",
+  "title": "Ampliamento del 1178",
+  "dating": {
+   "label": "1178",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata, perimetro approssimato"
+ },
+ {
+  "id": "ci-oltretorrente",
+  "subject": "oltretorrente",
+  "property": "wall_urbana",
+  "value": 1211,
+  "precision": "estimated",
+  "evidence": [
+   "ci-oltretorrente.CI-TRECCANI-1935",
+   "ci-oltretorrente.CI-W-URBANISTICA"
+  ],
+  "opposing": [],
+  "rationale": "Dopo lo spostamento del torrente si fortifica Capodiponte: fosse dal 1178, mura e Porta Santa Croce nel 1211–12, porta ricostruita in mattoni nel 1259.",
+  "title": "Oltretorrente fortificato",
+  "dating": {
+   "label": "1211 (1212 in alcune fonti)",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata, perimetro approssimato"
+ },
+ {
+  "id": "c-pilotta-cantiere",
+  "subject": "pilotta",
+  "property": "constructionPeriod",
+  "value": [
+   1583,
+   1611
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "c-pilotta-cantiere.C-MIC-PILOTTA",
+   "c-pilotta-cantiere.C-ITALIA-PILOTTA"
+  ],
+  "opposing": [],
+  "rationale": "Il Corridore è avviato con ogni probabilità intorno al 1583 (MiC); dal 1602 Simone Moschino costruisce per Ranuccio I i corpi attorno ai cortili (Italia.it). Il 1611 come fine dei lavori compare solo in fonti turistiche (Moschino muore nel 1610): è approssimato. Il palazzo non fu mai completato.",
+  "title": "Palazzo della Pilotta",
+  "dating": {
+   "label": "1583 circa – 1611 circa",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo con avvio probabile"
+ },
+ {
+  "id": "c-cittadella-dopoguerra",
+  "subject": "cittadella",
+  "property": "transformation",
+  "value": [
+   1946,
+   1960
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-dopoguerra.C05",
+   "c-cittadella-dopoguerra.C06"
+  ],
+  "opposing": [],
+  "rationale": "Dopo l’avvio della cessione al Comune (1946) il fossato viene ridotto, le caserme interne demolite e la porta sud ricostruita in modo pesante, perdendo le modanature in granito. Gli anni precisi non sono documentati.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "Secondo dopoguerra",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Periodo dalle schede del catalogo"
+ },
+ {
+  "id": "c-cittadella-restauro",
+  "subject": "cittadella",
+  "property": "restoration",
+  "value": [
+   2008,
+   2010
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-restauro.C06",
+   "c-cittadella-restauro.C05"
+  ],
+  "opposing": [],
+  "rationale": "Restauro del bastione di Santa Maria con scavi archeologici (2008–2010); il Comune promuove nel 2009 il recupero a parco pubblico (progetto dello studio Canali): consolidamento dei bastioni, ripristino delle due porte, oltre 12 ettari di verde.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "2008–2010",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Date dalle schede del catalogo"
+ },
+ {
+  "id": "c-cittadella-caserma",
+  "subject": "cittadella",
+  "property": "use",
+  "value": [
+   1818,
+   1859
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-cittadella-caserma.C05"
+  ],
+  "opposing": [],
+  "rationale": "Dal 1818 ospita per qualche tempo il Collegio militare; negli anni Quaranta e Cinquanta dell’Ottocento diventa caserma e magazzino militare. Nella piazza d’armi c’erano alloggi, stalle, depositi di munizioni e una chiesa.",
+  "title": "Cittadella",
+  "dating": {
+   "label": "1818; anni 1840–1850",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Date dalla scheda del catalogo"
+ },
+ {
+  "id": "t-1954",
+  "subject": "stadio-tardini",
+  "property": "transformation",
+  "value": 1954,
+  "precision": "documented",
+  "evidence": [
+   "t-1954.T-WEN"
+  ],
+  "opposing": [],
+  "rationale": "Impianto di illuminazione dell’Azienda Elettrica Comunale.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1954",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data da Wikipedia"
+ },
+ {
+  "id": "t-petitot",
+  "subject": "stadio-tardini",
+  "property": "ricostruzione",
+  "value": [
+   1985,
+   1990
+  ],
+  "precision": "documented",
+  "evidence": [
+   "t-petitot.T-WEN",
+   "t-petitot.T-SGUIDE"
+  ],
+  "opposing": [],
+  "rationale": "La tribuna principale (Petitot) viene ricostruita del tutto in cemento armato.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1985–1990",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Date da Wikipedia e StadiumGuide"
+ },
+ {
+  "id": "t-curve",
+  "subject": "stadio-tardini",
+  "property": "ricostruzione",
+  "value": [
+   1992,
+   1993
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "t-curve.T-WIT",
+   "t-curve.T-SGUIDE"
+  ],
+  "opposing": [],
+  "rationale": "Dopo la Coppa Italia 1991–92 viene ricostruita la curva Nord, l’anno dopo la curva Sud, a ridosso del campo: la pista sparisce e la pianta passa da ovale a squadrata. Resta la tribuna est, la più vecchia.",
+  "title": "Stadio Ennio Tardini",
+  "dating": {
+   "label": "1992–1993",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Sequenza da Wikipedia; anni dedotti"
+ },
+ {
+  "id": "duomo-tiburio",
+  "subject": "tiburio-duomo",
+  "property": "sostituzione",
+  "value": "Fine XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "duomo-tiburio.F005"
+  ],
+  "opposing": [],
+  "rationale": "Un tiburio ottagonale con cupola estradossata sostituisce quello quadrato a falde.",
+  "title": "Duomo, tiburio",
+  "dating": {
+   "label": "Fine XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "g-ponte",
+  "subject": "ponte-romano",
+  "property": "constructionPeriod",
+  "value": "Età romana; ricostruito in pietra nel 493",
+  "precision": "documented",
+  "evidence": [
+   "g-ponte.E01",
+   "g-ponte.E02",
+   "g-ponte.C13"
+  ],
+  "opposing": [],
+  "rationale": "Il ponte della via Emilia attraversava il torrente nel vecchio alveo. Due arcate sono oggi visibili nel sottopasso di strada Mazzini.",
+  "title": "Ponte romano",
+  "dating": {
+   "label": "Età romana; ricostruito in pietra nel 493",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "g-1177",
+  "subject": "torrente-parma",
+  "property": "deviazione",
+  "value": 1177,
+  "precision": "documented",
+  "evidence": [
+   "g-1177.E01",
+   "g-1177.E02",
+   "g-1177.C13"
+  ],
+  "opposing": [],
+  "rationale": "La piena tradizionalmente datata 1177 sposta il torrente verso ovest: il vecchio ponte resta all’asciutto e sul greto abbandonato si forma l’area della Ghiaia.",
+  "title": "Torrente Parma",
+  "dating": {
+   "label": "1177, secondo la tradizione locale",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data della tradizione locale"
+ },
+ {
+  "id": "g-beccherie-cantiere",
+  "subject": "beccherie",
+  "property": "constructionPeriod",
+  "value": [
+   1836,
+   1837
+  ],
+  "precision": "documented",
+  "evidence": [
+   "g-beccherie-cantiere.C16",
+   "g-beccherie-cantiere.E03"
+  ],
+  "opposing": [],
+  "rationale": "Lavori avviati nel marzo 1836 su progetto di Nicola Bettoli; fabbricato ultimato nel 1837, con 21 botteghe per la carne e una ghiacciaia.",
+  "title": "Beccherie",
+  "dating": {
+   "label": "1836–1837",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "g-beccherie-1838",
+  "subject": "beccherie",
+  "property": "donazione",
+  "value": 1838,
+  "precision": "documented",
+  "evidence": [
+   "g-beccherie-1838.C16"
+  ],
+  "opposing": [],
+  "rationale": "Maria Luigia dona il fabbricato al Comune.",
+  "title": "Beccherie",
+  "dating": {
+   "label": "12 gennaio 1838",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "g-iconografia",
+  "subject": "beccherie",
+  "property": "witness",
+  "value": "1839; anni Dieci del Novecento",
+  "precision": "documented",
+  "evidence": [
+   "g-iconografia.E05",
+   "g-iconografia.C-ICCD-DRUGMAN"
+  ],
+  "opposing": [],
+  "rationale": "Il dipinto di Giuseppe Drugman (1839 circa; l’esemplare di Palazzo Pitti è datato 1839–1846) e una cartolina degli anni Dieci mostrano il porticato e il mercato da punti di vista diversi.",
+  "title": "Beccherie, immagini",
+  "dating": {
+   "label": "1839; anni Dieci del Novecento",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Testimonianze iconografiche datate"
+ },
+ {
+  "id": "g-mercato-1851",
+  "subject": "piazza-ghiaia",
+  "property": "change_use",
+  "value": 1851,
+  "precision": "documented",
+  "evidence": [
+   "g-mercato-1851.C17"
+  ],
+  "opposing": [],
+  "rationale": "Mercato cittadino.",
+  "title": "Piazza Ghiaia",
+  "dating": {
+   "label": "1851",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "g-beccherie-1928",
+  "subject": "beccherie",
+  "property": "demolition",
+  "value": 1928,
+  "precision": "estimated",
+  "evidence": [
+   "g-beccherie-1928.E03",
+   "g-beccherie-1928.C-ICCD-DRUGMAN",
+   "g-beccherie-1928.C18"
+  ],
+  "opposing": [],
+  "rationale": "Le Beccherie vengono demolite per i lavori del Lungoparma.",
+  "title": "Beccherie",
+  "dating": {
+   "label": "1928",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno incerto, fonti discordanti"
+ },
+ {
+  "id": "g-box-1996",
+  "subject": "piazza-ghiaia",
+  "property": "transformation",
+  "value": 1996,
+  "precision": "documented",
+  "evidence": [
+   "g-box-1996.C17",
+   "g-box-1996.C18"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione dei nuovi box del mercato (domenica 1° dicembre 1996, progetto Ceci-Simonetti del 1995).",
+  "title": "Piazza Ghiaia",
+  "dating": {
+   "label": "1996",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data da fonte terziaria"
+ },
+ {
+  "id": "g-ponte-misure",
+  "subject": "ponte-romano",
+  "property": "constructionPeriod",
+  "value": "Età augustea; 493",
+  "precision": "documented",
+  "evidence": [
+   "g-ponte-misure.E06",
+   "g-ponte-misure.E08",
+   "g-ponte-misure.C13"
+  ],
+  "opposing": [],
+  "rationale": "Ponte lungo circa 140 m con undici arcate disuguali, sulla via Emilia; Teodorico lo ricostruisce nel 493 mantenendo le fondazioni.",
+  "title": "Ponte romano",
+  "dating": {
+   "label": "Età augustea; 493",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "g-ponte-interramento",
+  "subject": "ponte-romano",
+  "property": "transformation",
+  "value": "Dopo il 1177",
+  "precision": "documented",
+  "evidence": [
+   "g-ponte-interramento.C13",
+   "g-ponte-interramento.E01"
+  ],
+  "opposing": [],
+  "rationale": "Rimasto all’asciutto, il ponte viene inglobato nella via Emilia urbana e scompare sotto il livello stradale.",
+  "title": "Ponte romano",
+  "dating": {
+   "label": "Dopo il 1177",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Datazione per periodo"
+ },
+ {
+  "id": "g-ponte-ritrovamento",
+  "subject": "ponte-romano",
+  "property": "ritrovamento",
+  "value": 1966,
+  "precision": "documented",
+  "evidence": [
+   "g-ponte-ritrovamento.E08",
+   "g-ponte-ritrovamento.E06",
+   "g-ponte-ritrovamento.C13"
+  ],
+  "opposing": [],
+  "rationale": "Il ponte riemerge durante i lavori su strada Mazzini; due arcate restano visibili nel sottopasso.",
+  "title": "Ponte romano",
+  "dating": {
+   "label": "1966",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data documentata"
+ },
+ {
+  "id": "g-fiera-1227",
+  "subject": "piazza-ghiaia",
+  "property": "use",
+  "value": 1227,
+  "precision": "documented",
+  "evidence": [
+   "g-fiera-1227.C18",
+   "g-fiera-1227.E09",
+   "g-fiera-1227.E06"
+  ],
+  "opposing": [],
+  "rationale": "Secondo la tradizione nel 1227 si tiene nella Ghiaia Grande la prima fiera di sant’Ercolano; da allora il greto è mercato cittadino e, per secoli, mercato del bestiame (fino al 1838). Parma Welcome indica il 1232. Fra il 1177 e questa data il vecchio letto resta una distesa di sassi e ghiaia: le fonti non dicono se fosse coltivato o costruito.",
+  "title": "Ghiaia Grande",
+  "dating": {
+   "label": "1227, secondo la tradizione",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data della tradizione"
+ },
+ {
+  "id": "r-convento-835",
+  "subject": "convento",
+  "property": "foundation",
+  "value": 835,
+  "precision": "documented",
+  "evidence": [
+   "r-convento-835.R-SA"
+  ],
+  "opposing": [],
+  "rationale": "Fondazione della chiesa e del monastero di Sant’Alessandro.",
+  "title": "Chiesa e monastero di Sant’Alessandro",
+  "dating": {
+   "label": "835",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "r-convento-1810",
+  "subject": "convento",
+  "property": "soppressione",
+  "value": 1810,
+  "precision": "documented",
+  "evidence": [
+   "r-convento-1810.R-SA"
+  ],
+  "opposing": [],
+  "rationale": "Il governo napoleonico disperde la comunità monastica.",
+  "title": "Monastero di Sant’Alessandro",
+  "dating": {
+   "label": "1810",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "r-convento-1821",
+  "subject": "convento",
+  "property": "demolition",
+  "value": 1821,
+  "precision": "documented",
+  "evidence": [
+   "r-convento-1821.R-SA",
+   "r-convento-1821.C11"
+  ],
+  "opposing": [],
+  "rationale": "Gran parte del monastero viene abbattuta per fare posto al teatro; la chiesa resta.",
+  "title": "Monastero di Sant’Alessandro",
+  "dating": {
+   "label": "1821",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata; quali parti sopravvivano non è documentato"
+ },
+ {
+  "id": "r-chiesa-1784",
+  "subject": "sant-alessandro",
+  "property": "transformation",
+  "value": 1784,
+  "precision": "documented",
+  "evidence": [
+   "r-chiesa-1784.R-SA"
+  ],
+  "opposing": [],
+  "rationale": "Facciata di Antonio Bettoli.",
+  "title": "Chiesa di Sant’Alessandro",
+  "dating": {
+   "label": "1784",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "r-misure",
+  "subject": "teatro",
+  "property": "survey",
+  "value": 2011,
+  "precision": "documented",
+  "evidence": [
+   "r-misure.R-F"
+  ],
+  "opposing": [],
+  "rationale": "Edificio di 84 × 37,50 m, alto quasi trenta metri; boccascena di circa 14,50 m.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "Misure pubblicate nel 2011",
+   "granularity": "year"
+  },
+  "category": "modernSurvey",
+  "precisionNote": "Misure da studio acustico"
+ },
+ {
+  "id": "r-1849",
+  "subject": "teatro",
+  "property": "change_name",
+  "value": "1849; 1860 (Wikipedia); già Teatro Regio nel 1853 (sito del teatro)",
+  "precision": "documented",
+  "evidence": [
+   "r-1849.R-W",
+   "r-1849.R-O"
+  ],
+  "opposing": [],
+  "rationale": "Il Nuovo Teatro Ducale cambia nome sotto i Borbone: per Wikipedia Teatro Reale nel 1849 e Teatro Regio dal 1860; per il sito del teatro nel 1853 aveva già assunto ufficialmente il nome di Teatro Regio. Le fonti divergono.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "1849; 1860 (Wikipedia); già Teatro Regio nel 1853 (sito del teatro)",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Date riportate, attendibilità media"
+ },
+ {
+  "id": "r-1853",
+  "subject": "sala",
+  "property": "transformation",
+  "value": 1853,
+  "precision": "documented",
+  "evidence": [
+   "r-1853.C11",
+   "r-1853.R-O"
+  ],
+  "opposing": [],
+  "rationale": "Girolamo Magnani rifà gli ornati della sala in forme più fastose, con Luigi Montecchi e Luigi Bettoli; resta il sipario di Borghesi, mentre al suo soffitto si aggiungono una fascia purpurea e un fregio dorato; nuovo lampadario e illuminazione a gas.",
+  "title": "Sala del Teatro Regio",
+  "dating": {
+   "label": "1853",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "r-elettrico",
+  "subject": "teatro",
+  "property": "impianti",
+  "value": "1890 o 1907",
+  "precision": "estimated",
+  "evidence": [
+   "r-elettrico.R-W",
+   "r-elettrico.C11"
+  ],
+  "opposing": [],
+  "rationale": "Elettrificazione: le fonti indicano anni diversi (1890 e 1907).",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "1890 o 1907",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Fonti discordanti"
+ },
+ {
+  "id": "r-1926",
+  "subject": "sala",
+  "property": "transformation",
+  "value": 1926,
+  "precision": "documented",
+  "evidence": [
+   "r-1926.C11"
+  ],
+  "opposing": [],
+  "rationale": "Realizzazione del golfo mistico per l’orchestra.",
+  "title": "Sala del Teatro Regio",
+  "dating": {
+   "label": "1926",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "r-1944",
+  "subject": "teatro",
+  "property": "danno_bellico",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "r-1944.R-ICCD"
+  ],
+  "opposing": [],
+  "rationale": "Lo spostamento d’aria del bombardamento danneggia le decorazioni del Ridotto. Danni alla struttura non documentati qui.",
+  "title": "Ridotto del Teatro Regio",
+  "dating": {
+   "label": "13 maggio 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "r-1983",
+  "subject": "teatro",
+  "property": "terremoto",
+  "value": 1983,
+  "precision": "documented",
+  "evidence": [
+   "r-1983.R-W"
+  ],
+  "opposing": [],
+  "rationale": "Un terremoto rende il teatro temporaneamente inagibile.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "9 novembre 1983",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data riportata, attendibilità media"
+ },
+ {
+  "id": "r-restauri",
+  "subject": "teatro",
+  "property": "restoration",
+  "value": "1983 – anni Novanta",
+  "precision": "documented",
+  "evidence": [
+   "r-restauri.C11"
+  ],
+  "opposing": [],
+  "rationale": "Restauri condotti a teatro aperto: consolidamenti, torre scenica, palchi.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "1983 – anni Novanta",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Periodo documentato"
+ },
+ {
+  "id": "r-2000",
+  "subject": "teatro",
+  "property": "restoration",
+  "value": [
+   2000,
+   2001
+  ],
+  "precision": "documented",
+  "evidence": [
+   "r-2000.R-T"
+  ],
+  "opposing": [],
+  "rationale": "Restauro e ammodernamento per le Celebrazioni Verdiane.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "2000–2001",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo riportato, attendibilità media"
+ },
+ {
+  "id": "c-regio-cantiere",
+  "subject": "teatro",
+  "property": "constructionPeriod",
+  "value": [
+   1821,
+   1828
+  ],
+  "precision": "documented",
+  "evidence": [
+   "c-regio-cantiere.C11"
+  ],
+  "opposing": [],
+  "rationale": "Il «Nuovo Teatro Ducale» di Nicola Bettoli per Maria Luigia, sull’area del convento di Sant’Alessandro.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "1821–1828",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo documentato"
+ },
+ {
+  "id": "c-regio-1829",
+  "subject": "teatro",
+  "property": "inaugurazione",
+  "value": 1829,
+  "precision": "documented",
+  "evidence": [
+   "c-regio-1829.C11"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "16 maggio 1829",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "c-regio-1853",
+  "subject": "teatro",
+  "property": "transformation",
+  "value": 1853,
+  "precision": "documented",
+  "evidence": [
+   "c-regio-1853.C11"
+  ],
+  "opposing": [],
+  "rationale": "Trasformazione della sala.",
+  "title": "Teatro Regio",
+  "dating": {
+   "label": "1853",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Evento datato"
+ },
+ {
+  "id": "q21208521-inizio",
+  "subject": "q21208521",
+  "property": "constructionPeriod",
+  "value": 1712,
+  "precision": "documented",
+  "evidence": [
+   "q21208521-inizio.W-Q21208521"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "fontana del Trianon",
+  "dating": {
+   "label": "1712",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q56508163-inizio",
+  "subject": "q56508163",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q56508163-inizio.W-Q56508163"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "monumento al Parmigianino",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106083781-inizio",
+  "subject": "q106083781",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106083781-inizio.W-Q106083781"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Ponte Caprazucca",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106083781-ric-0",
+  "subject": "q106083781",
+  "property": "research",
+  "value": "XIII secolo (dopo il 1212)",
+  "precision": "documented",
+  "evidence": [
+   "q106083781-ric-0.R-S-W-SCOMPARSI"
+  ],
+  "opposing": [],
+  "rationale": "L’antico ponte di Donna Egidia sorge dopo il 1212; la data della struttura attuale non è nota.",
+  "title": "Ponte Caprazucca",
+  "dating": {
+   "label": "XIII secolo (dopo il 1212)",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194484-inizio",
+  "subject": "q21194484",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194484-inizio.W-Q21194484"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo della Provincia",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194484-ric-0",
+  "subject": "q21194484",
+  "property": "research",
+  "value": [
+   1833,
+   1841
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q21194484-ric-0.R-S-W-PROVINCIA"
+  ],
+  "opposing": [],
+  "rationale": "Costruito come Corpo di Guardia; sopraelevato nel 1913; danneggiato nel 1944.",
+  "title": "Palazzo della Provincia",
+  "dating": {
+   "label": "1833–1841 circa",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3671665-inizio",
+  "subject": "q3671665",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3671665-inizio.W-Q3671665"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Pietro",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671665-inizio-1",
+  "subject": "q3671665",
+  "property": "ricostruzione",
+  "value": 1762,
+  "precision": "documented",
+  "evidence": [
+   "q3671665-inizio-1.W-Q3671665"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Pietro",
+  "dating": {
+   "label": "1762",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671665-ric-0",
+  "subject": "q3671665",
+  "property": "research",
+  "value": [
+   1418,
+   1492
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3671665-ric-0.R-S-W-SPIETRO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione gotica di Cristoforo Zaneschi.",
+  "title": "Chiesa di San Pietro",
+  "dating": {
+   "label": "1418–1492",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3671665-ric-1",
+  "subject": "q3671665",
+  "property": "research",
+  "value": [
+   1707,
+   1762
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3671665-ric-1.R-S-W-SPIETRO"
+  ],
+  "opposing": [],
+  "rationale": "La chiesa gotica viene demolita e ricostruita; facciata neoclassica di Petitot (1760–62).",
+  "title": "Chiesa di San Pietro",
+  "dating": {
+   "label": "1707–1762",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q25303374-inizio",
+  "subject": "q25303374",
+  "property": "constructionPeriod",
+  "value": 1261,
+  "precision": "documented",
+  "evidence": [
+   "q25303374-inizio.W-Q25303374"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "porta San Francesco e barriera Bixio",
+  "dating": {
+   "label": "1261",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q106077376-inizio",
+  "subject": "q106077376",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077376-inizio.W-Q106077376"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "villa Picedi",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077359-inizio",
+  "subject": "q106077359",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077359-inizio.W-Q106077359"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Gandolfi",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673796-inizio",
+  "subject": "q3673796",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673796-inizio.W-Q3673796"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Tempio",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672108-inizio",
+  "subject": "q3672108",
+  "property": "constructionPeriod",
+  "value": 1720,
+  "precision": "documented",
+  "evidence": [
+   "q3672108-inizio.W-Q3672108"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Tiburzio",
+  "dating": {
+   "label": "1720",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672108-inizio-1",
+  "subject": "q3672108",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672108-inizio-1.W-Q3672108"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Tiburzio",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669603-inizio",
+  "subject": "q3669603",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3669603-inizio.W-Q3669603"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Benedetto",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669603-ric-0",
+  "subject": "q3669603",
+  "property": "research",
+  "value": 947,
+  "precision": "documented",
+  "evidence": [
+   "q3669603-ric-0.R-S-W-SBENEDETTO"
+  ],
+  "opposing": [],
+  "rationale": "Fondazione della chiesa.",
+  "title": "Chiesa di San Benedetto",
+  "dating": {
+   "label": "947",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3669603-ric-1",
+  "subject": "q3669603",
+  "property": "research",
+  "value": [
+   1498,
+   1501
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3669603-ric-1.R-S-W-SBENEDETTO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione su progetto di Bernardino Zaccagni.",
+  "title": "Chiesa di San Benedetto",
+  "dating": {
+   "label": "1498–1501",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3629506-inizio",
+  "subject": "q3629506",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3629506-inizio.W-Q3629506"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "auditorium Niccolò Paganini",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3629506-inizio-1",
+  "subject": "q3629506",
+  "property": "ricostruzione",
+  "value": 2001,
+  "precision": "documented",
+  "evidence": [
+   "q3629506-inizio-1.W-Q3629506"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "auditorium Niccolò Paganini",
+  "dating": {
+   "label": "2001",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3629506-ric-0",
+  "subject": "q3629506",
+  "property": "research",
+  "value": [
+   1999,
+   2001
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3629506-ric-0.R-S-RPBW-PAGANINI"
+  ],
+  "opposing": [],
+  "rationale": "L’ex zuccherificio Eridania diventa auditorium su progetto di Renzo Piano; inaugurato il 15 novembre 2001.",
+  "title": "Auditorium Niccolò Paganini",
+  "dating": {
+   "label": "1999–2001",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q3669176-inizio",
+  "subject": "q3669176",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3669176-inizio.W-Q3669176"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa della Santissima Annunziata",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669176-ric-0",
+  "subject": "q3669176",
+  "property": "research",
+  "value": [
+   1566,
+   1626
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3669176-ric-0.R-S-ICCD-ANNUNZIATA",
+   "q3669176-ric-0.R-S-W-ANNUNZIATA"
+  ],
+  "opposing": [],
+  "rationale": "Nuova chiesa a pianta ellittica di Giovan Battista Fornovo (prima pietra 4 giugno 1566); finiture e affreschi delle cupole fino agli anni Trenta del Seicento.",
+  "title": "Chiesa della Santissima Annunziata",
+  "dating": {
+   "label": "1566–1626",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q25303378-inizio",
+  "subject": "q25303378",
+  "property": "constructionPeriod",
+  "value": 1212,
+  "precision": "documented",
+  "evidence": [
+   "q25303378-inizio.W-Q25303378"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "porta Santa Croce",
+  "dating": {
+   "label": "1212",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q25303378-inizio-1",
+  "subject": "q25303378",
+  "property": "ricostruzione",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q25303378-inizio-1.W-Q25303378"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "porta Santa Croce",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q25303378-ric-0",
+  "subject": "q25303378",
+  "property": "research",
+  "value": 1545,
+  "precision": "documented",
+  "evidence": [
+   "q25303378-ric-0.R-S-W-PORTASC"
+  ],
+  "opposing": [],
+  "rationale": "Porta ricostruita.",
+  "title": "Porta Santa Croce",
+  "dating": {
+   "label": "1545",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670168-inizio",
+  "subject": "q3670168",
+  "property": "constructionPeriod",
+  "value": 1625,
+  "precision": "documented",
+  "evidence": [
+   "q3670168-inizio.W-Q3670168"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Francesco di Paola",
+  "dating": {
+   "label": "1625",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3670985-inizio",
+  "subject": "q3670985",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3670985-inizio.W-Q3670985"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Marcellino",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670985-ric-0",
+  "subject": "q3670985",
+  "property": "research",
+  "value": 1074,
+  "precision": "documented",
+  "evidence": [
+   "q3670985-ric-0.R-S-W-SMARCELLINO"
+  ],
+  "opposing": [],
+  "rationale": "Prima menzione della chiesa.",
+  "title": "Chiesa di San Marcellino",
+  "dating": {
+   "label": "1074",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670985-ric-1",
+  "subject": "q3670985",
+  "property": "research",
+  "value": 1543,
+  "precision": "documented",
+  "evidence": [
+   "q3670985-ric-1.R-S-W-SMARCELLINO"
+  ],
+  "opposing": [],
+  "rationale": "Consacrazione della chiesa ricostruita quasi per intero.",
+  "title": "Chiesa di San Marcellino",
+  "dating": {
+   "label": "1543",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3673443-inizio",
+  "subject": "q3673443",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673443-inizio.W-Q3673443"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria Maddalena",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671237-inizio",
+  "subject": "q3671237",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3671237-inizio.W-Q3671237"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Michele",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671237-inizio-1",
+  "subject": "q3671237",
+  "property": "ricostruzione",
+  "value": 1877,
+  "precision": "documented",
+  "evidence": [
+   "q3671237-inizio-1.W-Q3671237"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Michele",
+  "dating": {
+   "label": "1877",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671237-ric-0",
+  "subject": "q3671237",
+  "property": "research",
+  "value": 1514,
+  "precision": "documented",
+  "evidence": [
+   "q3671237-ric-0.R-S-W-SMICHELE"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruita sul lato opposto della strada da Giorgio da Erba (la chiesa precedente è attestata dal 1136).",
+  "title": "Chiesa di San Michele",
+  "dating": {
+   "label": "1514 circa",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3884727-inizio",
+  "subject": "q3884727",
+  "property": "constructionPeriod",
+  "value": 1734,
+  "precision": "documented",
+  "evidence": [
+   "q3884727-inizio.W-Q3884727"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "oratorio di San Quirino",
+  "dating": {
+   "label": "1734",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3884727-inizio-1",
+  "subject": "q3884727",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3884727-inizio-1.W-Q3884727"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "oratorio di San Quirino",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106084144-inizio",
+  "subject": "q106084144",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106084144-inizio.W-Q106084144"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa del Corpus Domini",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672124-inizio",
+  "subject": "q3672124",
+  "property": "constructionPeriod",
+  "value": 1850,
+  "precision": "documented",
+  "evidence": [
+   "q3672124-inizio.W-Q3672124"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Tommaso",
+  "dating": {
+   "label": "1850",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671978-inizio",
+  "subject": "q3671978",
+  "property": "constructionPeriod",
+  "value": 1908,
+  "precision": "documented",
+  "evidence": [
+   "q3671978-inizio.W-Q3671978"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Salvatore",
+  "dating": {
+   "label": "1908",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q106077471-inizio",
+  "subject": "q106077471",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077471-inizio.W-Q106077471"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "villino Bonazzi",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194382-inizio",
+  "subject": "q21194382",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194382-inizio.W-Q21194382"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "casinetto Petitot",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669518-inizio",
+  "subject": "q3669518",
+  "property": "constructionPeriod",
+  "value": 1633,
+  "precision": "documented",
+  "evidence": [
+   "q3669518-inizio.W-Q3669518"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Bartolomeo",
+  "dating": {
+   "label": "1633",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3669518-inizio-1",
+  "subject": "q3669518",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3669518-inizio-1.W-Q3669518"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Bartolomeo",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671834-inizio",
+  "subject": "q3671834",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3671834-inizio.W-Q3671834"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Quintino",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671834-ric-0",
+  "subject": "q3671834",
+  "property": "research",
+  "value": 1560,
+  "precision": "documented",
+  "evidence": [
+   "q3671834-ric-0.R-S-W-SQUINTINO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione su progetto di Giovanni Battista Fornovo.",
+  "title": "Chiesa di San Quintino",
+  "dating": {
+   "label": "verso il 1560",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670956-inizio",
+  "subject": "q3670956",
+  "property": "constructionPeriod",
+  "value": 1786,
+  "precision": "documented",
+  "evidence": [
+   "q3670956-inizio.W-Q3670956"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Luca",
+  "dating": {
+   "label": "1786",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672638-inizio",
+  "subject": "q3672638",
+  "property": "constructionPeriod",
+  "value": 1712,
+  "precision": "documented",
+  "evidence": [
+   "q3672638-inizio.W-Q3672638"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Sant'Antonio Abate",
+  "dating": {
+   "label": "1712",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672638-inizio-1",
+  "subject": "q3672638",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672638-inizio-1.W-Q3672638"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Sant'Antonio Abate",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673041-inizio",
+  "subject": "q3673041",
+  "property": "constructionPeriod",
+  "value": "XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673041-inizio.W-Q3673041"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Elisabetta",
+  "dating": {
+   "label": "XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673041-inizio-1",
+  "subject": "q3673041",
+  "property": "ricostruzione",
+  "value": 1662,
+  "precision": "documented",
+  "evidence": [
+   "q3673041-inizio-1.W-Q3673041"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Elisabetta",
+  "dating": {
+   "label": "1662",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673041-ric-0",
+  "subject": "q3673041",
+  "property": "research",
+  "value": [
+   1662,
+   1674
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3673041-ric-0.R-S-W-SELISABETTA"
+  ],
+  "opposing": [],
+  "rationale": "Carlo Magnani costruisce la chiesa al posto dell’oratorio delle monache (monastero dal 1487).",
+  "title": "Chiesa di Santa Elisabetta",
+  "dating": {
+   "label": "1662–1674",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3884489-inizio",
+  "subject": "q3884489",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3884489-inizio.W-Q3884489"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "oratorio dell'Immacolata Concezione",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3884489-ric-0",
+  "subject": "q3884489",
+  "property": "research",
+  "value": 1521,
+  "precision": "documented",
+  "evidence": [
+   "q3884489-ric-0.R-S-W-IMMACOLATA"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione dell’oratorio (prima cappella del 1472).",
+  "title": "Oratorio dell’Immacolata Concezione",
+  "dating": {
+   "label": "1521",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21076808-inizio",
+  "subject": "q21076808",
+  "property": "constructionPeriod",
+  "value": 1913,
+  "precision": "documented",
+  "evidence": [
+   "q21076808-inizio.W-Q21076808"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "monumento a Giuseppe Verdi",
+  "dating": {
+   "label": "1913",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q21076808-ric-0",
+  "subject": "q21076808",
+  "property": "research",
+  "value": [
+   1913,
+   1920
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q21076808-ric-0.R-S-ER-VERDI"
+  ],
+  "opposing": [],
+  "rationale": "Monumento di Lamberto Cusani con bronzi di Ettore Ximenes, inaugurato il 22 febbraio 1920; danneggiato nel 1944, ne resta l’ara.",
+  "title": "Monumento a Giuseppe Verdi",
+  "dating": {
+   "label": "1913–1920",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q3670776-inizio",
+  "subject": "q3670776",
+  "property": "constructionPeriod",
+  "value": 1928,
+  "precision": "documented",
+  "evidence": [
+   "q3670776-inizio.W-Q3670776"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Leonardo",
+  "dating": {
+   "label": "1928",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q29016614-inizio",
+  "subject": "q29016614",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q29016614-inizio.W-Q29016614"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "oratorio di Santa Maria della Pace",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q29016614-inizio-1",
+  "subject": "q29016614",
+  "property": "ricostruzione",
+  "value": 1669,
+  "precision": "documented",
+  "evidence": [
+   "q29016614-inizio-1.W-Q29016614"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "oratorio di Santa Maria della Pace",
+  "dating": {
+   "label": "1669",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3891602-inizio",
+  "subject": "q3891602",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3891602-inizio.W-Q3891602"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo di Riserva",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3891602-ric-0",
+  "subject": "q3891602",
+  "property": "research",
+  "value": 1673,
+  "precision": "documented",
+  "evidence": [
+   "q3891602-ric-0.R-S-W-RISERVA"
+  ],
+  "opposing": [],
+  "rationale": "Palazzo di Riserva.",
+  "title": "Palazzo di Riserva",
+  "dating": {
+   "label": "1673",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3674238-inizio",
+  "subject": "q3674238",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3674238-inizio.W-Q3674238"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Teresa del Bambin Gesù",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3674238-inizio-1",
+  "subject": "q3674238",
+  "property": "ricostruzione",
+  "value": 1864,
+  "precision": "documented",
+  "evidence": [
+   "q3674238-inizio-1.W-Q3674238"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Teresa del Bambin Gesù",
+  "dating": {
+   "label": "1864",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3674238-ric-0",
+  "subject": "q3674238",
+  "property": "research",
+  "value": 1617,
+  "precision": "documented",
+  "evidence": [
+   "q3674238-ric-0.R-S-W-STERESA"
+  ],
+  "opposing": [],
+  "rationale": "La Confraternita dei Rossi fonda la chiesa della Trinità Nuova; ampliamenti nel 1636, 1685 e 1693.",
+  "title": "Chiesa di Santa Teresa del Bambin Gesù",
+  "dating": {
+   "label": "1617",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q56508047-inizio",
+  "subject": "q56508047",
+  "property": "constructionPeriod",
+  "value": "XIV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q56508047-inizio.W-Q56508047"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "torrione visconteo",
+  "dating": {
+   "label": "XIV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q56508047-ric-0",
+  "subject": "q56508047",
+  "property": "research",
+  "value": 1356,
+  "precision": "documented",
+  "evidence": [
+   "q56508047-ric-0.R-S-CAT-TORRIONE"
+  ],
+  "opposing": [],
+  "rationale": "Torre viscontea a difesa della testa del ponte (catalogo: «Torrione del Giardino»).",
+  "title": "Torrione visconteo",
+  "dating": {
+   "label": "1356",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q106083371-inizio",
+  "subject": "q106083371",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106083371-inizio.W-Q106083371"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Serre degli Aranci",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670244-inizio",
+  "subject": "q3670244",
+  "property": "constructionPeriod",
+  "value": "XII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3670244-inizio.W-Q3670244"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Giacomo",
+  "dating": {
+   "label": "XII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670244-inizio-1",
+  "subject": "q3670244",
+  "property": "ricostruzione",
+  "value": 1899,
+  "precision": "documented",
+  "evidence": [
+   "q3670244-inizio-1.W-Q3670244"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Giacomo",
+  "dating": {
+   "label": "1899",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3670244-ric-0",
+  "subject": "q3670244",
+  "property": "research",
+  "value": 1143,
+  "precision": "documented",
+  "evidence": [
+   "q3670244-ric-0.R-S-W-SGIACOMO",
+   "q3670244-ric-0.R-S-TRECCANI-EAM"
+  ],
+  "opposing": [],
+  "rationale": "Prima attestazione (entro il 1143): priorato dell’abbazia di San Giovanni Evangelista con un ospizio per i pellegrini, sulla via Emilia nel borgo di Capo di Ponte, oltre il torrente. Il borgo non aveva ancora mura (fosse dal 1178). Il documento del 1143 non è indicato dalla fonte.",
+  "title": "Chiesa di San Giacomo",
+  "dating": {
+   "label": "1143",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670244-ric-1",
+  "subject": "q3670244",
+  "property": "research",
+  "value": 1732,
+  "precision": "documented",
+  "evidence": [
+   "q3670244-ric-1.R-S-ICCD-SGIACOMO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione tardo-barocca: è l’edificio di oggi, il volume in scena.",
+  "title": "Chiesa di San Giacomo",
+  "dating": {
+   "label": "1732 circa",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q3673732-inizio",
+  "subject": "q3673732",
+  "property": "constructionPeriod",
+  "value": 1635,
+  "precision": "documented",
+  "evidence": [
+   "q3673732-inizio.W-Q3673732"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Fiore",
+  "dating": {
+   "label": "1635",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673732-inizio-1",
+  "subject": "q3673732",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673732-inizio-1.W-Q3673732"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Fiore",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673977-inizio",
+  "subject": "q3673977",
+  "property": "constructionPeriod",
+  "value": 1617,
+  "precision": "documented",
+  "evidence": [
+   "q3673977-inizio.W-Q3673977"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria delle Grazie",
+  "dating": {
+   "label": "1617",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673977-inizio-1",
+  "subject": "q3673977",
+  "property": "ricostruzione",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673977-inizio-1.W-Q3673977"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Maria delle Grazie",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673977-ric-0",
+  "subject": "q3673977",
+  "property": "research",
+  "value": [
+   1617,
+   1621
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3673977-ric-0.R-S-W-GRAZIE"
+  ],
+  "opposing": [],
+  "rationale": "Prima pietra 1 giugno 1617; nel 1621 la confraternita ne prende possesso (fine lavori non indicata esplicitamente).",
+  "title": "Chiesa di Santa Maria delle Grazie",
+  "dating": {
+   "label": "1617–1621",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21208559-inizio",
+  "subject": "q21208559",
+  "property": "opening",
+  "value": 1941,
+  "precision": "documented",
+  "evidence": [
+   "q21208559-inizio.W-Q21208559"
+  ],
+  "opposing": [],
+  "rationale": "Data di apertura registrata in Wikidata.",
+  "title": "teatro al Parco",
+  "dating": {
+   "label": "1941",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q21208559-ric-0",
+  "subject": "q21208559",
+  "property": "research",
+  "value": 1939,
+  "precision": "documented",
+  "evidence": [
+   "q21208559-ric-0.R-S-SAM-197002"
+  ],
+  "opposing": [],
+  "rationale": "Teatro nel Parco Ducale.",
+  "title": "Teatro al Parco",
+  "dating": {
+   "label": "1939",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q106077444-inizio",
+  "subject": "q106077444",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077444-inizio.W-Q106077444"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzetto della Dogana",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670636-inizio",
+  "subject": "q3670636",
+  "property": "constructionPeriod",
+  "value": 1626,
+  "precision": "documented",
+  "evidence": [
+   "q3670636-inizio.W-Q3670636"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Giuseppe",
+  "dating": {
+   "label": "1626",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3670636-ric-0",
+  "subject": "q3670636",
+  "property": "research",
+  "value": [
+   1626,
+   1666
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3670636-ric-0.R-S-W-SGIUSEPPE"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione e ampliamento su progetto di Girolamo Rainaldi, rallentati dalla peste (1662 nell’infobox di Wikipedia).",
+  "title": "Chiesa di San Giuseppe",
+  "dating": {
+   "label": "1626–1666",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3672414-inizio",
+  "subject": "q3672414",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672414-inizio.W-Q3672414"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Sant'Andrea",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672414-ric-0",
+  "subject": "q3672414",
+  "property": "research",
+  "value": 1177,
+  "precision": "documented",
+  "evidence": [
+   "q3672414-ric-0.R-S-W-SANDREA"
+  ],
+  "opposing": [],
+  "rationale": "Prima menzione documentaria della chiesa.",
+  "title": "Chiesa di Sant’Andrea",
+  "dating": {
+   "label": "21 luglio 1177",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3669444-inizio",
+  "subject": "q3669444",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3669444-inizio.W-Q3669444"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Ognissanti",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669444-inizio-1",
+  "subject": "q3669444",
+  "property": "ricostruzione",
+  "value": 1826,
+  "precision": "documented",
+  "evidence": [
+   "q3669444-inizio-1.W-Q3669444"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Ognissanti",
+  "dating": {
+   "label": "1826",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3669444-ric-0",
+  "subject": "q3669444",
+  "property": "research",
+  "value": 1230,
+  "precision": "documented",
+  "evidence": [
+   "q3669444-ric-0.R-S-W-OGNISSANTI"
+  ],
+  "opposing": [],
+  "rationale": "Prima menzione della chiesa.",
+  "title": "Chiesa di Ognissanti",
+  "dating": {
+   "label": "1230",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3669444-ric-1",
+  "subject": "q3669444",
+  "property": "research",
+  "value": 1485,
+  "precision": "documented",
+  "evidence": [
+   "q3669444-ric-1.R-S-W-OGNISSANTI"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione.",
+  "title": "Chiesa di Ognissanti",
+  "dating": {
+   "label": "1485",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3672879-inizio",
+  "subject": "q3672879",
+  "property": "constructionPeriod",
+  "value": "anni 1000",
+  "precision": "documented",
+  "evidence": [
+   "q3672879-inizio.W-Q3672879"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Sant'Uldarico",
+  "dating": {
+   "label": "anni 1000",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Decennio da Wikidata"
+ },
+ {
+  "id": "q3672879-inizio-1",
+  "subject": "q3672879",
+  "property": "ricostruzione",
+  "value": 1440,
+  "precision": "documented",
+  "evidence": [
+   "q3672879-inizio-1.W-Q3672879"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Sant'Uldarico",
+  "dating": {
+   "label": "1440",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672879-inizio-2",
+  "subject": "q3672879",
+  "property": "ricostruzione",
+  "value": 1762,
+  "precision": "documented",
+  "evidence": [
+   "q3672879-inizio-2.W-Q3672879"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Sant'Uldarico",
+  "dating": {
+   "label": "1762",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672879-ric-0",
+  "subject": "q3672879",
+  "property": "research",
+  "value": 1005,
+  "precision": "documented",
+  "evidence": [
+   "q3672879-ric-0.R-S-W-ULDARICO"
+  ],
+  "opposing": [],
+  "rationale": "Prima attestazione con il monastero benedettino femminile.",
+  "title": "Chiesa di Sant’Uldarico",
+  "dating": {
+   "label": "1005–1015",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3672987-inizio",
+  "subject": "q3672987",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672987-inizio.W-Q3672987"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Cristina",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672987-inizio-1",
+  "subject": "q3672987",
+  "property": "ricostruzione",
+  "value": 1707,
+  "precision": "documented",
+  "evidence": [
+   "q3672987-inizio-1.W-Q3672987"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Cristina",
+  "dating": {
+   "label": "1707",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672987-ric-0",
+  "subject": "q3672987",
+  "property": "research",
+  "value": [
+   1649,
+   1662
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3672987-ric-0.R-S-W-SCRISTINA"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione integrale dei Teatini; facciata rimasta incompiuta.",
+  "title": "Chiesa di Santa Cristina",
+  "dating": {
+   "label": "1649–1662",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3673661-inizio",
+  "subject": "q3673661",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673661-inizio.W-Q3673661"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria degli Angeli",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673661-ric-0",
+  "subject": "q3673661",
+  "property": "research",
+  "value": [
+   1562,
+   1569
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3673661-ric-0.R-S-W-ANGELI"
+  ],
+  "opposing": [],
+  "rationale": "Costruzione su progetto di Giovanni Francesco Testa, inaugurata il 5 agosto 1569.",
+  "title": "Chiesa di Santa Maria degli Angeli",
+  "dating": {
+   "label": "1562–1569",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194396-inizio",
+  "subject": "q21194396",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194396-inizio.W-Q21194396"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo del Comune",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194396-ric-0",
+  "subject": "q21194396",
+  "property": "research",
+  "value": [
+   1627,
+   1628
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q21194396-ric-0.R-S-ICCD-TORRE"
+  ],
+  "opposing": [],
+  "rationale": "Il palazzo è ricostruito dopo il crollo della torre civica del 1606.",
+  "title": "Palazzo del Comune",
+  "dating": {
+   "label": "1627–1628",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q21208598-inizio",
+  "subject": "q21208598",
+  "property": "constructionPeriod",
+  "value": 1769,
+  "precision": "documented",
+  "evidence": [
+   "q21208598-inizio.W-Q21208598"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "tempietto d'Arcadia",
+  "dating": {
+   "label": "1769",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q106084150-inizio",
+  "subject": "q106084150",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106084150-inizio.W-Q106084150"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "ponte Giuseppe Verdi",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106084150-ric-0",
+  "subject": "q106084150",
+  "property": "research",
+  "value": [
+   1902,
+   1903
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q106084150-ric-0.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Progetto di Ferrari del 1901, lavori dal 1902 all’ottobre 1903, sull’asse Pilotta–Parco Ducale.",
+  "title": "Ponte Verdi",
+  "dating": {
+   "label": "1901–1903",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q21208466-inizio",
+  "subject": "q21208466",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21208466-inizio.W-Q21208466"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "arco di San Lazzaro",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21208466-ric-0",
+  "subject": "q21208466",
+  "property": "research",
+  "value": 1628,
+  "precision": "documented",
+  "evidence": [
+   "q21208466-ric-0.R-S-W-SLAZZARO"
+  ],
+  "opposing": [],
+  "rationale": "Costruzione dell’arco.",
+  "title": "Arco di San Lazzaro",
+  "dating": {
+   "label": "1628",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q738463-inizio",
+  "subject": "q738463",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q738463-inizio.W-Q738463"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Sepolcro",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q738463-inizio-1",
+  "subject": "q738463",
+  "property": "ricostruzione",
+  "value": 1701,
+  "precision": "documented",
+  "evidence": [
+   "q738463-inizio-1.W-Q738463"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Sepolcro",
+  "dating": {
+   "label": "1701",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q22071373-inizio",
+  "subject": "q22071373",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q22071373-inizio.W-Q22071373"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo della Cassa di Risparmio",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q22071373-ric-0",
+  "subject": "q22071373",
+  "property": "research",
+  "value": [
+   1913,
+   1915
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q22071373-ric-0.R-S-W-CASSA"
+  ],
+  "opposing": [],
+  "rationale": "Nuova sede su progetto di Luigi Broggi e Cesare Nava.",
+  "title": "Palazzo della Cassa di Risparmio",
+  "dating": {
+   "label": "1913–1915",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194476-inizio",
+  "subject": "q21194476",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194476-inizio.W-Q21194476"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo del Podestà",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194476-ric-0",
+  "subject": "q21194476",
+  "property": "research",
+  "value": [
+   1221,
+   1240
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q21194476-ric-0.R-S-W-PODESTA"
+  ],
+  "opposing": [],
+  "rationale": "Costruzione sotto il podestà Torello da Strada (1221–1223 nel Catalogo, scheda forse riferita a un altro palazzo).",
+  "title": "Palazzo del Podestà",
+  "dating": {
+   "label": "1221–1240",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3889976-inizio",
+  "subject": "q3889976",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3889976-inizio.W-Q3889976"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Dalla Rosa Prati",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3889976-ric-0",
+  "subject": "q3889976",
+  "property": "research",
+  "value": 1222,
+  "precision": "documented",
+  "evidence": [
+   "q3889976-ric-0.R-S-W-DALLAROSA"
+  ],
+  "opposing": [],
+  "rationale": "Il palazzo medievale degli Adami è già attestato; facciata neoclassica della seconda metà del Settecento.",
+  "title": "Palazzo Dalla Rosa Prati",
+  "dating": {
+   "label": "1222",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q25303371-inizio",
+  "subject": "q25303371",
+  "property": "constructionPeriod",
+  "value": 1486,
+  "precision": "documented",
+  "evidence": [
+   "q25303371-inizio.W-Q25303371"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santo Stefano",
+  "dating": {
+   "label": "1486",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3884662-inizio",
+  "subject": "q3884662",
+  "property": "constructionPeriod",
+  "value": 1760,
+  "precision": "documented",
+  "evidence": [
+   "q3884662-inizio.W-Q3884662"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "oratorio di San Giobbe",
+  "dating": {
+   "label": "1760",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3669468-inizio",
+  "subject": "q3669468",
+  "property": "constructionPeriod",
+  "value": 1647,
+  "precision": "documented",
+  "evidence": [
+   "q3669468-inizio.W-Q3669468"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Barnaba",
+  "dating": {
+   "label": "1647",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672943-inizio",
+  "subject": "q3672943",
+  "property": "constructionPeriod",
+  "value": 1196,
+  "precision": "documented",
+  "evidence": [
+   "q3672943-inizio.W-Q3672943"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Cecilia",
+  "dating": {
+   "label": "1196",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672943-inizio-1",
+  "subject": "q3672943",
+  "property": "ricostruzione",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672943-inizio-1.W-Q3672943"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Cecilia",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673111-inizio",
+  "subject": "q3673111",
+  "property": "constructionPeriod",
+  "value": 1615,
+  "precision": "documented",
+  "evidence": [
+   "q3673111-inizio.W-Q3673111"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Lucia",
+  "dating": {
+   "label": "1615",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673111-inizio-1",
+  "subject": "q3673111",
+  "property": "ricostruzione",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673111-inizio-1.W-Q3673111"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Lucia",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3669223-inizio",
+  "subject": "q3669223",
+  "property": "constructionPeriod",
+  "value": 1230,
+  "precision": "documented",
+  "evidence": [
+   "q3669223-inizio.W-Q3669223"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa della Santissima Trinità",
+  "dating": {
+   "label": "1230",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3669223-inizio-1",
+  "subject": "q3669223",
+  "property": "ricostruzione",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3669223-inizio-1.W-Q3669223"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa della Santissima Trinità",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672178-inizio",
+  "subject": "q3672178",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3672178-inizio.W-Q3672178"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Vitale",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3672178-inizio-1",
+  "subject": "q3672178",
+  "property": "ricostruzione",
+  "value": 1651,
+  "precision": "documented",
+  "evidence": [
+   "q3672178-inizio-1.W-Q3672178"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Vitale",
+  "dating": {
+   "label": "1651",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3672178-ric-0",
+  "subject": "q3672178",
+  "property": "research",
+  "value": [
+   1651,
+   1676
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3672178-ric-0.R-S-CAT-SVITALE"
+  ],
+  "opposing": [],
+  "rationale": "Chiesa barocca di Cristoforo Rangoni detto Ficarelli, consacrata nel 1658 prima della fine dei lavori.",
+  "title": "Chiesa di San Vitale",
+  "dating": {
+   "label": "1651–1676",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q3884810-inizio",
+  "subject": "q3884810",
+  "property": "constructionPeriod",
+  "value": 1663,
+  "precision": "documented",
+  "evidence": [
+   "q3884810-inizio.W-Q3884810"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "oratorio di Sant'Ilario",
+  "dating": {
+   "label": "1663",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673015-inizio",
+  "subject": "q3673015",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673015-inizio.W-Q3673015"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Croce",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673015-inizio-1",
+  "subject": "q3673015",
+  "property": "ricostruzione",
+  "value": 1666,
+  "precision": "documented",
+  "evidence": [
+   "q3673015-inizio-1.W-Q3673015"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Croce",
+  "dating": {
+   "label": "1666",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673015-ric-0",
+  "subject": "q3673015",
+  "property": "research",
+  "value": 1222,
+  "precision": "documented",
+  "evidence": [
+   "q3673015-ric-0.R-S-W-SANTACROCE"
+  ],
+  "opposing": [],
+  "rationale": "Chiesa romanica consacrata dal vescovo Grazia.",
+  "title": "Chiesa di Santa Croce",
+  "dating": {
+   "label": "1222",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3673015-ric-1",
+  "subject": "q3673015",
+  "property": "research",
+  "value": [
+   1635,
+   1666
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3673015-ric-1.R-S-W-SANTACROCE"
+  ],
+  "opposing": [],
+  "rationale": "Trasformazione seicentesca: navate sopraelevate, presbiterio e cupola.",
+  "title": "Chiesa di Santa Croce",
+  "dating": {
+   "label": "1635–1666",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3673762-inizio",
+  "subject": "q3673762",
+  "property": "constructionPeriod",
+  "value": 1604,
+  "precision": "documented",
+  "evidence": [
+   "q3673762-inizio.W-Q3673762"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Quartiere",
+  "dating": {
+   "label": "1604",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673762-inizio-1",
+  "subject": "q3673762",
+  "property": "ricostruzione",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673762-inizio-1.W-Q3673762"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Quartiere",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673762-ric-0",
+  "subject": "q3673762",
+  "property": "research",
+  "value": [
+   1604,
+   1619
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3673762-ric-0.R-S-W-QUARTIERE"
+  ],
+  "opposing": [],
+  "rationale": "Chiesa a pianta centrale: prima pietra 1604, completata nel 1619.",
+  "title": "Chiesa di Santa Maria del Quartiere",
+  "dating": {
+   "label": "1604–1619",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670156-inizio",
+  "subject": "q3670156",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3670156-inizio.W-Q3670156"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Francesco del Prato",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670156-inizio-1",
+  "subject": "q3670156",
+  "property": "ricostruzione",
+  "value": "XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3670156-inizio-1.W-Q3670156"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Francesco del Prato",
+  "dating": {
+   "label": "XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3670156-ric-0",
+  "subject": "q3670156",
+  "property": "research",
+  "value": 1240,
+  "precision": "documented",
+  "evidence": [
+   "q3670156-ric-0.R-S-CDS-PRATO"
+  ],
+  "opposing": [],
+  "rationale": "I francescani avviano la chiesa gotica sul prato fuori le mura; i lavori proseguono fino al Quattrocento.",
+  "title": "Chiesa di San Francesco del Prato",
+  "dating": {
+   "label": "verso il 1240",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "q106077417-inizio",
+  "subject": "q106077417",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077417-inizio.W-Q106077417"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Fainardi",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077461-inizio",
+  "subject": "q106077461",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077461-inizio.W-Q106077461"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Monumento a Filippo Corridoni",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3908135-inizio",
+  "subject": "q3908135",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3908135-inizio.W-Q3908135"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "ponte di Mezzo",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3908135-ric-0",
+  "subject": "q3908135",
+  "property": "research",
+  "value": 1177,
+  "precision": "documented",
+  "evidence": [
+   "q3908135-ric-0.R-S-W-PONTEMEZZO"
+  ],
+  "opposing": [],
+  "rationale": "Nuovo ponte dopo la piena che sposta il torrente.",
+  "title": "Ponte di Mezzo",
+  "dating": {
+   "label": "1177",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3908135-ric-1",
+  "subject": "q3908135",
+  "property": "research",
+  "value": 1547,
+  "precision": "documented",
+  "evidence": [
+   "q3908135-ric-1.R-S-W-PONTEMEZZO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione.",
+  "title": "Ponte di Mezzo",
+  "dating": {
+   "label": "1547",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3908135-ric-2",
+  "subject": "q3908135",
+  "property": "research",
+  "value": [
+   1932,
+   1934
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3908135-ric-2.R-S-W-PONTEMEZZO"
+  ],
+  "opposing": [],
+  "rationale": "Demolito e rifatto più largo.",
+  "title": "Ponte di Mezzo",
+  "dating": {
+   "label": "1932–1934",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3908135-ric-3",
+  "subject": "q3908135",
+  "property": "research",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "q3908135-ric-3.R-S-W-PONTEMEZZO"
+  ],
+  "opposing": [],
+  "rationale": "Colpito da un raid aereo.",
+  "title": "Ponte di Mezzo",
+  "dating": {
+   "label": "23 aprile 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q106084137-inizio",
+  "subject": "q106084137",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106084137-inizio.W-Q106084137"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa del Sacro Cuore",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q7419291-inizio",
+  "subject": "q7419291",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q7419291-inizio.W-Q7419291"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Caterina d'Alessandria",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q7419291-ric-0",
+  "subject": "q7419291",
+  "property": "research",
+  "value": 1313,
+  "precision": "documented",
+  "evidence": [
+   "q7419291-ric-0.R-S-W-SCATERINA"
+  ],
+  "opposing": [],
+  "rationale": "Prima attestazione di chiesa e monastero delle agostiniane.",
+  "title": "Chiesa di Santa Caterina d’Alessandria",
+  "dating": {
+   "label": "1313",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q106081862-inizio",
+  "subject": "q106081862",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106081862-inizio.W-Q106081862"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Piazzale Salvo D'Acquisto",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q25053367-inizio",
+  "subject": "q25053367",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q25053367-inizio.W-Q25053367"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Venturini",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194436-inizio",
+  "subject": "q21194436",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194436-inizio.W-Q21194436"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Marchi",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194503-inizio",
+  "subject": "q21194503",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194503-inizio.W-Q21194503"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Tarasconi",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194503-ric-0",
+  "subject": "q21194503",
+  "property": "research",
+  "value": 1590,
+  "precision": "documented",
+  "evidence": [
+   "q21194503-ric-0.R-S-W-TARASCONI"
+  ],
+  "opposing": [],
+  "rationale": "Scipione e Alessandro Tarasconi fanno costruire il palazzo, ampliato dopo il 1604.",
+  "title": "Palazzo Tarasconi",
+  "dating": {
+   "label": "fine del Cinquecento",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q106077360-inizio",
+  "subject": "q106077360",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077360-inizio.W-Q106077360"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Lampugnani",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194405-inizio",
+  "subject": "q21194405",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194405-inizio.W-Q21194405"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Dazzi",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194438-inizio",
+  "subject": "q21194438",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194438-inizio.W-Q21194438"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo delle Orsoline",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3889708-inizio",
+  "subject": "q3889708",
+  "property": "constructionPeriod",
+  "value": "XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3889708-inizio.W-Q3889708"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Boselli",
+  "dating": {
+   "label": "XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q22263746-inizio",
+  "subject": "q22263746",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q22263746-inizio.W-Q22263746"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Giordani",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3831950-inizio",
+  "subject": "q3831950",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3831950-inizio.W-Q3831950"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "liceo ginnasio statale Gian Domenico Romagnosi",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194376-inizio",
+  "subject": "q21194376",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194376-inizio.W-Q21194376"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Bossi Bocchi",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q16268601-inizio",
+  "subject": "q16268601",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q16268601-inizio.W-Q16268601"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Pallavicino",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q16268601-ric-0",
+  "subject": "q16268601",
+  "property": "research",
+  "value": [
+   1471,
+   1476
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q16268601-ric-0.R-S-W-PALLAVICINO"
+  ],
+  "opposing": [],
+  "rationale": "Nucleo originario, palazzo Sforza di Santa Fiora.",
+  "title": "Palazzo Pallavicino",
+  "dating": {
+   "label": "1471–1476",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q16268601-ric-1",
+  "subject": "q16268601",
+  "property": "research",
+  "value": [
+   1646,
+   1713
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q16268601-ric-1.R-S-ICCD-PALLAVICINO"
+  ],
+  "opposing": [],
+  "rationale": "Ristrutturazione barocca del marchese Alfonso Pallavicino: facciata 1705, completamento 1713.",
+  "title": "Palazzo Pallavicino",
+  "dating": {
+   "label": "1646–1713",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "q93117215-inizio",
+  "subject": "q93117215",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q93117215-inizio.W-Q93117215"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Ape Museo",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3890843-inizio",
+  "subject": "q3890843",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3890843-inizio.W-Q3890843"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Sanvitale",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3890843-ric-0",
+  "subject": "q3890843",
+  "property": "research",
+  "value": 1520,
+  "precision": "documented",
+  "evidence": [
+   "q3890843-ric-0.R-S-W-SANVITALE"
+  ],
+  "opposing": [],
+  "rationale": "Nucleo dei Lalatta (anno approssimato).",
+  "title": "Palazzo Sanvitale",
+  "dating": {
+   "label": "prima metà del Cinquecento",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3890843-ric-1",
+  "subject": "q3890843",
+  "property": "research",
+  "value": 1787,
+  "precision": "documented",
+  "evidence": [
+   "q3890843-ric-1.R-S-W-SANVITALE"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione della ristrutturazione di Angelo Rasori.",
+  "title": "Palazzo Sanvitale",
+  "dating": {
+   "label": "8 luglio 1787",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q106077388-inizio",
+  "subject": "q106077388",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077388-inizio.W-Q106077388"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Nazzani Pettorelli Lalatta",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077502-inizio",
+  "subject": "q106077502",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077502-inizio.W-Q106077502"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Ferrari Pelati",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194508-inizio",
+  "subject": "q21194508",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194508-inizio.W-Q21194508"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo del Tribunale",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194508-ric-0",
+  "subject": "q21194508",
+  "property": "research",
+  "value": 1844,
+  "precision": "documented",
+  "evidence": [
+   "q21194508-ric-0.R-S-W-TRIBUNALE"
+  ],
+  "opposing": [],
+  "rationale": "Demolito il Collegio dei Nobili, Nicola Bettoli avvia il palazzo (fine dei lavori non indicata).",
+  "title": "Palazzo del Tribunale",
+  "dating": {
+   "label": "1844",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3890984-inizio",
+  "subject": "q3890984",
+  "property": "constructionPeriod",
+  "value": "XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3890984-inizio.W-Q3890984"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Tirelli",
+  "dating": {
+   "label": "XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194498-inizio",
+  "subject": "q21194498",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194498-inizio.W-Q21194498"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Soragna",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194498-ric-0",
+  "subject": "q21194498",
+  "property": "research",
+  "value": 1550,
+  "precision": "documented",
+  "evidence": [
+   "q21194498-ric-0.R-S-W-SORAGNA"
+  ],
+  "opposing": [],
+  "rationale": "I Dalla Rosa costruiscono il palazzo originario.",
+  "title": "Palazzo Soragna",
+  "dating": {
+   "label": "metà del Cinquecento",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194498-ric-1",
+  "subject": "q21194498",
+  "property": "research",
+  "value": 1795,
+  "precision": "documented",
+  "evidence": [
+   "q21194498-ric-1.R-S-W-SORAGNA"
+  ],
+  "opposing": [],
+  "rationale": "Ristrutturazione neoclassica di Angelo Rasori.",
+  "title": "Palazzo Soragna",
+  "dating": {
+   "label": "1795",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194378-inizio",
+  "subject": "q21194378",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194378-inizio.W-Q21194378"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Carmi",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q20008381-inizio",
+  "subject": "q20008381",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q20008381-inizio.W-Q20008381"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo dell'Università",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q20008381-ric-0",
+  "subject": "q20008381",
+  "property": "research",
+  "value": [
+   1654,
+   1730
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q20008381-ric-0.R-S-CAT-UNIVERSITA",
+   "q20008381-ric-0.R-S-W-UNIVERSITA"
+  ],
+  "opposing": [],
+  "rationale": "Collegio dei Gesuiti: avvio verso il 1654 (1659 per Wikipedia), compiuto intorno al 1730.",
+  "title": "Palazzo dell’Università",
+  "dating": {
+   "label": "1654–1730",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q90413122-inizio",
+  "subject": "q90413122",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q90413122-inizio.W-Q90413122"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo dei Ministeri",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077515-inizio",
+  "subject": "q106077515",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077515-inizio.W-Q106077515"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Borri",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3860500-inizio",
+  "subject": "q3860500",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3860500-inizio.W-Q3860500"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "monastero di San Paolo",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3860500-ric-0",
+  "subject": "q3860500",
+  "property": "research",
+  "value": 1000,
+  "precision": "documented",
+  "evidence": [
+   "q3860500-ric-0.R-S-W-SPAOLO"
+  ],
+  "opposing": [],
+  "rationale": "Il vescovo Sigefredo II fonda il monastero benedettino.",
+  "title": "Monastero di San Paolo",
+  "dating": {
+   "label": "verso il 1000",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q21194486-inizio",
+  "subject": "q21194486",
+  "property": "constructionPeriod",
+  "value": "XVII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q21194486-inizio.W-Q21194486"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo Rangoni Farnese",
+  "dating": {
+   "label": "XVII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q21194486-ric-0",
+  "subject": "q21194486",
+  "property": "research",
+  "value": 1610,
+  "precision": "documented",
+  "evidence": [
+   "q21194486-ric-0.R-S-W-RANGONI"
+  ],
+  "opposing": [],
+  "rationale": "I Rangoni ricostruiscono il palazzo e ne innalzano la facciata.",
+  "title": "Palazzo Rangoni Farnese",
+  "dating": {
+   "label": "verso il 1610",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3671909-inizio",
+  "subject": "q3671909",
+  "property": "constructionPeriod",
+  "value": 1737,
+  "precision": "documented",
+  "evidence": [
+   "q3671909-inizio.W-Q3671909"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Rocco",
+  "dating": {
+   "label": "1737",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671909-inizio-1",
+  "subject": "q3671909",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3671909-inizio-1.W-Q3671909"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Rocco",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671909-ric-0",
+  "subject": "q3671909",
+  "property": "research",
+  "value": 1528,
+  "precision": "documented",
+  "evidence": [
+   "q3671909-ric-0.R-S-W-SROCCO"
+  ],
+  "opposing": [],
+  "rationale": "Chiesa avviata per voto contro la peste.",
+  "title": "Chiesa di San Rocco",
+  "dating": {
+   "label": "1528",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3671909-ric-1",
+  "subject": "q3671909",
+  "property": "research",
+  "value": [
+   1737,
+   1750
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q3671909-ric-1.R-S-W-SROCCO"
+  ],
+  "opposing": [],
+  "rationale": "Ricostruzione diretta da Edelberto dalla Nave; campanile del 1754.",
+  "title": "Chiesa di San Rocco",
+  "dating": {
+   "label": "1737–1750",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3673711-inizio",
+  "subject": "q3673711",
+  "property": "constructionPeriod",
+  "value": "XV secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673711-inizio.W-Q3673711"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria del Carmine",
+  "dating": {
+   "label": "XV secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3673711-ric-0",
+  "subject": "q3673711",
+  "property": "research",
+  "value": 1290,
+  "precision": "documented",
+  "evidence": [
+   "q3673711-ric-0.R-S-W-CARMINE"
+  ],
+  "opposing": [],
+  "rationale": "Fondazione di chiesa e convento dei Carmelitani (anno approssimato).",
+  "title": "Chiesa di Santa Maria del Carmine",
+  "dating": {
+   "label": "fine del Duecento",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3670965-inizio",
+  "subject": "q3670965",
+  "property": "constructionPeriod",
+  "value": 1604,
+  "precision": "documented",
+  "evidence": [
+   "q3670965-inizio.W-Q3670965"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Ludovico",
+  "dating": {
+   "label": "1604",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673688-inizio",
+  "subject": "q3673688",
+  "property": "constructionPeriod",
+  "value": 1740,
+  "precision": "documented",
+  "evidence": [
+   "q3673688-inizio.W-Q3673688"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di Santa Maria dei Servi",
+  "dating": {
+   "label": "1740",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3673688-inizio-1",
+  "subject": "q3673688",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3673688-inizio-1.W-Q3673688"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di Santa Maria dei Servi",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3671762-inizio",
+  "subject": "q3671762",
+  "property": "constructionPeriod",
+  "value": 1706,
+  "precision": "documented",
+  "evidence": [
+   "q3671762-inizio.W-Q3671762"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Pietro d'Alcantara",
+  "dating": {
+   "label": "1706",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671762-inizio-1",
+  "subject": "q3671762",
+  "property": "ricostruzione",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3671762-inizio-1.W-Q3671762"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "chiesa di San Pietro d'Alcantara",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q27913277-inizio",
+  "subject": "q27913277",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q27913277-inizio.W-Q27913277"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "seminario maggiore di Parma",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q27913277-ric-0",
+  "subject": "q27913277",
+  "property": "research",
+  "value": 1514,
+  "precision": "documented",
+  "evidence": [
+   "q27913277-ric-0.R-S-W-SEMINARIO"
+  ],
+  "opposing": [],
+  "rationale": "I canonici fanno costruire la loggia a due ordini di Gianfranco Ferrari d’Agrate; seminario dal 1563.",
+  "title": "Seminario maggiore",
+  "dating": {
+   "label": "1514",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q16268603-inizio",
+  "subject": "q16268603",
+  "property": "constructionPeriod",
+  "value": "XIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q16268603-inizio.W-Q16268603"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo vescovile",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q16268603-ric-0",
+  "subject": "q16268603",
+  "property": "research",
+  "value": [
+   1045,
+   1055
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q16268603-ric-0.R-S-PD-VESCOVILE"
+  ],
+  "opposing": [],
+  "rationale": "Primo nucleo voluto dal vescovo Cadalo (date discordanti nelle fonti).",
+  "title": "Palazzo vescovile",
+  "dating": {
+   "label": "1045–1055",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "q16268603-ric-1",
+  "subject": "q16268603",
+  "property": "research",
+  "value": [
+   1232,
+   1234
+  ],
+  "precision": "documented",
+  "evidence": [
+   "q16268603-ric-1.R-S-PD-VESCOVILE"
+  ],
+  "opposing": [],
+  "rationale": "Facciata romanica su piazza Duomo e sopraelevazione del lato ovest.",
+  "title": "Palazzo vescovile",
+  "dating": {
+   "label": "1232–1234",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "q106077357-inizio",
+  "subject": "q106077357",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077357-inizio.W-Q106077357"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Paveri Fontana - Antico Albergo della Posta",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077518-inizio",
+  "subject": "q106077518",
+  "property": "constructionPeriod",
+  "value": "XVIII secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077518-inizio.W-Q106077518"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Palazzo Rota",
+  "dating": {
+   "label": "XVIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q55177814-inizio",
+  "subject": "q55177814",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q55177814-inizio.W-Q55177814"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "palazzo del Conte Miari, già Buralli e poi Cusani",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3862666-inizio",
+  "subject": "q3862666",
+  "property": "constructionPeriod",
+  "value": "XX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q3862666-inizio.W-Q3862666"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "monumento al partigiano",
+  "dating": {
+   "label": "XX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q3862666-inizio-1",
+  "subject": "q3862666",
+  "property": "ricostruzione",
+  "value": 1954,
+  "precision": "documented",
+  "evidence": [
+   "q3862666-inizio-1.W-Q3862666"
+  ],
+  "opposing": [],
+  "rationale": "Ulteriore data di costruzione o rifacimento registrata in Wikidata.",
+  "title": "monumento al partigiano",
+  "dating": {
+   "label": "1954",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q106077451-inizio",
+  "subject": "q106077451",
+  "property": "constructionPeriod",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077451-inizio.W-Q106077451"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Porta San Francesco",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077451-ric-0",
+  "subject": "q106077451",
+  "property": "research",
+  "value": 1563,
+  "precision": "documented",
+  "evidence": [
+   "q106077451-ric-0.R-S-W-PORTASF"
+  ],
+  "opposing": [],
+  "rationale": "Porta delle mura.",
+  "title": "Porta San Francesco",
+  "dating": {
+   "label": "1563",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q106077369-inizio",
+  "subject": "q106077369",
+  "property": "constructionPeriod",
+  "value": "XIX secolo",
+  "precision": "documented",
+  "evidence": [
+   "q106077369-inizio.W-Q106077369"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Barriera Bixio",
+  "dating": {
+   "label": "XIX secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Secolo da Wikidata"
+ },
+ {
+  "id": "q106077369-ric-0",
+  "subject": "q106077369",
+  "property": "research",
+  "value": 1866,
+  "precision": "documented",
+  "evidence": [
+   "q106077369-ric-0.R-S-W-PORTASF"
+  ],
+  "opposing": [],
+  "rationale": "Barriera daziaria accanto a Porta San Francesco.",
+  "title": "Barriera Bixio",
+  "dating": {
+   "label": "4 novembre 1866",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3671809-inizio",
+  "subject": "q3671809",
+  "property": "constructionPeriod",
+  "value": 1254,
+  "precision": "documented",
+  "evidence": [
+   "q3671809-inizio.W-Q3671809"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "chiesa di San Pietro martire",
+  "dating": {
+   "label": "1254",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3671809-fine",
+  "subject": "q3671809",
+  "property": "demolition",
+  "value": 1813,
+  "precision": "documented",
+  "evidence": [
+   "q3671809-fine.W-Q3671809"
+  ],
+  "opposing": [],
+  "rationale": "Fine dell’esistenza (demolizione, distruzione o soppressione) registrata in Wikidata.",
+  "title": "chiesa di San Pietro martire",
+  "dating": {
+   "label": "1813",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3495876-fine",
+  "subject": "q3495876",
+  "property": "demolition",
+  "value": 2008,
+  "precision": "documented",
+  "evidence": [
+   "q3495876-fine.W-Q3495876"
+  ],
+  "opposing": [],
+  "rationale": "Fine dell’esistenza (demolizione, distruzione o soppressione) registrata in Wikidata.",
+  "title": "stadio Sergio Lanfranchi",
+  "dating": {
+   "label": "2008",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3495876-ric-0",
+  "subject": "q3495876",
+  "property": "research",
+  "value": 2008,
+  "precision": "documented",
+  "evidence": [
+   "q3495876-ric-0.R-S-W-LANFRANCHI"
+  ],
+  "opposing": [],
+  "rationale": "Demolito: l’area è destinata alla sede dell’EFSA.",
+  "title": "Stadio Sergio Lanfranchi",
+  "dating": {
+   "label": "luglio 2008",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3495876-ric-1",
+  "subject": "q3495876",
+  "property": "research",
+  "value": "Apertura non documentata",
+  "precision": "documented",
+  "evidence": [
+   "q3495876-ric-1.R-S-W-LANFRANCHI"
+  ],
+  "opposing": [],
+  "rationale": "Sede del Rugby Parma F.C. 1931. L’anno di apertura non è indicato nelle fonti raccolte: in scena lo stadio compare convenzionalmente nel 1931.",
+  "title": "Stadio Sergio Lanfranchi",
+  "dating": {
+   "label": "Apertura non documentata",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3967849-inizio",
+  "subject": "q3967849",
+  "property": "constructionPeriod",
+  "value": 1969,
+  "precision": "documented",
+  "evidence": [
+   "q3967849-inizio.W-Q3967849"
+  ],
+  "opposing": [],
+  "rationale": "Data di fondazione o costruzione registrata in Wikidata.",
+  "title": "Stadio Nino Cavalli",
+  "dating": {
+   "label": "1969",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3967849-fine",
+  "subject": "q3967849",
+  "property": "demolition",
+  "value": 2010,
+  "precision": "documented",
+  "evidence": [
+   "q3967849-fine.W-Q3967849"
+  ],
+  "opposing": [],
+  "rationale": "Fine dell’esistenza (demolizione, distruzione o soppressione) registrata in Wikidata.",
+  "title": "Stadio Nino Cavalli",
+  "dating": {
+   "label": "2010",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3982115-fine",
+  "subject": "q3982115",
+  "property": "demolition",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "q3982115-fine.W-Q3982115"
+  ],
+  "opposing": [],
+  "rationale": "Fine dell’esistenza (demolizione, distruzione o soppressione) registrata in Wikidata.",
+  "title": "teatro Reinach",
+  "dating": {
+   "label": "1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno da Wikidata"
+ },
+ {
+  "id": "q3982115-ric-0",
+  "subject": "q3982115",
+  "property": "research",
+  "value": 1871,
+  "precision": "documented",
+  "evidence": [
+   "q3982115-ric-0.R-S-W-REINACH"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurazione del Politeama Reinach, progetto di Pancrazio Soncini.",
+  "title": "Teatro Reinach",
+  "dating": {
+   "label": "2 maggio 1871",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "q3982115-ric-1",
+  "subject": "q3982115",
+  "property": "research",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "q3982115-ric-1.R-S-W-REINACH"
+  ],
+  "opposing": [],
+  "rationale": "Distrutto dai bombardamenti.",
+  "title": "Teatro Reinach",
+  "dating": {
+   "label": "13 maggio 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "ponte-italia-0",
+  "subject": "ponte-italia",
+  "property": "research",
+  "value": 1901,
+  "precision": "documented",
+  "evidence": [
+   "ponte-italia-0.R-S-CRON",
+   "ponte-italia-0.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Inaugurato come Ponte Umberto I.",
+  "title": "Ponte Italia (ex Umberto I)",
+  "dating": {
+   "label": "1901",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "ponte-nazioni-0",
+  "subject": "ponte-nazioni",
+  "property": "research",
+  "value": 1890,
+  "precision": "documented",
+  "evidence": [
+   "ponte-nazioni-0.R-S-TCI-OLTRETORRENTE"
+  ],
+  "opposing": [],
+  "rationale": "Ponte Bottego.",
+  "title": "Ponte delle Nazioni (ex Ponte Bottego)",
+  "dating": {
+   "label": "1890",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "ponte-nazioni-1",
+  "subject": "ponte-nazioni",
+  "property": "research",
+  "value": [
+   2005,
+   2007
+  ],
+  "precision": "documented",
+  "evidence": [
+   "ponte-nazioni-1.R-S-PI-NAZIONI"
+  ],
+  "opposing": [],
+  "rationale": "Allargamento con due ponti ad archi in acciaio; dal 2007 Ponte delle Nazioni.",
+  "title": "Ponte delle Nazioni (ex Ponte Bottego)",
+  "dating": {
+   "label": "2005–2007",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "ponte-nord-0",
+  "subject": "ponte-nord",
+  "property": "research",
+  "value": [
+   2010,
+   2012
+  ],
+  "precision": "documented",
+  "evidence": [
+   "ponte-nord-0.R-S-PI-NORD"
+  ],
+  "opposing": [],
+  "rationale": "Ponte abitabile di Vittorio Guasti; tratto stradale inaugurato il 10 novembre 2012.",
+  "title": "Ponte Nord (Ponte Europa)",
+  "dating": {
+   "label": "2010–2012",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "ponte-dattaro-0",
+  "subject": "ponte-dattaro",
+  "property": "research",
+  "value": 1874,
+  "precision": "documented",
+  "evidence": [
+   "ponte-dattaro-0.R-S-ICCD-DATTARO"
+  ],
+  "opposing": [],
+  "rationale": "Il ponte compare già in un dipinto di quegli anni (termine ante quem); la struttura attuale non è datata.",
+  "title": "Ponte Dattaro",
+  "dating": {
+   "label": "entro il 1874",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "ponte-galeria-0",
+  "subject": "ponte-galeria",
+  "property": "research",
+  "value": 1283,
+  "precision": "documented",
+  "evidence": [
+   "ponte-galeria-0.R-S-W-URBANISTICA",
+   "ponte-galeria-0.R-S-SAM-197002"
+  ],
+  "opposing": [],
+  "rationale": "Ponte in pietra; poi sostituito da un ponte in legno.",
+  "title": "Ponte di Galeria (poi Ponte Verde)",
+  "dating": {
+   "label": "1283",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "ponte-galeria-1",
+  "subject": "ponte-galeria",
+  "property": "research",
+  "value": 1903,
+  "precision": "documented",
+  "evidence": [
+   "ponte-galeria-1.R-S-POLITO",
+   "ponte-galeria-1.R-S-W-URBANISTICA"
+  ],
+  "opposing": [],
+  "rationale": "Demolito; lo sostituisce più a valle il Ponte Verdi.",
+  "title": "Ponte di Galeria (poi Ponte Verde)",
+  "dating": {
+   "label": "1903–1904",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "via-emilia-0",
+  "subject": "via-emilia",
+  "property": "research",
+  "value": "187 a.C.",
+  "precision": "documented",
+  "evidence": [
+   "via-emilia-0.R-S-TRECCANI-EMILIA"
+  ],
+  "opposing": [],
+  "rationale": "Il console Marco Emilio Lepido traccia la via Emilia (187 a.C.); nella colonia di Parma (183 a.C.) è il decumano massimo, che attraversa il foro nell’attuale piazza Garibaldi.",
+  "title": "Via Emilia",
+  "dating": {
+   "label": "187 a.C.",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "via-emilia-1",
+  "subject": "via-emilia",
+  "property": "research",
+  "value": "Dopoguerra",
+  "precision": "documented",
+  "evidence": [
+   "via-emilia-1.R-S-ISREC-MAZZINI"
+  ],
+  "opposing": [],
+  "rationale": "Strada Mazzini viene allargata demolendo le case sopravvissute al bombardamento del 13 maggio 1944.",
+  "title": "Via Emilia",
+  "dating": {
+   "label": "Dopoguerra",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "stradone-0",
+  "subject": "stradone",
+  "property": "research",
+  "value": [
+   1759,
+   1767
+  ],
+  "precision": "documented",
+  "evidence": [
+   "stradone-0.R-S-FAI-STRADONE",
+   "stradone-0.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Passeggio di Ennemond Petitot a tre viali paralleli, lungo circa 720 m.",
+  "title": "Stradone (viale Martiri della Libertà)",
+  "dating": {
+   "label": "1759–1767",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte secondaria"
+ },
+ {
+  "id": "lungoparma-0",
+  "subject": "lungoparma",
+  "property": "research",
+  "value": 1928,
+  "precision": "documented",
+  "evidence": [
+   "lungoparma-0.R-S-W-GHIAIA"
+  ],
+  "opposing": [],
+  "rationale": "Il Lungoparma nasce demolendo le Beccherie; sotto la strada c’è il mercato coperto.",
+  "title": "Lungoparma (viale Mariotti)",
+  "dating": {
+   "label": "1928",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "via-pigorini-0",
+  "subject": "via-pigorini",
+  "property": "research",
+  "value": 1936,
+  "precision": "documented",
+  "evidence": [
+   "via-pigorini-0.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Apertura della strada.",
+  "title": "Via Pigorini",
+  "dating": {
+   "label": "1936",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "viali-0",
+  "subject": "viali",
+  "property": "research",
+  "value": [
+   1889,
+   1912
+  ],
+  "precision": "documented",
+  "evidence": [
+   "viali-0.R-S-ICCD-MURA",
+   "viali-0.R-S-CRON",
+   "viali-0.R-S-POLITO",
+   "viali-0.R-S-W-PORTASF"
+  ],
+  "opposing": [],
+  "rationale": "Al posto delle mura abbattute nascono i viali: rampari di nord-est fino a via Saffi conclusi nel 1899, Barriera Saffi aperta nel 1900, lato del Parco Ducale 1897–1911, lato sud-ovest 1908.",
+  "title": "Viali di circonvallazione",
+  "dating": {
+   "label": "1889–1912",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "mura-0",
+  "subject": "mura",
+  "property": "research",
+  "value": "XVI secolo",
+  "precision": "documented",
+  "evidence": [
+   "mura-0.R-S-ICCD-MURA"
+  ],
+  "opposing": [],
+  "rationale": "Mura bastionate di età farnesiana: la data di costruzione non è documentata nelle fonti raccolte (1550 è un estremo convenzionale). I bastioni sono visibili nella carta del 1828.",
+  "title": "Mura della città (tracciato lungo i viali)",
+  "dating": {
+   "label": "XVI secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "mura-1",
+  "subject": "mura",
+  "property": "research",
+  "value": [
+   1889,
+   1912
+  ],
+  "precision": "documented",
+  "evidence": [
+   "mura-1.R-S-ICCD-MURA"
+  ],
+  "opposing": [],
+  "rationale": "Le mura vengono abbattute; al loro posto nascono i viali.",
+  "title": "Mura della città (tracciato lungo i viali)",
+  "dating": {
+   "label": "1889–1912",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "porta-san-michele-0",
+  "subject": "porta-san-michele",
+  "property": "research",
+  "value": 1812,
+  "precision": "documented",
+  "evidence": [
+   "porta-san-michele-0.R-S-ICCD-MURA"
+  ],
+  "opposing": [],
+  "rationale": "In disuso, sostituita da una barriera con cancelli.",
+  "title": "Porta San Michele",
+  "dating": {
+   "label": "1812",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "porta-san-michele-1",
+  "subject": "porta-san-michele",
+  "property": "research",
+  "value": 1888,
+  "precision": "documented",
+  "evidence": [
+   "porta-san-michele-1.R-S-ICCD-MURA"
+  ],
+  "opposing": [],
+  "rationale": "Demolita tranne la facciata, ricomposta nel 1898 nel cortile della Rocchetta (Pilotta).",
+  "title": "Porta San Michele",
+  "dating": {
+   "label": "1888",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "porta-san-barnaba-0",
+  "subject": "porta-san-barnaba",
+  "property": "research",
+  "value": "1889–1912",
+  "precision": "documented",
+  "evidence": [
+   "porta-san-barnaba-0.R-S-W-SCOMPARSI"
+  ],
+  "opposing": [],
+  "rationale": "Demolita durante l’abbattimento delle mura; l’anno esatto non è stato trovato.",
+  "title": "Porta San Barnaba (barriera Garibaldi)",
+  "dating": {
+   "label": "1889–1912",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "porta-nuova-0",
+  "subject": "porta-nuova",
+  "property": "research",
+  "value": "1889–1912",
+  "precision": "documented",
+  "evidence": [
+   "porta-nuova-0.R-S-W-SCOMPARSI"
+  ],
+  "opposing": [],
+  "rationale": "Demolita durante l’abbattimento delle mura; l’anno esatto non è stato trovato.",
+  "title": "Porta Nuova (barriera Farini)",
+  "dating": {
+   "label": "1889–1912",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "torre-civica-0",
+  "subject": "torre-civica",
+  "property": "research",
+  "value": 1287,
+  "precision": "documented",
+  "evidence": [
+   "torre-civica-0.R-S-ICCD-TORRE"
+  ],
+  "opposing": [],
+  "rationale": "Torre civica del Comune sulla piazza principale.",
+  "title": "Torre civica",
+  "dating": {
+   "label": "1287",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "torre-civica-1",
+  "subject": "torre-civica",
+  "property": "research",
+  "value": 1606,
+  "precision": "documented",
+  "evidence": [
+   "torre-civica-1.R-S-ICCD-TORRE"
+  ],
+  "opposing": [],
+  "rationale": "La torre crolla; il palazzo è ricostruito nel 1627–28.",
+  "title": "Torre civica",
+  "dating": {
+   "label": "27 gennaio 1606",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "torre-civica-2",
+  "subject": "torre-civica",
+  "property": "research",
+  "value": "110–130 m",
+  "precision": "documented",
+  "evidence": [
+   "torre-civica-2.R-S-W-SCOMPARSI"
+  ],
+  "opposing": [],
+  "rationale": "Altezza riportata, da verificare: in scena 110 m.",
+  "title": "Torre civica",
+  "dating": {
+   "label": "110–130 m",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "palazzo-ducale-vecchio-0",
+  "subject": "palazzo-ducale-vecchio",
+  "property": "research",
+  "value": "Dal 1592 (Ranuccio I)",
+  "precision": "documented",
+  "evidence": [
+   "palazzo-ducale-vecchio-0.R-S-W-DUCALE"
+  ],
+  "opposing": [],
+  "rationale": "Ranuccio I Farnese (duca dal 1592) decide di trasformare un gruppo di case nel nuovo palazzo ducale; la data d’inizio dei lavori non è indicata: in scena il punto compare convenzionalmente nel 1592.",
+  "title": "Palazzo Ducale vecchio (Prefettura)",
+  "dating": {
+   "label": "Dal 1592 (Ranuccio I)",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Wikipedia, da verificare"
+ },
+ {
+  "id": "palazzo-ducale-vecchio-1",
+  "subject": "palazzo-ducale-vecchio",
+  "property": "research",
+  "value": 1833,
+  "precision": "documented",
+  "evidence": [
+   "palazzo-ducale-vecchio-1.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Facciata di Nicola Bettoli.",
+  "title": "Palazzo Ducale vecchio (Prefettura)",
+  "dating": {
+   "label": "1833",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "palazzo-ducale-vecchio-2",
+  "subject": "palazzo-ducale-vecchio",
+  "property": "research",
+  "value": 1944,
+  "precision": "documented",
+  "evidence": [
+   "palazzo-ducale-vecchio-2.R-S-ISREC-PILOTTA"
+  ],
+  "opposing": [],
+  "rationale": "Distrutto dal bombardamento.",
+  "title": "Palazzo Ducale vecchio (Prefettura)",
+  "dating": {
+   "label": "13 maggio 1944",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "palazzo-ducale-vecchio-3",
+  "subject": "palazzo-ducale-vecchio",
+  "property": "research",
+  "value": 1956,
+  "precision": "documented",
+  "evidence": [
+   "palazzo-ducale-vecchio-3.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "I resti vengono atterrati; resta lo spazio del Piazzale della Pace.",
+  "title": "Palazzo Ducale vecchio (Prefettura)",
+  "dating": {
+   "label": "1956",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "teatro-riserva-0",
+  "subject": "teatro-riserva",
+  "property": "research",
+  "value": [
+   1688,
+   1829
+  ],
+  "precision": "documented",
+  "evidence": [
+   "teatro-riserva-0.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Teatro Ducale della Riserva.",
+  "title": "Teatro Ducale della Riserva, poi Palazzo delle Poste",
+  "dating": {
+   "label": "1688–1829",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "teatro-riserva-1",
+  "subject": "teatro-riserva",
+  "property": "research",
+  "value": [
+   1906,
+   1908
+  ],
+  "precision": "documented",
+  "evidence": [
+   "teatro-riserva-1.R-S-POLITO"
+  ],
+  "opposing": [],
+  "rationale": "Al suo posto si costruisce il Palazzo delle Poste.",
+  "title": "Teatro Ducale della Riserva, poi Palazzo delle Poste",
+  "dating": {
+   "label": "1906–1908",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fonte istituzionale o accademica"
+ },
+ {
+  "id": "alveo-antico.caption-1",
+  "subject": "alveo-antico",
+  "property": "narration",
+  "value": "1177 · La piena",
+  "precision": "estimated",
+  "evidence": [
+   "alveo-antico.caption-1.E01",
+   "alveo-antico.caption-1.E06"
+  ],
+  "opposing": [],
+  "rationale": "Secondo la tradizione una piena eccezionale gonfia il torrente, che esce dal suo letto e allaga le rive attorno al ponte della via Emilia."
+ },
+ {
+  "id": "alveo-antico.caption-2",
+  "subject": "alveo-antico",
+  "property": "narration",
+  "value": "La rotta",
+  "precision": "estimated",
+  "evidence": [
+   "alveo-antico.caption-2.E01",
+   "alveo-antico.caption-2.C13"
+  ],
+  "opposing": [],
+  "rationale": "L’acqua apre un nuovo letto più a ovest, dove scorre ancora oggi."
+ },
+ {
+  "id": "alveo-antico.caption-3",
+  "subject": "alveo-antico",
+  "property": "narration",
+  "value": "Il vecchio letto resta asciutto",
+  "precision": "estimated",
+  "evidence": [
+   "alveo-antico.caption-3.E01",
+   "alveo-antico.caption-3.E06"
+  ],
+  "opposing": [],
+  "rationale": "I detriti chiudono gli archi del ponte romano, che resta a secco; sul greto abbandonato nascerà la Ghiaia. Alcune fonti datano la piena al 1180."
+ },
+ {
+  "id": "population.bce-183",
+  "subject": "parma",
+  "property": "population",
+  "value": "2.000 coloni assegnatari (non sono contati famiglie e schiavi)",
+  "precision": "documented",
+  "evidence": [
+   "population.bce-183.POP-LIVIO"
+  ],
+  "opposing": [],
+  "rationale": "2.000 coloni assegnatari (non sono contati famiglie e schiavi)"
+ },
+ {
+  "id": "population.1",
+  "subject": "parma",
+  "property": "population",
+  "value": "La città romana occupa circa 16–21 ettari: meno di Piacenza (43) e Modena (54).",
+  "precision": "documented",
+  "evidence": [
+   "population.1.POP-HANSON"
+  ],
+  "opposing": [],
+  "rationale": "La città romana occupa circa 16–21 ettari: meno di Piacenza (43) e Modena (54)."
+ },
+ {
+  "id": "population.100",
+  "subject": "parma",
+  "property": "population",
+  "value": "Le campagne attorno a Parma contano forse 40–50 abitanti per km² (stima di uno studioso).",
+  "precision": "documented",
+  "evidence": [
+   "population.100.POP-CRINITI"
+  ],
+  "opposing": [],
+  "rationale": "Le campagne attorno a Parma contano forse 40–50 abitanti per km² (stima di uno studioso)."
+ },
+ {
+  "id": "population.377",
+  "subject": "parma",
+  "property": "population",
+  "value": "Prigionieri Goti e Taifali sono mandati a coltivare i campi attorno a Parma.",
+  "precision": "documented",
+  "evidence": [
+   "population.377.POP-AMMIANO"
+  ],
+  "opposing": [],
+  "rationale": "Prigionieri Goti e Taifali sono mandati a coltivare i campi attorno a Parma."
+ },
+ {
+  "id": "population.550",
+  "subject": "parma",
+  "property": "population",
+  "value": "Dopo un’alluvione del V secolo la città si restringe: i quartieri sud-occidentali restano fuori dalle nuove mura.",
+  "precision": "documented",
+  "evidence": [
+   "population.550.CI-MARCHI-SERCHIA"
+  ],
+  "opposing": [],
+  "rationale": "Dopo un’alluvione del V secolo la città si restringe: i quartieri sud-occidentali restano fuori dalle nuove mura."
+ },
+ {
+  "id": "population.650",
+  "subject": "parma",
+  "property": "population",
+  "value": "Alcuni isolati periferici sono abbandonati, ma la città non scompare.",
+  "precision": "documented",
+  "evidence": [
+   "population.650.POP-ZANICHELLI"
+  ],
+  "opposing": [],
+  "rationale": "Alcuni isolati periferici sono abbandonati, ma la città non scompare."
+ },
+ {
+  "id": "population.800",
+  "subject": "parma",
+  "property": "population",
+  "value": "Gli scavi non hanno ancora trovato le case di questi secoli: per gli archeologi è «una città senza abitanti» documentati.",
+  "precision": "documented",
+  "evidence": [
+   "population.800.POP-GELICHI"
+  ],
+  "opposing": [],
+  "rationale": "Gli scavi non hanno ancora trovato le case di questi secoli: per gli archeologi è «una città senza abitanti» documentati."
+ },
+ {
+  "id": "population.1000",
+  "subject": "parma",
+  "property": "population",
+  "value": "Parma non è fra le città europee sopra i 15.000 abitanti; le case sono per lo più di legno.",
+  "precision": "documented",
+  "evidence": [
+   "population.1000.POP-MCEVEDY"
+  ],
+  "opposing": [],
+  "rationale": "Parma non è fra le città europee sopra i 15.000 abitanti; le case sono per lo più di legno."
+ },
+ {
+  "id": "population.1230",
+  "subject": "parma",
+  "property": "population",
+  "value": "circa 11–12.000 abitanti (stima)",
+  "precision": "estimated",
+  "evidence": [
+   "population.1230.POP-MOGLIA"
+  ],
+  "opposing": [],
+  "rationale": "circa 11–12.000 abitanti (stima)"
+ },
+ {
+  "id": "population.1258",
+  "subject": "parma",
+  "property": "population",
+  "value": "circa 20–30.000 abitanti (ipotesi)",
+  "precision": "estimated",
+  "evidence": [
+   "population.1258.POP-MOGLIA"
+  ],
+  "opposing": [],
+  "rationale": "circa 20–30.000 abitanti (ipotesi)"
+ },
+ {
+  "id": "population.1347",
+  "subject": "parma",
+  "property": "population",
+  "value": "circa 40.000 abitanti, prima della peste del 1348 (stima)",
+  "precision": "estimated",
+  "evidence": [
+   "population.1347.POP-MOGLIA"
+  ],
+  "opposing": [],
+  "rationale": "circa 40.000 abitanti, prima della peste del 1348 (stima)"
+ },
+ {
+  "id": "population.1349",
+  "subject": "parma",
+  "property": "population",
+  "value": "La peste nera fa calare gli abitanti; non ci sono conteggi fino alla fine del Quattrocento.",
+  "precision": "documented",
+  "evidence": [
+   "population.1349.POP-MOGLIA"
+  ],
+  "opposing": [],
+  "rationale": "La peste nera fa calare gli abitanti; non ci sono conteggi fino alla fine del Quattrocento."
+ },
+ {
+  "id": "population.1483",
+  "subject": "parma",
+  "property": "population",
+  "value": "fra 15.000 e 22.000 abitanti (fascia di stima)",
+  "precision": "estimated",
+  "evidence": [
+   "population.1483.POP-MCEVEDY"
+  ],
+  "opposing": [],
+  "rationale": "fra 15.000 e 22.000 abitanti (fascia di stima)"
+ },
+ {
+  "id": "population.1545",
+  "subject": "parma",
+  "property": "population",
+  "value": "circa 19.500 abitanti in città (censimento farnesiano)",
+  "precision": "documented",
+  "evidence": [
+   "population.1545.POP-PODESTA"
+  ],
+  "opposing": [],
+  "rationale": "circa 19.500 abitanti in città (censimento farnesiano)"
+ },
+ {
+  "id": "population.1596",
+  "subject": "parma",
+  "property": "population",
+  "value": "23.910 abitanti in città",
+  "precision": "documented",
+  "evidence": [
+   "population.1596.POP-PODESTA"
+  ],
+  "opposing": [],
+  "rationale": "23.910 abitanti in città"
+ },
+ {
+  "id": "population.1627",
+  "subject": "parma",
+  "property": "population",
+  "value": "circa 30.000 abitanti in città",
+  "precision": "documented",
+  "evidence": [
+   "population.1627.POP-PODESTA"
+  ],
+  "opposing": [],
+  "rationale": "circa 30.000 abitanti in città"
+ },
+ {
+  "id": "population.1630",
+  "subject": "parma",
+  "property": "population",
+  "value": "la peste uccide 16–18.000 dei circa 30.000 abitanti",
+  "precision": "estimated",
+  "evidence": [
+   "population.1630.POP-MANFREDINI"
+  ],
+  "opposing": [],
+  "rationale": "la peste uccide 16–18.000 dei circa 30.000 abitanti"
+ },
+ {
+  "id": "population.1833",
+  "subject": "parma",
+  "property": "population",
+  "value": "38.279 abitanti (comune storico)",
+  "precision": "documented",
+  "evidence": [
+   "population.1833.CI-TRECCANI-1935"
+  ],
+  "opposing": [],
+  "rationale": "38.279 abitanti (comune storico)"
+ },
+ {
+  "id": "population.1861",
+  "subject": "parma",
+  "property": "population",
+  "value": "47.428 abitanti (comune storico; 68.284 ai confini attuali)",
+  "precision": "documented",
+  "evidence": [
+   "population.1861.POP-W"
+  ],
+  "opposing": [],
+  "rationale": "47.428 abitanti (comune storico; 68.284 ai confini attuali)"
+ },
+ {
+  "id": "population.1901",
+  "subject": "parma",
+  "property": "population",
+  "value": "48.523 abitanti (comune storico)",
+  "precision": "documented",
+  "evidence": [
+   "population.1901.CI-TRECCANI-1935"
+  ],
+  "opposing": [],
+  "rationale": "48.523 abitanti (comune storico)"
+ },
+ {
+  "id": "population.1921",
+  "subject": "parma",
+  "property": "population",
+  "value": "58.469 abitanti (comune storico)",
+  "precision": "documented",
+  "evidence": [
+   "population.1921.CI-TRECCANI-1935"
+  ],
+  "opposing": [],
+  "rationale": "58.469 abitanti (comune storico)"
+ },
+ {
+  "id": "population.1931",
+  "subject": "parma",
+  "property": "population",
+  "value": "71.282 abitanti (comune storico)",
+  "precision": "documented",
+  "evidence": [
+   "population.1931.CI-TRECCANI-1935"
+  ],
+  "opposing": [],
+  "rationale": "71.282 abitanti (comune storico)"
+ },
+ {
+  "id": "population.1951",
+  "subject": "parma",
+  "property": "population",
+  "value": "122.978 abitanti (confini attuali: dal 1943 il comune include i comuni annessi)",
+  "precision": "documented",
+  "evidence": [
+   "population.1951.POP-ISTAT-SERIE"
+  ],
+  "opposing": [],
+  "rationale": "122.978 abitanti (confini attuali: dal 1943 il comune include i comuni annessi)"
+ },
+ {
+  "id": "population.1971",
+  "subject": "parma",
+  "property": "population",
+  "value": "175.228 abitanti (ISTAT, confini attuali)",
+  "precision": "documented",
+  "evidence": [
+   "population.1971.POP-ISTAT-SERIE"
+  ],
+  "opposing": [],
+  "rationale": "175.228 abitanti (ISTAT, confini attuali)"
+ },
+ {
+  "id": "population.2001",
+  "subject": "parma",
+  "property": "population",
+  "value": "163.457 abitanti (censimento ISTAT)",
+  "precision": "documented",
+  "evidence": [
+   "population.2001.POP-ISTAT-2001"
+  ],
+  "opposing": [],
+  "rationale": "163.457 abitanti (censimento ISTAT)"
+ },
+ {
+  "id": "population.2011",
+  "subject": "parma",
+  "property": "population",
+  "value": "175.895 abitanti (censimento ISTAT)",
+  "precision": "documented",
+  "evidence": [
+   "population.2011.ISTAT-2011"
+  ],
+  "opposing": [],
+  "rationale": "175.895 abitanti (censimento ISTAT)"
+ },
+ {
+  "id": "population.2021",
+  "subject": "parma",
+  "property": "population",
+  "value": "195.436 abitanti (censimento permanente ISTAT)",
+  "precision": "documented",
+  "evidence": [
+   "population.2021.POP-ISTAT-SERIE"
+  ],
+  "opposing": [],
+  "rationale": "195.436 abitanti (censimento permanente ISTAT)"
+ }
+]
