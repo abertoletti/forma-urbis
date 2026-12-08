@@ -1,6 +1,7 @@
 name: Contribution
 # Runs the checks from the base branch against the proposal as data. It never installs
 # or executes code from the pull request, so a proposal cannot weaken its own checks.
+# The repository Actions event policy allows pull_request_target for this workflow path.
 on:
   pull_request_target:
     branches: [main]
