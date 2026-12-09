@@ -6,7 +6,7 @@ For the coding-agent entry point and GitHub coordination steps, see [Contribute 
 
 ## Run the reference example
 
-Clone the [project repository](https://github.com/abertoletti/forma-urbis) and use Node.js 20 or later. Run these commands from the repository root.
+Clone the [project repository](https://github.com/abertoletti/forma-urbis) and use mise with the Node.js version in `.node-version`. Run these commands from the repository root.
 
 ```sh
 npm ci
