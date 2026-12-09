@@ -18,7 +18,7 @@ Share **[Contribute a city](AGENT_GUIDE.md)** with a coding agent. It covers clo
 
 ## Run the project
 
-Use Node.js 20 or later. Run `npm ci`, then `npm run dev` to open the national map. Choose a city on the map or open `/cities/parma/`. Every directory in `cities/` appears on the map. To open a package from anywhere else in the same atlas, run `npm run city -- preview trials/bologna/city.json`. Run `npm test` for the test suite and `npm run check` to validate every city and the boundaries of a contribution. Use `npm run build` and `npm run preview` to check the static build locally.
+Use mise with the Node.js version in `.node-version`. Run `npm ci`, then `npm run dev` to open the national map. Choose a city on the map or open `/cities/parma/`. Every directory in `cities/` appears on the map. To open a package from anywhere else in the same atlas, run `npm run city -- preview trials/bologna/city.json`. Run `npm test` for the test suite and `npm run check` to validate every city and the boundaries of a contribution. Use `npm run build` and `npm run preview` to check the static build locally.
 
 GitHub Actions publishes `dist/` to GitHub Pages after the checks, tests and build pass on `main`. Pull requests from outside contributors must stay within one city or the shape kit, and receive an advisory automated review.
 
