@@ -25,7 +25,7 @@
       <section class="intro" aria-labelledby="headline">
         <p class="eyebrow">Atlante storico delle città</p>
         <h1 id="headline">L’Italia,<br><em>anno per anno.</em></h1>
-        <p class="lead">Scorri il tempo e scopri come cambiano le città. Esplora strade, edifici e piazze e risali alle fonti di ogni ricostruzione.</p>
+        <p class="lead">Scorri il tempo e scopri come cambiano le città. Esplora strade, edifici e piazze, risali alle fonti e contribuisci con le tue ricerche.</p>
         <p class="status" id="atlas-status">Un atlante aperto, costruito una città alla volta.</p>
       </section>
 
@@ -49,11 +49,7 @@
             <p class="city-facts" id="city-facts" hidden> <a href="./metodo.html">verifica aperta a tutti</a></p>
           </div>
           <a class="button" id="city-action" href="./" hidden><span>Esplora</span><span class="arrow" aria-hidden="true">→</span></a>
-          <div class="agent-action" id="city-contribute" hidden>
-            <button type="button" class="button button-secondary" data-agent-copy>Copia il link per l’assistente</button>
-            <p class="copy-status" data-agent-status role="status"></p>
-            <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
-          </div>
+          <a class="text-link" id="city-contribute" href="./contribuire.html">Contribuisci alla storia della città</a>
         </div>
       </section>
 
@@ -128,24 +124,21 @@
       <div class="frame participate-inner">
         <div>
           <p class="eyebrow">Partecipa</p>
-          <h2 id="join-title">Aggiungi una città</h2>
-          <p id="join-description">Conosci la storia della tua città e sai dove sono le fonti? Il lavoro tecnico lo fa un assistente di programmazione, come Codex o Claude Code, seguendo le istruzioni del progetto. A te restano le fonti e il giudizio.</p>
+          <h2 id="join-title">Aggiungi una fonte o una città</h2>
+          <p>Conosci la storia di una piazza, di una strada o di un edificio? Puoi arricchire una città già presente o iniziarne una nuova con un solo fatto documentato.</p>
+          <p class="requirements"><a class="text-link" id="join-guide" href="./contribuire.html">Leggi la guida passo per passo</a></p>
+        </div>
+        <div class="join-details">
+          <h3>Condividi quello che sai</h3>
+          <p>Indica la città, il luogo e cosa hai scoperto. Aggiungi il riferimento preciso, anche solo il titolo di un libro e la pagina. Basta un account GitHub.</p>
+          <div class="guide-links"><a class="button" href="https://github.com/abertoletti/forma-urbis/issues/new?template=source.md">Proponi una fonte su GitHub</a></div>
+          <h3>Usa il tuo coding agent</h3>
+          <p>Passa il link a Codex, Claude Code o un altro assistente di programmazione. Chiedigli di cercare le fonti o indicagli le tue. L’assistente prepara i dati e l’anteprima. Tu controlli le prove prima di inviare la proposta su GitHub.</p>
           <div class="guide-links agent-action" id="join-contribute">
-            <button type="button" class="button" data-agent-copy>Copia il link per l’assistente</button>
+            <button type="button" class="button button-secondary" data-agent-copy>Copia il link per l’assistente</button>
             <p class="copy-status" data-agent-status role="status"></p>
             <input class="copy-url" type="url" aria-label="Link per l’assistente" data-agent-url readonly hidden>
           </div>
-          <p class="requirements">Servono un assistente di programmazione e un account GitHub. <a class="text-link" href="./contribuire.html">Come funziona, passo per passo</a></p>
-        </div>
-        <div class="join-details">
-          <h3>Si parte da un fatto solo</h3>
-          <p>Un primo contributo è un evento documentato su un edificio, come l’inizio dei lavori del Duomo di Modena nel 1099. La città cresce poi una fonte alla volta.</p>
-          <ol class="steps">
-            <li>Scegli la città sulla mappa e copia il link.</li>
-            <li>Incollalo nell’assistente e indicagli le fonti da cui partire.</li>
-            <li>Controlla l’anteprima: la tua città ha già barra del tempo, luoghi e schede come le altre.</li>
-            <li>Invia la proposta. Controlli automatici e una prima lettura fatta da un’AI la esaminano. Da lì è pubblica, e chiunque può verificarla.</li>
-          </ol>
           <h3>Altri modi di aiutare</h3>
           <ul class="ways">
             <li><a href="./segnala.html">Segnalare un errore</a>: basta dire che cosa non torna e che cosa dice la fonte.</li>

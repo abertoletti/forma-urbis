@@ -48,8 +48,8 @@ let suppressClick = false;
 let hovered;
 
 const visibleCities = () => onlyPublished ? cities.filter(city => available[city.id]) : cities;
-const resetCityCopy = bindAgentLink(cityContribute, () => selected);
-const resetJoinCopy = bindAgentLink(get('join-contribute'), () => available[selected.id] ? undefined : selected);
+let contributionCity;
+const resetJoinCopy = bindAgentLink(get('join-contribute'), () => contributionCity);
 
 function svgElement(name, attrs, parent) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -229,7 +229,7 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
   setMapSelection(selected, false);
   selected = city;
   const pin = setMapSelection(city, true);
-  resetCityCopy();
+  contributionCity = syncSearch ? city : undefined;
   resetJoinCopy();
   markers.append(pin);
   positionLabel(mapLabel, selected);
@@ -253,13 +253,17 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
   }
   const action = get('city-action');
   action.hidden = !release;
-  cityContribute.hidden = Boolean(release);
+  cityContribute.href = './contribuire.html?' + new URLSearchParams({ city: city.name });
+  cityContribute.textContent = release ? 'Aggiungi una fonte' : 'Inizia la storia della città';
   if (release) {
     action.href = release.href;
     action.firstElementChild.textContent = 'Esplora ' + city.name;
   }
   if (onlyPublished) setPublishedFilter(true);
-  get('join-title').textContent = release ? 'Aggiungi una città' : 'Aggiungi ' + city.name;
+  get('join-guide').href = contributionCity ? cityContribute.href : './contribuire.html';
+  get('join-title').textContent = contributionCity
+    ? (release ? 'Contribuisci alla storia di ' : 'Aggiungi ') + city.name
+    : 'Aggiungi una fonte o una città';
   if (remember) {
     const url = new URL(location.href);
     url.searchParams.set('city', city.name);

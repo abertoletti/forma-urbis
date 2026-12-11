@@ -1,10 +1,16 @@
 # Forma Urbis
 
-Choose a city on the national map, explore it across time or build another city's history using the shared city protocol. A city package brings together research, review decisions and scenes that can be inspected year by year. One atlas draws every city, so each has the same interface and a contribution is data only.
+Forma Urbis is a collaborative historical atlas of Italian cities. [Explore the atlas](https://abertoletti.github.io/forma-urbis/), move through the years and open a place to see which sources document each change and what remains uncertain.
 
-[Open the atlas on GitHub Pages](https://abertoletti.github.io/forma-urbis/).
+## How to contribute
 
-Share **[Contribute a city](AGENT_GUIDE.md)** with a coding agent. It covers cloning, coordinating work on a city and preparing a draft pull request. **[Get started with a city](GET_STARTED.md)** documents the Baptistery example, source research, scene encoding, review and corrections.
+One documented event is enough to extend an existing city or start a new one.
+
+- **Share local knowledge.** [Suggest a source on GitHub](https://github.com/abertoletti/forma-urbis/issues/new?template=source.md). Describe the place, the change and where to verify it, down to a page, archive reference or map detail. No coding required.
+- **Use your coding agent.** Give it the [agent guide](AGENT_GUIDE.md), a city and a question. Supply your sources or ask it to find some. Check the passages and the preview before submitting the draft pull request.
+- **Prepare the data yourself.** [Get started with a city](GET_STARTED.md) walks through the Baptistery example, research, scene encoding, review and corrections. The atlas supplies the interface for every city.
+
+## Reference
 
 | Need | Start here |
 | --- | --- |

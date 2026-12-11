@@ -26,7 +26,7 @@ Use the shared `context` command for surrounding streets or ordinary buildings. 
 
 ## Prepare a draft
 
-1. Pick one transformation you can verify. Read the cited pages, archive records or datasets and record the precise locators, uncertainties and reuse terms.
+1. Start with the contributor’s question or source. If asked to find sources, search for material you can inspect and show the contributor the relevant passages or features. Flag inaccessible references as leads. Only cite material you actually consulted as evidence. Read the cited pages, archive records or datasets and record the precise locators, uncertainties and reuse terms.
 2. Update the city's existing package in `cities/<city-id>/`. For the first package, follow the directory and manifest conventions in `GET_STARTED.md`. Change only that directory. Build monuments from the shared shape kit. If the kit or the protocol lacks what the evidence needs, report it to the user and propose an issue or a separate shape pull request. Use a `proposed` decision for a new claim and record who proposed it. Acceptance requires a real review.
 3. Before opening or updating a pull request, reconcile against the latest default branch. If another change touched the same JSON collection, merge by record ID and keep both sets of distinct records. For changes to the same claim or review chain, coordinate the result and validate it after the merge.
 4. Run `npm run city -- validate <city-manifest>`, `npm run check` and `npm run city -- preview <city-manifest>`. Check the first, transition and last years and follow the evidence from the object card. When correcting a released package, also run the history comparison in `GET_STARTED.md`.

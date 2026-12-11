@@ -1,5 +1,7 @@
 # City protocol 2.1
 
+The protocol connects a change on the map to a historical claim, its review history and the precise evidence behind it. For example, the [Parma Baptistery](../examples/parma-baptistery/city.json) records the start of construction in 1196 while leaving the building’s height unknown.
+
 The [contributor workflow](../GET_STARTED.md) describes how to research and submit a city. This reference defines how a renderer or agent reads its records. [Package schema](../protocol/schema.json) · [Query result schemas](../protocol/results.schema.json) · [Atlas compiler](../protocol/atlas.mjs)
 
 Version 2.1 adds the fields an explorable atlas needs: places, composite geometry, appearance, timelines, cameras, scene events, population and context files. It is additive. A package declaring `protocol: "2.0"` stays valid and is read with the defaults below. A 2.0 package that uses a 2.1 field fails validation with `…: requires protocol "2.1" in the manifest`.
