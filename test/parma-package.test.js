@@ -158,7 +158,9 @@ test('A 2.0 point, line and volume become a column, ribbon and polygon', async (
   pkg.scenes[0].objects[1].phases = [{ ...pkg.scenes[0].objects[0].phases[0], base: { revision: 'r-strada' } }];
   pkg.scenes[0].objects[2].phases = [{ ...pkg.scenes[0].objects[0].phases[0], base: { revision: 'r-torre' } }];
   assert.deepEqual(validatePackage(pkg), []);
-  const shapes = compileAtlas(pkg).scenes[0].scene.objects.map((o) => o.geometry.map((g) => g.shape).join());
+  const { objects } = compileAtlas(pkg).scenes[0].scene;
+  assert.deepEqual(objects.filter(o => o.point_marker).map(o => o.id), ['ponte']);
+  const shapes = objects.map((o) => o.geometry.map((g) => g.shape).join());
   assert.deepEqual(shapes, ['column', 'ribbon', 'polygon']);
 });
 
