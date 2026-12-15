@@ -301,6 +301,7 @@ function compileObject(o, research, ctx, resolveFile) {
     place_id: o.place ?? o.id,
     name: o.name,
     mode: a?.mode ?? fallback?.mode ?? 'growth',
+    ...(o.geometry.type === 'point' && { point_marker: true }),
     ...optional('material', a?.material && engineValue(ENGINE.material, a.material)),
     ...optional('opacity', a?.opacity),
     rendering,
