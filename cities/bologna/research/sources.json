@@ -1,0 +1,339 @@
+[
+ {
+  "id": "grandi-1992",
+  "title": "Bologna",
+  "author": "R. Grandi",
+  "reference": "https://www.treccani.it/enciclopedia/bologna_%28Enciclopedia-dell%27-Arte-Medievale%29/",
+  "version": "Enciclopedia dell'Arte Medievale, Istituto della Enciclopedia Italiana, 1992. Pagina consultata il 15 dicembre 2026. La testata della voce indica R. Grandi.",
+  "reuse": "Riproduzione riservata dall'Istituto. Solo parafrasi e lemmi brevi per identificare i passi. Nessuna riproduzione della voce.",
+  "kind": "encyclopedia",
+  "period": "1992"
+ },
+ {
+  "id": "ghidiglia-1961",
+  "title": "Antonio di Vincenzo",
+  "author": "Augusta Ghidiglia Quintavalle",
+  "reference": "https://www.treccani.it/enciclopedia/antonio-di-vincenzo_(Dizionario-Biografico)/",
+  "version": "Dizionario Biografico degli Italiani, volume 3, 1961. Pagina consultata il 15 dicembre 2026.",
+  "reuse": "Riproduzione riservata. Solo parafrasi e lemmi brevi. Nessuna riproduzione della voce.",
+  "kind": "encyclopedia",
+  "period": "1961"
+ },
+ {
+  "id": "art-bonus",
+  "title": "Torri Garisenda e Asinelli",
+  "author": "Comune di Bologna, scheda sul portale Art Bonus (Ales S.p.A. per il Ministero della Cultura)",
+  "reference": "https://artbonus.gov.it/190-restauro-due-torri-di-bologna.html",
+  "version": "Scheda dell'intervento 190. Bilancio del bene aggiornato il 5 agosto 2026. Pagina consultata il 15 dicembre 2026.",
+  "reuse": "Parafrasi della descrizione storico-artistica pubblicata dal Comune come ente beneficiario. Nessuna immagine riprodotta.",
+  "kind": "heritage-notice"
+ },
+ {
+  "id": "marchi-2019",
+  "title": "From geological and historical data to the geotechnical model of the Two Towers in Bologna (Italy)",
+  "author": "M. Marchi, I. Bertolini, G. Gottardi, A. Amorosi, L. Bruno",
+  "reference": "https://www.issmge.org/uploads/publications/51/75/0269-ecsmge-2019_Marchi.pdf",
+  "version": "Proceedings of the XVII ECSMGE-2019, doi 10.32075/17ECSMGE-2019-0269, ISBN 978-9935-9436-1-3. PDF letto il 15 dicembre 2026.",
+  "reuse": "© The authors and IGS, 2019, archiviato nella biblioteca ad accesso aperto ISSMGE. Solo parafrasi. Nessuna figura riprodotta.",
+  "kind": "paper",
+  "period": "2019"
+ },
+ {
+  "id": "welcome-luogo",
+  "title": "Le due Torri: Garisenda e Asinelli",
+  "author": "Fondazione Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/le-due-torri-garisenda-e-degli-asinelli",
+  "version": "Scheda di luogo consultata il 15 dicembre 2026.",
+  "reuse": "Testo turistico del sito comunale di accoglienza. Solo parafrasi. Nessuna fotografia riprodotta.",
+  "kind": "tourism"
+ },
+ {
+  "id": "welcome-blog",
+  "title": "Non solo le Due Torri",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/blog/non-solo-le-due-torri",
+  "version": "Articolo aggiornato il 4 maggio 2022, letto il 15 dicembre 2026.",
+  "reuse": "Testo turistico. Solo parafrasi. Nessuna fotografia riprodotta.",
+  "kind": "tourism"
+ },
+ {
+  "id": "welcome-nettuno",
+  "title": "Fontana del Nettuno",
+  "author": "Fondazione Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/piazze-e-strade/fontana-del-nettuno",
+  "version": "Scheda di luogo consultata il 15 dicembre 2026.",
+  "reuse": "Testo turistico. Solo parafrasi.",
+  "kind": "tourism"
+ },
+ {
+  "id": "opificio",
+  "title": "Facciata, Porta Magna e portali laterali, XIV-XVI secc., Basilica di San Petronio, Bologna",
+  "author": "Opificio delle Pietre Dure, Ministero della Cultura",
+  "reference": "https://opificiodellepietredure.cultura.gov.it/attivita/facciata-porta-magna-e-portali-laterali-xiv-xvi-secc-basilica-di-san-petronio-bologna/",
+  "version": "Scheda di intervento, sezione Informazioni storico-descrittive. Pagina consultata il 15 dicembre 2026.",
+  "reuse": "Parafrasi del testo dell'istituto. Nessuna immagine riprodotta.",
+  "kind": "heritage-notice"
+ },
+ {
+  "id": "portici-petronio",
+  "title": "Basilica di San Petronio",
+  "author": "Comune di Bologna, Portici Patrimonio Mondiale",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/basilica-di-san-petronio",
+  "version": "Pagina consultata il 15 dicembre 2026.",
+  "reuse": "Parafrasi. La pagina cita M. Fini, Bologna sacra, Pendragon, 2007, p. 179, volume non aperto in questa bozza.",
+  "kind": "heritage-notice"
+ },
+ {
+  "id": "salaborsa-petronio",
+  "title": "Basilica di San Petronio",
+  "author": "Biblioteca Salaborsa, Comune di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/lang/it/objects/basilica_di_san_petronio_5a1436cc0c333",
+  "version": "Scheda aggiornata il 10 febbraio 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi della scheda di biblioteca. Cita Ricci e Zucchini, Guida di Bologna, Minerva, 2002, pp. 12-19, non aperti qui.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-podesta",
+  "title": "Palazzo del Podestà",
+  "author": "Biblioteca Salaborsa, Comune di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/objects/palazzo_del_podesta",
+  "version": "Scheda aggiornata il 22 dicembre 2021, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Cita fra gli altri Ricci e Zucchini, Guida di Bologna, Alfa, 1968, p. 3, non aperti qui.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-podesta-breve",
+  "title": "Palazzo del Podestà",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-del-podesta-8086db",
+  "version": "Scheda aggiornata il 5 gennaio 2024, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi della scheda breve e del suo elenco bibliografico. I volumi elencati non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-accursio",
+  "title": "Palazzo d'Accursio",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/bologna-dei-fumetti/citta-fumetti/palazzo_daccursio",
+  "version": "Scheda aggiornata il 2 dicembre 2025, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Attribuisce il testo a Bologna e provincia, a cura di G. Bernabei, Santarini, 1995, pp. 10-19, e la notizia del 1287 a P. L. Bottino e C. Caliceti, Bologna, Ali&no, 2006, pp. 28-29. Quei volumi non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-storia",
+  "title": "Storia & missione",
+  "author": "Biblioteca Salaborsa, Comune di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/documents/storia",
+  "version": "Pagina aggiornata il 13 dicembre 2021, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi del racconto degli scavi di Sala Borsa. Non è un rapporto di scavo. Nessuna pianta riprodotta.",
+  "kind": "library-page"
+ },
+ {
+  "id": "origine-petronio",
+  "title": "Basilica di San Petronio",
+  "author": "Origine di Bologna",
+  "reference": "https://www.originebologna.com/strade/piazza-maggiore-o-piazza-maggiore-nuova/basilica-di-san-petronio/",
+  "version": "Trascrizione in rete delle Cose notabili di Giuseppe Guidicini, pagina letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi di una trascrizione di terzi, non lettura del volume del 1869.",
+  "kind": "transcription"
+ },
+ {
+  "id": "guidicini-1869",
+  "title": "Cose notabili della città di Bologna",
+  "author": "Giuseppe Guidicini",
+  "reference": "Bologna, 1869",
+  "version": "Edizione indicata dalla bibliografia del DBI di Antonio di Vincenzo (vol. II, pp. 360 s., 366) e dalla trascrizione di Origine di Bologna. Il volume non è stato aperto in questa bozza.",
+  "reuse": "Nessuna riproduzione. Registrato come testimone della trascrizione, non come lettura diretta.",
+  "kind": "book",
+  "note": "Non consultato direttamente."
+ },
+ {
+  "id": "wikisource-inf31",
+  "title": "Inferno, canto XXXI",
+  "author": "Dante Alighieri",
+  "reference": "https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXXI",
+  "version": "Trascrizione Wikisource letta il 15 dicembre 2026. La pagina data il testo al XIV secolo e non dichiara l'edizione critica.",
+  "reuse": "Testo in pubblico dominio. La trascrizione è disponibile con licenza Creative Commons Attribuzione-Condividi allo stesso modo. Citati solo i vv. 136-138.",
+  "kind": "edition"
+ },
+ {
+  "id": "osm-2026",
+  "title": "Estratto OpenStreetMap del centro di Bologna",
+  "author": "Contributori OpenStreetMap",
+  "reference": "https://www.openstreetmap.org/copyright",
+  "version": "API 0.6 map, bbox 11.3410,44.4920,11.3480,44.4955, scaricata il 15 dicembre 2026. Relation Piazza Maggiore 12719090 v5 (2024-12-21); anello esterno way 25695243 v39 (2025-04-17) e way 943545461 v3 (2026-01-21). Edifici: 46965352 v19, 46965353 v23, 149041465 v13, 149040859 v14, 149040903 v14, 149040794 v15, 1173957347 v5, 328013918 v17, 149041256 v10, 561636974 v29. Nodo 599615837 nella stessa estrazione.",
+  "reuse": "ODbL 1.0, © OpenStreetMap contributors. Derivati solo centroide, anelli locali e un nodo. Nessuna mappa riprodotta.",
+  "kind": "dataset"
+ },
+ {
+  "id": "galli-2006",
+  "title": "Contributo per una conoscenza analitica delle mura bolognesi: il rilievo critico",
+  "author": "Claudio Galli, Matteo Grilli, Fabio Lugli, Dipartimento di Architettura e Pianificazione Territoriale, Università di Bologna",
+  "reference": "https://amsacta.unibo.it/id/eprint/3533/1/CONTRIBUTO_PER_UNA_CONOSCENZA_ANALITICA_DELLE_MURA_BOLOGNESI._IL_RILIEVO_CRITICO_Claudio_Galli_Matteo_Grilli_Fabio_Lugli.pdf",
+  "version": "Convegno Le misure del castello, Istituto Italiano dei Castelli, Ferrara, 13-15 ottobre 2006. PDF AMS Acta letto il 15 dicembre 2026.",
+  "reuse": "Parafrasi e poche cifre di sezione. Le tavole del rilievo non sono ridisegnate.",
+  "kind": "paper"
+ },
+ {
+  "id": "comune-2016",
+  "title": "Dominio sul contado, la Piazza Maggiore e la terza cerchia di mura",
+  "author": "Comune di Bologna, Nono centenario del Comune",
+  "reference": "https://nonocentenario.comune.bologna.it/dominio-sul-contado-la-piazza-maggiore-la-terza-cerchia-mura/",
+  "version": "Pagina del 13 gennaio 2016, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi di una pagina divulgativa del Comune, senza note.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "salaborsa-1902",
+  "title": "Demolizione delle mura cittadine",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1902/labbattimento_delle_mura",
+  "version": "Scheda del 20 gennaio 1902, aggiornata il 7 novembre 2026, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi elencati in bibliografia, fra cui Roversi 1985 e Costa 2010, non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "bocchi-portici",
+  "title": "I portici di Bologna dall'origine degli studi a Patrimonio Unesco",
+  "author": "Francesca Bocchi",
+  "reference": "http://siba-ese.unisalento.it/index.php/medietas/article/download/28628/23469",
+  "version": "Articolo in Medietas, PDF letto il 15 dicembre 2026.",
+  "reuse": "Parafrasi e breve citazione della rubrica statutaria trascritta nell'articolo. Le figure non sono riprodotte.",
+  "kind": "paper"
+ },
+ {
+  "id": "portici-comune",
+  "title": "Biblioteca Salaborsa per i portici",
+  "author": "Comune di Bologna, Portici Patrimonio Mondiale",
+  "reference": "https://portici.comune.bologna.it/studi-e-ricerche/biblioteca-salaborsa-i-portici",
+  "version": "Pagina del 6 ottobre 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. La citazione italiana è attribuita dalla pagina a Bocchi 1997, p. 38, volume non aperto.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "comune-1563",
+  "title": "Una nuova immagine per la città",
+  "author": "Antonio Marson Franchini, Comune di Bologna, Nono centenario del Comune",
+  "reference": "https://nonocentenario.comune.bologna.it/una-nuova-immagine-per-la-citta/",
+  "version": "Pagina del 14 marzo 2016, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi di una pagina divulgativa senza note.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "archiginnasio-sito",
+  "title": "Il palazzo",
+  "author": "Biblioteca comunale dell'Archiginnasio",
+  "reference": "https://www.archiginnasio.it/lang/it/palazzo-dell-archiginnasio",
+  "version": "Pagina aggiornata il 1 dicembre 2026, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi del sito dell'istituto.",
+  "kind": "institutional-page"
+ },
+ {
+  "id": "salaborsa-francesco-convento",
+  "title": "Convento di San Francesco",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/lang/it/objects/convento_san_francesco",
+  "version": "Scheda aggiornata il 15 gennaio 2022, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-francesco",
+  "title": "Basilica di San Francesco",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/bologna-dei-fumetti/citta-fumetti/basilica_di_san_francesco_",
+  "version": "Scheda aggiornata il 1 marzo 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Ricci e Zucchini 2002, p. 241, non aperto.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-domenico",
+  "title": "Basilica di San Domenico",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/bologna-dei-fumetti/citta-fumetti/basilica_di_san_domenico",
+  "version": "Scheda aggiornata il 21 gennaio 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Ricci e Zucchini 2002, p. 41, non aperto.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-domenico-cartiglio",
+  "title": "Basilica di San Domenico",
+  "author": "Biblioteca Salaborsa, I cartigli di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/i-cartigli-di-bologna-edifici-storici-giardini-e-canali/edifici-storici/basilica-di-san-domenico-e309ef",
+  "version": "Scheda aggiornata il 6 gennaio 2024, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi del cartiglio. I volumi in bibliografia non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "treccani-online",
+  "title": "Bologna",
+  "author": "Istituto della Enciclopedia Italiana, Enciclopedia on line",
+  "reference": "https://www.treccani.it/enciclopedia/bologna/",
+  "version": "Voce in linea letta il 15 dicembre 2026. La pagina non indica un autore di sezione.",
+  "reuse": "Riproduzione riservata. Solo parafrasi di lemmi brevi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "salaborsa-stefano-1876",
+  "title": "Restauri in Santo Stefano",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1876/restauri_in_santo_stefano",
+  "version": "Scheda del 1876, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I giudizi di Fanti, Emiliani e Zucchini sono riportati dalla scheda; i testi originali non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "wiki-reginaldo",
+  "title": "Reginaldo d'Orléans",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Reginaldo_d%27Orl%C3%A9ans",
+  "version": "Voce letta il 15 dicembre 2026.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "convent-santi",
+  "title": "I nostri santi",
+  "author": "Convento Patriarcale San Domenico, fra Roberto Viglino",
+  "reference": "https://sandomenicobologna.it/ordine-dei-predicatori/i-nostri-santi/",
+  "version": "Pagina del convento letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi della scheda del beato Reginaldo.",
+  "kind": "institutional-page"
+ },
+ {
+  "id": "wiki-basilica-domenico",
+  "title": "Basilica patriarcale di San Domenico",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Basilica_patriarcale_di_San_Domenico",
+  "version": "Voce letta il 15 dicembre 2026.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi della cronologia.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "salaborsa-porte-1903",
+  "title": "Decisa la demolizione di due porte dell'antica circla",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1903/demolizione_delle_porte_s_mamolo_e_s_isaia",
+  "version": "Scheda del 15 aprile 1903, aggiornata il 3 febbraio 2025, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "storiaememoria-mamolo",
+  "title": "Porta San Mamolo",
+  "author": "Athos Vianelli, trascrizione di Giulia Alvisi su Storia e Memoria di Bologna",
+  "reference": "https://www.storiaememoriadibologna.it/archivio/luoghi/porta-san-mamolo",
+  "version": "Trascrizione da Vianelli, Mura e porte di Bologna, Tamari, 1963, letta il 15 dicembre 2026. Il volume non è stato aperto.",
+  "reuse": "Parafrasi della trascrizione pubblicata dal Museo del Risorgimento.",
+  "kind": "library-card"
+ },
+ {
+  "id": "carisbo-isaia",
+  "title": "Bologna, Porta Sant'Isaia: esterno",
+  "author": "Fondazione Cassa di Risparmio in Bologna, Digital Humanities",
+  "reference": "https://digital.fondazionecarisbo.it/artwork/bologna-porta-sant-isaia-esterno-11637-2021-07-20t12-36-07-891z",
+  "version": "Scheda della fotografia Ambrosini, letta il 15 dicembre 2026. Roversi 1985, p. 288, citato e non aperto.",
+  "reuse": "Parafrasi della nota storico-artistica. L'immagine non è riprodotta.",
+  "kind": "catalogue"
+ }
+]

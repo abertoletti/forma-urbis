@@ -1,0 +1,1744 @@
+[
+ {
+  "id": "c-piazza-apertura",
+  "subject": "piazza",
+  "property": "event",
+  "value": 1210,
+  "precision": "conventional",
+  "evidence": [
+   "grandi-piazza"
+  ],
+  "opposing": [],
+  "rationale": "Grandi colloca l'apertura nei primi anni del Duecento, senza un anno e senza una seconda data con cui fare una media. Il 1210 è l'anno convenzionale per quell'espressione.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1225
+   ]
+  },
+  "title": "Apertura di Piazza Maggiore",
+  "dating": {
+   "label": "Primi anni del Duecento",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale per un periodo"
+ },
+ {
+  "id": "c-piazza-origine",
+  "subject": "piazza",
+  "property": "position",
+  "value": [
+   0,
+   0
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "osm-origine"
+  ],
+  "opposing": [],
+  "rationale": "Il segnaposto è l'origine della città, cioè il centroide arrotondato della piazza attuale.",
+  "title": "Origine in Piazza Maggiore",
+  "category": "modernSurvey",
+  "precisionNote": "Centroide OSM arrotondato"
+ },
+ {
+  "id": "c-asinelli-cantiere",
+  "subject": "asinelli",
+  "property": "constructionPeriod",
+  "value": [
+   1109,
+   1119
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "art-asinelli",
+   "luogo-asinelli"
+  ],
+  "opposing": [
+   "marchi-date",
+   "grandi-asinelli",
+   "blog-asinelli-data"
+  ],
+  "rationale": "L'intervallo 1109-1119 è quello scritto dalla scheda Art Bonus del Comune e dalla scheda luogo di Bologna Welcome. Grandi parla della fine del secolo XI e di documentazione mancante. Marchi, riferendo Bergonzoni, indica circa 1075-1100 e tempi esatti incerti. L'articolo Welcome parla della seconda metà dell'XI secolo. Si naviga l'intervallo del Comune e si tengono le altre letture come contrarie.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1109
+   ]
+  },
+  "title": "Cantiere dell'Asinelli",
+  "dating": {
+   "label": "1109–1119, contro altre letture",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di una scheda comunale, contrastato"
+ },
+ {
+  "id": "c-asinelli-60",
+  "subject": "asinelli",
+  "property": "height",
+  "value": 60,
+  "precision": "estimated",
+  "evidence": [
+   "art-asinelli",
+   "marchi-altezze"
+  ],
+  "opposing": [],
+  "rationale": "Art Bonus dice originari 60 metri. Marchi attribuisce agli storici la stessa quota iniziale, pari a quella della Garisenda. Non è un rilievo del fusto nel XII secolo.",
+  "title": "Altezza iniziale dell'Asinelli",
+  "category": "history",
+  "precisionNote": "Quota riferita, non rimisurata"
+ },
+ {
+  "id": "c-asinelli-innalzamento",
+  "subject": "asinelli",
+  "property": "transformation",
+  "value": 1200,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-altezze",
+   "art-asinelli"
+  ],
+  "opposing": [],
+  "rationale": "Marchi scrive che l'anno dell'innalzamento a 97,20 metri non è identificato e cade fra XII e XIII secolo. Art Bonus dice «già dal secolo successivo» rispetto al 1109-1119. Il 1200 è il punto di mezzo scelto per la navigazione, non la data del cantiere.",
+  "uncertainty": {
+   "year": [
+    1101,
+    1300
+   ]
+  },
+  "title": "Innalzamento dell'Asinelli",
+  "dating": {
+   "label": "Anno non identificato, fra XII e XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale in un intervallo aperto"
+ },
+ {
+  "id": "c-asinelli-97",
+  "subject": "asinelli",
+  "property": "height",
+  "value": 97.2,
+  "precision": "documented",
+  "evidence": [
+   "art-asinelli",
+   "marchi-altezze",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "opposing": [],
+  "rationale": "97,2 metri è la quota attuale concordata da Art Bonus, da Marchi e dalle due pagine di Bologna Welcome. Il tag OSM arrotonda a 97. Non è stato rifatto un rilievo.",
+  "title": "Altezza attuale dell'Asinelli",
+  "category": "history",
+  "precisionNote": "Quota attuale ripetuta dalle fonti lette"
+ },
+ {
+  "id": "c-asinelli-incendio",
+  "subject": "asinelli",
+  "property": "event",
+  "value": 1398,
+  "precision": "documented",
+  "evidence": [
+   "blog-asinelli-1398"
+  ],
+  "opposing": [],
+  "rationale": "L'articolo Welcome data al 1398 l'incendio della struttura interna. Non risulta, nelle pagine lette, una variazione dell'altezza.",
+  "title": "Incendio dell'Asinelli",
+  "category": "history",
+  "precisionNote": "Data di un articolo turistico"
+ },
+ {
+  "id": "c-asinelli-rocchetta",
+  "subject": "asinelli",
+  "property": "event",
+  "value": 1488,
+  "precision": "estimated",
+  "evidence": [
+   "art-asinelli"
+  ],
+  "opposing": [
+   "blog-asinelli-1398"
+  ],
+  "rationale": "Si usa il 1488 (scheda Art Bonus del Comune: rocchetta rifatta in muratura). L'articolo Welcome dice verso la metà del Quattrocento, senza un anno. Non si sposta il 1488 verso quella formula.",
+  "uncertainty": {
+   "year": [
+    1450,
+    1488
+   ]
+  },
+  "title": "Rocchetta dell'Asinelli",
+  "category": "history",
+  "precisionNote": "Anno della scheda comunale, con una formula più larga"
+ },
+ {
+  "id": "c-asinelli-fondazione",
+  "subject": "asinelli",
+  "property": "foundationWidth",
+  "value": 10.45,
+  "precision": "documented",
+  "evidence": [
+   "marchi-fondazioni"
+  ],
+  "opposing": [],
+  "rationale": "Marchi riporta la larghezza del blocco di fondazione, 10,45 metri, da indagini dirette. Non è la larghezza del fusto disegnato.",
+  "title": "Fondazione dell'Asinelli",
+  "category": "modernSurvey",
+  "precisionNote": "Misura di fondazione riportata nel paper"
+ },
+ {
+  "id": "c-garisenda-cantiere",
+  "subject": "garisenda",
+  "property": "constructionPeriod",
+  "value": [
+   1109,
+   1119
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "art-garisenda",
+   "luogo-garisenda"
+  ],
+  "opposing": [
+   "marchi-date",
+   "blog-garisenda"
+  ],
+  "rationale": "Art Bonus mette la Garisenda negli stessi anni dell'Asinelli e nomina Filippo e Oddo Garisendi. La scheda luogo la dice coeva. Marchi, via Bergonzoni, la vuole di pochi anni anteriore a un Asinelli del 1075-1100. L'articolo Welcome dice intorno al 1100. Si usa lo stesso intervallo di navigazione dell'Asinelli comunale.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1109
+   ]
+  },
+  "title": "Cantiere della Garisenda",
+  "dating": {
+   "label": "1109–1119, come l'Asinelli nella scheda comunale",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo stimato, con datazioni più alte"
+ },
+ {
+  "id": "c-garisenda-60",
+  "subject": "garisenda",
+  "property": "height",
+  "value": 60,
+  "precision": "estimated",
+  "evidence": [
+   "art-garisenda",
+   "marchi-altezze",
+   "blog-garisenda"
+  ],
+  "opposing": [],
+  "rationale": "Le tre fonti dicono un'altezza originale di 60 metri o di circa 60. È una quota riferita, precedente al taglio.",
+  "title": "Altezza iniziale della Garisenda",
+  "category": "history",
+  "precisionNote": "Circa 60 metri"
+ },
+ {
+  "id": "c-garisenda-1293",
+  "subject": "garisenda",
+  "property": "event",
+  "value": 1293,
+  "precision": "documented",
+  "evidence": [
+   "blog-garisenda"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1293 il Comune decise di abbattere la torre e l'anno dopo rinunciò per mancanza di denaro. Non è una demolizione: in scena la torre resta all'altezza precedente.",
+  "title": "Progetto di abbattimento non eseguito",
+  "category": "history",
+  "precisionNote": "Decisione riferita da un articolo turistico"
+ },
+ {
+  "id": "c-garisenda-taglio",
+  "subject": "garisenda",
+  "property": "transformation",
+  "value": 1353,
+  "precision": "estimated",
+  "evidence": [
+   "marchi-altezze",
+   "blog-garisenda"
+  ],
+  "opposing": [
+   "marchi-1350",
+   "art-garisenda",
+   "luogo-garisenda"
+  ],
+  "rationale": "Si usa il 1353 (Marchi et al. 2019, studio con rilievi: demolita fino a 48 metri). Lo stesso studio cita anche il 1350. Art Bonus dà il 1355. La scheda luogo dice metà del XIV secolo. L'articolo Welcome concorda sul 1353. Non si fa la media fra 1350 e 1355.",
+  "uncertainty": {
+   "year": [
+    1350,
+    1355
+   ]
+  },
+  "title": "Abbassamento della Garisenda",
+  "dating": {
+   "label": "1353, fra il 1350 e il 1355",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno scelto fra tre date"
+ },
+ {
+  "id": "c-garisenda-48",
+  "subject": "garisenda",
+  "property": "height",
+  "value": 48,
+  "precision": "estimated",
+  "evidence": [
+   "marchi-altezze"
+  ],
+  "opposing": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "rationale": "Si usano 48 metri (Marchi et al. 2019). Art Bonus e la scheda luogo danno 47 metri. L'articolo Welcome dà 47,50 metri e un taglio di circa 12 metri, che da 60 metri porterebbe a 48. Le quote sono vicine: non si fa la media, si tiene la quota dello studio.",
+  "title": "Altezza dopo il taglio",
+  "category": "history",
+  "precisionNote": "48 metri, con 47 e 47,50 in altre pagine"
+ },
+ {
+  "id": "c-garisenda-pendenza",
+  "subject": "garisenda",
+  "property": "inclination",
+  "value": "pendente",
+  "precision": "documented",
+  "evidence": [
+   "dante-garisenda",
+   "blog-garisenda"
+  ],
+  "opposing": [],
+  "rationale": "Dante usa la Carisenda vista dal basso, sotto il chinato, come immagine di qualcosa che pende incontro alla nuvola. L'articolo Welcome quantifica oggi 4 gradi e 3,22 metri di spiombo. La scena resta verticale: il kit di forme non ha un prisma inclinato.",
+  "title": "Pendenza della Garisenda",
+  "category": "history",
+  "precisionNote": "Testimonianza qualitativa; lo spiombo moderno non è in geometria"
+ },
+ {
+  "id": "c-garisenda-fondazione",
+  "subject": "garisenda",
+  "property": "foundationWidth",
+  "value": 8.75,
+  "precision": "documented",
+  "evidence": [
+   "marchi-fondazioni"
+  ],
+  "opposing": [],
+  "rationale": "Marchi descrive un blocco di fondazione a base quadrata di 8,75 metri. La pianta OSM fuori terra è circa 8,1 per 7,5 metri. Si disegna la pianta fuori terra, non il blocco interrato.",
+  "title": "Fondazione della Garisenda",
+  "category": "modernSurvey",
+  "precisionNote": "Misura di fondazione, non del fusto"
+ },
+ {
+  "id": "c-re-enzo",
+  "subject": "re-enzo",
+  "property": "presence-start",
+  "value": 1249,
+  "precision": "documented",
+  "evidence": [
+   "grandi-enzo"
+  ],
+  "opposing": [],
+  "rationale": "Grandi dice che nel 1249 il palazzo del Comune, appena terminato, ospitò Enzo, e che è l'edificio al centro della piazza ancora chiamato palazzo di re Enzo. La presenza in scena parte da quell'anno. L'avvio del cantiere non è datato.",
+  "title": "Palazzo di re Enzo appena terminato",
+  "dating": {
+   "label": "1249",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Termine ante quem di completamento, detto «appena terminato»"
+ },
+ {
+  "id": "c-podesta-presenza",
+  "subject": "podesta",
+  "property": "presence-start",
+  "value": 1250,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "opposing": [],
+  "rationale": "Le due schede Salaborsa collocano il palatium vetus nel XIII secolo, senza un anno. Il 1250 è il punto di mezzo del secolo, scelto per mostrare un volume. Non è la data di un atto.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Palazzo del Podestà",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale per il secolo"
+ },
+ {
+  "id": "c-podesta-facciata",
+  "subject": "podesta",
+  "property": "constructionPeriod",
+  "value": [
+   1484,
+   1494
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "sala-podesta-lunga"
+  ],
+  "opposing": [
+   "sala-podesta-breve"
+  ],
+  "rationale": "La scheda lunga data il rifacimento della facciata dal 1484 al 1494, su un progetto del 1472. La scheda breve dice «forse» e non cita il 1494. Il volume non cambia: la pianta è quella di oggi per tutto il periodo in cui il palazzo è presente.",
+  "title": "Facciata rinascimentale del Podestà",
+  "dating": {
+   "label": "1484–1494",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di una scheda, con un «forse» nell'altra"
+ },
+ {
+  "id": "c-arengo",
+  "subject": "arengo",
+  "property": "presence-start",
+  "value": 1250,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "opposing": [],
+  "rationale": "La scheda breve dice il palazzo eretto nel XIII secolo con la Torre dell'Arengo. Stesso anno convenzionale del salone, 1250. Nessuna fonte letta data la torre da sola né conferma i 40 metri del tag OSM, usati solo come quota di resa.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Torre dell'Arengo",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale, insieme con il palazzo"
+ },
+ {
+  "id": "c-orologio-presenza",
+  "subject": "orologio",
+  "property": "presence-start",
+  "value": 1210,
+  "precision": "conventional",
+  "evidence": [
+   "blog-orologio"
+  ],
+  "opposing": [],
+  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno convenzionale per «inizio del Duecento». Non è la media di due date e non è la data di costruzione, assente dalle fonti lette.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1220
+   ]
+  },
+  "title": "Torre già di Accursio",
+  "dating": {
+   "label": "Inizio del Duecento",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale"
+ },
+ {
+  "id": "c-orologio-46",
+  "subject": "orologio",
+  "property": "height",
+  "value": 46,
+  "precision": "estimated",
+  "evidence": [
+   "blog-orologio"
+  ],
+  "opposing": [
+   "osm-piante"
+  ],
+  "rationale": "La scheda turistica dice 46 metri compresa la lanterna. È la quota di oggi, disegnata anche prima del 1451 perché l'altezza del solo fusto non è data. Il tag OSM height vale 20 ed è registrato come lettura contraria, non usata.",
+  "title": "Altezza della Torre dell'Orologio",
+  "category": "history",
+  "precisionNote": "Quota attuale comprensiva della lanterna; il tag OSM dice 20"
+ },
+ {
+  "id": "c-orologio-1451",
+  "subject": "orologio",
+  "property": "event",
+  "value": 1451,
+  "precision": "documented",
+  "evidence": [
+   "blog-orologio"
+  ],
+  "opposing": [],
+  "rationale": "Lo stesso articolo data al 1451 l'orologio meccanico da cui la torre prende il nome. Non si cambia la geometria.",
+  "title": "Orologio della torre",
+  "category": "history",
+  "precisionNote": "Data di un articolo turistico"
+ },
+ {
+  "id": "c-accursio-1286",
+  "subject": "accursio",
+  "property": "event",
+  "value": 1286,
+  "precision": "documented",
+  "evidence": [
+   "grandi-accursio"
+  ],
+  "opposing": [
+   "sala-accursio-1287"
+  ],
+  "rationale": "Si usa il 1286 (Grandi, Enciclopedia dell'Arte Medievale: il comune acquisì la casa di Accursio). La scheda Salaborsa, citando Bottino e Caliceti, volume non aperto, data al 1287 la vendita del terreno da parte di Francesco Accursio. Non si media in un 1286,5. Possono essere due atti diversi.",
+  "uncertainty": {
+   "year": [
+    1286,
+    1287
+   ]
+  },
+  "title": "Acquisto della casa di Accursio",
+  "dating": {
+   "label": "1286, con un 1287 contrario",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Due anni a un anno di distanza"
+ },
+ {
+  "id": "c-accursio-1425",
+  "subject": "accursio",
+  "property": "presence-start",
+  "value": 1425,
+  "precision": "estimated",
+  "evidence": [
+   "sala-accursio-1425"
+  ],
+  "opposing": [],
+  "rationale": "La scheda data al 1425 la facciata di Fioravante Fioravanti, dopo avere ricordato il trasferimento comunale a metà Duecento e le mura del 1365. Il volume della sagoma attuale parte dal 1425. Quella sagoma include ali che la stessa scheda mette al 1509, a metà Cinquecento e alla Sala Borsa del 1886: non sono staccate.",
+  "title": "Facciata di Palazzo d'Accursio",
+  "dating": {
+   "label": "1425",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Data di facciata usata come inizio del volume attuale"
+ },
+ {
+  "id": "c-notai-1381",
+  "subject": "notai",
+  "property": "presence-start",
+  "value": 1381,
+  "precision": "estimated",
+  "evidence": [
+   "dbi-notai"
+  ],
+  "opposing": [],
+  "rationale": "Il DBI data al 1381 l'inizio della parte più antica, verso San Petronio. Il volume usa comunque l'intera pianta attuale e il tag di altezza OSM di 14 metri, non una misura storica.",
+  "title": "Avvio del Palazzo dei Notai",
+  "dating": {
+   "label": "1381",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio della parte antica, non del palazzo completo"
+ },
+ {
+  "id": "c-mercanzia-1384",
+  "subject": "mercanzia",
+  "property": "event",
+  "value": 1384,
+  "precision": "documented",
+  "evidence": [
+   "dbi-mercanzia"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1384 Antonio di Vincenzo fu preposto ai lavori della loggia insieme con Lorenzo da Bagnomarino. È un incarico, non la pianta dell'edificio. In scena c'è solo il punto OSM.",
+  "title": "Lavori della Mercanzia",
+  "dating": {
+   "label": "1384",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Incarico, non completamento"
+ },
+ {
+  "id": "c-petronio-1390",
+  "subject": "san-petronio",
+  "property": "work-start",
+  "value": 1390,
+  "precision": "documented",
+  "evidence": [
+   "grandi-petronio",
+   "dbi-1390",
+   "opd-storia",
+   "portici-1390",
+   "sala-petronio"
+  ],
+  "opposing": [
+   "origine-giorno"
+  ],
+  "rationale": "Grandi, il DBI, l'Opificio, il Comune e Salaborsa concordano sull'anno 1390 e, tranne il rinvio del DBI ai quattro giorni dopo il 3 giugno, sul 7 giugno. La trascrizione di Guidicini lascia il giorno incerto fra il 7 e il 17. L'anno non si sposta.",
+  "title": "Prima pietra di San Petronio",
+  "dating": {
+   "label": "1390",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde; il giorno ha una lettura doppia"
+ },
+ {
+  "id": "c-petronio-1393",
+  "subject": "san-petronio",
+  "property": "event",
+  "value": 1393,
+  "precision": "documented",
+  "evidence": [
+   "dbi-campate"
+  ],
+  "opposing": [],
+  "rationale": "Il DBI dice compiuto nel 1393 il primo valico. Non se ne disegna la pianta.",
+  "title": "Primo valico di San Petronio",
+  "category": "history",
+  "precisionNote": "Data del DBI, senza il giornale di cantiere"
+ },
+ {
+  "id": "c-petronio-1401",
+  "subject": "san-petronio",
+  "property": "attestation",
+  "value": 1401,
+  "precision": "documented",
+  "evidence": [
+   "grandi-petronio",
+   "dbi-campate"
+  ],
+  "opposing": [],
+  "rationale": "Grandi scrive che nel 1401 le due prime campate verso la piazza, quattro cappelle per parte, erano già costruite. Il DBI mette il secondo valico fra 1397 e 1400. È un termine, non la pianta intermedia, che non è in scena.",
+  "title": "Due campate già costruite",
+  "dating": {
+   "label": "1401",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Attestazione, non un rilievo di pianta"
+ },
+ {
+  "id": "c-petronio-1530",
+  "subject": "san-petronio",
+  "property": "event",
+  "value": 1530,
+  "precision": "documented",
+  "evidence": [
+   "sala-petronio"
+  ],
+  "opposing": [],
+  "rationale": "La scheda Salaborsa, nel capoverso sull'incoronazione, data al 24 febbraio 1530 l'incoronazione di Carlo V da parte di Clemente VII in San Petronio. Non modifica la fabbrica. Il volume della chiesa, in questa bozza, compare solo dal 1663: nel 1530 si vede l'evento e non il corpo di fabbrica.",
+  "title": "Incoronazione di Carlo V",
+  "category": "history",
+  "precisionNote": "Data nella scheda, attraverso Costa e Poli non aperti"
+ },
+ {
+  "id": "c-petronio-1663",
+  "subject": "san-petronio",
+  "property": "presence-start",
+  "value": 1663,
+  "precision": "conventional",
+  "evidence": [
+   "opd-storia",
+   "sala-petronio"
+  ],
+  "opposing": [],
+  "rationale": "L'Opificio colloca fra il 1653 e il 1663 la decisione di chiudere la basilica rinunciando all'ampliamento. Salaborsa scrive che i lavori proseguirono fino al 1663. Il 1663 è l'anno da cui si mostra l'ingombro attuale, non la prova che ogni muro sia di quell'anno. Prima, la chiesa è solo negli eventi.",
+  "uncertainty": {
+   "year": [
+    1653,
+    1663
+   ]
+  },
+  "title": "Ingombro attuale di San Petronio",
+  "dating": {
+   "label": "Chiusura del cantiere, 1653–1663",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Anno finale di un intervallo, per l'ingombro di oggi"
+ },
+ {
+  "id": "c-petronio-130",
+  "subject": "san-petronio",
+  "property": "length",
+  "value": 130,
+  "precision": "estimated",
+  "evidence": [
+   "sala-petronio",
+   "osm-piante"
+  ],
+  "opposing": [],
+  "rationale": "Salaborsa dice che oggi la chiesa è lunga 130 metri, citando una guida non aperta. L'asse maggiore dell'anello OSM è circa 136 metri. Si tiene il 130 come misura pubblicata e non si deforma la pianta per farlo coincidere.",
+  "title": "Lunghezza pubblicata di San Petronio",
+  "category": "history",
+  "precisionNote": "130 metri in scheda, circa 136 sull'anello OSM"
+ },
+ {
+  "id": "c-campanile",
+  "subject": "basilica-san-petronio",
+  "property": "constructionPeriod",
+  "value": [
+   1481,
+   1492
+  ],
+  "precision": "documented",
+  "evidence": [
+   "portici-1390"
+  ],
+  "opposing": [],
+  "rationale": "La pagina del Comune dice il campanile costruito fra il 1481 e il 1492 e alto 65 metri. Non è un oggetto in scena: la pagina non lo separa dalla pianta della basilica.",
+  "title": "Campanile di San Petronio",
+  "dating": {
+   "label": "1481–1492",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo e altezza della pagina comunale, senza posizione"
+ },
+ {
+  "id": "c-campanile-65",
+  "subject": "basilica-san-petronio",
+  "property": "height",
+  "value": 65,
+  "precision": "documented",
+  "evidence": [
+   "portici-1390"
+  ],
+  "opposing": [],
+  "rationale": "65 metri è la cifra della stessa pagina comunale. Non entra in una geometria.",
+  "title": "Altezza del campanile",
+  "category": "history",
+  "precisionNote": "Quota pubblicata, non ridisegnata"
+ },
+ {
+  "id": "c-nettuno",
+  "subject": "nettuno",
+  "property": "constructionPeriod",
+  "value": [
+   1563,
+   1566
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "welcome-fontana"
+  ],
+  "opposing": [],
+  "rationale": "La scheda Welcome è l'unica fonte letta: Giambologna su progetto di Laureti, tra il 1563 e il 1566. Manca il documento. L'altezza del gruppo non è data e il volume è basso, schematico.",
+  "title": "Fontana del Nettuno",
+  "dating": {
+   "label": "1563–1566",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di una scheda turistica"
+ },
+ {
+  "id": "c-selenite",
+  "subject": "bologna",
+  "property": "attestation",
+  "value": "metà del VII secolo",
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Galli riferisce, tramite Roversi, una cerchia di selenite intorno alla metà del VII secolo. Non se ne disegna il tracciato.",
+  "title": "Cerchia di selenite",
+  "dating": {
+   "label": "Ipotesi: metà del VII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Ipotesi riferita, senza pianta"
+ },
+ {
+  "id": "c-torresotti-1176",
+  "subject": "cerchia-torresotti",
+  "property": "presence-start",
+  "value": 1176,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Galli scrive che la seconda cinta è realizzata dal 1176. In scena ci sono solo quattro torresotti con un edificio OSM. Non è l'elenco completo e non è il circuito continuo.",
+  "title": "Cerchia dei Torresotti",
+  "dating": {
+   "label": "Dal 1176",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio di cinta, non la data di ogni porta"
+ },
+ {
+  "id": "c-torresotti-ettari",
+  "subject": "cerchia-torresotti",
+  "property": "area",
+  "value": 113,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "La nota 2 di Galli dice 113 ettari per la cerchia dei torresotti. L'area non è ridisegnata.",
+  "title": "Superficie dei torresotti",
+  "category": "history",
+  "precisionNote": "Cifra di Galli, fonti da lui citate non aperte"
+ },
+ {
+  "id": "c-circla-legno",
+  "subject": "circla-legno",
+  "property": "constructionPeriod",
+  "value": [
+   1226,
+   1327
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "opposing": [],
+  "rationale": "Entrambe le pagine fanno cominciare la terza cerchia nel 1226, in legno su terrapieno e con fossato. Galli data al 1327 l'avvio della muratura. Il volume basso fra questi due anni è quella fase, con un'altezza schematica.",
+  "title": "Circla in legno",
+  "dating": {
+   "label": "1226–1327",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo fra due date di Galli; il Comune non scrive il 1327"
+ },
+ {
+  "id": "c-circla-muratura",
+  "subject": "circla",
+  "property": "transformation",
+  "value": 1327,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Dal 1327 la cinta è rifatta in muratura. In scena l'altezza passa in quell'anno alla quota muraria. Galli dice che il cantiere durò circa 60 anni: il salto del 1327 è l'inizio, non la fine.",
+  "title": "Inizio della muratura",
+  "dating": {
+   "label": "Dal 1327",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio di un cantiere di circa sessant'anni"
+ },
+ {
+  "id": "c-circla-1390",
+  "subject": "circla",
+  "property": "event",
+  "value": 1390,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [
+   "comune-1226"
+  ],
+  "rationale": "Si usa il 1390 circa di Galli, Grilli e Lugli 2006, studio sulle mura. La pagina del Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226 e non scrive il 1376. Non si calcola quell'anno al posto del 1390.",
+  "uncertainty": {
+   "year": [
+    1376,
+    1390
+   ]
+  },
+  "title": "Conclusione indicata della circla",
+  "dating": {
+   "label": "Intorno al 1390",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Formula di Galli; il Comune non dà l'anno"
+ },
+ {
+  "id": "c-circla-ettari",
+  "subject": "circla",
+  "property": "area",
+  "value": 420,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia",
+   "schema-porte"
+  ],
+  "opposing": [
+   "comune-1226"
+  ],
+  "rationale": "Si usano 420 ettari (Galli, Grilli e Lugli 2006). La pagina del Comune scrive 400. Non sono abbastanza vicini per una media, e il poligono sulle dodici porte, circa 381 ettari, è solo un controllo del disegno.",
+  "title": "Superficie della terza cerchia",
+  "category": "history",
+  "precisionNote": "420 ettari in Galli, 400 nella pagina del Comune"
+ },
+ {
+  "id": "c-circla-altezza",
+  "subject": "circla",
+  "property": "height",
+  "value": 8,
+  "precision": "estimated",
+  "evidence": [
+   "galli-sezione"
+  ],
+  "opposing": [],
+  "rationale": "Si usano 8 metri, la quota della sezione del 1902 presso la Madonna del Soccorso. Galli dice che in genere l'altezza sta fra 6 e 9 metri, e presso San Donato misura 9,6.",
+  "title": "Altezza di un tratto di mura",
+  "category": "history",
+  "precisionNote": "Una sezione, dentro un intervallo di 6–9 metri"
+ },
+ {
+  "id": "c-circla-1250",
+  "subject": "circla",
+  "property": "event",
+  "value": 1250,
+  "precision": "documented",
+  "evidence": [
+   "galli-1250"
+  ],
+  "opposing": [],
+  "rationale": "Galli scrive che nel 1250 la fascia interna era già zona di rispetto. Non se ne disegna il perimetro.",
+  "title": "Fascia di rispetto",
+  "category": "history",
+  "precisionNote": "Anno nel saggio, senza il provvedimento"
+ },
+ {
+  "id": "c-circla-1901",
+  "subject": "circla",
+  "property": "event",
+  "value": 1901,
+  "precision": "estimated",
+  "evidence": [
+   "galli-1902"
+  ],
+  "opposing": [],
+  "rationale": "Galli data al 27 dicembre 1901 la delibera che consente una demolizione parziale. Gli atti non sono stati aperti.",
+  "title": "Delibera sulle mura",
+  "category": "history",
+  "precisionNote": "Data riferita, atti non letti"
+ },
+ {
+  "id": "c-circla-1902",
+  "subject": "circla",
+  "property": "demolition",
+  "value": 1902,
+  "precision": "documented",
+  "evidence": [
+   "galli-1902",
+   "sala-1902"
+  ],
+  "opposing": [],
+  "rationale": "Galli e Salaborsa datano al 20 gennaio 1902 l'inizio degli abbattimenti. In scena l'anello schematico scompare in quell'anno. È più di quanto avvenne: restano tratti e dieci porte.",
+  "title": "Inizio della demolizione",
+  "dating": {
+   "label": "20 gennaio 1902",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato; la scomparsa totale in scena è una semplificazione"
+ },
+ {
+  "id": "c-porte-1390",
+  "subject": "porte-superstiti",
+  "property": "presence-start",
+  "value": 1390,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia",
+   "sala-1902"
+  ],
+  "opposing": [],
+  "rationale": "Le dieci porte ancora in piedi sono mostrate dal 1390, anno in cui Galli chiude il cantiere. Non è la data di ciascuna porta. Salaborsa conferma che non furono abbattute nel 1902.",
+  "title": "Porte ancora in piedi",
+  "dating": {
+   "label": "Dal 1390 circa",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di chiusura della cinta, non di ogni porta"
+ },
+ {
+  "id": "c-porte-demolite-presenza",
+  "subject": "porte-demolite",
+  "property": "presence-start",
+  "value": 1390,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Anche San Mamolo e Sant'Isaia sono collocate dal 1390, con la stessa cautela.",
+  "title": "Porte poi abbattute",
+  "category": "history",
+  "precisionNote": "Stesso anno della chiusura della cinta"
+ },
+ {
+  "id": "c-porte-1902",
+  "subject": "porte-demolite",
+  "property": "demolition",
+  "value": 1902,
+  "precision": "documented",
+  "evidence": [
+   "galli-1902",
+   "sala-1902"
+  ],
+  "opposing": [],
+  "rationale": "Salaborsa e Galli dicono che l'abbattimento delle porte fu eseguito solo per San Mamolo e Sant'Isaia.",
+  "title": "Abbattimento di due porte",
+  "category": "history",
+  "precisionNote": "Le due porte nominate dalle fonti lette"
+ },
+ {
+  "id": "c-castello-1327",
+  "subject": "porta-galliera",
+  "property": "event",
+  "value": 1327,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Con la muratura del 1327 Galli dice che il cardinale inizia il castello di Porta Galliera. Non se ne ha la pianta: è un evento sul punto della porta.",
+  "title": "Inizio del castello di Porta Galliera",
+  "category": "history",
+  "precisionNote": "Anno legato all'avvio della muratura"
+ },
+ {
+  "id": "c-castello-1334",
+  "subject": "porta-galliera",
+  "property": "event",
+  "value": 1334,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "rationale": "Galli scrive che i bolognesi distruggono quel castello nel 1334. Non è modellato un volume che scompare.",
+  "title": "Distruzione del castello di Porta Galliera",
+  "category": "history",
+  "precisionNote": "Data nel saggio, senza pianta"
+ },
+ {
+  "id": "c-palazzo-1203",
+  "subject": "piazza",
+  "property": "event",
+  "value": 1203,
+  "precision": "estimated",
+  "evidence": [
+   "comune-1226",
+   "bocchi-1203"
+  ],
+  "opposing": [
+   "grandi-enzo"
+  ],
+  "rationale": "La pagina del Comune dice ultimato nel 1203 il Palazzo del Comune e la piazza. Bocchi data al 1203 una terminazione davanti al primo palazzo pubblico: il palazzo c'era già, ma la nota non dice che fu finito allora. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo. Le tre formule restano distinte.",
+  "title": "Palazzo del Comune ultimato nel 1203",
+  "category": "history",
+  "precisionNote": "Data di una pagina comunale senza note, in contrasto con il 1249"
+ },
+ {
+  "id": "c-portici-1041",
+  "subject": "portici",
+  "property": "attestation",
+  "value": 1041,
+  "precision": "documented",
+  "evidence": [
+   "bocchi-1041"
+  ],
+  "opposing": [],
+  "rationale": "Bocchi legge nel contratto del 1041 una casa con portico fuori Porta Ravegnana. Non è l'inizio del sistema dei portici e la casa non è localizzata in scena.",
+  "title": "Prima citazione di una casa con portico",
+  "dating": {
+   "label": "1041",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Citazione riferita da Bocchi"
+ },
+ {
+  "id": "c-portici-1250",
+  "subject": "portici",
+  "property": "event",
+  "value": 1250,
+  "precision": "estimated",
+  "evidence": [
+   "bocchi-1250"
+  ],
+  "opposing": [],
+  "rationale": "Bocchi attribuisce agli statuti del 1250 un'altezza minima del portico, quella di un uomo a cavallo. L'edizione non è stata aperta e la misura in metri non c'è.",
+  "title": "Statuti del 1250 sui portici",
+  "category": "history",
+  "precisionNote": "Data riferita, senza la rubrica aperta"
+ },
+ {
+  "id": "c-portici-1288",
+  "subject": "portici",
+  "property": "event",
+  "value": 1288,
+  "precision": "documented",
+  "evidence": [
+   "bocchi-1288",
+   "portici-traduzione"
+  ],
+  "opposing": [],
+  "rationale": "La rubrica trascritta da Bocchi e la pagina del Comune obbligano, nel 1288, a fare e mantenere il portico dove era già consueto. I portici di oggi non ricevono quella data.",
+  "title": "Obbligo statutario dei portici",
+  "dating": {
+   "label": "1288",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Rubrica letta nella trascrizione di Bocchi"
+ },
+ {
+  "id": "c-archiginnasio",
+  "subject": "archiginnasio",
+  "property": "constructionPeriod",
+  "value": [
+   1562,
+   1563
+  ],
+  "precision": "documented",
+  "evidence": [
+   "archi-sito",
+   "archi-21-ottobre"
+  ],
+  "opposing": [],
+  "rationale": "Il sito dell'istituto e la pagina del Comune collocano la costruzione fra il 1562 e il 1563, con termine il 21 ottobre 1563. Manca la sagoma: in scena c'è il punto della biblioteca.",
+  "title": "Costruzione dell'Archiginnasio",
+  "dating": {
+   "label": "1562–1563",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde"
+ },
+ {
+  "id": "c-archiginnasio-1637",
+  "subject": "archiginnasio",
+  "property": "event",
+  "value": 1637,
+  "precision": "documented",
+  "evidence": [
+   "archi-sito"
+  ],
+  "opposing": [],
+  "rationale": "Il teatro anatomico fu progettato nel 1637. Non è un volume a parte.",
+  "title": "Teatro anatomico",
+  "category": "history",
+  "precisionNote": "Data del sito dell'istituto"
+ },
+ {
+  "id": "c-francesco-cantiere",
+  "subject": "san-francesco",
+  "property": "constructionPeriod",
+  "value": [
+   1236,
+   1263
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "francesco-1236",
+   "francesco-1254",
+   "treccani-chiese"
+  ],
+  "opposing": [],
+  "rationale": "La scheda del convento e la voce Treccani danno 1236-1263. L'altra scheda dice consacrata nel 1254 e compiuta nel 1263: la consacrazione sta dentro l'intervallo.",
+  "title": "Cantiere di San Francesco",
+  "dating": {
+   "label": "1236–1263",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio e fine da schede di biblioteca"
+ },
+ {
+  "id": "c-francesco-1254",
+  "subject": "san-francesco",
+  "property": "event",
+  "value": 1254,
+  "precision": "documented",
+  "evidence": [
+   "francesco-1254"
+  ],
+  "opposing": [],
+  "rationale": "Consacrazione nel 1254. Il completamento resta il 1263.",
+  "title": "Consacrazione di San Francesco",
+  "category": "history",
+  "precisionNote": "Data della scheda"
+ },
+ {
+  "id": "c-domenico-cantiere",
+  "subject": "san-domenico",
+  "property": "constructionPeriod",
+  "value": [
+   1228,
+   1240
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228"
+  ],
+  "opposing": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "rationale": "Il cartiglio dà 1228-1240. L'altra scheda e la voce Treccani anticipano l'avvio al 1221. Si naviga il cartiglio.",
+  "uncertainty": {
+   "from": [
+    1221,
+    1228
+   ]
+  },
+  "title": "Cantiere di San Domenico",
+  "dating": {
+   "label": "1228–1240, con un 1221 contrario",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di un cartiglio, contrastato"
+ },
+ {
+  "id": "c-domenico-arca",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1267,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228",
+   "domenico-1221"
+  ],
+  "opposing": [],
+  "rationale": "Il cartiglio indica Nicola Pisano nel 1265-67. L'altra scheda dice attorno al 1267. Si naviga il 1267.",
+  "uncertainty": {
+   "year": [
+    1265,
+    1267
+   ]
+  },
+  "title": "Arca di San Domenico",
+  "dating": {
+   "label": "1265–1267",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Anno finale dell'intervallo"
+ },
+ {
+  "id": "c-stefano-presenza",
+  "subject": "santo-stefano",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "treccani-chiese"
+  ],
+  "opposing": [],
+  "rationale": "La voce Treccani dice che gli edifici sono in massima parte dei secoli XI-XII. Il 1100 è l'inizio del XII secolo, uno dei due secoli nominati, non la media fra 1001 e 1200. La fondazione al V secolo resta tradizione. La pianta è quella di oggi.",
+  "uncertainty": {
+   "year": [
+    1001,
+    1200
+   ]
+  },
+  "title": "Complesso di Santo Stefano",
+  "dating": {
+   "label": "Secoli XI-XII",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale"
+ },
+ {
+  "id": "c-stefano-1876",
+  "subject": "santo-stefano",
+  "property": "event",
+  "value": 1876,
+  "precision": "documented",
+  "evidence": [
+   "stefano-1876"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1876 inizia il restauro di Faccioli. Non è una nuova pianta.",
+  "title": "Restauro di Santo Stefano",
+  "category": "history",
+  "precisionNote": "Inizio dei lavori nella scheda"
+ },
+ {
+  "id": "c-lacerti",
+  "subject": "lacerti-mura",
+  "property": "presence-start",
+  "value": 1327,
+  "precision": "estimated",
+  "evidence": [
+   "galli-1902",
+   "osm-nuovi"
+  ],
+  "opposing": [],
+  "rationale": "Galli dice che dopo il 1902 restano tratti. In scena restano due ways OSM: Mura di Porta Lame e un tratto senza nome a nord-est. Compaiono con la muratura del 1327 e non spariscono nel 1902.",
+  "title": "Tratti di mura ancora mappati",
+  "dating": {
+   "label": "Dal 1327, ancora dopo il 1902",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Tracciati OSM, non un censimento"
+ },
+ {
+  "id": "c-asinelli-tl",
+  "subject": "asinelli",
+  "property": "constructionPeriod",
+  "value": [
+   1075,
+   1100
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "rationale": "Si usa 1075–1100 (Marchi et al. 2019, che riferisce la termoluminescenza di Bergonzoni 1991, volume non aperto). Lo stesso studio dice che i tempi esatti sono incerti, fra la fine dell'XI e l'inizio del XII secolo. Art Bonus e la scheda luogo di Bologna Welcome danno 1109–1119. L'articolo Welcome colloca l'Asinelli nella seconda metà dell'XI secolo. Non si fa la media. Grandi parla della fine del secolo XI, senza gli estremi 1075 e 1100.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1119
+   ],
+   "to": [
+    1100,
+    1119
+   ]
+  },
+  "title": "Cantiere dell'Asinelli secondo il paper",
+  "dating": {
+   "label": "1075–1100 riferiti, contro il 1109–1119",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di termoluminescenza riferito, non riletto sul volume"
+ },
+ {
+  "id": "c-garisenda-tl",
+  "subject": "garisenda",
+  "property": "constructionPeriod",
+  "value": [
+   1075,
+   1100
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "rationale": "Marchi et al. 2019 collocano la Garisenda pochi anni prima dell'Asinelli datata, nello stesso passo, al 1075–1100, senza un anno proprio. Non si anticipa di un numero inventato: in scena vale lo stesso intervallo, che è l'unico intervallo numerico del paper. Art Bonus dà 1109–1119 e la dice degli stessi anni. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100. Non si fa la media.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1119
+   ],
+   "to": [
+    1100,
+    1119
+   ]
+  },
+  "title": "Cantiere della Garisenda secondo il paper",
+  "dating": {
+   "label": "1075–1100, pochi anni prima non quantificati",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Stesso intervallo riferito per l'Asinelli, senza spostamento inventato"
+ },
+ {
+  "id": "c-asinelli-quota",
+  "subject": "asinelli",
+  "property": "transformation",
+  "value": 1300,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-altezze"
+  ],
+  "opposing": [],
+  "rationale": "Nessuna fonte letta dà l'anno dell'innalzamento a 97,2 metri. Non si usa il 1200, che era la media fra XII e XIII secolo. Si usa il 1300, ultimo anno del periodo scritto da Marchi et al. 2019 («anno non identificato fra XII e XIII secolo»). Art Bonus non dà un anno: dice «già dal secolo successivo» rispetto al cantiere 1109–1119.",
+  "uncertainty": {
+   "year": [
+    1101,
+    1300
+   ]
+  },
+  "title": "Innalzamento dell'Asinelli",
+  "dating": {
+   "label": "Anno non identificato, fra XII e XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Ultimo anno del periodo, non la data del cantiere"
+ },
+ {
+  "id": "c-podesta-1201",
+  "subject": "podesta",
+  "property": "presence-start",
+  "value": 1201,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "opposing": [],
+  "rationale": "Le schede Salaborsa dicono il XIII secolo e non un anno. Non si usa il 1250, media del secolo. Si usa il 1201, primo anno del XIII secolo indicato dalle schede. Non è la data di un atto.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Palazzo del Podestà",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Primo anno del secolo, non un atto"
+ },
+ {
+  "id": "c-arengo-1201",
+  "subject": "arengo",
+  "property": "presence-start",
+  "value": 1201,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "opposing": [],
+  "rationale": "La scheda breve erige il palazzo nel XIII secolo insieme con la Torre dell'Arengo. Stesso anno convenzionale del salone, il 1201, primo anno del secolo. Non si usa il 1250. Nessuna fonte letta data la torre da sola.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Torre dell'Arengo",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Primo anno del secolo, insieme con il palazzo"
+ },
+ {
+  "id": "c-domenico-1221",
+  "subject": "san-domenico",
+  "property": "presence-start",
+  "value": 1221,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "opposing": [
+   "domenico-1228"
+  ],
+  "rationale": "Si usa il 1221 (voce Treccani in linea e scheda Salaborsa: la nuova chiesa inizia subito dopo la morte di Reginaldo, il 6 agosto 1221). Il cartiglio Salaborsa dà 1228–1240. Non si uniscono il 1221 e il 1240 in un intervallo che nessuna fonte scrive, e non si fa la media. La pianta in scena è quella di oggi.",
+  "uncertainty": {
+   "year": [
+    1221,
+    1228
+   ]
+  },
+  "title": "Avvio di San Domenico",
+  "dating": {
+   "label": "1221, contro il 1228–1240 del cartiglio",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di due pagine, non di un atto aperto"
+ },
+ {
+  "id": "c-palazzo-terminazione",
+  "subject": "piazza",
+  "property": "event",
+  "value": 1203,
+  "precision": "estimated",
+  "evidence": [
+   "bocchi-1203"
+  ],
+  "opposing": [
+   "comune-1226"
+  ],
+  "rationale": "Si usa il 1203 di Bocchi, articolo scientifico: è la più antica terminazione davanti al primo palazzo pubblico, quindi il palazzo c'era già. Non è l'anno di ultimazione. La pagina del Comune dice ultimato nel 1203. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo: quell'anno resta sul palazzo di Re Enzo e non si media con il 1203.",
+  "title": "Terminazione davanti al primo palazzo pubblico",
+  "dating": {
+   "label": "1203",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Termine letto in Bocchi, non l'atto"
+ },
+ {
+  "id": "c-asinelli-presenza",
+  "subject": "asinelli",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "rationale": "Nessuna fonte letta dà la durata dei lavori. Il 1075-1100 di Marchi et al. 2019 è una datazione dei mattoni riferita a Bergonzoni, non un cantiere con inizio e fine. In scena la torre è presente dal 1100, ultimo anno di quell'intervallo, senza una percentuale di avanzamento. Art Bonus dà 1109-1119. Grandi dice la fine del secolo XI. L'articolo Welcome dice la seconda metà dell'XI secolo. L'incertezza resta 1075-1119.",
+  "uncertainty": {
+   "year": [
+    1075,
+    1119
+   ]
+  },
+  "title": "Presenza dell'Asinelli",
+  "dating": {
+   "label": "Datazione incerta, disegnata dal 1100",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale di presenza, non la fine dei lavori"
+ },
+ {
+  "id": "c-garisenda-presenza",
+  "subject": "garisenda",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "rationale": "Marchi colloca la Garisenda pochi anni prima, senza un numero e senza la durata dei lavori. Non si disegna un cantiere 1075-1100. La torre è presente dallo stesso anno convenzionale dell'Asinelli, il 1100, ultimo anno della datazione riferita. Art Bonus dà 1109-1119. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100.",
+  "uncertainty": {
+   "year": [
+    1075,
+    1119
+   ]
+  },
+  "title": "Presenza della Garisenda",
+  "dating": {
+   "label": "Datazione incerta, disegnata dal 1100",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale di presenza, senza anticipo inventato"
+ },
+ {
+  "id": "c-domenico-1228",
+  "subject": "san-domenico",
+  "property": "constructionPeriod",
+  "value": [
+   1228,
+   1240
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "wiki-domenico-1221",
+   "domenico-1228"
+  ],
+  "opposing": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "rationale": "Si usa 1228-1240 (voce Wikipedia della basilica e cartiglio Salaborsa: ingrandimento dal 1228, pressoché terminato nel 1240). Il 1221 è la morte di san Domenico, il 6 agosto, non l'inizio della basilica. La scheda Salaborsa che lo attribuisce a Reginaldo è errata: Reginaldo morì a Parigi nel febbraio 1220. La percentuale di cantiere è la convenzione lineare del viewer, non un giornale dei lavori.",
+  "title": "Ingrandimento di San Domenico",
+  "dating": {
+   "label": "1228–1240",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde fra la voce e il cartiglio"
+ },
+ {
+  "id": "c-domenico-morte",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1221,
+  "precision": "documented",
+  "evidence": [
+   "wiki-domenico-1221"
+  ],
+  "opposing": [
+   "domenico-1221"
+  ],
+  "rationale": "Il 6 agosto 1221 muore san Domenico a San Nicolò delle Vigne. Non è la morte di Reginaldo e non fa comparire la basilica ingrandita.",
+  "title": "Morte di san Domenico",
+  "dating": {
+   "label": "6 agosto 1221",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno della voce; il giorno è nel testo"
+ },
+ {
+  "id": "c-reginaldo-1220",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1220,
+  "precision": "documented",
+  "evidence": [
+   "wiki-reginaldo-1220",
+   "convent-reginaldo-1220"
+  ],
+  "opposing": [
+   "domenico-1221"
+  ],
+  "rationale": "Reginaldo d'Orléans morì a Parigi nel febbraio 1220. Aveva trasferito la comunità a San Niccolò delle Vigne. Non morì a Bologna il 6 agosto 1221. Il giorno liturgico è il 1 o il 12 febbraio: in scena resta l'anno.",
+  "title": "Morte di Reginaldo a Parigi",
+  "dating": {
+   "label": "Febbraio 1220",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde; il giorno non è scelto"
+ },
+ {
+  "id": "c-mamolo-voto",
+  "subject": "porta-san-mamolo",
+  "property": "event",
+  "value": 1903,
+  "precision": "documented",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "opposing": [],
+  "rationale": "Il 15 aprile 1903 la giunta vota la demolizione di Porta San Mamolo. Non è il giorno dei lavori.",
+  "title": "Voto sulla demolizione di Porta San Mamolo",
+  "dating": {
+   "label": "15 aprile 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Voto della giunta, non i lavori"
+ },
+ {
+  "id": "c-mamolo-1903",
+  "subject": "porta-san-mamolo",
+  "property": "demolition",
+  "value": 1903,
+  "precision": "estimated",
+  "evidence": [
+   "vianelli-maggio"
+  ],
+  "opposing": [],
+  "rationale": "Vianelli, nella trascrizione del Museo del Risorgimento, data la demolizione al maggio 1903. Il voto è del 15 aprile. Il 1902 è l'avvio degli abbattimenti delle mura, non di questa porta.",
+  "title": "Demolizione di Porta San Mamolo",
+  "dating": {
+   "label": "Maggio 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Mese della trascrizione di Vianelli; in scena l'anno"
+ },
+ {
+  "id": "c-isaia-voto",
+  "subject": "porta-sant-isaia",
+  "property": "event",
+  "value": 1903,
+  "precision": "documented",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "opposing": [],
+  "rationale": "Il 15 giugno 1903 la giunta vota la demolizione di Porta Sant'Isaia. Non è l'esecuzione.",
+  "title": "Voto sulla demolizione di Porta Sant'Isaia",
+  "dating": {
+   "label": "15 giugno 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Voto della giunta, non i lavori"
+ },
+ {
+  "id": "c-isaia-1903",
+  "subject": "porta-sant-isaia",
+  "property": "demolition",
+  "value": 1903,
+  "precision": "estimated",
+  "evidence": [
+   "carisbo-estate"
+  ],
+  "opposing": [],
+  "rationale": "La scheda della Fondazione Carisbo data l'atterramento all'estate del 1903. Il voto è del 15 giugno. Vianelli mette il crollo del cornicione nella primavera del 1902; Salaborsa e Carisbo lo collocano poco prima del voto, nella primavera del 1903.",
+  "title": "Demolizione di Porta Sant'Isaia",
+  "dating": {
+   "label": "Estate 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Stagione della scheda Carisbo; in scena l'anno"
+ },
+ {
+  "id": "c-circla-legno-presenza",
+  "subject": "circla-legno",
+  "property": "presence-start",
+  "value": 1226,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "opposing": [],
+  "rationale": "Galli e la pagina del Comune fanno cominciare la terza cerchia nel 1226, in legno su terrapieno. Non descrivono un cantiere che cresce fino al 1327. In scena la fascia bassa è presente dal 1226, tutta, e esce nel 1327 quando inizia la muratura. Non c'è una percentuale di avanzamento.",
+  "title": "Presenza del palancato",
+  "dating": {
+   "label": "Dal 1226",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato, senza durata di costruzione"
+ },
+ {
+  "id": "c-domenico-arca-1267",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1267,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228",
+   "wiki-domenico-1221"
+  ],
+  "opposing": [],
+  "rationale": "Il cartiglio dà Nicola Pisano nel 1265-67. La voce della basilica dà il 1267. Si naviga il 1267. La scheda Salaborsa dice anch'essa «attorno al 1267», ma nello stesso capoverso attribuisce a Reginaldo la morte del 6 agosto 1221: quel record non è prova di questa data.",
+  "uncertainty": {
+   "year": [
+    1265,
+    1267
+   ]
+  },
+  "title": "Arca di San Domenico",
+  "dating": {
+   "label": "1265–1267",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Anno finale dell'intervallo, senza la scheda che scambia Reginaldo e Domenico"
+ }
+]

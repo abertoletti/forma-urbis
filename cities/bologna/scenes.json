@@ -1,0 +1,5161 @@
+[
+ {
+  "id": "centro",
+  "name": "Bologna",
+  "subtitle": "La città entro la circla",
+  "role": "city",
+  "description": "Il centro storico entro la terza cerchia, con le mura in forma schematica, e in maggiore dettaglio la piazza, i palazzi, San Petronio e le Due Torri. Strade, isolati e canali sono la base di oggi.",
+  "frame": {
+   "offset": [
+    0,
+    0
+   ],
+   "rotation": 0,
+   "note": "Origine nel centroide di Piazza Maggiore. Est e nord in metri."
+  },
+  "initialYear": 1663,
+  "timeline": {
+   "window": {
+    "from": 1041,
+    "to": 2026,
+    "note": "Dalla seconda cinta al centro storico di oggi. Gli isolati, le strade e i canali della base sono quelli di OpenStreetMap al 15 dicembre 2026, in ogni anno, e si possono spegnere."
+   },
+   "axis": [
+    {
+     "from": 1041,
+     "to": 1080,
+     "weight": 4,
+     "label": "Portico del 1041"
+    },
+    {
+     "from": 1080,
+     "to": 1176,
+     "weight": 8,
+     "label": "Prima dei torresotti"
+    },
+    {
+     "from": 1176,
+     "to": 1226,
+     "weight": 8,
+     "label": "Torresotti"
+    },
+    {
+     "from": 1226,
+     "to": 1390,
+     "weight": 16,
+     "label": "Terza cerchia",
+     "focus": true
+    },
+    {
+     "from": 1390,
+     "to": 1663,
+     "weight": 18,
+     "label": "Piazza e San Petronio",
+     "focus": true
+    },
+    {
+     "from": 1663,
+     "to": 1902,
+     "weight": 10,
+     "label": "Cinta ancora in scena"
+    },
+    {
+     "from": 1902,
+     "to": 2026,
+     "weight": 12,
+     "label": "Dopo le mura",
+     "focus": true
+    }
+   ],
+   "unmodelled": [
+    {
+     "from": 1390,
+     "to": 1662,
+     "text": "San Petronio è in cantiere. Nel 1401 esistono almeno due campate. La pianta intermedia non è ricostruita: fino al 1662 non c'è volume."
+    },
+    {
+     "from": 1041,
+     "to": 2026,
+     "text": "Selenite, circuito continuo dei torresotti, fossato e storia dei canali non sono ricostruiti. Dopo il 1902 restano solo due tracciati OSM, non l'inventario dei superstiti. I portici di oggi non hanno una data. La base contemporanea mostra il costruito, le strade e i canali di oggi (Reno, Savena, Moline, Navile, Cavaticcio)."
+    }
+   ],
+   "planned": [
+    {
+     "from": 1201,
+     "to": 1902,
+     "label": "Cantieri ancora senza pianta propria"
+    }
+   ]
+  },
+  "cameras": {
+   "oblique": {
+    "label": "Tutta la cerchia",
+    "position": [
+     -400,
+     -2400,
+     1100
+    ],
+    "target": [
+     0,
+     50,
+     0
+    ],
+    "shadowRadius": 2200
+   },
+   "overhead": {
+    "label": "Dall'alto",
+    "position": [
+     0,
+     50,
+     3200
+    ],
+    "target": [
+     0,
+     50,
+     0
+    ],
+    "shadowRadius": 2400
+   }
+  },
+  "excludedBase": [
+   "way/46965352",
+   "way/46965353",
+   "way/148889976",
+   "way/149041465",
+   "way/149040859",
+   "way/149040903",
+   "way/149040794",
+   "way/1173957347",
+   "way/328013918",
+   "way/149041256",
+   "way/561636974",
+   "way/148875188",
+   "way/328022875",
+   "way/1192911978"
+  ],
+  "rejectedCandidates": [
+   "way/148889976, secondo poligono detto Garisenda con tag height 52 e building=church (versione 4, 2026-08-27): scartato a favore di way/46965353."
+  ],
+  "places": [
+   {
+    "id": "piazza-maggiore",
+    "name": "Piazza Maggiore",
+    "period": "Primi anni del Duecento, anno convenzionale 1210",
+    "existing": true,
+    "description": "Grandi scrive che nei primi anni del Duecento il comune aprì qui la piazza pubblica. In scena, nel 1210, c'è solo il segnaposto: non è la media di due date. Bocchi legge nel 1203 una terminazione davanti al primo palazzo pubblico, non l'ultimazione. Il palazzo in cui fu chiuso Enzo è, per Grandi, appena terminato nel 1249.",
+    "label": [
+     0,
+     0,
+     8
+    ],
+    "objects": [
+     "piazza"
+    ],
+    "claims": [
+     "c-piazza-apertura",
+     "c-piazza-origine",
+     "c-palazzo-terminazione"
+    ],
+    "scale": "city",
+    "wikidata": "Q634917",
+    "shortName": "Piazza Maggiore",
+    "informational": true,
+    "visibleFrom": 1203,
+    "visibilityNote": "Selezionabile dal 1203, prima attestazione dello spazio. L'apertura di Grandi è l'anno convenzionale 1210."
+   },
+   {
+    "id": "torre-asinelli",
+    "name": "Torre degli Asinelli",
+    "period": "Presente dal 1100 convenzionale; 97,2 metri dal 1300",
+    "existing": true,
+    "description": "Nessuna fonte letta dà la durata dei lavori. Marchi riferisce una datazione dei mattoni al 1075-1100; Art Bonus dà 1109-1119. La torre è disegnata dal 1100, già in piedi, senza una percentuale. L'innalzamento a 97,2 metri non ha un anno: scatta nel 1300, ultimo anno del periodo indicato da Marchi.",
+    "label": [
+     290.4,
+     56.2,
+     102
+    ],
+    "objects": [
+     "asinelli"
+    ],
+    "claims": [
+     "c-asinelli-presenza",
+     "c-asinelli-60",
+     "c-asinelli-quota",
+     "c-asinelli-97",
+     "c-asinelli-incendio",
+     "c-asinelli-rocchetta",
+     "c-asinelli-fondazione"
+    ],
+    "scale": "place",
+    "wikidata": "Q16511590",
+    "shortName": "Asinelli"
+   },
+   {
+    "id": "torre-garisenda",
+    "name": "Torre Garisenda",
+    "period": "Presente dal 1100 convenzionale; taglio al 1353",
+    "existing": true,
+    "description": "Nessuna durata dei lavori è stata letta. La torre è disegnata dal 1100, come l'Asinelli, senza anticiparla di un numero. Il taglio resta il 1353 e i 48 metri di Marchi. Lo stesso studio cita anche il 1350; Art Bonus dà 1355 e 47 metri.",
+    "label": [
+     291.4,
+     74.1,
+     64
+    ],
+    "objects": [
+     "garisenda"
+    ],
+    "claims": [
+     "c-garisenda-presenza",
+     "c-garisenda-60",
+     "c-garisenda-1293",
+     "c-garisenda-taglio",
+     "c-garisenda-48",
+     "c-garisenda-pendenza",
+     "c-garisenda-fondazione"
+    ],
+    "scale": "place",
+    "wikidata": "Q5875446",
+    "shortName": "Garisenda"
+   },
+   {
+    "id": "palazzo-re-enzo",
+    "name": "Palazzo di Re Enzo",
+    "period": "Appena terminato nel 1249",
+    "existing": true,
+    "description": "Grandi identifica con questo palazzo, al centro della piazza, l'edificio appena terminato nel 1249 in cui fu rinchiuso Enzo fino al 1272. Il volume è la pianta di oggi, alta 16 metri schematici.",
+    "label": [
+     8.5,
+     75.2,
+     22
+    ],
+    "objects": [
+     "re-enzo"
+    ],
+    "claims": [
+     "c-re-enzo"
+    ],
+    "scale": "place",
+    "wikidata": "Q604770",
+    "shortName": "Re Enzo"
+   },
+   {
+    "id": "palazzo-del-podesta",
+    "name": "Palazzo del Podestà",
+    "period": "XIII secolo, dal 1201; facciata 1484–1494",
+    "existing": true,
+    "description": "Le schede di biblioteca lo vogliono del XIII secolo, con la Torre dell'Arengo. Il 1201 è il primo anno del secolo. Il 1250, media del secolo, non si usa. La facciata verso la piazza fu rifatta fra il 1484 e il 1494: il volume non cambia forma. Una scheda dice «forse» sul progetto di Aristotele Fieravanti.",
+    "label": [
+     9.2,
+     43.3,
+     24
+    ],
+    "objects": [
+     "podesta",
+     "arengo"
+    ],
+    "claims": [
+     "c-podesta-1201",
+     "c-podesta-facciata",
+     "c-arengo-1201"
+    ],
+    "scale": "place",
+    "wikidata": "Q2006730",
+    "shortName": "Podestà"
+   },
+   {
+    "id": "palazzo-d-accursio",
+    "name": "Palazzo d'Accursio",
+    "period": "Torre all'inizio del Duecento; sagoma del palazzo dal 1425",
+    "existing": true,
+    "description": "La torre dell'orologio è attestata come bene di Accursio all'inizio del Duecento ed è alta, nella scheda turistica, 46 metri compresa la lanterna. Grandi data al 1286 l'acquisto comunale della casa, la scheda Salaborsa al 1287. Il corpo di fabbrica con la pianta di oggi compare dal 1425, data della facciata di Fioravante Fioravanti, e ingloba ali più tarde non staccate.",
+    "label": [
+     -72.2,
+     -5.0,
+     52
+    ],
+    "objects": [
+     "orologio",
+     "accursio"
+    ],
+    "claims": [
+     "c-orologio-presenza",
+     "c-orologio-46",
+     "c-orologio-1451",
+     "c-accursio-1286",
+     "c-accursio-1425"
+    ],
+    "scale": "place",
+    "wikidata": "Q2267154",
+    "shortName": "d'Accursio"
+   },
+   {
+    "id": "basilica-san-petronio",
+    "name": "Basilica di San Petronio",
+    "period": "Prima pietra 1390; ingombro attuale dal 1663",
+    "existing": true,
+    "description": "La prima pietra è del 1390. Nel 1393 il DBI dà per compiuto il primo valico e nel 1401 Grandi vede già due campate verso la piazza. Quelle piante non sono disegnate. Dal 1663, chiusura del cantiere fra il 1653 e il 1663, si mostra l'anello di oggi. Il campanile del 1481-1492, 65 metri, non ha una posizione separata e non è un volume. L'incoronazione di Carlo V è un evento del 1530, senza il corpo di fabbrica.",
+    "label": [
+     -5.8,
+     -104.6,
+     30
+    ],
+    "objects": [
+     "san-petronio"
+    ],
+    "claims": [
+     "c-petronio-1390",
+     "c-petronio-1393",
+     "c-petronio-1401",
+     "c-petronio-1530",
+     "c-petronio-1663",
+     "c-petronio-130",
+     "c-campanile",
+     "c-campanile-65"
+    ],
+    "scale": "place",
+    "wikidata": "Q810103",
+    "shortName": "San Petronio"
+   },
+   {
+    "id": "palazzo-dei-notai",
+    "name": "Palazzo dei Notai",
+    "period": "Parte antica dal 1381",
+    "existing": true,
+    "description": "Il DBI data al 1381 l'inizio della parte più antica, verso San Petronio, sotto Berto Cavalletto e Lorenzo da Bagnomarino. In scena c'è l'intero anello attuale.",
+    "label": [
+     -47.5,
+     -26.8,
+     20
+    ],
+    "objects": [
+     "notai"
+    ],
+    "claims": [
+     "c-notai-1381"
+    ],
+    "scale": "place",
+    "wikidata": "Q157818",
+    "shortName": "Notai"
+   },
+   {
+    "id": "fontana-del-nettuno",
+    "name": "Fontana del Nettuno",
+    "period": "1563–1566",
+    "existing": true,
+    "description": "Bologna Welcome la vuole opera del Giambologna su progetto di Tommaso Laureti, tra il 1563 e il 1566. Si vede la vasca, non il bronzo.",
+    "label": [
+     -35.7,
+     63.6,
+     8
+    ],
+    "objects": [
+     "nettuno"
+    ],
+    "claims": [
+     "c-nettuno"
+    ],
+    "scale": "nearby",
+    "wikidata": "Q994471",
+    "shortName": "Nettuno"
+   },
+   {
+    "id": "loggia-mercanzia",
+    "name": "Loggia della Mercanzia",
+    "period": "Incarico del 1384",
+    "existing": true,
+    "description": "Nel 1384 Antonio di Vincenzo e Lorenzo da Bagnomarino furono preposti ai lavori. Non c'è la pianta: solo il punto OSM presso le Due Torri.",
+    "label": [
+     276.4,
+     -13.2,
+     12
+    ],
+    "objects": [
+     "mercanzia"
+    ],
+    "claims": [
+     "c-mercanzia-1384"
+    ],
+    "scale": "place",
+    "wikidata": "Q3361358",
+    "shortName": "Mercanzia",
+    "informational": true,
+    "visibleFrom": 1384,
+    "visibilityNote": "Il punto compare con l'incarico del 1384, non prima."
+   },
+   {
+    "id": "terza-cerchia",
+    "name": "Terza cerchia",
+    "shortName": "Circla",
+    "period": "1226–1902",
+    "existing": false,
+    "description": "Dal 1226 il palancato è presente, senza una crescita fino al 1327. Dal 1327 la fascia è muraria. Galli chiude il cantiere intorno al 1390. Il 20 gennaio 1902 iniziano gli abbattimenti delle mura: l'anello schematico esce di scena. Le due porte abbattute escono nel 1903, dopo i voti della giunta.",
+    "label": [
+     90,
+     75,
+     18
+    ],
+    "objects": [
+     "circla-legno",
+     "circla"
+    ],
+    "claims": [
+     "c-circla-legno-presenza",
+     "c-circla-muratura",
+     "c-circla-1390",
+     "c-circla-ettari",
+     "c-circla-altezza",
+     "c-circla-1250",
+     "c-circla-1901",
+     "c-circla-1902",
+     "c-selenite"
+    ],
+    "scale": "city"
+   },
+   {
+    "id": "porte-superstiti",
+    "name": "Porte conservate",
+    "shortName": "Porte",
+    "period": "Dieci porte, dal 1390 circa",
+    "existing": true,
+    "description": "Dieci delle dodici porte sono ancora in piedi. Sono segnaposti sull'edificio di oggi dal 1390. Non se ne è datata una per una. A Porta Galliera il castello iniziato nel 1327 è distrutto nel 1334: non ha un volume proprio.",
+    "label": [
+     130.4,
+     1151.2,
+     16
+    ],
+    "objects": [
+     "porta-san-felice",
+     "porta-lame",
+     "porta-galliera",
+     "porta-mascarella",
+     "porta-san-donato",
+     "porta-san-vitale",
+     "porta-maggiore",
+     "porta-santo-stefano",
+     "porta-castiglione",
+     "porta-saragozza"
+    ],
+    "claims": [
+     "c-porte-1390",
+     "c-castello-1327",
+     "c-castello-1334"
+    ],
+    "scale": "city"
+   },
+   {
+    "id": "porte-demolite",
+    "name": "Porta San Mamolo e Porta Sant'Isaia",
+    "shortName": "Porte abbattute",
+    "period": "Abbattute nel 1903",
+    "existing": false,
+    "description": "Il 15 aprile 1903 la giunta vota Porta San Mamolo; i lavori sono del maggio, secondo Vianelli. Il 15 giugno vota Porta Sant'Isaia; l'atterramento è dell'estate, secondo la scheda Carisbo. Il 1902 è l'inizio degli abbattimenti delle mura, non di queste porte.",
+    "label": [
+     -376.1,
+     -740.3,
+     12
+    ],
+    "objects": [
+     "porta-san-mamolo",
+     "porta-sant-isaia"
+    ],
+    "claims": [
+     "c-porte-demolite-presenza",
+     "c-mamolo-voto",
+     "c-mamolo-1903",
+     "c-isaia-voto",
+     "c-isaia-1903"
+    ],
+    "scale": "city"
+   },
+   {
+    "id": "cerchia-torresotti",
+    "name": "Cerchia dei Torresotti",
+    "shortName": "Torresotti",
+    "period": "Dal 1176",
+    "existing": true,
+    "description": "Seconda cinta, dal 1176 secondo Galli, poi inglobata nelle case. Qui ci sono quattro torresotti che nell'estratto hanno un edificio. Non è l'elenco intero e non c'è il circuito continuo. La superficie di 113 ettari è solo la cifra del saggio.",
+    "label": [
+     368.4,
+     -583.3,
+     14
+    ],
+    "objects": [
+     "torresotto-porta-nuova",
+     "torresotto-castiglione",
+     "torresotto-san-vitale",
+     "torresotto-govese"
+    ],
+    "claims": [
+     "c-torresotti-1176",
+     "c-torresotti-ettari"
+    ],
+    "scale": "city"
+   },
+   {
+    "id": "san-francesco",
+    "name": "Basilica di San Francesco",
+    "shortName": "San Francesco",
+    "period": "1236–1263",
+    "existing": true,
+    "description": "Iniziata nel 1236 fuori dalle mura dei torresotti, ultimata nel 1263 e consacrata nel 1254. La pianta è quella di oggi.",
+    "label": [
+     -579.5,
+     114.1,
+     24
+    ],
+    "objects": [
+     "san-francesco"
+    ],
+    "claims": [
+     "c-francesco-cantiere",
+     "c-francesco-1254"
+    ],
+    "scale": "place"
+   },
+   {
+    "id": "san-domenico",
+    "name": "Basilica di San Domenico",
+    "shortName": "San Domenico",
+    "period": "Ingrandita nel 1228–1240",
+    "existing": true,
+    "description": "Reginaldo d'Orléans morì a Parigi nel febbraio 1220. San Domenico morì qui il 6 agosto 1221. La basilica fu ingrandita dal 1228 e pressoché terminata nel 1240. La scheda che fa morire Reginaldo il 6 agosto 1221 scambia le due persone. L'Arca è un evento del 1267. La pianta è quella di oggi.",
+    "label": [
+     130.8,
+     -458.9,
+     24
+    ],
+    "objects": [
+     "san-domenico"
+    ],
+    "claims": [
+     "c-domenico-1228",
+     "c-domenico-arca-1267",
+     "c-domenico-morte",
+     "c-reginaldo-1220"
+    ],
+    "scale": "place"
+   },
+   {
+    "id": "santo-stefano",
+    "name": "Santo Stefano",
+    "shortName": "Santo Stefano",
+    "period": "Secoli XI-XII",
+    "existing": true,
+    "description": "La voce Treccani data gli edifici soprattutto ai secoli XI-XII. Il 1100 è convenzionale. Nel 1876 inizia il restauro di Faccioli. La pianta è quella di oggi.",
+    "label": [
+     452.8,
+     -188.3,
+     24
+    ],
+    "objects": [
+     "santo-stefano"
+    ],
+    "claims": [
+     "c-stefano-presenza",
+     "c-stefano-1876"
+    ],
+    "scale": "place"
+   },
+   {
+    "id": "archiginnasio",
+    "name": "Archiginnasio",
+    "shortName": "Archiginnasio",
+    "period": "1562–1563",
+    "existing": true,
+    "description": "Costruito fra il 1562 e il 1563, concluso il 21 ottobre 1563. In scena è il punto della biblioteca, non la sagoma del palazzo. Il teatro anatomico del 1637 è un evento.",
+    "label": [
+     59.1,
+     -201.0,
+     16
+    ],
+    "objects": [
+     "archiginnasio"
+    ],
+    "claims": [
+     "c-archiginnasio",
+     "c-archiginnasio-1637"
+    ],
+    "scale": "place",
+    "wikidata": "Q3639645"
+   },
+   {
+    "id": "portici",
+    "name": "Portici",
+    "shortName": "Portici",
+    "period": "Obbligo del 1288",
+    "existing": true,
+    "informational": true,
+    "description": "Una casa con portico è citata nel 1041. Nel 1250 gli statuti fissano, secondo Bocchi, un'altezza minima. Nel 1288 la rubrica obbliga a costruire e mantenere il portico dove era già consueto. I portici della base sono quelli di oggi.",
+    "label": [
+     0,
+     40,
+     12
+    ],
+    "objects": [
+     "portici"
+    ],
+    "claims": [
+     "c-portici-1041",
+     "c-portici-1250",
+     "c-portici-1288"
+    ],
+    "scale": "city",
+    "visibleFrom": 1041,
+    "visibilityNote": "Dal contratto del 1041, prima citazione letta di una casa con portico."
+   },
+   {
+    "id": "lacerti-mura",
+    "name": "Tratti di mura superstiti",
+    "shortName": "Lacerti",
+    "period": "Ancora dopo il 1902",
+    "existing": true,
+    "description": "Quando nel 1902 scompare l'anello schematico, restano due tracciati OSM. Uno è nominato Mura di Porta Lame. L'altro, senza nome, sta a nord-est. Non sono un inventario dei superstiti.",
+    "label": [
+     973.6,
+     780.0,
+     12
+    ],
+    "objects": [
+     "mura-lame",
+     "mura-nord-est"
+    ],
+    "claims": [
+     "c-lacerti"
+    ],
+    "scale": "city"
+   }
+  ],
+  "events": [
+   {
+    "id": "e-piazza",
+    "place": "piazza-maggiore",
+    "year": 1210,
+    "title": "Apertura della piazza, anno convenzionale",
+    "base": {
+     "revision": "c-piazza-apertura-r1"
+    }
+   },
+   {
+    "id": "e-asinelli-inizio",
+    "place": "torre-asinelli",
+    "year": 1100,
+    "title": "Presenza convenzionale, senza durata dei lavori",
+    "base": {
+     "revision": "c-asinelli-presenza-r1"
+    }
+   },
+   {
+    "id": "e-asinelli-quota",
+    "place": "torre-asinelli",
+    "year": 1300,
+    "title": "Fine del periodo in cui l'innalzamento non ha un anno",
+    "base": {
+     "revision": "c-asinelli-quota-r1"
+    }
+   },
+   {
+    "id": "e-asinelli-fuoco",
+    "place": "torre-asinelli",
+    "year": 1398,
+    "title": "Incendio della struttura interna",
+    "base": {
+     "revision": "c-asinelli-incendio-r1"
+    }
+   },
+   {
+    "id": "e-rocchetta",
+    "place": "torre-asinelli",
+    "year": 1488,
+    "title": "Rocchetta in muratura",
+    "base": {
+     "revision": "c-asinelli-rocchetta-r1"
+    }
+   },
+   {
+    "id": "e-garisenda-inizio",
+    "place": "torre-garisenda",
+    "year": 1100,
+    "title": "Presenza convenzionale, senza durata dei lavori",
+    "base": {
+     "revision": "c-garisenda-presenza-r1"
+    }
+   },
+   {
+    "id": "e-1293",
+    "place": "torre-garisenda",
+    "year": 1293,
+    "title": "Decisione di abbattere, non eseguita",
+    "base": {
+     "revision": "c-garisenda-1293-r1"
+    }
+   },
+   {
+    "id": "e-1353",
+    "place": "torre-garisenda",
+    "year": 1353,
+    "title": "Abbassamento, anno navigato",
+    "base": {
+     "revision": "c-garisenda-taglio-r1"
+    }
+   },
+   {
+    "id": "e-enzo",
+    "place": "palazzo-re-enzo",
+    "year": 1249,
+    "title": "Palazzo appena terminato",
+    "base": {
+     "revision": "c-re-enzo-r1"
+    }
+   },
+   {
+    "id": "e-podesta",
+    "place": "palazzo-del-podesta",
+    "year": 1201,
+    "title": "Primo anno del XIII secolo",
+    "base": {
+     "revision": "c-podesta-1201-r1"
+    }
+   },
+   {
+    "id": "e-facciata",
+    "place": "palazzo-del-podesta",
+    "year": 1484,
+    "title": "Inizio del rifacimento della facciata",
+    "base": {
+     "revision": "c-podesta-facciata-r1"
+    }
+   },
+   {
+    "id": "e-facciata-fine",
+    "place": "palazzo-del-podesta",
+    "year": 1494,
+    "title": "Fine dei lavori di facciata",
+    "base": {
+     "revision": "c-podesta-facciata-r1"
+    }
+   },
+   {
+    "id": "e-orologio",
+    "place": "palazzo-d-accursio",
+    "year": 1210,
+    "title": "Torre già di Accursio",
+    "base": {
+     "revision": "c-orologio-presenza-r1"
+    }
+   },
+   {
+    "id": "e-1286",
+    "place": "palazzo-d-accursio",
+    "year": 1286,
+    "title": "Acquisto comunale della casa",
+    "base": {
+     "revision": "c-accursio-1286-r1"
+    }
+   },
+   {
+    "id": "e-1425",
+    "place": "palazzo-d-accursio",
+    "year": 1425,
+    "title": "Facciata, e sagoma attuale in scena",
+    "base": {
+     "revision": "c-accursio-1425-r1"
+    }
+   },
+   {
+    "id": "e-1451",
+    "place": "palazzo-d-accursio",
+    "year": 1451,
+    "title": "Orologio meccanico",
+    "base": {
+     "revision": "c-orologio-1451-r1"
+    }
+   },
+   {
+    "id": "e-notai",
+    "place": "palazzo-dei-notai",
+    "year": 1381,
+    "title": "Avvio della parte antica",
+    "base": {
+     "revision": "c-notai-1381-r1"
+    }
+   },
+   {
+    "id": "e-mercanzia",
+    "place": "loggia-mercanzia",
+    "year": 1384,
+    "title": "Antonio preposto ai lavori",
+    "base": {
+     "revision": "c-mercanzia-1384-r1"
+    }
+   },
+   {
+    "id": "e-1390",
+    "place": "basilica-san-petronio",
+    "year": 1390,
+    "title": "Prima pietra",
+    "base": {
+     "revision": "c-petronio-1390-r1"
+    }
+   },
+   {
+    "id": "e-1393",
+    "place": "basilica-san-petronio",
+    "year": 1393,
+    "title": "Primo valico compiuto",
+    "base": {
+     "revision": "c-petronio-1393-r1"
+    }
+   },
+   {
+    "id": "e-1401",
+    "place": "basilica-san-petronio",
+    "year": 1401,
+    "title": "Due campate già costruite",
+    "base": {
+     "revision": "c-petronio-1401-r1"
+    }
+   },
+   {
+    "id": "e-campanile",
+    "place": "basilica-san-petronio",
+    "year": 1481,
+    "title": "Inizio del campanile, non disegnato",
+    "base": {
+     "revision": "c-campanile-r1"
+    }
+   },
+   {
+    "id": "e-campanile-fine",
+    "place": "basilica-san-petronio",
+    "year": 1492,
+    "title": "Fine del campanile, non disegnato",
+    "base": {
+     "revision": "c-campanile-r1"
+    }
+   },
+   {
+    "id": "e-1530",
+    "place": "basilica-san-petronio",
+    "year": 1530,
+    "title": "Incoronazione di Carlo V",
+    "base": {
+     "revision": "c-petronio-1530-r1"
+    }
+   },
+   {
+    "id": "e-nettuno",
+    "place": "fontana-del-nettuno",
+    "year": 1563,
+    "title": "Inizio della fontana",
+    "base": {
+     "revision": "c-nettuno-r1"
+    }
+   },
+   {
+    "id": "e-nettuno-fine",
+    "place": "fontana-del-nettuno",
+    "year": 1566,
+    "title": "Fine della fontana",
+    "base": {
+     "revision": "c-nettuno-r1"
+    }
+   },
+   {
+    "id": "e-1663",
+    "place": "basilica-san-petronio",
+    "year": 1663,
+    "title": "Ingombro attuale della basilica",
+    "base": {
+     "revision": "c-petronio-1663-r1"
+    }
+   },
+   {
+    "id": "e-torresotti",
+    "place": "cerchia-torresotti",
+    "year": 1176,
+    "title": "Seconda cinta, dal 1176",
+    "base": {
+     "revision": "c-torresotti-1176-r1"
+    }
+   },
+   {
+    "id": "e-1226",
+    "place": "terza-cerchia",
+    "year": 1226,
+    "title": "Inizio della circla in legno",
+    "base": {
+     "revision": "c-circla-legno-presenza-r1"
+    }
+   },
+   {
+    "id": "e-1327",
+    "place": "terza-cerchia",
+    "year": 1327,
+    "title": "Inizio della muratura",
+    "base": {
+     "revision": "c-circla-muratura-r1"
+    }
+   },
+   {
+    "id": "e-1390-mura",
+    "place": "terza-cerchia",
+    "year": 1390,
+    "title": "Conclusione indicata della circla",
+    "base": {
+     "revision": "c-circla-1390-r1"
+    }
+   },
+   {
+    "id": "e-1901",
+    "place": "terza-cerchia",
+    "year": 1901,
+    "title": "Delibera sulla demolizione parziale",
+    "base": {
+     "revision": "c-circla-1901-r1"
+    }
+   },
+   {
+    "id": "e-1902",
+    "place": "terza-cerchia",
+    "year": 1902,
+    "title": "Inizio degli abbattimenti",
+    "base": {
+     "revision": "c-circla-1902-r1"
+    }
+   },
+   {
+    "id": "e-1203",
+    "place": "piazza-maggiore",
+    "year": 1203,
+    "title": "Terminazione davanti al primo palazzo pubblico",
+    "base": {
+     "revision": "c-palazzo-terminazione-r1"
+    }
+   },
+   {
+    "id": "e-castello",
+    "place": "porte-superstiti",
+    "year": 1327,
+    "title": "Inizio del castello di Porta Galliera",
+    "base": {
+     "revision": "c-castello-1327-r1"
+    }
+   },
+   {
+    "id": "e-castello-1334",
+    "place": "porte-superstiti",
+    "year": 1334,
+    "title": "Distruzione del castello di Porta Galliera",
+    "base": {
+     "revision": "c-castello-1334-r1"
+    }
+   },
+   {
+    "id": "e-1041",
+    "place": "portici",
+    "year": 1041,
+    "title": "Casa con portico fuori Porta Ravegnana",
+    "base": {
+     "revision": "c-portici-1041-r1"
+    }
+   },
+   {
+    "id": "e-portici-1250",
+    "place": "portici",
+    "year": 1250,
+    "title": "Statuti: altezza minima del portico",
+    "base": {
+     "revision": "c-portici-1250-r1"
+    }
+   },
+   {
+    "id": "e-1288",
+    "place": "portici",
+    "year": 1288,
+    "title": "Obbligo di fare e mantenere i portici",
+    "base": {
+     "revision": "c-portici-1288-r1"
+    }
+   },
+   {
+    "id": "e-francesco",
+    "place": "san-francesco",
+    "year": 1236,
+    "title": "Inizio di San Francesco",
+    "base": {
+     "revision": "c-francesco-cantiere-r1"
+    }
+   },
+   {
+    "id": "e-francesco-1254",
+    "place": "san-francesco",
+    "year": 1254,
+    "title": "Consacrazione di San Francesco",
+    "base": {
+     "revision": "c-francesco-1254-r1"
+    }
+   },
+   {
+    "id": "e-francesco-1263",
+    "place": "san-francesco",
+    "year": 1263,
+    "title": "Completamento di San Francesco",
+    "base": {
+     "revision": "c-francesco-cantiere-r1"
+    }
+   },
+   {
+    "id": "e-arca",
+    "place": "san-domenico",
+    "year": 1267,
+    "title": "Arca di San Domenico",
+    "base": {
+     "revision": "c-domenico-arca-1267-r1"
+    }
+   },
+   {
+    "id": "e-stefano",
+    "place": "santo-stefano",
+    "year": 1100,
+    "title": "Anno convenzionale dei secoli XI-XII",
+    "base": {
+     "revision": "c-stefano-presenza-r1"
+    }
+   },
+   {
+    "id": "e-stefano-1876",
+    "place": "santo-stefano",
+    "year": 1876,
+    "title": "Inizio del restauro di Faccioli",
+    "base": {
+     "revision": "c-stefano-1876-r1"
+    }
+   },
+   {
+    "id": "e-archi",
+    "place": "archiginnasio",
+    "year": 1562,
+    "title": "Inizio dell'Archiginnasio",
+    "base": {
+     "revision": "c-archiginnasio-r1"
+    }
+   },
+   {
+    "id": "e-archi-1563",
+    "place": "archiginnasio",
+    "year": 1563,
+    "title": "Conclusione, 21 ottobre",
+    "base": {
+     "revision": "c-archiginnasio-r1"
+    }
+   },
+   {
+    "id": "e-teatro",
+    "place": "archiginnasio",
+    "year": 1637,
+    "title": "Progetto del teatro anatomico",
+    "base": {
+     "revision": "c-archiginnasio-1637-r1"
+    }
+   },
+   {
+    "id": "e-reginaldo",
+    "place": "san-domenico",
+    "year": 1220,
+    "title": "Morte di Reginaldo a Parigi",
+    "base": {
+     "revision": "c-reginaldo-1220-r1"
+    }
+   },
+   {
+    "id": "e-domenico-morte",
+    "place": "san-domenico",
+    "year": 1221,
+    "title": "Morte di san Domenico",
+    "base": {
+     "revision": "c-domenico-morte-r1"
+    }
+   },
+   {
+    "id": "e-domenico-1228",
+    "place": "san-domenico",
+    "year": 1228,
+    "title": "Inizio dell'ingrandimento",
+    "base": {
+     "revision": "c-domenico-1228-r1"
+    }
+   },
+   {
+    "id": "e-domenico-1240",
+    "place": "san-domenico",
+    "year": 1240,
+    "title": "Fine indicata dell'ingrandimento",
+    "base": {
+     "revision": "c-domenico-1228-r1"
+    }
+   },
+   {
+    "id": "e-mamolo-voto",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Voto del 15 aprile su Porta San Mamolo",
+    "base": {
+     "revision": "c-mamolo-voto-r1"
+    }
+   },
+   {
+    "id": "e-mamolo-maggio",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Demolizione di Porta San Mamolo, maggio",
+    "base": {
+     "revision": "c-mamolo-1903-r1"
+    }
+   },
+   {
+    "id": "e-isaia-voto",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Voto del 15 giugno su Porta Sant'Isaia",
+    "base": {
+     "revision": "c-isaia-voto-r1"
+    }
+   },
+   {
+    "id": "e-isaia-estate",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Demolizione di Porta Sant'Isaia, estate",
+    "base": {
+     "revision": "c-isaia-1903-r1"
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "piazza",
+    "name": "Piazza Maggiore",
+    "place": "piazza-maggiore",
+    "geometry": {
+     "type": "point",
+     "position": [
+      0,
+      0
+     ]
+    },
+    "bases": {
+     "position": {
+      "revision": "c-piazza-origine-r1",
+      "illustrative": "Il punto è l'origine arrotondata, non un monumento. La piazza duecentesca non è ridisegnata."
+     }
+    },
+    "phases": [
+     {
+      "id": "apertura",
+      "type": "event",
+      "base": {
+       "revision": "c-piazza-apertura-r1"
+      },
+      "year": 1210
+     },
+     {
+      "id": "palazzo-1203",
+      "type": "event",
+      "year": 1203,
+      "base": {
+       "revision": "c-palazzo-terminazione-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "documented",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence",
+     "selectable": true
+    },
+    "labels": {
+     "present": "Segnaposto dell'apertura"
+    }
+   },
+   {
+    "id": "asinelli",
+    "name": "Torre degli Asinelli",
+    "place": "torre-asinelli",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       294.8,
+       46.5
+      ],
+      [
+       300.2,
+       60.6
+      ],
+      [
+       286.0,
+       66.0
+      ],
+      [
+       280.6,
+       51.8
+      ],
+      [
+       287.7,
+       49.1
+      ]
+     ],
+     "height": 60
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "way/46965352. Pentagono di lato circa 15 metri: più largo del solo fusto e probabilmente comprensivo della base. L'estrusione è verticale e omette lo spiombo di 2,25 metri riferito dall'articolo Welcome."
+     },
+     "height": {
+      "revision": "c-asinelli-60-r1"
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1100,
+      "precision": "conventional",
+      "label": "Presente dal 1100, senza cantiere",
+      "note": "Datazione incerta. Nessuna durata dei lavori è stata letta, quindi non c'è una percentuale.",
+      "base": {
+       "revision": "c-asinelli-presenza-r1"
+      }
+     },
+     {
+      "id": "incendio",
+      "type": "event",
+      "base": {
+       "revision": "c-asinelli-incendio-r1"
+      },
+      "year": 1398
+     },
+     {
+      "id": "rocchetta",
+      "type": "event",
+      "base": {
+       "revision": "c-asinelli-rocchetta-r1"
+      },
+      "year": 1488
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "estimated",
+     "heightNote": "60 metri iniziali riferiti fino al 1300 convenzionale; poi 97,2 metri. Il 1300 non è l'anno del cantiere."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#9a4636",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "configurations": [
+     {
+      "id": "innalzata",
+      "year": 1300,
+      "base": {
+       "revision": "c-asinelli-quota-r1"
+      },
+      "geometry": {
+       "type": "volume",
+       "ring": [
+        [
+         294.8,
+         46.5
+        ],
+        [
+         300.2,
+         60.6
+        ],
+        [
+         286.0,
+         66.0
+        ],
+        [
+         280.6,
+         51.8
+        ],
+        [
+         287.7,
+         49.1
+        ]
+       ],
+       "height": 97.2
+      },
+      "bases": {
+       "ring": {
+        "illustrative": "Stessa pianta OSM del fusto iniziale. Il salto di quota al 1300 chiude il periodo fra XII e XIII secolo e non è l'anno documentato del cantiere."
+       },
+       "height": {
+        "revision": "c-asinelli-97-r1"
+       }
+      }
+     }
+    ],
+    "historicalNotes": [
+     {
+      "revision": "c-asinelli-fondazione-r1",
+      "note": "Il blocco di fondazione misurato nel paper è largo 10,45 metri. Non è la pianta disegnata."
+     }
+    ],
+    "labels": {
+     "underConstruction": "In costruzione, quota iniziale riferita 60 metri",
+     "present": "Torre in piedi"
+    }
+   },
+   {
+    "id": "garisenda",
+    "name": "Torre Garisenda",
+    "place": "torre-garisenda",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       287.5,
+       77.9
+      ],
+      [
+       295.4,
+       77.7
+      ],
+      [
+       295.3,
+       70.4
+      ],
+      [
+       287.3,
+       70.5
+      ]
+     ],
+     "height": 60
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "way/46965353, circa 8,1 per 7,5 metri. Estrusione verticale: la pendenza descritta da Dante e quantificata oggi in 3,22 metri non è disegnata."
+     },
+     "height": {
+      "revision": "c-garisenda-60-r1"
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1100,
+      "precision": "conventional",
+      "label": "Presente dal 1100, senza cantiere",
+      "note": "Datazione incerta. Nessuna durata dei lavori è stata letta, quindi non c'è una percentuale.",
+      "base": {
+       "revision": "c-garisenda-presenza-r1"
+      }
+     },
+     {
+      "id": "decisione",
+      "type": "event",
+      "base": {
+       "revision": "c-garisenda-1293-r1"
+      },
+      "year": 1293
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "estimated",
+     "heightNote": "Circa 60 metri prima del taglio; 48 metri dopo, con 47 e 47,50 in altre pagine."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#8d4032",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "configurations": [
+     {
+      "id": "abbassata",
+      "year": 1353,
+      "base": {
+       "revision": "c-garisenda-taglio-r1"
+      },
+      "geometry": {
+       "type": "volume",
+       "ring": [
+        [
+         287.5,
+         77.9
+        ],
+        [
+         295.4,
+         77.7
+        ],
+        [
+         295.3,
+         70.4
+        ],
+        [
+         287.3,
+         70.5
+        ]
+       ],
+       "height": 48
+      },
+      "bases": {
+       "ring": {
+        "illustrative": "Stessa pianta OSM. Il 1353 è l'anno navigato dentro il disaccordo 1350, 1353 e 1355."
+       },
+       "height": {
+        "revision": "c-garisenda-48-r1"
+       }
+      }
+     }
+    ],
+    "historicalNotes": [
+     {
+      "revision": "c-garisenda-pendenza-r1",
+      "note": "Dante paragona Anteo alla Carisenda vista dal basso mentre una nuvola la fa parere pendente incontro. Il volume resta verticale."
+     },
+     {
+      "revision": "c-garisenda-fondazione-r1",
+      "note": "La fondazione descritta da Marchi è un quadrato di 8,75 metri, interrato. In scena c'è l'anello fuori terra."
+     }
+    ],
+    "labels": {
+     "underConstruction": "In costruzione, circa 60 metri",
+     "present": "Torre in piedi"
+    }
+   },
+   {
+    "id": "orologio",
+    "name": "Torre dell'Orologio",
+    "place": "palazzo-d-accursio",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       -77.2,
+       -8.9
+      ],
+      [
+       -74.7,
+       1.0
+      ],
+      [
+       -67.3,
+       -0.8
+      ],
+      [
+       -69.7,
+       -11.2
+      ],
+      [
+       -70.9,
+       -10.9
+      ]
+     ],
+     "height": 46
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "way/149041465. La torre è sul fronte verso la piazza ed è parte del palazzo."
+     },
+     "height": {
+      "revision": "c-orologio-46-r1",
+      "illustrative": "I 46 metri includono la lanterna. Sono usati anche prima del 1451 perché il fusto senza lanterna non è misurato nelle fonti lette."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "base": {
+       "revision": "c-orologio-presenza-r1"
+      },
+      "year": 1210,
+      "precision": "conventional",
+      "label": "Già dei beni di Accursio"
+     },
+     {
+      "id": "orologio",
+      "type": "event",
+      "base": {
+       "revision": "c-orologio-1451-r1"
+      },
+      "year": 1451
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "estimated",
+     "heightNote": "46 metri compresa la lanterna (scheda turistica). Il tag OSM dice 20."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#a34b38",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "notYetPresent": "Non ancora attestata in questa bozza",
+     "present": "Torre dell'Orologio"
+    }
+   },
+   {
+    "id": "re-enzo",
+    "name": "Palazzo di Re Enzo",
+    "place": "palazzo-re-enzo",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -18.8,
+         65.5
+        ],
+        [
+         -17.9,
+         69.9
+        ],
+        [
+         -16.2,
+         78.9
+        ],
+        [
+         -14.4,
+         88.1
+        ],
+        [
+         -10.4,
+         104.2
+        ],
+        [
+         8.7,
+         98.8
+        ],
+        [
+         18.0,
+         96.1
+        ],
+        [
+         15.5,
+         87.2
+        ],
+        [
+         13.5,
+         80.5
+        ],
+        [
+         17.4,
+         79.5
+        ],
+        [
+         30.7,
+         76.6
+        ],
+        [
+         28.8,
+         69.4
+        ],
+        [
+         35.0,
+         67.8
+        ],
+        [
+         32.9,
+         60.4
+        ],
+        [
+         30.2,
+         50.5
+        ],
+        [
+         29.7,
+         48.4
+        ],
+        [
+         19.4,
+         50.5
+        ],
+        [
+         15.1,
+         51.5
+        ],
+        [
+         15.6,
+         53.6
+        ],
+        [
+         16.1,
+         55.5
+        ],
+        [
+         12.0,
+         56.5
+        ],
+        [
+         7.4,
+         57.6
+        ],
+        [
+         6.9,
+         55.4
+        ],
+        [
+         6.4,
+         53.1
+        ],
+        [
+         -5.5,
+         55.8
+        ],
+        [
+         -5.0,
+         57.9
+        ],
+        [
+         -4.5,
+         60.6
+        ],
+        [
+         -2.0,
+         70.2
+        ],
+        [
+         -0.9,
+         74.9
+        ],
+        [
+         0.3,
+         80.5
+        ],
+        [
+         -11.4,
+         83.8
+        ],
+        [
+         -12.6,
+         78.2
+        ],
+        [
+         -15.2,
+         64.7
+        ]
+       ],
+       "h": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/149040903, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Altezza schematica di 16 metri, non misurata nelle fonti lette. Grandi identifica questo edificio con il palazzo appena terminato nel 1249. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "base": {
+       "revision": "c-re-enzo-r1"
+      },
+      "year": 1249,
+      "precision": "documented",
+      "label": "Appena terminato nel 1249"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "16 metri schematici, senza una misura consultata."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#b9a07a",
+     "roofColor": "#8d7352",
+     "facade": {
+      "type": "palace",
+      "brick": true,
+      "windows": [
+       4.2,
+       5.2,
+       1.3,
+       2.2
+      ]
+     }
+    },
+    "labels": {
+     "notYetPresent": "Non ancora terminato, in questa bozza",
+     "present": "Palazzo di Re Enzo"
+    }
+   },
+   {
+    "id": "podesta",
+    "name": "Palazzo del Podestà",
+    "place": "palazzo-del-podesta",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -24.4,
+         41.7
+        ],
+        [
+         -23.6,
+         45.5
+        ],
+        [
+         -20.5,
+         59.0
+        ],
+        [
+         -5.5,
+         55.8
+        ],
+        [
+         6.4,
+         53.1
+        ],
+        [
+         5.7,
+         50.1
+        ],
+        [
+         10.2,
+         49.1
+        ],
+        [
+         14.3,
+         48.1
+        ],
+        [
+         15.1,
+         51.5
+        ],
+        [
+         19.4,
+         50.5
+        ],
+        [
+         29.7,
+         48.4
+        ],
+        [
+         36.5,
+         46.9
+        ],
+        [
+         42.5,
+         45.7
+        ],
+        [
+         39.5,
+         31.8
+        ],
+        [
+         38.7,
+         27.8
+        ],
+        [
+         6.8,
+         34.8
+        ],
+        [
+         -3.9,
+         37.2
+        ]
+       ],
+       "h": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/149040794, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Altezza schematica di 16 metri. La facciata del 1484-1494 non ha una pianta diversa: si vede lo stesso volume, e in cronologia i due estremi. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "base": {
+       "revision": "c-podesta-1201-r1"
+      },
+      "year": 1201,
+      "precision": "conventional",
+      "label": "XIII secolo, dal 1201"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "16 metri schematici, senza una misura consultata."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#cbb892",
+     "roofColor": "#8d7352",
+     "facade": {
+      "type": "palace",
+      "brick": true,
+      "windows": [
+       4.2,
+       5.2,
+       1.3,
+       2.2
+      ]
+     }
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocato nel XIII secolo di questa bozza",
+     "present": "Palazzo del Podestà"
+    }
+   },
+   {
+    "id": "arengo",
+    "name": "Torre dell'Arengo",
+    "place": "palazzo-del-podesta",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       7.4,
+       57.6
+      ],
+      [
+       6.9,
+       55.4
+      ],
+      [
+       6.4,
+       53.1
+      ],
+      [
+       5.7,
+       50.1
+      ],
+      [
+       10.2,
+       49.1
+      ],
+      [
+       14.3,
+       48.1
+      ],
+      [
+       15.1,
+       51.5
+      ],
+      [
+       15.6,
+       53.6
+      ],
+      [
+       16.1,
+       55.5
+      ],
+      [
+       12.0,
+       56.5
+      ]
+     ],
+     "height": 40
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "way/1173957347, pianta di circa 10 metri."
+     },
+     "height": {
+      "illustrative": "40 metri è il tag OSM height, non una misura storica letta. Serve solo a tenere la torre più alta del salone."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "base": {
+       "revision": "c-arengo-1201-r1"
+      },
+      "year": 1201,
+      "precision": "conventional",
+      "label": "XIII secolo, dal 1201"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "Tag OSM height=40, non riscontrato su una pubblicazione."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#7d3e32",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "present": "Torre dell'Arengo"
+    }
+   },
+   {
+    "id": "accursio",
+    "name": "Palazzo d'Accursio",
+    "place": "palazzo-d-accursio",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -96.6,
+         17.6
+        ],
+        [
+         -96.3,
+         19.4
+        ],
+        [
+         -95.5,
+         26.0
+        ],
+        [
+         -94.9,
+         30.0
+        ],
+        [
+         -91.7,
+         29.3
+        ],
+        [
+         -88.1,
+         28.8
+        ],
+        [
+         -68.7,
+         24.5
+        ],
+        [
+         -64.5,
+         48.7
+        ],
+        [
+         -63.7,
+         52.6
+        ],
+        [
+         -62.6,
+         53.4
+        ],
+        [
+         -61.8,
+         57.7
+        ],
+        [
+         -60.3,
+         66.4
+        ],
+        [
+         -65.6,
+         67.3
+        ],
+        [
+         -64.5,
+         74.2
+        ],
+        [
+         -63.3,
+         74.0
+        ],
+        [
+         -51.1,
+         71.6
+        ],
+        [
+         -52.1,
+         64.4
+        ],
+        [
+         -52.7,
+         64.5
+        ],
+        [
+         -55.4,
+         46.0
+        ],
+        [
+         -59.3,
+         21.3
+        ],
+        [
+         -59.8,
+         18.7
+        ],
+        [
+         -61.2,
+         11.5
+        ],
+        [
+         -61.5,
+         9.7
+        ],
+        [
+         -63.4,
+         10.2
+        ],
+        [
+         -64.7,
+         10.5
+        ],
+        [
+         -67.3,
+         -0.8
+        ],
+        [
+         -74.7,
+         1.0
+        ],
+        [
+         -77.2,
+         -8.9
+        ],
+        [
+         -90.0,
+         -5.0
+        ],
+        [
+         -88.2,
+         4.2
+        ],
+        [
+         -98.1,
+         6.2
+        ],
+        [
+         -97.6,
+         8.8
+        ],
+        [
+         -96.9,
+         15.1
+        ]
+       ],
+       "h": [
+        0,
+        14
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/149040859, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Quota di resa 14 metri, pari al tag OSM height, che convive con building:levels 6 ed è probabilmente troppo bassa. La sagoma unica include la Sala Borsa e le ali che le schede datano dopo il 1425. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "acquisto",
+      "type": "event",
+      "base": {
+       "revision": "c-accursio-1286-r1"
+      },
+      "year": 1286
+     },
+     {
+      "id": "facciata",
+      "type": "appearance",
+      "base": {
+       "revision": "c-accursio-1425-r1"
+      },
+      "year": 1425,
+      "precision": "estimated",
+      "label": "Sagoma attuale dalla facciata del 1425"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "Tag OSM 14 metri e 6 piani: resa, non una misura di gronda."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#c4b08a",
+     "roofColor": "#8d7352",
+     "facade": {
+      "type": "palace",
+      "brick": true,
+      "windows": [
+       4.2,
+       5.2,
+       1.3,
+       2.2
+      ]
+     }
+    },
+    "labels": {
+     "notYetPresent": "Sagoma attuale non ancora mostrata",
+     "present": "Palazzo d'Accursio, sagoma di oggi"
+    }
+   },
+   {
+    "id": "san-petronio",
+    "name": "Basilica di San Petronio",
+    "place": "basilica-san-petronio",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -24.6,
+         -36.9
+        ],
+        [
+         -21.2,
+         -37.4
+        ],
+        [
+         -21.4,
+         -38.5
+        ],
+        [
+         6.7,
+         -44.3
+        ],
+        [
+         25.5,
+         -48.2
+        ],
+        [
+         34.6,
+         -50.1
+        ],
+        [
+         34.8,
+         -49.3
+        ],
+        [
+         37.8,
+         -49.9
+        ],
+        [
+         37.3,
+         -52.8
+        ],
+        [
+         36.8,
+         -55.4
+        ],
+        [
+         36.2,
+         -55.3
+        ],
+        [
+         35.2,
+         -60.4
+        ],
+        [
+         35.7,
+         -60.5
+        ],
+        [
+         34.9,
+         -64.9
+        ],
+        [
+         34.3,
+         -64.8
+        ],
+        [
+         33.3,
+         -69.9
+        ],
+        [
+         33.9,
+         -69.9
+        ],
+        [
+         33.0,
+         -74.3
+        ],
+        [
+         32.4,
+         -74.2
+        ],
+        [
+         31.5,
+         -79.1
+        ],
+        [
+         32.1,
+         -79.2
+        ],
+        [
+         31.2,
+         -83.7
+        ],
+        [
+         30.6,
+         -83.6
+        ],
+        [
+         29.6,
+         -88.4
+        ],
+        [
+         30.2,
+         -88.5
+        ],
+        [
+         29.3,
+         -92.9
+        ],
+        [
+         28.7,
+         -92.8
+        ],
+        [
+         27.7,
+         -97.7
+        ],
+        [
+         28.4,
+         -97.8
+        ],
+        [
+         27.5,
+         -102.1
+        ],
+        [
+         26.9,
+         -102.0
+        ],
+        [
+         25.9,
+         -106.9
+        ],
+        [
+         26.5,
+         -107.0
+        ],
+        [
+         25.7,
+         -111.0
+        ],
+        [
+         25.1,
+         -110.9
+        ],
+        [
+         24.1,
+         -116.1
+        ],
+        [
+         24.7,
+         -116.2
+        ],
+        [
+         23.8,
+         -120.6
+        ],
+        [
+         23.2,
+         -120.5
+        ],
+        [
+         22.2,
+         -125.3
+        ],
+        [
+         22.9,
+         -125.4
+        ],
+        [
+         22.0,
+         -129.8
+        ],
+        [
+         21.3,
+         -129.7
+        ],
+        [
+         20.4,
+         -134.6
+        ],
+        [
+         21.1,
+         -134.7
+        ],
+        [
+         20.2,
+         -139.1
+        ],
+        [
+         19.5,
+         -139.0
+        ],
+        [
+         18.5,
+         -144.2
+        ],
+        [
+         19.1,
+         -144.3
+        ],
+        [
+         18.3,
+         -148.6
+        ],
+        [
+         17.6,
+         -148.4
+        ],
+        [
+         16.7,
+         -153.1
+        ],
+        [
+         17.4,
+         -153.3
+        ],
+        [
+         16.8,
+         -156.4
+        ],
+        [
+         14.4,
+         -168.5
+        ],
+        [
+         9.3,
+         -167.6
+        ],
+        [
+         5.6,
+         -166.9
+        ],
+        [
+         6.1,
+         -164.5
+        ],
+        [
+         3.2,
+         -163.4
+        ],
+        [
+         -5.7,
+         -161.7
+        ],
+        [
+         -7.6,
+         -161.3
+        ],
+        [
+         -8.1,
+         -163.7
+        ],
+        [
+         -8.9,
+         -167.4
+        ],
+        [
+         -11.7,
+         -172.2
+        ],
+        [
+         -17.4,
+         -174.9
+        ],
+        [
+         -21.1,
+         -174.2
+        ],
+        [
+         -22.8,
+         -173.9
+        ],
+        [
+         -27.0,
+         -169.3
+        ],
+        [
+         -27.4,
+         -164.0
+        ],
+        [
+         -27.5,
+         -163.5
+        ],
+        [
+         -26.8,
+         -159.8
+        ],
+        [
+         -26.4,
+         -157.8
+        ],
+        [
+         -37.3,
+         -155.9
+        ],
+        [
+         -37.7,
+         -158.1
+        ],
+        [
+         -40.6,
+         -157.5
+        ],
+        [
+         -47.8,
+         -156.2
+        ],
+        [
+         -48.0,
+         -157.5
+        ],
+        [
+         -50.3,
+         -157.1
+        ],
+        [
+         -49.2,
+         -151.2
+        ],
+        [
+         -48.7,
+         -148.5
+        ],
+        [
+         -48.3,
+         -146.3
+        ],
+        [
+         -47.7,
+         -143.0
+        ],
+        [
+         -46.4,
+         -143.3
+        ],
+        [
+         -45.9,
+         -140.6
+        ],
+        [
+         -45.1,
+         -140.8
+        ],
+        [
+         -44.1,
+         -135.9
+        ],
+        [
+         -44.8,
+         -135.7
+        ],
+        [
+         -44.0,
+         -131.7
+        ],
+        [
+         -43.2,
+         -131.9
+        ],
+        [
+         -42.2,
+         -126.7
+        ],
+        [
+         -42.8,
+         -126.5
+        ],
+        [
+         -42.0,
+         -122.1
+        ],
+        [
+         -41.2,
+         -122.3
+        ],
+        [
+         -40.3,
+         -117.3
+        ],
+        [
+         -40.9,
+         -117.2
+        ],
+        [
+         -40.1,
+         -113.1
+        ],
+        [
+         -39.4,
+         -113.2
+        ],
+        [
+         -38.3,
+         -107.9
+        ],
+        [
+         -39.0,
+         -107.8
+        ],
+        [
+         -38.2,
+         -103.7
+        ],
+        [
+         -37.4,
+         -103.9
+        ],
+        [
+         -36.4,
+         -98.6
+        ],
+        [
+         -37.1,
+         -98.5
+        ],
+        [
+         -36.3,
+         -94.5
+        ],
+        [
+         -35.6,
+         -94.7
+        ],
+        [
+         -34.5,
+         -89.3
+        ],
+        [
+         -35.2,
+         -89.2
+        ],
+        [
+         -34.4,
+         -85.1
+        ],
+        [
+         -33.6,
+         -85.3
+        ],
+        [
+         -32.6,
+         -80.1
+        ],
+        [
+         -33.3,
+         -79.9
+        ],
+        [
+         -32.5,
+         -75.9
+        ],
+        [
+         -31.7,
+         -76.0
+        ],
+        [
+         -30.6,
+         -70.8
+        ],
+        [
+         -31.4,
+         -70.6
+        ],
+        [
+         -30.5,
+         -66.5
+        ],
+        [
+         -29.8,
+         -66.6
+        ],
+        [
+         -28.7,
+         -61.5
+        ],
+        [
+         -29.4,
+         -61.4
+        ],
+        [
+         -28.6,
+         -57.1
+        ],
+        [
+         -27.8,
+         -57.3
+        ],
+        [
+         -26.8,
+         -52.1
+        ],
+        [
+         -27.5,
+         -52.0
+        ],
+        [
+         -26.7,
+         -47.8
+        ],
+        [
+         -25.9,
+         -48.0
+        ],
+        [
+         -24.8,
+         -42.7
+        ],
+        [
+         -25.6,
+         -42.5
+        ],
+        [
+         -25.1,
+         -39.8
+        ]
+       ],
+       "h": [
+        0,
+        24
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/328013918, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Altezza schematica di 24 metri. Grandi scrive che l'altezza della navata è discussa e i modelli sono perduti: 24 metri non è quella discussione. L'asse maggiore dell'anello è circa 136 metri, contro i 130 pubblicati da Salaborsa. Prima del 1663 la basilica non ha volume. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "prima-pietra",
+      "type": "event",
+      "base": {
+       "revision": "c-petronio-1390-r1"
+      },
+      "year": 1390
+     },
+     {
+      "id": "valico",
+      "type": "event",
+      "base": {
+       "revision": "c-petronio-1393-r1"
+      },
+      "year": 1393
+     },
+     {
+      "id": "campate",
+      "type": "event",
+      "base": {
+       "revision": "c-petronio-1401-r1"
+      },
+      "year": 1401
+     },
+     {
+      "id": "incoronazione",
+      "type": "event",
+      "base": {
+       "revision": "c-petronio-1530-r1"
+      },
+      "year": 1530
+     },
+     {
+      "id": "ingombro",
+      "type": "appearance",
+      "base": {
+       "revision": "c-petronio-1663-r1"
+      },
+      "year": 1663,
+      "precision": "conventional",
+      "label": "Ingombro attuale",
+      "note": "Dal 1663 si disegna la pianta di oggi. Non è la forma del 1390 né quella del 1401."
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "24 metri schematici. L'altezza della navata è dichiarata discussa e non è stata scelta una cifra storica."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#e6d7b8",
+     "roofColor": "#a89070",
+     "facade": {
+      "type": "church",
+      "brick": true
+     }
+    },
+    "labels": {
+     "notYetPresent": "Cantiere aperto, pianta intermedia non disegnata",
+     "present": "Ingombro attuale"
+    }
+   },
+   {
+    "id": "notai",
+    "name": "Palazzo dei Notai",
+    "place": "palazzo-dei-notai",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -63.4,
+         -29.6
+        ],
+        [
+         -62.8,
+         -26.9
+        ],
+        [
+         -61.2,
+         -20.9
+        ],
+        [
+         -59.0,
+         -13.3
+        ],
+        [
+         -32.4,
+         -19.7
+        ],
+        [
+         -36.1,
+         -34.9
+        ],
+        [
+         -37.9,
+         -42.1
+        ],
+        [
+         -55.7,
+         -36.2
+        ],
+        [
+         -54.3,
+         -32.1
+        ]
+       ],
+       "h": [
+        0,
+        14
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/149041256, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Quota di resa 14 metri, dal tag OSM. Il 1381 riguarda la parte più antica verso San Petronio, non necessariamente tutto l'anello. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "base": {
+       "revision": "c-notai-1381-r1"
+      },
+      "year": 1381,
+      "precision": "estimated",
+      "label": "Parte antica avviata nel 1381"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "Tag OSM height=14, non una misura storica."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#d2c0a0",
+     "roofColor": "#8d7352",
+     "facade": {
+      "type": "palace",
+      "brick": true,
+      "windows": [
+       4.2,
+       5.2,
+       1.3,
+       2.2
+      ]
+     }
+    },
+    "labels": {
+     "present": "Palazzo dei Notai, sagoma di oggi"
+    }
+   },
+   {
+    "id": "nettuno",
+    "name": "Fontana del Nettuno",
+    "place": "fontana-del-nettuno",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -38.3,
+         66.6
+        ],
+        [
+         -38.1,
+         67.4
+        ],
+        [
+         -37.3,
+         67.2
+        ],
+        [
+         -37.2,
+         67.9
+        ],
+        [
+         -32.5,
+         66.9
+        ],
+        [
+         -32.7,
+         66.2
+        ],
+        [
+         -32.0,
+         66.0
+        ],
+        [
+         -32.1,
+         65.4
+        ],
+        [
+         -31.5,
+         65.3
+        ],
+        [
+         -32.5,
+         60.4
+        ],
+        [
+         -33.1,
+         60.5
+        ],
+        [
+         -33.2,
+         59.7
+        ],
+        [
+         -33.9,
+         59.9
+        ],
+        [
+         -34.0,
+         59.2
+        ],
+        [
+         -38.9,
+         60.2
+        ],
+        [
+         -38.8,
+         61.0
+        ],
+        [
+         -39.4,
+         61.1
+        ],
+        [
+         -39.2,
+         62.0
+        ],
+        [
+         -39.9,
+         62.1
+        ],
+        [
+         -38.9,
+         66.7
+        ]
+       ],
+       "h": [
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello attuale OpenStreetMap way/561636974, in metri locali dall'origine di Piazza Maggiore. Non è la pianta dell'anno in scena. Il volume è l'anello della vasca estruso di 3 metri schematici. Il gruppo in bronzo non ha un'altezza nelle fonti lette e non è modellato. Finestre, mattoni e colori sono una resa, non un rilievo."
+     }
+    },
+    "phases": [
+     {
+      "id": "cantiere",
+      "type": "construction",
+      "base": {
+       "revision": "c-nettuno-r1"
+      },
+      "from": 1563,
+      "to": 1566,
+      "precision": "estimated",
+      "label": "1563-1566"
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-2026",
+     "height": "hypothetical",
+     "heightNote": "3 metri schematici della vasca. Il bronzo non è misurato qui."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#d5d8dc",
+     "material": "gravel"
+    },
+    "staging": {
+     "era": "earlyModern",
+     "crane": false,
+     "workers": 4,
+     "note": "Cantiere illustrativo di metà Cinquecento, non documentato nei suoi attrezzi."
+    },
+    "labels": {
+     "underConstruction": "In costruzione",
+     "present": "Fontana del Nettuno"
+    }
+   },
+   {
+    "id": "mercanzia",
+    "name": "Loggia della Mercanzia",
+    "place": "loggia-mercanzia",
+    "geometry": {
+     "type": "point",
+     "position": [
+      276.4,
+      -13.2
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Nodo OSM 599615837, Loggia dei Mercanti. Non è una pianta dell'edificio e non prova la posizione del 1384."
+     }
+    },
+    "phases": [
+     {
+      "id": "incarico",
+      "type": "event",
+      "base": {
+       "revision": "c-mercanzia-1384-r1"
+      },
+      "year": 1384
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Segnaposto dei lavori"
+    }
+   },
+   {
+    "id": "circla-legno",
+    "name": "Terza cerchia, fase lignea",
+    "place": "terza-cerchia",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "ribbon",
+       "line": [
+        [
+         -1052.7,
+         -351.4
+        ],
+        [
+         -376.1,
+         -740.3
+        ],
+        [
+         408.5,
+         -902.1
+        ],
+        [
+         1044.1,
+         -992.0
+        ],
+        [
+         1126.0,
+         -400.7
+        ],
+        [
+         1088.0,
+         33.8
+        ],
+        [
+         1055.5,
+         522.3
+        ],
+        [
+         759.9,
+         932.7
+        ],
+        [
+         130.4,
+         1151.2
+        ],
+        [
+         -778.7,
+         954.5
+        ],
+        [
+         -1260.3,
+         613.6
+        ],
+        [
+         -1066.6,
+         86.2
+        ],
+        [
+         -1052.7,
+         -351.4
+        ]
+       ],
+       "width": 6,
+       "h": [
+        0.3,
+        2.5
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Poligono che congiunge le dodici porte nell'ordine intorno alla città. Non è il rilievo del Conti né l'asse dei viali, che Galli dice seguire l'antica forma. La fascia è larga 6 metri per essere visibile: le sezioni lette danno uno spessore di circa 0,95–0,99 metri. L'altezza lignea di 2,5 metri è schematica. Gli 8 metri sono la sezione presso la Madonna del Soccorso, dentro un intervallo di 6–9 metri."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1226,
+      "precision": "estimated",
+      "label": "Palancato presente",
+      "note": "Presente per intero dal 1226. Non cresce fino al 1327.",
+      "base": {
+       "revision": "c-circla-legno-presenza-r1"
+      }
+     },
+     {
+      "id": "sostituzione",
+      "type": "disappearance",
+      "year": 1327,
+      "precision": "estimated",
+      "note": "Esce di scena perché da quest'anno si disegna la fascia muraria. Non è una demolizione documentata a sé.",
+      "base": {
+       "revision": "c-circla-muratura-r1",
+       "illustrative": "Il 1327 è l'inizio della muratura. Qui serve a togliere la fascia bassa."
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "hypothetical",
+     "position": "schematic",
+     "height": "hypothetical",
+     "positionSource": "osm-2026",
+     "heightNote": "2,5 metri schematici per il palancato. Non è una misura."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#b08968"
+    },
+    "labels": {
+     "present": "Terrapieno e legno",
+     "gone": "Sostituito in scena dalla muratura"
+    }
+   },
+   {
+    "id": "circla",
+    "name": "Terza cerchia",
+    "place": "terza-cerchia",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "ribbon",
+       "line": [
+        [
+         -1052.7,
+         -351.4
+        ],
+        [
+         -376.1,
+         -740.3
+        ],
+        [
+         408.5,
+         -902.1
+        ],
+        [
+         1044.1,
+         -992.0
+        ],
+        [
+         1126.0,
+         -400.7
+        ],
+        [
+         1088.0,
+         33.8
+        ],
+        [
+         1055.5,
+         522.3
+        ],
+        [
+         759.9,
+         932.7
+        ],
+        [
+         130.4,
+         1151.2
+        ],
+        [
+         -778.7,
+         954.5
+        ],
+        [
+         -1260.3,
+         613.6
+        ],
+        [
+         -1066.6,
+         86.2
+        ],
+        [
+         -1052.7,
+         -351.4
+        ]
+       ],
+       "width": 6,
+       "h": [
+        0.3,
+        8
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Poligono che congiunge le dodici porte nell'ordine intorno alla città. Non è il rilievo del Conti né l'asse dei viali, che Galli dice seguire l'antica forma. La fascia è larga 6 metri per essere visibile: le sezioni lette danno uno spessore di circa 0,95–0,99 metri. L'altezza lignea di 2,5 metri è schematica. Gli 8 metri sono la sezione presso la Madonna del Soccorso, dentro un intervallo di 6–9 metri."
+     }
+    },
+    "phases": [
+     {
+      "id": "muratura",
+      "type": "appearance",
+      "year": 1327,
+      "precision": "estimated",
+      "label": "Muratura",
+      "note": "Altezza piena dal 1327, inizio della ricostruzione. Galli dice che i lavori durarono ancora circa sessant'anni.",
+      "base": {
+       "revision": "c-circla-muratura-r1",
+       "illustrative": "La decisione è l'inizio della muratura nel 1327. In scena la fascia muraria compare in quell'anno. I circa sessant'anni di cantiere non sono una crescita separata."
+      }
+     },
+     {
+      "id": "rispetto",
+      "type": "event",
+      "year": 1250,
+      "base": {
+       "revision": "c-circla-1250-r1"
+      }
+     },
+     {
+      "id": "conclusione",
+      "type": "event",
+      "year": 1390,
+      "base": {
+       "revision": "c-circla-1390-r1"
+      }
+     },
+     {
+      "id": "delibera",
+      "type": "event",
+      "year": 1901,
+      "base": {
+       "revision": "c-circla-1901-r1"
+      }
+     },
+     {
+      "id": "demolizione",
+      "type": "demolition",
+      "year": 1902,
+      "precision": "documented",
+      "label": "Inizio degli abbattimenti",
+      "note": "Scompare l'intero anello schematico. Le fonti descrivono un abbattimento parziale.",
+      "base": {
+       "revision": "c-circla-1902-r1",
+       "illustrative": "La fase toglie tutta la fascia. Galli e Salaborsa descrivono un abbattimento avviato il 20 gennaio 1902, non la cancellazione di ogni lacerto."
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "hypothetical",
+     "position": "schematic",
+     "height": "estimated",
+     "positionSource": "osm-2026",
+     "heightNote": "8 metri da una sezione del 1902; in genere 6–9 metri. Spessore vero circa 1 metro, fascia disegnata a 6."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#8d5a45",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "historicalNotes": [
+     {
+      "revision": "c-circla-altezza-r1",
+      "note": "Nella sezione letta il fossato è largo 11,6 metri e dista 7,3 metri dal muro. Non è disegnato."
+     }
+    ],
+    "labels": {
+     "underConstruction": "Circla in costruzione",
+     "present": "Terza cerchia",
+     "underDemolition": "Demolizione avviata",
+     "gone": "Anello schematico tolto di scena"
+    }
+   },
+   {
+    "id": "porta-san-felice",
+    "name": "Porta San Felice",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -1260.3,
+      613.6
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/848097939). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta San Felice",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-lame",
+    "name": "Porta Lame",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -778.7,
+      954.5
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/848097941). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Lame",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-galliera",
+    "name": "Porta Galliera",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      130.4,
+      1151.2
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/1173756093). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     },
+     {
+      "id": "castello",
+      "type": "event",
+      "year": 1327,
+      "base": {
+       "revision": "c-castello-1327-r1"
+      }
+     },
+     {
+      "id": "castello-fine",
+      "type": "event",
+      "year": 1334,
+      "base": {
+       "revision": "c-castello-1334-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Galliera",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-mascarella",
+    "name": "Porta Mascarella",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      759.9,
+      932.7
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/1466510672). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Mascarella",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-san-donato",
+    "name": "Porta San Donato",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      1055.5,
+      522.3
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/104244425). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta San Donato",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-san-vitale",
+    "name": "Porta San Vitale",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      1088.0,
+      33.8
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/848097943). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta San Vitale",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-maggiore",
+    "name": "Porta Maggiore",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      1126.0,
+      -400.7
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (relation/4144496). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Maggiore",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-santo-stefano",
+    "name": "Porta Santo Stefano",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      1044.1,
+      -992.0
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (relation/16166969). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Santo Stefano",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-castiglione",
+    "name": "Porta Castiglione",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      408.5,
+      -902.1
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/47434189). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Castiglione",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-saragozza",
+    "name": "Porta Saragozza",
+    "place": "porte-superstiti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -1052.7,
+      -351.4
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio mappato (way/241123644). Non è un rilievo della porta medievale."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-1390-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Saragozza",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-san-mamolo",
+    "name": "Porta San Mamolo",
+    "place": "porte-demolite",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -376.1,
+      -740.3
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Toponimo attuale (toponimo OSM sulla circonvallazione, senza edificio). L'edificio della porta non è nell'estratto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-demolite-presenza-r1"
+      }
+     },
+     {
+      "id": "voto",
+      "type": "event",
+      "year": 1903,
+      "base": {
+       "revision": "c-mamolo-voto-r1"
+      }
+     },
+     {
+      "id": "abbattuta",
+      "type": "demolition",
+      "year": 1903,
+      "precision": "estimated",
+      "label": "Maggio 1903",
+      "note": "Esecuzione nel maggio. Il voto della giunta è del 15 aprile, lo stesso anno.",
+      "base": {
+       "revision": "c-mamolo-1903-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta San Mamolo",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "porta-sant-isaia",
+    "name": "Porta Sant'Isaia",
+    "place": "porte-demolite",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -1066.6,
+      86.2
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Toponimo attuale (toponimo OSM sulla circonvallazione, senza edificio). L'edificio della porta non è nell'estratto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1390,
+      "precision": "estimated",
+      "label": "Collocata alla chiusura della cinta",
+      "base": {
+       "revision": "c-porte-demolite-presenza-r1"
+      }
+     },
+     {
+      "id": "voto",
+      "type": "event",
+      "year": 1903,
+      "base": {
+       "revision": "c-isaia-voto-r1"
+      }
+     },
+     {
+      "id": "abbattuta",
+      "type": "demolition",
+      "year": 1903,
+      "precision": "estimated",
+      "label": "Estate 1903",
+      "note": "Esecuzione nell'estate. Il voto della giunta è del 15 giugno, lo stesso anno.",
+      "base": {
+       "revision": "c-isaia-1903-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora collocata in questa bozza",
+     "present": "Porta Sant'Isaia",
+     "gone": "Porta abbattuta"
+    }
+   },
+   {
+    "id": "torresotto-porta-nuova",
+    "name": "Torresotto di Porta Nuova",
+    "place": "cerchia-torresotti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      -502.5,
+      71.4
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio OSM way/845479151, historic=city_gate. La data 1176 è quella della cinta, non di questo singolo manufatto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1176,
+      "precision": "estimated",
+      "label": "Porta della seconda cinta",
+      "base": {
+       "revision": "c-torresotti-1176-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Torresotto di Porta Nuova"
+    }
+   },
+   {
+    "id": "torresotto-castiglione",
+    "name": "Torresotto di via Castiglione",
+    "place": "cerchia-torresotti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      368.4,
+      -583.3
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio OSM way/845479147, historic=city_gate. La data 1176 è quella della cinta, non di questo singolo manufatto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1176,
+      "precision": "estimated",
+      "label": "Porta della seconda cinta",
+      "base": {
+       "revision": "c-torresotti-1176-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Torresotto di via Castiglione"
+    }
+   },
+   {
+    "id": "torresotto-san-vitale",
+    "name": "Torresotto di San Vitale",
+    "place": "cerchia-torresotti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      679.1,
+      59.1
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio OSM way/845479146, historic=city_gate. La data 1176 è quella della cinta, non di questo singolo manufatto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1176,
+      "precision": "estimated",
+      "label": "Porta della seconda cinta",
+      "base": {
+       "revision": "c-torresotti-1176-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Torresotto di San Vitale"
+    }
+   },
+   {
+    "id": "torresotto-govese",
+    "name": "Torresotto di Porta Govese",
+    "place": "cerchia-torresotti",
+    "geometry": {
+     "type": "point",
+     "position": [
+      161.5,
+      511.7
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Centro dell'edificio OSM way/845479152, historic=city_gate. La data 1176 è quella della cinta, non di questo singolo manufatto."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1176,
+      "precision": "estimated",
+      "label": "Porta della seconda cinta",
+      "base": {
+       "revision": "c-torresotti-1176-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Torresotto di Porta Govese"
+    }
+   },
+   {
+    "id": "san-francesco",
+    "name": "Basilica di San Francesco",
+    "place": "san-francesco",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         -633.4,
+         122.8
+        ],
+        [
+         -631.2,
+         130.4
+        ],
+        [
+         -629.3,
+         137.6
+        ],
+        [
+         -583.1,
+         123.8
+        ],
+        [
+         -581.2,
+         130.4
+        ],
+        [
+         -580.8,
+         131.9
+        ],
+        [
+         -579.1,
+         131.4
+        ],
+        [
+         -579.5,
+         129.9
+        ],
+        [
+         -568.0,
+         126.5
+        ],
+        [
+         -567.6,
+         128.0
+        ],
+        [
+         -565.5,
+         127.5
+        ],
+        [
+         -567.8,
+         119.4
+        ],
+        [
+         -563.5,
+         118.1
+        ],
+        [
+         -559.6,
+         116.0
+        ],
+        [
+         -558.3,
+         113.9
+        ],
+        [
+         -557.7,
+         110.8
+        ],
+        [
+         -558.5,
+         107.8
+        ],
+        [
+         -560.5,
+         105.1
+        ],
+        [
+         -563.5,
+         103.7
+        ],
+        [
+         -567.3,
+         104.0
+        ],
+        [
+         -571.9,
+         105.2
+        ],
+        [
+         -573.4,
+         99.4
+        ],
+        [
+         -576.4,
+         100.2
+        ],
+        [
+         -576.7,
+         98.9
+        ],
+        [
+         -580.6,
+         100.0
+        ],
+        [
+         -587.1,
+         101.7
+        ],
+        [
+         -587.4,
+         100.4
+        ],
+        [
+         -588.4,
+         100.6
+        ],
+        [
+         -589.6,
+         101.0
+        ],
+        [
+         -589.2,
+         102.3
+        ],
+        [
+         -587.1,
+         109.2
+        ]
+       ],
+       "h": [
+        0,
+        18
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello OSM attuale. Altezza 18 metri schematica: nessuna misura di navata è stata letta. Finestre e mattoni sono una resa. Way/148875188."
+     }
+    },
+    "phases": [
+     {
+      "id": "cantiere",
+      "type": "construction",
+      "from": 1236,
+      "to": 1263,
+      "precision": "estimated",
+      "label": "1236–1263",
+      "base": {
+       "revision": "c-francesco-cantiere-r1"
+      }
+     },
+     {
+      "id": "consacrazione",
+      "type": "event",
+      "year": 1254,
+      "base": {
+       "revision": "c-francesco-1254-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "hypothetical",
+     "positionSource": "osm-2026",
+     "heightNote": "18 metri schematici. Nessuna altezza storica letta."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#e4d5bc",
+     "facade": {
+      "type": "church",
+      "brick": true
+     }
+    },
+    "labels": {
+     "underConstruction": "In costruzione",
+     "notYetPresent": "Non ancora avviata in questa bozza",
+     "present": "Basilica di San Francesco"
+    }
+   },
+   {
+    "id": "san-domenico",
+    "name": "Basilica di San Domenico",
+    "place": "san-domenico",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         75.5,
+         -435.7
+        ],
+        [
+         73.1,
+         -447.7
+        ],
+        [
+         74.0,
+         -447.8
+        ],
+        [
+         69.9,
+         -467.9
+        ],
+        [
+         69.4,
+         -467.8
+        ],
+        [
+         69.3,
+         -468.5
+        ],
+        [
+         69.1,
+         -469.5
+        ],
+        [
+         69.7,
+         -469.7
+        ],
+        [
+         70.7,
+         -469.9
+        ],
+        [
+         105.0,
+         -478.0
+        ],
+        [
+         103.5,
+         -483.9
+        ],
+        [
+         101.2,
+         -493.5
+        ],
+        [
+         103.8,
+         -494.1
+        ],
+        [
+         103.6,
+         -496.3
+        ],
+        [
+         104.0,
+         -498.1
+        ],
+        [
+         104.8,
+         -499.2
+        ],
+        [
+         106.1,
+         -500.2
+        ],
+        [
+         107.7,
+         -500.8
+        ],
+        [
+         109.6,
+         -500.8
+        ],
+        [
+         111.1,
+         -500.3
+        ],
+        [
+         112.3,
+         -499.5
+        ],
+        [
+         113.4,
+         -498.5
+        ],
+        [
+         113.9,
+         -496.1
+        ],
+        [
+         116.4,
+         -496.6
+        ],
+        [
+         119.2,
+         -484.3
+        ],
+        [
+         118.5,
+         -484.1
+        ],
+        [
+         118.9,
+         -482.2
+        ],
+        [
+         132.8,
+         -485.4
+        ],
+        [
+         146.2,
+         -488.3
+        ],
+        [
+         147.1,
+         -484.1
+        ],
+        [
+         152.9,
+         -485.3
+        ],
+        [
+         151.9,
+         -490.0
+        ],
+        [
+         156.5,
+         -491.4
+        ],
+        [
+         158.5,
+         -482.0
+        ],
+        [
+         164.3,
+         -483.3
+        ],
+        [
+         163.5,
+         -487.0
+        ],
+        [
+         175.4,
+         -489.8
+        ],
+        [
+         179.2,
+         -490.7
+        ],
+        [
+         181.1,
+         -490.6
+        ],
+        [
+         185.4,
+         -490.1
+        ],
+        [
+         189.8,
+         -486.5
+        ],
+        [
+         191.0,
+         -480.7
+        ],
+        [
+         189.7,
+         -477.7
+        ],
+        [
+         188.8,
+         -475.6
+        ],
+        [
+         183.6,
+         -472.7
+        ],
+        [
+         167.7,
+         -469.0
+        ],
+        [
+         166.8,
+         -468.7
+        ],
+        [
+         167.4,
+         -466.0
+        ],
+        [
+         167.6,
+         -464.5
+        ],
+        [
+         167.5,
+         -462.9
+        ],
+        [
+         167.0,
+         -461.6
+        ],
+        [
+         166.2,
+         -460.6
+        ],
+        [
+         165.4,
+         -459.8
+        ],
+        [
+         163.8,
+         -459.1
+        ],
+        [
+         162.4,
+         -458.8
+        ],
+        [
+         163.1,
+         -455.8
+        ],
+        [
+         163.2,
+         -454.2
+        ],
+        [
+         162.4,
+         -452.3
+        ],
+        [
+         161.1,
+         -450.8
+        ],
+        [
+         159.7,
+         -450.1
+        ],
+        [
+         158.1,
+         -449.6
+        ],
+        [
+         157.1,
+         -449.4
+        ],
+        [
+         157.2,
+         -447.8
+        ],
+        [
+         157.1,
+         -446.2
+        ],
+        [
+         156.9,
+         -445.6
+        ],
+        [
+         156.6,
+         -444.6
+        ],
+        [
+         155.3,
+         -443.0
+        ],
+        [
+         153.8,
+         -442.1
+        ],
+        [
+         151.9,
+         -441.5
+        ],
+        [
+         150.3,
+         -441.4
+        ],
+        [
+         148.5,
+         -441.8
+        ],
+        [
+         147.3,
+         -442.6
+        ],
+        [
+         146.4,
+         -443.7
+        ],
+        [
+         145.7,
+         -445.0
+        ],
+        [
+         145.4,
+         -446.2
+        ],
+        [
+         143.2,
+         -445.7
+        ],
+        [
+         143.9,
+         -442.2
+        ],
+        [
+         144.2,
+         -440.5
+        ],
+        [
+         144.1,
+         -438.8
+        ],
+        [
+         144.0,
+         -437.4
+        ],
+        [
+         143.5,
+         -436.2
+        ],
+        [
+         142.9,
+         -435.2
+        ],
+        [
+         141.8,
+         -434.1
+        ],
+        [
+         140.4,
+         -433.5
+        ],
+        [
+         139.1,
+         -433.2
+        ],
+        [
+         137.9,
+         -433.0
+        ],
+        [
+         136.4,
+         -433.3
+        ],
+        [
+         135.3,
+         -433.7
+        ],
+        [
+         134.3,
+         -434.3
+        ],
+        [
+         133.6,
+         -435.2
+        ],
+        [
+         122.7,
+         -432.8
+        ],
+        [
+         122.2,
+         -434.9
+        ],
+        [
+         121.1,
+         -434.8
+        ],
+        [
+         119.9,
+         -434.7
+        ],
+        [
+         118.6,
+         -434.8
+        ],
+        [
+         117.1,
+         -435.3
+        ],
+        [
+         115.5,
+         -436.1
+        ],
+        [
+         114.3,
+         -437.0
+        ],
+        [
+         113.4,
+         -438.2
+        ],
+        [
+         112.6,
+         -439.4
+        ],
+        [
+         112.2,
+         -440.6
+        ],
+        [
+         111.5,
+         -444.1
+        ],
+        [
+         108.5,
+         -443.4
+        ],
+        [
+         109.0,
+         -441.2
+        ],
+        [
+         99.2,
+         -439.0
+        ],
+        [
+         98.7,
+         -441.1
+        ],
+        [
+         97.5,
+         -440.9
+        ],
+        [
+         95.6,
+         -440.5
+        ],
+        [
+         96.2,
+         -437.9
+        ],
+        [
+         93.1,
+         -437.3
+        ],
+        [
+         90.1,
+         -436.6
+        ],
+        [
+         89.6,
+         -438.5
+        ],
+        [
+         87.5,
+         -438.2
+        ],
+        [
+         84.9,
+         -437.6
+        ],
+        [
+         85.3,
+         -435.2
+        ],
+        [
+         79.2,
+         -433.9
+        ],
+        [
+         78.7,
+         -436.4
+        ]
+       ],
+       "h": [
+        0,
+        18
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello OSM attuale. Altezza 18 metri schematica: nessuna misura di navata è stata letta. Finestre e mattoni sono una resa. Way/328022875."
+     }
+    },
+    "phases": [
+     {
+      "id": "cantiere",
+      "type": "construction",
+      "from": 1228,
+      "to": 1240,
+      "precision": "estimated",
+      "label": "1228–1240",
+      "note": "Ingrandimento detto dalle fonti. La percentuale è la convenzione lineare del viewer, non un giornale di cantiere.",
+      "base": {
+       "revision": "c-domenico-1228-r1"
+      }
+     },
+     {
+      "id": "morte",
+      "type": "event",
+      "year": 1221,
+      "base": {
+       "revision": "c-domenico-morte-r1"
+      }
+     },
+     {
+      "id": "reginaldo",
+      "type": "event",
+      "year": 1220,
+      "base": {
+       "revision": "c-reginaldo-1220-r1"
+      }
+     },
+     {
+      "id": "arca",
+      "type": "event",
+      "year": 1267,
+      "base": {
+       "revision": "c-domenico-arca-1267-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "hypothetical",
+     "positionSource": "osm-2026",
+     "heightNote": "18 metri schematici. Nessuna altezza storica letta."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#e4d5bc",
+     "facade": {
+      "type": "church",
+      "brick": true
+     }
+    },
+    "labels": {
+     "underConstruction": "In costruzione",
+     "notYetPresent": "Non ancora avviata in questa bozza",
+     "present": "Basilica di San Domenico"
+    }
+   },
+   {
+    "id": "santo-stefano",
+    "name": "Complesso di Santo Stefano",
+    "place": "santo-stefano",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         456.0,
+         -197.1
+        ],
+        [
+         455.8,
+         -197.4
+        ],
+        [
+         454.9,
+         -196.9
+        ],
+        [
+         448.3,
+         -193.2
+        ],
+        [
+         444.5,
+         -191.1
+        ],
+        [
+         423.5,
+         -179.3
+        ],
+        [
+         426.9,
+         -173.3
+        ],
+        [
+         430.3,
+         -167.4
+        ],
+        [
+         447.9,
+         -177.3
+        ],
+        [
+         451.3,
+         -179.2
+        ],
+        [
+         455.6,
+         -181.6
+        ],
+        [
+         462.6,
+         -185.6
+        ],
+        [
+         468.2,
+         -188.7
+        ],
+        [
+         466.8,
+         -191.2
+        ],
+        [
+         468.0,
+         -191.8
+        ],
+        [
+         463.7,
+         -199.2
+        ],
+        [
+         463.2,
+         -198.9
+        ],
+        [
+         462.2,
+         -200.6
+        ]
+       ],
+       "h": [
+        0,
+        18
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Anello OSM attuale. Altezza 18 metri schematica: nessuna misura di navata è stata letta. Finestre e mattoni sono una resa. Way/1192911978."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1100,
+      "precision": "conventional",
+      "label": "Secoli XI-XII",
+      "base": {
+       "revision": "c-stefano-presenza-r1"
+      }
+     },
+     {
+      "id": "restauro",
+      "type": "event",
+      "year": 1876,
+      "base": {
+       "revision": "c-stefano-1876-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "hypothetical",
+     "positionSource": "osm-2026",
+     "heightNote": "18 metri schematici. Nessuna altezza storica letta."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#e4d5bc",
+     "facade": {
+      "type": "church",
+      "brick": true
+     }
+    },
+    "labels": {
+     "underConstruction": "In costruzione",
+     "notYetPresent": "Non ancora avviata in questa bozza",
+     "present": "Complesso di Santo Stefano"
+    }
+   },
+   {
+    "id": "archiginnasio",
+    "name": "Archiginnasio",
+    "place": "archiginnasio",
+    "geometry": {
+     "type": "point",
+     "position": [
+      59.1,
+      -201.0
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Nodo OSM 4556891292. L'estratto non contiene la sagoma del palazzo."
+     }
+    },
+    "phases": [
+     {
+      "id": "cantiere",
+      "type": "construction",
+      "from": 1562,
+      "to": 1563,
+      "precision": "documented",
+      "label": "1562–1563",
+      "note": "Termine al 21 ottobre 1563 nella pagina del Comune.",
+      "base": {
+       "revision": "c-archiginnasio-r1"
+      }
+     },
+     {
+      "id": "teatro",
+      "type": "event",
+      "year": 1637,
+      "base": {
+       "revision": "c-archiginnasio-1637-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "unrepresented",
+     "positionSource": "osm-2026"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "underConstruction": "In costruzione",
+     "present": "Archiginnasio"
+    }
+   },
+   {
+    "id": "portici",
+    "name": "Obbligo dei portici",
+    "place": "portici",
+    "geometry": {
+     "type": "point",
+     "position": [
+      0,
+      40
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Segnaposto della norma, 40 metri a nord dell'origine. Non è una casa e non è il portico del 1041."
+     }
+    },
+    "phases": [
+     {
+      "id": "casa-1041",
+      "type": "event",
+      "year": 1041,
+      "base": {
+       "revision": "c-portici-1041-r1"
+      }
+     },
+     {
+      "id": "statuto-1250",
+      "type": "event",
+      "year": 1250,
+      "base": {
+       "revision": "c-portici-1250-r1"
+      }
+     },
+     {
+      "id": "statuto-1288",
+      "type": "event",
+      "year": 1288,
+      "base": {
+       "revision": "c-portici-1288-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "hypothetical",
+     "height": "unrepresented"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "present": "Norma sui portici"
+    }
+   },
+   {
+    "id": "mura-lame",
+    "name": "Mura di Porta Lame",
+    "place": "lacerti-mura",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "ribbon",
+       "line": [
+        [
+         -731.9,
+         985.6
+        ],
+        [
+         -680.3,
+         1022.8
+        ]
+       ],
+       "width": 4,
+       "h": [
+        0.3,
+        8
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Asse OSM way/845523936, historic=citywalls, largo 4 metri per essere visibile. Altezza 8 metri dalla sezione della circla, non rimisurata qui."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1327,
+      "precision": "estimated",
+      "label": "Non tolto nel 1902",
+      "base": {
+       "revision": "c-lacerti-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "estimated",
+     "positionSource": "osm-2026",
+     "heightNote": "8 metri dalla sezione del 1902, non da questo lacerto."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#8d5a45",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "present": "Mura di Porta Lame",
+     "notYetPresent": "Non ancora nella fase muraria"
+    }
+   },
+   {
+    "id": "mura-nord-est",
+    "name": "Tratto di mura a nord-est",
+    "place": "lacerti-mura",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "ribbon",
+       "line": [
+        [
+         845.3,
+         884.4
+        ],
+        [
+         909.5,
+         853.1
+        ],
+        [
+         914.9,
+         850.0
+        ],
+        [
+         943.3,
+         835.3
+        ],
+        [
+         1014.5,
+         798.3
+        ],
+        [
+         1026.0,
+         786.3
+        ],
+        [
+         1029.5,
+         775.2
+        ],
+        [
+         1037.4,
+         654.2
+        ],
+        [
+         1042.0,
+         582.8
+        ]
+       ],
+       "width": 4,
+       "h": [
+        0.3,
+        8
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Asse OSM way/145037250, historic=citywalls, largo 4 metri per essere visibile. Altezza 8 metri dalla sezione della circla, non rimisurata qui."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1327,
+      "precision": "estimated",
+      "label": "Non tolto nel 1902",
+      "base": {
+       "revision": "c-lacerti-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "height": "estimated",
+     "positionSource": "osm-2026",
+     "heightNote": "8 metri dalla sezione del 1902, non da questo lacerto."
+    },
+    "appearance": {
+     "mode": "presence",
+     "color": "#8d5a45",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "present": "Tratto di mura a nord-est",
+     "notYetPresent": "Non ancora nella fase muraria"
+    }
+   }
+  ]
+ }
+]
