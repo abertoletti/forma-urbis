@@ -11,7 +11,7 @@ Primo pacchetto di città per Bologna. Non prosegue [trials/bologna](../../trial
 | ID | `bologna` | Nome del comune, come `parma` e `modena`. |
 | ISTAT | `037006` | `src/landing/cities.json`. |
 | Origine | `[11.34311, 44.49369]` (longitudine, latitudine) | Centroide shoelace dell'anello esterno della relation OSM [12719090](https://www.openstreetmap.org/relation/12719090) (Piazza Maggiore, `place=square`, v5), ways 25695243 e 943545461. Centroide non arrotondato 11.34311220, 44.49368725. Estrazione API del 15 dicembre 2026. |
-| Anni | 1080–2026 | Da prima dell'intervallo comunale delle Due Torri a oggi, così gli edifici ancora in piedi restano visibili. |
+| Anni | 1041–2026 | Dal contratto del 1041 che cita una casa con portico fino a oggi, così gli edifici ancora in piedi restano visibili. |
 | Anno di apertura | 1663 | Primo anno in cui San Petronio è disegnato con la pianta di oggi. |
 
 L'origine è una proposta per la revisione di avvio. I contributi successivi dovrebbero tenerla ferma.
@@ -26,9 +26,8 @@ L'estratto OpenStreetMap del 15 dicembre 2026 copre il centro dentro la terza ce
 | Torresotti | Dal 1176. Quattro porte con edificio mappato. Nessun circuito continuo. |
 | Terza cerchia | Dal 1226 una fascia bassa (legno e terrapieno, altezza schematica). Dal 1327 la stessa fascia a 8 metri, quota di una sezione. Anello che unisce le dodici porte: circa 382 ettari di controllo, contro 420 in Galli e 400 nella pagina del Comune. |
 | Porte | Dieci segnaposti dal 1390. San Mamolo e Sant'Isaia spariscono nel 1902. |
-| Demolizione | Delibera riferita al 27 dicembre 1901. Il 20 gennaio 1902 l'anello schematico esce di scena. I tratti rimasti non sono disegnati a parte. |
-
-I portici non hanno una fase: non è stata letta, in questa bozza, una norma datata con un passo controllabile, e non si è attribuita una data a ogni portico di oggi.
+| Demolizione | Delibera riferita al 27 dicembre 1901. Il 20 gennaio 1902 l'anello schematico esce di scena. Restano due ways OSM: «Mura di Porta Lame» e un tratto senza nome a nord-est. Non sono l'elenco dei superstiti. |
+| Portici | Un segnaposto, non un portico. Casa con portico citata nel 1041 fuori Porta Ravegnana. Nel 1250, secondo Bocchi, un'altezza minima non misurata in metri. Nel 1288 la rubrica obbliga a fare e mantenere il portico dove era già consueto. I portici di oggi restano senza data. |
 
 ## Che cosa si può esplorare
 
@@ -47,8 +46,14 @@ La pagina è `cities/bologna/`. La scena è `centro` e si apre nel 1663, con la 
 | Palazzo dei Notai | Pianta di oggi dal 1381. |
 | Fontana del Nettuno | Vasca in cantiere nel 1563–1566. Il gruppo in bronzo non è modellato. |
 | Loggia della Mercanzia | Un punto per l'incarico del 1384, non un edificio. |
+| Basilica di San Francesco | Cantiere 1236–1263 sulla pianta di oggi, fuori dai torresotti. Consacrazione nel 1254, ancora in cantiere. Altezza 18 metri schematica. |
+| Basilica di San Domenico | Cantiere 1228–1240 del cartiglio. Altre pagine anticipano l'avvio al 1221 e restano in contrasto. Arca nel 1267. Altezza 18 metri schematica: il tag OSM di 9 metri non è usato. |
+| Santo Stefano | Presente dall'anno convenzionale 1100 (edifici in massima parte dei secoli XI-XII). Restauro di Faccioli nel 1876, senza una pianta nuova. |
+| Archiginnasio | Cantiere 1562–1563 sul punto della biblioteca in Piazza Galvani. Manca la sagoma del palazzo in questo estratto. Teatro anatomico nel 1637, senza volume. |
+| Portici | Segnaposto della norma, 40 metri a nord dell'origine. Non è la casa del 1041 e non data i portici di oggi. |
+| Lacerti di mura | Dal 1327, e ancora nel 1903, due tratti OSM. L'anello schematico in quell'anno non c'è più. |
 
-Si sposta la linea del tempo, oppure si apre un indirizzo come `#year=1114&scene=centro&place=torre-garisenda`.
+Si sposta la linea del tempo, oppure si apre un indirizzo come `#year=1114&scene=centro&place=torre-garisenda`. Per le chiese: `#year=1254&scene=centro&place=san-francesco`.
 
 ## Anni controllati con il comando di stato
 
@@ -60,7 +65,7 @@ La validazione in bozza passa. La validazione di pubblicazione fallisce, come de
 | 1225 / 1226 | Circla assente, poi in cantiere con avanzamento 0. |
 | 1326 / 1327 | Fascia bassa quasi completa, poi assetto murario alto 8 metri. |
 | 1389 / 1390 | Porte assenti, poi presenti. San Petronio ha la prima pietra e ancora nessun volume. |
-| 1901 / 1902 / 1903 | Cinta presente con la delibera, poi assente. San Mamolo assente dal 1902. San Felice resta. |
+| 1901 / 1902 / 1903 | Cinta presente con la delibera, poi assente. San Mamolo assente dal 1902. San Felice resta. I due lacerti OSM restano. |
 | 1108 | Nessun volume delle torri. |
 | 1109 | Entrambe in cantiere, avanzamento 0, non ancora visibili. |
 | 1114 | Entrambe visibili, avanzamento 0,5, ancora all'altezza iniziale. |
@@ -81,7 +86,14 @@ La validazione in bozza passa. La validazione di pubblicazione fallisce, come de
 | 1488 | Evento della rocchetta. La geometria dell'Asinelli non cambia. |
 | 1562 / 1563 / 1565 / 1566 | Fontana assente, poi avanzamento 0, poi circa 0,67, poi presente. |
 | 1662 / 1663 | San Petronio assente, poi presente con la pianta di oggi. |
-| 2026 | Gli stessi volumi del 1663. I restauri successivi non sono fasi. |
+| 1099 / 1100 | Santo Stefano assente, poi presente con l'anno convenzionale. |
+| 1227 / 1228 / 1240 | San Domenico assente, poi in cantiere, poi presente. |
+| 1235 / 1236 / 1254 / 1262 / 1263 | San Francesco assente, poi in cantiere. Nel 1254 è visibile e ha la consacrazione. Nel 1262 è ancora in cantiere. Nel 1263 è presente. |
+| 1041, 1250, 1288 | Eventi del segnaposto dei portici. Nessun volume. |
+| 1326 / 1327 | Lacerti assenti, poi presenti insieme alla muratura della circla. |
+| 1561 / 1562 / 1563 | Archiginnasio assente, poi in cantiere con avanzamento 0, poi presente. |
+| 1875 / 1876 | Santo Stefano già presente. Nel 1876 ha l'evento del restauro. |
+| 2026 | Gli stessi volumi del 1663, più le chiese, l'Archiginnasio e i due lacerti. I restauri successivi non sono fasi. |
 
 Le date di facciata 1484 e 1494 sono eventi della scena. Non cambiano il solido del Podestà.
 
@@ -89,12 +101,17 @@ Le date di facciata 1484 e 1494 sono eventi della scena. Non cambiano il solido 
 
 Claudio Galli, Matteo Grilli e Fabio Lugli, *Contributo per una conoscenza analitica delle mura bolognesi*, convegno di Ferrara, 2006. Comune di Bologna, pagina del nono centenario sulla terza cerchia, 13 gennaio 2016. Biblioteca Salaborsa, scheda del 20 gennaio 1902. R. Grandi, *Bologna*, Enciclopedia dell'Arte Medievale, 1992. Augusta Ghidiglia Quintavalle, *Antonio di Vincenzo*, Dizionario Biografico degli Italiani, vol. 3, 1961. Comune di Bologna, scheda Art Bonus delle Due Torri. Marchi, Bertolini, Gottardi, Amorosi e Bruno, ECSMGE 2019. Fondazione Bologna Welcome: scheda delle Due Torri, articolo del 4 maggio 2022, scheda della Fontana del Nettuno. Opificio delle Pietre Dure, nota storica sulla facciata di San Petronio. Comune di Bologna, pagina dei Portici su San Petronio. Biblioteca Salaborsa: schede di San Petronio, del Podestà, di Palazzo d'Accursio e pagina sulla storia di Sala Borsa. Origine di Bologna, trascrizione di Guidicini sulla prima pietra. Wikisource, *Inferno* XXXI, vv. 136–138. Estratto OpenStreetMap del 15 dicembre 2026.
 
-I libri nominati da queste pagine e non aperti sono nei record: Bergonzoni 1991, Roversi 1989, Fini 2007, Ricci e Zucchini, Bernabei 1995, Bottino e Caliceti 2006, Guidicini 1869.
+Francesca Bocchi, *I portici di Bologna dall'origine degli studi a Patrimonio Unesco*, articolo letto in PDF. Comune di Bologna, pagina dei Portici su Biblioteca Salaborsa, 6 ottobre 2023. Sito della Biblioteca dell'Archiginnasio, pagina «Il palazzo» aggiornata il 1 dicembre 2026. Antonio Marson Franchini, pagina del nono centenario «Una nuova immagine per la città», 14 marzo 2016. Biblioteca Salaborsa: schede del convento e della basilica di San Francesco, della basilica di San Domenico, cartiglio di San Domenico, scheda dei restauri in Santo Stefano del 1876. Voce «Bologna» dell'Enciclopedia Treccani in linea.
+
+I libri nominati da queste pagine e non aperti sono nei record: Bergonzoni 1991, Roversi 1985 e 1989, Fanti 2005, Poli 2002, Conti 1756, Fasoli e Sella 1939, Frati 1869, Feo 2001, Bocchi 1997, Fini 2007, Ricci e Zucchini, Bernabei 1995, Bottino e Caliceti 2006, Guidicini 1869.
 
 ## Ancora aperto
 
 - L'intervallo 1109–1119 è il testo del Comune. Grandi, Marchi (che riferisce la termoluminescenza) e un articolo di Bologna Welcome mettono le torri più indietro. L'innalzamento dell'Asinelli non ha un anno: il 1200 è il punto di mezzo di «fra XII e XIII secolo».
-- Il taglio della Garisenda si naviga al 1353 e a 48 metri. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355 e 47 metri. Bologna Welcome scrive anche 47,50 metri e «circa 12 metri».
+- Il taglio della Garisenda si naviga al 1353 e a 48 metri. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355 e 47 metri. Bologna Welcome scrive anche 47,50 metri e «circa 12 metri». Roversi 1985 e Poli 2002 non sono risultati in lettura aperta.
+- Il 1203 e il 1249 restano distinti. La pagina del Comune dice il Palazzo del Comune ultimato nel 1203. Bocchi, nota 38, legge una terminazione del 1203 davanti al primo palazzo pubblico e a Sant'Ambrogio: il palazzo c'era già, non che fu finito in quell'anno. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo.
+- La demolizione del 1902 resta parziale. L'anello schematico esce tutto di scena. Restano due tracciati OSM, non confrontati con le tavole del Conti.
+- San Petronio nel 1401 ha due campate già costruite e nessuna pianta quotata. Non si taglia l'anello attuale.
 - I versi di Dante, nella trascrizione Wikisource con la grafia *Carisenda*, mostrano la pendenza e non la misurano. Il modello è verticale perché il kit di forme condiviso non ha un prisma inclinato.
 - Il poligono dell'Asinelli è di circa 15 metri di lato e probabilmente include la base: il fusto è troppo largo. La pianta della Garisenda è l'ingombro di oggi, circa 8,1 per 7,5 metri, non il blocco di fondazione di 8,75 metri.
 - San Petronio non ha una pianta intermedia. I 130 metri pubblicati e l'asse OSM di circa 136 metri sono registrati entrambi e non sono stati forzati a coincidere. L'altezza della navata qui è ignota: 24 metri sono schematici.
@@ -104,7 +121,7 @@ I libri nominati da queste pagine e non aperti sono nei record: Bergonzoni 1991,
 
 ## Fuori da questa bozza
 
-Santo Stefano, San Domenico, le cinte e le porte, e la rete dei portici chiedono una pianta propria e un passo che dati quel fabbricato. La basilica romana sotto Sala Borsa è descritta dalla biblioteca (circa 20–22 per 70 metri) e non è disegnata, perché questa bozza non ne fissa l'orientamento.
+Le torri Galluzzi, Prendiparte e Azzoguidi hanno un tag di altezza in OSM e non una data di cantiere letta: non sono volumi. Il castello di Galliera del 1327–1334 non è modellato, perché l'edificio OSM ancora in piedi non è quel castello distrutto. I portici di oggi, i canali e la cerchia di selenite restano senza fase geometrica. La basilica romana sotto Sala Borsa è descritta dalla biblioteca (circa 20–22 per 70 metri) e non è disegnata, perché questa bozza non ne fissa l'orientamento.
 
 ## Controllo
 

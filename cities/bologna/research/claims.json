@@ -1036,14 +1036,263 @@
   "value": 1203,
   "precision": "estimated",
   "evidence": [
-   "comune-1226"
+   "comune-1226",
+   "bocchi-1203"
   ],
   "opposing": [
    "grandi-enzo"
   ],
-  "rationale": "La pagina del Comune dice ultimato nel 1203 il Palazzo del Comune, dopo la demolizione di un quartiere, insieme con la piazza. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo. Le due letture restano affiancate.",
+  "rationale": "La pagina del Comune dice ultimato nel 1203 il Palazzo del Comune e la piazza. Bocchi data al 1203 una terminazione davanti al primo palazzo pubblico: il palazzo c'era già, ma la nota non dice che fu finito allora. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo. Le tre formule restano distinte.",
   "title": "Palazzo del Comune ultimato nel 1203",
   "category": "history",
   "precisionNote": "Data di una pagina comunale senza note, in contrasto con il 1249"
+ },
+ {
+  "id": "c-portici-1041",
+  "subject": "portici",
+  "property": "attestation",
+  "value": 1041,
+  "precision": "documented",
+  "evidence": [
+   "bocchi-1041"
+  ],
+  "opposing": [],
+  "rationale": "Bocchi legge nel contratto del 1041 una casa con portico fuori Porta Ravegnana. Non è l'inizio del sistema dei portici e la casa non è localizzata in scena.",
+  "title": "Prima citazione di una casa con portico",
+  "dating": {
+   "label": "1041",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Citazione riferita da Bocchi"
+ },
+ {
+  "id": "c-portici-1250",
+  "subject": "portici",
+  "property": "event",
+  "value": 1250,
+  "precision": "estimated",
+  "evidence": [
+   "bocchi-1250"
+  ],
+  "opposing": [],
+  "rationale": "Bocchi attribuisce agli statuti del 1250 un'altezza minima del portico, quella di un uomo a cavallo. L'edizione non è stata aperta e la misura in metri non c'è.",
+  "title": "Statuti del 1250 sui portici",
+  "category": "history",
+  "precisionNote": "Data riferita, senza la rubrica aperta"
+ },
+ {
+  "id": "c-portici-1288",
+  "subject": "portici",
+  "property": "event",
+  "value": 1288,
+  "precision": "documented",
+  "evidence": [
+   "bocchi-1288",
+   "portici-traduzione"
+  ],
+  "opposing": [],
+  "rationale": "La rubrica trascritta da Bocchi e la pagina del Comune obbligano, nel 1288, a fare e mantenere il portico dove era già consueto. I portici di oggi non ricevono quella data.",
+  "title": "Obbligo statutario dei portici",
+  "dating": {
+   "label": "1288",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Rubrica letta nella trascrizione di Bocchi"
+ },
+ {
+  "id": "c-archiginnasio",
+  "subject": "archiginnasio",
+  "property": "constructionPeriod",
+  "value": [
+   1562,
+   1563
+  ],
+  "precision": "documented",
+  "evidence": [
+   "archi-sito",
+   "archi-21-ottobre"
+  ],
+  "opposing": [],
+  "rationale": "Il sito dell'istituto e la pagina del Comune collocano la costruzione fra il 1562 e il 1563, con termine il 21 ottobre 1563. Manca la sagoma: in scena c'è il punto della biblioteca.",
+  "title": "Costruzione dell'Archiginnasio",
+  "dating": {
+   "label": "1562–1563",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde"
+ },
+ {
+  "id": "c-archiginnasio-1637",
+  "subject": "archiginnasio",
+  "property": "event",
+  "value": 1637,
+  "precision": "documented",
+  "evidence": [
+   "archi-sito"
+  ],
+  "opposing": [],
+  "rationale": "Il teatro anatomico fu progettato nel 1637. Non è un volume a parte.",
+  "title": "Teatro anatomico",
+  "category": "history",
+  "precisionNote": "Data del sito dell'istituto"
+ },
+ {
+  "id": "c-francesco-cantiere",
+  "subject": "san-francesco",
+  "property": "constructionPeriod",
+  "value": [
+   1236,
+   1263
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "francesco-1236",
+   "francesco-1254",
+   "treccani-chiese"
+  ],
+  "opposing": [],
+  "rationale": "La scheda del convento e la voce Treccani danno 1236-1263. L'altra scheda dice consacrata nel 1254 e compiuta nel 1263: la consacrazione sta dentro l'intervallo.",
+  "title": "Cantiere di San Francesco",
+  "dating": {
+   "label": "1236–1263",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio e fine da schede di biblioteca"
+ },
+ {
+  "id": "c-francesco-1254",
+  "subject": "san-francesco",
+  "property": "event",
+  "value": 1254,
+  "precision": "documented",
+  "evidence": [
+   "francesco-1254"
+  ],
+  "opposing": [],
+  "rationale": "Consacrazione nel 1254. Il completamento resta il 1263.",
+  "title": "Consacrazione di San Francesco",
+  "category": "history",
+  "precisionNote": "Data della scheda"
+ },
+ {
+  "id": "c-domenico-cantiere",
+  "subject": "san-domenico",
+  "property": "constructionPeriod",
+  "value": [
+   1228,
+   1240
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228"
+  ],
+  "opposing": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "rationale": "Il cartiglio dà 1228-1240. L'altra scheda e la voce Treccani anticipano l'avvio al 1221. Si naviga il cartiglio.",
+  "uncertainty": {
+   "from": [
+    1221,
+    1228
+   ]
+  },
+  "title": "Cantiere di San Domenico",
+  "dating": {
+   "label": "1228–1240, con un 1221 contrario",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di un cartiglio, contrastato"
+ },
+ {
+  "id": "c-domenico-arca",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1267,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228",
+   "domenico-1221"
+  ],
+  "opposing": [],
+  "rationale": "Il cartiglio indica Nicola Pisano nel 1265-67. L'altra scheda dice attorno al 1267. Si naviga il 1267.",
+  "uncertainty": {
+   "year": [
+    1265,
+    1267
+   ]
+  },
+  "title": "Arca di San Domenico",
+  "dating": {
+   "label": "1265–1267",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Anno finale dell'intervallo"
+ },
+ {
+  "id": "c-stefano-presenza",
+  "subject": "santo-stefano",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "treccani-chiese"
+  ],
+  "opposing": [],
+  "rationale": "La voce dice che gli edifici sono in massima parte dei secoli XI-XII e che la fondazione al V secolo è tradizione. Il 1100 è convenzionale. La pianta è quella di oggi.",
+  "uncertainty": {
+   "year": [
+    1001,
+    1200
+   ]
+  },
+  "title": "Complesso di Santo Stefano",
+  "dating": {
+   "label": "Secoli XI-XII",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale"
+ },
+ {
+  "id": "c-stefano-1876",
+  "subject": "santo-stefano",
+  "property": "event",
+  "value": 1876,
+  "precision": "documented",
+  "evidence": [
+   "stefano-1876"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1876 inizia il restauro di Faccioli. Non è una nuova pianta.",
+  "title": "Restauro di Santo Stefano",
+  "category": "history",
+  "precisionNote": "Inizio dei lavori nella scheda"
+ },
+ {
+  "id": "c-lacerti",
+  "subject": "lacerti-mura",
+  "property": "presence-start",
+  "value": 1327,
+  "precision": "estimated",
+  "evidence": [
+   "galli-1902",
+   "osm-nuovi"
+  ],
+  "opposing": [],
+  "rationale": "Galli dice che dopo il 1902 restano tratti. In scena restano due ways OSM: Mura di Porta Lame e un tratto senza nome a nord-est. Compaiono con la muratura del 1327 e non spariscono nel 1902.",
+  "title": "Tratti di mura ancora mappati",
+  "dating": {
+   "label": "Dal 1327, ancora dopo il 1902",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Tracciati OSM, non un censimento"
  }
 ]

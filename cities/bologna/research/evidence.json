@@ -295,5 +295,103 @@
   "locator": "Centroidi degli edifici historic=city_gate nell'estratto del 15 dicembre 2026, e due toponimi dove l'edificio non c'è",
   "observation": "Il poligono che unisce in ordine le dodici porte misura circa 381.4 ettari. È un controllo del disegno, non una misura storica. Sant'Isaia e San Mamolo sono solo il toponimo sulla circonvallazione.",
   "limits": "Il poligono taglia le curve. Non è il rilievo del Conti del 1756, citato da Galli e non letto in tavola. Non è l'asse dei viali."
+ },
+ {
+  "id": "bocchi-1288",
+  "source": "bocchi-portici",
+  "locator": "Sezione 4, rubrica 52 del libro X, e nota 39",
+  "observation": "Bocchi trascrive la rubrica De porticibus faciendis per civitatem et burgos degli statuti del 1288: chi ha case o casamenta senza portico dove è consuetudine averlo deve farlo costruire sulla propria testata, e se esiste deve mantenerlo a proprie spese in perpetuo. La nota rinvia a Statuti di Bologna dell'anno 1288, a cura di G. Fasoli e P. Sella, vol. II, 1939, p. 163.",
+  "limits": "Si legge la trascrizione di Bocchi, non il volume del 1939. L'obbligo vale dove il portico era già consueto. Non data i portici di oggi."
+ },
+ {
+  "id": "bocchi-1250",
+  "source": "bocchi-portici",
+  "locator": "Nota 10 e commento agli statuti del 1250",
+  "observation": "Bocchi scrive che gli statuti del 1250 fissavano l'altezza minima del portico perché vi passasse un uomo a cavallo, e ordinavano di sgomberare i portici dal lavoro artigiano. Rinvia a Frati 1869, libro I rubrica 26, pp. 188-189.",
+  "limits": "L'edizione Frati non è stata aperta. La misura in metri non è in questo passo."
+ },
+ {
+  "id": "bocchi-1041",
+  "source": "bocchi-portici",
+  "locator": "Sezione 3, citazione da Feo 2001, p. 98",
+  "observation": "Bocchi indica nel 1041 la più antica citazione finora nota di una casa con portico, fuori città presso la Porta Ravegnana lungo Strada Maggiore, di 19 piedi in facciata e 30 sui lati, con la formula cum portico et acepso suo. L'edificio è anteriore al rogito e il documento non prova che tutte le case avessero il portico.",
+  "limits": "Feo 2001 non è stato aperto. La figura di localizzazione non è stata misurata."
+ },
+ {
+  "id": "bocchi-1203",
+  "source": "bocchi-portici",
+  "locator": "Nota 38",
+  "observation": "Bocchi scrive che la più antica terminazione è del 1203 e riguarda lo spazio di fronte al primo palazzo pubblico e alla chiesa di Sant'Ambrogio, poi scomparsa per San Petronio.",
+  "limits": "È un confine del 1203 davanti a un palazzo già esistente, non la prova che il palazzo fu ultimato in quell'anno. Smurra e Venticelli, citati, non sono stati aperti."
+ },
+ {
+  "id": "portici-traduzione",
+  "source": "portici-comune",
+  "locator": "Citazione in apertura",
+  "observation": "La pagina riporta in italiano l'ordine di costruire il portico dove è consueto e di mantenerlo, e lo data agli statuti del 1288, citando Bocchi 1997, p. 38.",
+  "limits": "Il volume del 1997 non è stato aperto."
+ },
+ {
+  "id": "archi-sito",
+  "source": "archiginnasio-sito",
+  "locator": "Primo capoverso",
+  "observation": "Il palazzo fu costruito fra il 1562 e il 1563 per Carlo Borromeo e Pier Donato Cesi, su progetto di Antonio Morandi detto Terribilia. Il teatro anatomico fu progettato nel 1637 da Antonio Paolucci. L'uso universitario cessò nel 1803; dal 1838 è sede della biblioteca.",
+  "limits": "Senza atti. Il teatro del 1637 non è un volume separato."
+ },
+ {
+  "id": "archi-21-ottobre",
+  "source": "comune-1563",
+  "locator": "Capoverso unico",
+  "observation": "Cesi sovraintese alla costruzione fra il 1562 e il 1563 e Terribilia la portò a termine il 21 ottobre 1563. Il palazzo impedì il completamento del transetto di San Petronio.",
+  "limits": "Pagina senza note. Il giorno non cambia l'anno 1563."
+ },
+ {
+  "id": "francesco-1236",
+  "source": "salaborsa-francesco-convento",
+  "locator": "Primo capoverso storico",
+  "observation": "La costruzione iniziò nel 1236 su un terreno donato dal Comune, fuori del lato occidentale delle mura dei torresotti, e il tempio fu ultimato nel 1263. Il portico esterno del convento è del 1646. Nel 1796 il convento fu soppresso.",
+  "limits": "Scheda di biblioteca. Il portico del 1646 non è staccato dalla pianta."
+ },
+ {
+  "id": "francesco-1254",
+  "source": "salaborsa-francesco",
+  "locator": "Primo capoverso",
+  "observation": "La chiesa fu consacrata nel 1254 e compiuta nel 1263. Nel 1798 fu chiusa e trasformata in dogana, riaperta al culto dal 1847, soppressa nel 1866 e riaperta nel 1886.",
+  "limits": "Il 1254 è la consacrazione, non l'inizio. La guida citata, p. 241, non è stata aperta. La chiusura non è una demolizione."
+ },
+ {
+  "id": "domenico-1228",
+  "source": "salaborsa-domenico-cartiglio",
+  "locator": "Prima frase del cartiglio",
+  "observation": "Il cartiglio dice la basilica costruita tra il 1228 e il 1240, ammodernata da Dotti nel 1728-32, e l'Arca di Nicola Pisano nel 1265-67.",
+  "limits": "Cartiglio senza nota al passo. I volumi in bibliografia non sono stati aperti."
+ },
+ {
+  "id": "domenico-1221",
+  "source": "salaborsa-domenico",
+  "locator": "Primo capoverso",
+  "observation": "Nel 1219 San Nicolò delle Vigne fu ceduta a Reginaldo, morto il 6 agosto 1221. Subito dopo i frati iniziarono una nuova chiesa. L'Arca fu eseguita attorno al 1267.",
+  "limits": "«Subito dopo» il 1221 non è il 1228 del cartiglio. Ricci e Zucchini, p. 41, non aperti."
+ },
+ {
+  "id": "treccani-chiese",
+  "source": "treccani-online",
+  "locator": "Passi su Santo Stefano, San Domenico e San Francesco",
+  "observation": "La voce data la fondazione di Santo Stefano, per tradizione, forse al V secolo, e dice che gli edifici sono in massima parte dei secoli XI-XII. Per il Duecento indica San Domenico al 1221 e San Francesco al 1236-63.",
+  "limits": "Voce senza autore di sezione e senza note. Il 1221 non coincide con il 1228-1240 del cartiglio."
+ },
+ {
+  "id": "stefano-1876",
+  "source": "salaborsa-stefano-1876",
+  "locator": "Apertura della scheda",
+  "observation": "Nel 1876 inizia il restauro delle Sette chiese, diretto da Raffaele Faccioli, con demolizioni di aggiunte. La scheda riferisce che Zucchini non distingueva il vero dal falso.",
+  "limits": "Il restauro non data la fondazione. Fanti, Emiliani e Zucchini sono citati e non aperti."
+ },
+ {
+  "id": "osm-nuovi",
+  "source": "osm-2026",
+  "locator": "Way 148875188, 328022875, 1192911978, 845523936, 145037250; nodo 4556891292",
+  "observation": "L'estratto contiene le piante di San Francesco, San Domenico e Santo Stefano, due ways historic=citywalls e il nodo della biblioteca dell'Archiginnasio. Il palazzo non ha un edificio way in questo estratto.",
+  "limits": "Piante di oggi. I tratti di mura non sono stati confrontati con il Conti."
  }
 ]

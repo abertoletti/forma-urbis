@@ -191,5 +191,95 @@
   "version": "Scheda del 20 gennaio 1902, aggiornata il 7 novembre 2026, letta il 15 dicembre 2026.",
   "reuse": "Parafrasi. I volumi elencati in bibliografia, fra cui Roversi 1985 e Costa 2010, non sono stati aperti.",
   "kind": "library-card"
+ },
+ {
+  "id": "bocchi-portici",
+  "title": "I portici di Bologna dall'origine degli studi a Patrimonio Unesco",
+  "author": "Francesca Bocchi",
+  "reference": "http://siba-ese.unisalento.it/index.php/medietas/article/download/28628/23469",
+  "version": "Articolo in Medietas, PDF letto il 15 dicembre 2026.",
+  "reuse": "Parafrasi e breve citazione della rubrica statutaria trascritta nell'articolo. Le figure non sono riprodotte.",
+  "kind": "paper"
+ },
+ {
+  "id": "portici-comune",
+  "title": "Biblioteca Salaborsa per i portici",
+  "author": "Comune di Bologna, Portici Patrimonio Mondiale",
+  "reference": "https://portici.comune.bologna.it/studi-e-ricerche/biblioteca-salaborsa-i-portici",
+  "version": "Pagina del 6 ottobre 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. La citazione italiana è attribuita dalla pagina a Bocchi 1997, p. 38, volume non aperto.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "comune-1563",
+  "title": "Una nuova immagine per la città",
+  "author": "Antonio Marson Franchini, Comune di Bologna, Nono centenario del Comune",
+  "reference": "https://nonocentenario.comune.bologna.it/una-nuova-immagine-per-la-citta/",
+  "version": "Pagina del 14 marzo 2016, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi di una pagina divulgativa senza note.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "archiginnasio-sito",
+  "title": "Il palazzo",
+  "author": "Biblioteca comunale dell'Archiginnasio",
+  "reference": "https://www.archiginnasio.it/lang/it/palazzo-dell-archiginnasio",
+  "version": "Pagina aggiornata il 1 dicembre 2026, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi del sito dell'istituto.",
+  "kind": "institutional-page"
+ },
+ {
+  "id": "salaborsa-francesco-convento",
+  "title": "Convento di San Francesco",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/lang/it/objects/convento_san_francesco",
+  "version": "Scheda aggiornata il 15 gennaio 2022, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-francesco",
+  "title": "Basilica di San Francesco",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/bologna-dei-fumetti/citta-fumetti/basilica_di_san_francesco_",
+  "version": "Scheda aggiornata il 1 marzo 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Ricci e Zucchini 2002, p. 241, non aperto.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-domenico",
+  "title": "Basilica di San Domenico",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/bologna-dei-fumetti/citta-fumetti/basilica_di_san_domenico",
+  "version": "Scheda aggiornata il 21 gennaio 2023, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. Ricci e Zucchini 2002, p. 41, non aperto.",
+  "kind": "library-card"
+ },
+ {
+  "id": "salaborsa-domenico-cartiglio",
+  "title": "Basilica di San Domenico",
+  "author": "Biblioteca Salaborsa, I cartigli di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/i-cartigli-di-bologna-edifici-storici-giardini-e-canali/edifici-storici/basilica-di-san-domenico-e309ef",
+  "version": "Scheda aggiornata il 6 gennaio 2024, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi del cartiglio. I volumi in bibliografia non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "treccani-online",
+  "title": "Bologna",
+  "author": "Istituto della Enciclopedia Italiana, Enciclopedia on line",
+  "reference": "https://www.treccani.it/enciclopedia/bologna/",
+  "version": "Voce in linea letta il 15 dicembre 2026. La pagina non indica un autore di sezione.",
+  "reuse": "Riproduzione riservata. Solo parafrasi di lemmi brevi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "salaborsa-stefano-1876",
+  "title": "Restauri in Santo Stefano",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1876/restauri_in_santo_stefano",
+  "version": "Scheda del 1876, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I giudizi di Fanti, Emiliani e Zucchini sono riportati dalla scheda; i testi originali non sono stati aperti.",
+  "kind": "library-card"
  }
 ]

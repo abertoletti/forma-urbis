@@ -237,7 +237,7 @@
    "art-garisenda": "opposing",
    "luogo-garisenda": "opposing"
   },
-  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta."
+  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta. Roversi 1985 e Poli 2002 non sono risultati in lettura aperta e non sciolgono il 1350, il 1353 e il 1355."
  },
  {
   "id": "c-garisenda-48-r1",
@@ -526,7 +526,8 @@
   "roles": {
    "grandi-petronio": "supporting",
    "dbi-campate": "supporting"
-  }
+  },
+  "openQuestions": "Nessuna pianta quotata delle due campate del 1401 è stata trovata. Non si taglia l'anello attuale."
  },
  {
   "id": "c-petronio-1530-r1",
@@ -639,7 +640,7 @@
   "roles": {
    "galli-tre-cerchia": "supporting"
   },
-  "openQuestions": "Roversi 1985, p. 15, non è stato aperto. I lacerti citati non sono localizzati in scena."
+  "openQuestions": "Roversi 1985, p. 15, non è stato aperto. I lacerti di selenite citati non sono localizzati in scena. I due tratti OSM della terza cerchia non sono quella cerchia."
  },
  {
   "id": "c-torresotti-1176-r1",
@@ -655,7 +656,7 @@
   "roles": {
    "galli-tre-cerchia": "supporting"
   },
-  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. Il circuito dei torresotti non è disegnato. I due ways OSM che restano dopo il 1902 appartengono alla terza cerchia, non a questa. Le date delle singole porte non sono in queste pagine."
  },
  {
   "id": "c-torresotti-ettari-r1",
@@ -688,7 +689,7 @@
    "galli-tre-cerchia": "supporting",
    "comune-1226": "supporting"
   },
-  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. Dopo il 1902 restano in scena solo due ways OSM (Mura di Porta Lame e un tratto senza nome a nord-est): non sono il censimento del Conti. Le date delle singole porte non sono in queste pagine."
  },
  {
   "id": "c-circla-muratura-r1",
@@ -802,7 +803,7 @@
    "galli-1902": "supporting",
    "sala-1902": "supporting"
   },
-  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. Dopo il 1902 restano in scena solo due ways OSM (Mura di Porta Lame e un tratto senza nome a nord-est): non sono il censimento del Conti. Le date delle singole porte non sono in queste pagine."
  },
  {
   "id": "c-porte-1390-r1",
@@ -890,15 +891,218 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "La pagina del Comune dice ultimato nel 1203 il Palazzo del Comune, dopo la demolizione di un quartiere, insieme con la piazza. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo. Le due letture restano affiancate.",
+  "rationale": "Si affiancano il 1203 del Comune, il termine di Bocchi e il 1249 di Grandi.",
   "evidence": [
    "comune-1226",
-   "grandi-enzo"
+   "grandi-enzo",
+   "bocchi-1203"
   ],
   "roles": {
    "comune-1226": "supporting",
-   "grandi-enzo": "opposing"
+   "grandi-enzo": "opposing",
+   "bocchi-1203": "context"
   },
   "openQuestions": "La pagina non cita l'atto del 1203. Non è chiaro se parli dello stesso edificio che Grandi chiama palazzo di re Enzo."
+ },
+ {
+  "id": "c-portici-1041-r1",
+  "claim": "c-portici-1041",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Bocchi legge nel contratto del 1041 una casa con portico fuori Porta Ravegnana. Non è l'inizio del sistema dei portici e la casa non è localizzata in scena.",
+  "evidence": [
+   "bocchi-1041"
+  ],
+  "roles": {
+   "bocchi-1041": "supporting"
+  },
+  "openQuestions": "Fasoli-Sella 1939, Frati 1869, Feo 2001 e Bocchi 1997 non sono stati aperti."
+ },
+ {
+  "id": "c-portici-1250-r1",
+  "claim": "c-portici-1250",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Bocchi attribuisce agli statuti del 1250 un'altezza minima del portico, quella di un uomo a cavallo. L'edizione non è stata aperta e la misura in metri non c'è.",
+  "evidence": [
+   "bocchi-1250"
+  ],
+  "roles": {
+   "bocchi-1250": "supporting"
+  }
+ },
+ {
+  "id": "c-portici-1288-r1",
+  "claim": "c-portici-1288",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La rubrica trascritta da Bocchi e la pagina del Comune obbligano, nel 1288, a fare e mantenere il portico dove era già consueto. I portici di oggi non ricevono quella data.",
+  "evidence": [
+   "bocchi-1288",
+   "portici-traduzione"
+  ],
+  "roles": {
+   "bocchi-1288": "supporting",
+   "portici-traduzione": "supporting"
+  },
+  "openQuestions": "Fasoli-Sella 1939, Frati 1869, Feo 2001 e Bocchi 1997 non sono stati aperti."
+ },
+ {
+  "id": "c-archiginnasio-r1",
+  "claim": "c-archiginnasio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il sito dell'istituto e la pagina del Comune collocano la costruzione fra il 1562 e il 1563, con termine il 21 ottobre 1563. Manca la sagoma: in scena c'è il punto della biblioteca.",
+  "evidence": [
+   "archi-sito",
+   "archi-21-ottobre"
+  ],
+  "roles": {
+   "archi-sito": "supporting",
+   "archi-21-ottobre": "supporting"
+  }
+ },
+ {
+  "id": "c-archiginnasio-1637-r1",
+  "claim": "c-archiginnasio-1637",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il teatro anatomico fu progettato nel 1637. Non è un volume a parte.",
+  "evidence": [
+   "archi-sito"
+  ],
+  "roles": {
+   "archi-sito": "supporting"
+  }
+ },
+ {
+  "id": "c-francesco-cantiere-r1",
+  "claim": "c-francesco-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda del convento e la voce Treccani danno 1236-1263. L'altra scheda dice consacrata nel 1254 e compiuta nel 1263: la consacrazione sta dentro l'intervallo.",
+  "evidence": [
+   "francesco-1236",
+   "francesco-1254",
+   "treccani-chiese"
+  ],
+  "roles": {
+   "francesco-1236": "supporting",
+   "francesco-1254": "supporting",
+   "treccani-chiese": "supporting"
+  },
+  "openQuestions": "Gli atti della donazione e della consacrazione non sono stati letti."
+ },
+ {
+  "id": "c-francesco-1254-r1",
+  "claim": "c-francesco-1254",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Consacrazione nel 1254. Il completamento resta il 1263.",
+  "evidence": [
+   "francesco-1254"
+  ],
+  "roles": {
+   "francesco-1254": "supporting"
+  }
+ },
+ {
+  "id": "c-domenico-cantiere-r1",
+  "claim": "c-domenico-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il cartiglio dà 1228-1240. L'altra scheda e la voce Treccani anticipano l'avvio al 1221. Si naviga il cartiglio.",
+  "evidence": [
+   "domenico-1228",
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "roles": {
+   "domenico-1228": "supporting",
+   "domenico-1221": "opposing",
+   "treccani-chiese": "opposing"
+  }
+ },
+ {
+  "id": "c-domenico-arca-r1",
+  "claim": "c-domenico-arca",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il cartiglio indica Nicola Pisano nel 1265-67. L'altra scheda dice attorno al 1267. Si naviga il 1267.",
+  "evidence": [
+   "domenico-1228",
+   "domenico-1221"
+  ],
+  "roles": {
+   "domenico-1228": "supporting",
+   "domenico-1221": "supporting"
+  }
+ },
+ {
+  "id": "c-stefano-presenza-r1",
+  "claim": "c-stefano-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La voce dice che gli edifici sono in massima parte dei secoli XI-XII e che la fondazione al V secolo è tradizione. Il 1100 è convenzionale. La pianta è quella di oggi.",
+  "evidence": [
+   "treccani-chiese"
+  ],
+  "roles": {
+   "treccani-chiese": "supporting"
+  },
+  "openQuestions": "Nessuna campagna datata all'anno è stata letta prima del restauro del 1876."
+ },
+ {
+  "id": "c-stefano-1876-r1",
+  "claim": "c-stefano-1876",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Nel 1876 inizia il restauro di Faccioli. Non è una nuova pianta.",
+  "evidence": [
+   "stefano-1876"
+  ],
+  "roles": {
+   "stefano-1876": "supporting"
+  }
+ },
+ {
+  "id": "c-lacerti-r1",
+  "claim": "c-lacerti",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli dice che dopo il 1902 restano tratti. In scena restano due ways OSM: Mura di Porta Lame e un tratto senza nome a nord-est. Compaiono con la muratura del 1327 e non spariscono nel 1902.",
+  "evidence": [
+   "galli-1902",
+   "osm-nuovi"
+  ],
+  "roles": {
+   "galli-1902": "supporting",
+   "osm-nuovi": "supporting"
+  },
+  "openQuestions": "Non confrontati con le tavole del Conti."
  }
 ]
