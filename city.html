@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Template of every city page. tools/site.mjs fills the atlas:* slots from the city manifest. -->
     <!-- atlas:metadata --><title>Forma Urbis</title><!-- /atlas -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3eee4'/%3E%3Cpath d='M9 26V12l4-4 4 4v14zM19 26V6h4v20z' fill='%23a8641c'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="/src/landing/favicon.svg">
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body aria-busy="true">
@@ -35,6 +35,7 @@
     </div>
     <script>
       // Loading state, updated by main.js; on failure the loading screen says so.
+      if (location.hash === '#from-map') document.body.classList.add('from-map');
       window.__loading = {
         step(text) {
           const el = document.getElementById("loading-state");
@@ -89,6 +90,7 @@
           <summary class="toggle">Livelli</summary>
           <div class="levels-menu">
             <button type="button" id="btn-maps" class="entry-level" aria-pressed="false" title="Carte storiche datate" hidden>Carte storiche</button>
+            <div id="map-years" role="group" aria-label="Vai all’anno di una carta"></div>
             <button type="button" id="btn-context" class="entry-level" aria-pressed="true" title="Edifici e strade anonimi datati per epoca, piazze, parchi e comparse. Corsi d’acqua e territorio restano sempre visibili." hidden>Tessuto della città</button>
             <button type="button" id="btn-cutaway" class="entry-level" aria-pressed="false" hidden>Spaccato</button>
             <label class="map-sheet-controls" id="map-sheet-controls" hidden>Carta storica <select id="map-sheet"><option value="">Nessuna carta</option></select></label>
@@ -122,7 +124,8 @@
 
       <section class="bounds" id="bounds" aria-label="Anno mostrato">
         <p class="rq-year"><strong id="state-year"></strong> <span id="period" class="period"></span></p>
-        <p id="inhabitants" class="inhabitants"></p>
+        <div id="inhabitants" class="inhabitants"></div>
+        <p id="base-note" class="base-note" hidden></p>
         <p id="event" class="event"></p>
       </section>
 

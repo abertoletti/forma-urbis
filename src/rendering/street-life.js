@@ -92,6 +92,8 @@ export function createFigures({ world, roads, tramways = [], reducedMotion }) {
     .filter((l) => l.lung > 25);
   const tracks = tramways.map((l) => path(l.points, { category: 0, year: l.from, end: l.a ?? 3000 }));
 
+  // Crossing a route boundary must also populate a stationary camera, in both directions.
+  const eraAt = year => keyEra(year) + ':' + tracks.map(t => year >= t.year && year <= t.end ? 1 : 0).join('');
   const reserve = []; // Mesh riusate: nessuna allocazione quando cambia l'epoca
   let agenti = [];
   let center = null;
@@ -105,7 +107,7 @@ export function createFigures({ world, roads, tramways = [], reducedMotion }) {
 
   function populate(year, cx, cy) {
     center = [cx, cy];
-    eraPopulate = keyEra(year);
+    eraPopulate = eraAt(year);
     // A deterministic seed gives the same district and era the same figures.
     seed = (Math.abs((Math.round(cx / 160) * 73856093) ^ (Math.round(cy / 160) * 19349663) ^ (Math.floor(year / 25) * 83492791)) % 2147483646) + 1;
     const newItems = [];
@@ -176,7 +178,7 @@ export function createFigures({ world, roads, tramways = [], reducedMotion }) {
       const cx = target.x;
       const cy = -target.z;
       const jump = !center || Math.hypot(cx - center[0], cy - center[1]) > 160;
-      const changeEra = eraPopulate !== keyEra(year);
+      const changeEra = eraPopulate !== eraAt(year);
       if (jump || changeEra) populate(year, cx, cy);
       let moved = jump || changeEra;
       for (const a of agenti) {

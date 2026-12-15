@@ -4,7 +4,9 @@ import { distancePolyline, simplifyLine } from './paths.js';
 
 export const ROAD_WIDTHS = { 1: 13, 2: 10, 3: 7, 4: 5, 5: 3.5 };
 
-export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channels = [], channelRoadsThrough = -Infinity) {
+export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channels = [], channelRoadsThrough = -Infinity, contemporary = false) {
+  // A dated snapshot represents complete buildings, including in its first displayed year.
+  const growth = contemporary ? '1.0' : '0.25 + 0.75 * clamp((uYear - aYear) / 2.0, 0.0, 1.0)';
   // Keep the channel mask active until the old riverbed drains.
   const shaderUniforms = { uYear: { value: 3000 }, uChannel: { value: 0 } };
   const onOldChannel = (x, y) => (channels.some((a) => distancePolyline(x, y, a.line) < a.radius) ? 1 : 0);
@@ -91,7 +93,7 @@ varying vec3 vNormEd;`,
         "#include <begin_vertex>",
         `#include <begin_vertex>
         // Start at one quarter of full height so roofs do not coincide with the ground.
-        float crescita = 0.25 + 0.75 * clamp((uYear - aYear) / 2.0, 0.0, 1.0);
+        float crescita = ${growth};
         transformed.y *= crescita;
         vHidden = (uYear < aYear || aChannel * uChannel > 0.5) ? 1.0 : 0.0;
         vBuilding = vec4(aYear, aHeight * crescita, aVariant, aAxis);
@@ -134,7 +136,7 @@ if (vNormEd.y > 0.6) {
 }`,
       );
   };
-  materialBuildings.customProgramCacheKey = () => "urbanFabric-Buildings-Facades";
+  materialBuildings.customProgramCacheKey = () => "urbanFabric-Buildings-Facades-" + growth;
   // Apply the same year mask when casting shadows.
   const materialShadow = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   materialShadow.onBeforeCompile = (sh) => {
@@ -153,7 +155,7 @@ varying float vHidden;`,
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
-        transformed.y *= 0.25 + 0.75 * clamp((uYear - aYear) / 2.0, 0.0, 1.0);
+        transformed.y *= ${growth};
         vHidden = (uYear < aYear || aChannel * uChannel > 0.5) ? 1.0 : 0.0;`,
       );
     sh.fragmentShader = sh.fragmentShader
@@ -168,7 +170,7 @@ varying float vHidden;`,
   if (vHidden > 0.5) discard;`,
       );
   };
-  materialShadow.customProgramCacheKey = () => "urbanFabric-Shadow";
+  materialShadow.customProgramCacheKey = () => "urbanFabric-Shadow-" + growth;
   const buildings = new THREE.Mesh(ge, materialBuildings);
   buildings.customDepthMaterial = materialShadow;
   buildings.castShadow = true;
@@ -240,7 +242,7 @@ attribute float aYear;
 attribute vec3 aRoad;
 attribute float aChannel;
 uniform float uChannel;
-varying float vYearRoad;
+flat varying float vYearRoad;
 varying float vChannelRoad;
 varying vec3 vRoad;
 varying vec2 vPiantaRoad;`,
@@ -257,7 +259,7 @@ vPiantaRoad = (modelMatrix * vec4(transformed, 1.0)).xz;`,
       .replace(
         "#include <common>",
         `#include <common>
-varying float vYearRoad;
+flat varying float vYearRoad;
 varying float vChannelRoad;
 varying vec3 vRoad;
 varying vec2 vPiantaRoad;
@@ -269,7 +271,9 @@ ${GLSL_FACADES}`,
         `        #include <color_fragment>
         vec2 derStrada = vec2(fwidth(vRoad.x), fwidth(vRoad.y));
         if (uYear < vYearRoad || vChannelRoad > 0.5) discard;
-        diffuseColor.rgb = stradaF(vPiantaRoad, vRoad.x, vRoad.y, vRoad.z, vYearRoad, uYear, derStrada);`,
+        // Half-widths are multiples of 0.5 m. Avoid interpolation noise at sidewalk thresholds.
+        float halfWidth = floor(vRoad.z * 2.0 + 0.5) * 0.5;
+        diffuseColor.rgb = stradaF(vPiantaRoad, vRoad.x, vRoad.y, halfWidth, vYearRoad, uYear, derStrada);`,
       );
   };
   materialRoads.customProgramCacheKey = () => "urbanFabric-Roads-fondi";

@@ -63,7 +63,7 @@
    "note": "Dalla fondazione della colonia romana (183 a.C.). Prima del 1828 l’estensione della città viene dalle cinte storiche descritte dalle fonti; dal 1853 dal costruito documentato e dal censimento ISTAT."
   },
   "initialYear": 1853,
-  "population": "bf3b6b345fa7691cf51a855686b38fa5da6fceb1a3506c8efc7c95ef47c91a60",
+  "population": "d9e9e28a7769adc14e4bb91f0795d90cab1df20c2a07e344928d88edd8e39ab2",
   "entries": "b08d8f5f3fba8b6ed67d3efffa6502e9ef5910701bc497d668a72eb703274fc3",
   "sources": "2afa77df3c4ec151efded01b9b6a20505a65edd702e909a6b09eab52cf52d8ae",
   "scenes": {
@@ -80,7 +80,7 @@
     "osm": "f5009e590fb9d5fab78f7640505fd1f2f535420ea4a89da520989ca32a907cd6"
    },
    "teatro-regio": {
-    "scene": "981f92800fc299fb89ae8941d612598b5e15889aa10a6c0b799c8a4ce538fdc3",
+    "scene": "e4d3d26f04e0f75bde67f6ef6a3544dc2d1ab3a3ff006bc860890514370b669d",
     "osm": null
    },
    "patrimonio": {

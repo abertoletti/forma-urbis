@@ -1,14 +1,15 @@
 // City discovery, the index of the national map, the generic city page, redirects of earlier
 // addresses and the preview of a package outside the repository (tools/site.mjs).
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkCities } from '../tools/check-cities.mjs';
-import { cityFiles, cityIndex, cityPage, discoverCities, legacyRedirects, redirectPage, startPreview } from '../tools/site.mjs';
-import { availableCities, bookmarkTarget } from '../src/landing/explorable.js';
+import { cityFiles, cityIndex, cityPage, cityUpdates, discoverCities, legacyRedirects, redirectPage, startPreview } from '../tools/site.mjs';
+import { availableCities, bookmarkTarget, cityDestination, recentCities } from '../src/landing/explorable.js';
 
 const example = fileURLToPath(new URL('../examples/parma-baptistery/', import.meta.url));
 const template = await readFile(new URL('../city.html', import.meta.url), 'utf8');
@@ -153,4 +154,96 @@ test('A preview with --context is served as one snapshot', async (t) => {
   assert.equal(snapshot.manifest.collections, undefined);
   assert(served.files.has('preview/urban-context.json'));
   assert.equal(snapshot.claims.length, 2);
+});
+
+test('Home page chapters and historical sheets resolve to Parma assets and a real place', async () => {
+  const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const parma = new URL('../cities/parma/', import.meta.url);
+  const scenes = JSON.parse(await readFile(new URL('scenes.json', parma), 'utf8'));
+  const { maps } = JSON.parse(await readFile(new URL('layers.json', parma), 'utf8'));
+  const link = home.match(/id="feature-source" href="([^"]+)"/)[1];
+  const view = new URLSearchParams(link.split('#')[1].replaceAll('&amp;', '&'));
+  const scene = scenes.find(item => item.id === view.get('scene'));
+  assert.ok(scene.places.some(place => place.id === view.get('place')));
+  const years = section => [...section.matchAll(/data-year="(\d+)"/g)].map(match => Number(match[1]));
+  const chapters = years(home.match(/class="chapters"[^>]*>([\s\S]*?)<\/div>/)[1]);
+  assert.ok(chapters.includes(Number(view.get('year'))));
+  for (const year of chapters) {
+    const frame = await readFile(new URL(`../src/landing/img/parma-${year}.webp`, import.meta.url));
+    assert.equal(frame.toString('ascii', 8, 12), 'WEBP');
+  }
+  const sheets = years(home.match(/class="sheet"[^>]*>([\s\S]*?)<\/div>/)[1]);
+  assert.ok(sheets.length);
+  for (const year of sheets) {
+    const sheet = maps.find(item => item.year === year);
+    assert.ok(sheet?.url, `Missing attribution for ${year}`);
+    assert.ok((await readFile(new URL(sheet.file, parma))).length);
+  }
+});
+
+test('The national map precedes the optional city story and starts without a city card', async () => {
+  const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(home, /id="city-map"[\s\S]*id="progetto"[\s\S]*id="storia"/);
+  assert.match(home, /id="map-prompt"[^>]*hidden/);
+  assert.match(home, /id="city-card" hidden/);
+  assert.match(home, /<h1 id="headline">L’Italia/);
+});
+
+test('A city without artwork switches from contribution to 3D as soon as its package exists', () => {
+  const city = { id: '037006', name: 'Bologna' };
+  const draft = cityDestination(city, {});
+  assert.equal(draft.href, './contribuire.html?city=Bologna');
+  const index = { cities: [{ istat: city.id, href: './cities/bologna/' }] };
+  const ready = cityDestination(city, availableCities(index));
+  assert.equal(ready.href, './cities/bologna/');
+  assert.equal(ready.contribution, draft.href);
+  assert.notEqual(ready.action, draft.action);
+  const name = "L'Aquila";
+  const target = new URL(cityDestination({ name }, {}).href, 'https://example.org/');
+  assert.equal(target.searchParams.get('city'), name);
+});
+
+test('Recent cities follow the first-parent content commits, ignoring platform and notes-only changes', async t => {
+  const root = await tree(t, { alfa: { name: 'Alfa' }, beta: { name: 'Beta' } });
+  assert.equal(cityUpdates(root).size, 0);
+  const git = (...args) => execFileSync('git', args, { cwd: root, env: {
+    ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date,
+    GIT_AUTHOR_EMAIL: 'test@example.org', GIT_COMMITTER_EMAIL: 'test@example.org',
+    GIT_AUTHOR_NAME: 'Test', GIT_COMMITTER_NAME: 'Test',
+  } });
+  let date = '2024-01-01T10:00:00Z';
+  git('init', '-q', '-b', 'main');
+  git('add', 'cities');
+  git('commit', '-qm', 'Add two cities');
+  const reports = await discoverCities(root, { strict: true });
+  const first = cityIndex(reports, cityUpdates(root));
+  assert.deepEqual(recentCities(first.cities).map(c => c.name), ['Alfa', 'Beta']);
+  date = '2024-01-02T10:00:00Z';
+  git('checkout', '-qb', 'update');
+  await writeFile(path.join(root, 'cities/beta/sheet.png'), 'image fixture');
+  git('add', 'cities');
+  git('commit', '-qm', 'Update Beta');
+  date = '2024-01-03T10:00:00Z';
+  git('checkout', '-q', 'main');
+  git('merge', '--no-ff', '-qm', 'Integrate Beta', 'update');
+  date = '2024-01-04T10:00:00Z';
+  await writeFile(path.join(root, 'cities/alfa/notes.md'), 'Minor correction');
+  await writeFile(path.join(root, 'index.html'), 'Home');
+  git('add', '.');
+  git('commit', '-qm', 'Update unrelated files');
+  const updates = cityUpdates(root);
+  assert.equal(updates.get('alfa'), '2024-01-01T10:00:00.000Z');
+  assert.equal(updates.get('beta'), '2024-01-03T10:00:00.000Z');
+  const index = cityIndex(reports, updates);
+  assert.deepEqual(recentCities(index.cities).map(c => c.name), ['Beta', 'Alfa']);
+  assert.deepEqual(index.cities.map(c => c.name), ['Alfa', 'Beta']);
+});
+
+test('The recent list skips unknown dates, limits its size and does not change the default city', () => {
+  const cities = ['Roma', 'Milano', 'Bari', 'Parma', 'Modena'].map((name, i) => ({
+    name, updatedAt: i === 4 ? undefined : new Date(2026, 0, i + 1).toISOString(),
+  }));
+  assert.deepEqual(recentCities(cities).map(c => c.name), ['Parma', 'Bari', 'Milano']);
+  assert.equal(cities[0].name, 'Roma');
+  assert.deepEqual(recentCities([{ name: 'A', updatedAt: 'bad' }, { name: 'B' }]), []);
 });

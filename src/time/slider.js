@@ -1,3 +1,5 @@
+import { shiftYear } from './axis.js';
+
 export function bindYearSlider(elAxis, track, getAxis, getYear, setYear, stopPlayback) {
   let drag = false;
   const yearFromPointer = (e) => {
@@ -16,12 +18,12 @@ export function bindYearSlider(elAxis, track, getAxis, getYear, setYear, stopPla
   elAxis.addEventListener('keydown', (e) => {
     const step = e.shiftKey ? 10 : 1;
     const map = {
-      ArrowRight: () => getYear() + step,
-      ArrowUp: () => getYear() + step,
-      ArrowLeft: () => getYear() - step,
-      ArrowDown: () => getYear() - step,
-      PageUp: () => getYear() + 10,
-      PageDown: () => getYear() - 10,
+      ArrowRight: () => shiftYear(getYear(), step),
+      ArrowUp: () => shiftYear(getYear(), step),
+      ArrowLeft: () => shiftYear(getYear(), -step),
+      ArrowDown: () => shiftYear(getYear(), -step),
+      PageUp: () => shiftYear(getYear(), 10),
+      PageDown: () => shiftYear(getYear(), -10),
       Home: () => getAxis().from,
       End: () => getAxis().a,
     };

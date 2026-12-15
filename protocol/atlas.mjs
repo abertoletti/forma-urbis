@@ -504,7 +504,7 @@ function emptyBase(origin) {
 /**
  * Use an urban context file (city context command) as the atlas base. Its dated historical layer is
  * the anonymous fabric. Without one, the contemporary buildings and roads are drawn as they are on
- * the snapshot date in every year (fabricYear), with the street life of that date.
+ * the snapshot date in every year (fabricYear), without simulated street life.
  */
 function fromUrbanContext(urban, origin) {
   const base = emptyBase(origin);

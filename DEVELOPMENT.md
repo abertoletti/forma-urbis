@@ -22,6 +22,8 @@ Use Node.js 20 or later and run `npm ci` in the repository root.
 
 The homepage lives in `index.html` and `src/landing/`. Its catalogue uses Istat municipality IDs, and a package links itself with the `istat` field of its manifest. The homepage and `/contribuire.html` share `AGENT_GUIDE.md` with the selected city in the link. The protocol reference at `/docs/city-protocol.html` renders its canonical Markdown at build time.
 
+The home page shows the three most recently updated city packages. The site builder reads first-parent Git history for JSON data and map images under `cities/<id>/`. The optional `updatedAt` field uses the commit time on the publishing branch. Ties are sorted by city name. An archive or shallow clone falls back to the full alphabetical directory. The publishing workflow fetches full history. No GitHub requests run in a visitor’s browser.
+
 ## Contribution checks
 
 | Workflow | Runs | Purpose |

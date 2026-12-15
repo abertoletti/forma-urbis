@@ -41,7 +41,7 @@ const P = (u, h, v) => new THREE.Vector3(u, h, -v);
 /**
  * Create a viewer from the OSM city base, dated land-use editions, prepared scenes and the year-state function.
  * startYear is the first year of the city: roads dated to it may cross a former river channel.
- * fabricYear, when set, draws the anonymous fabric, its vegetation and street life as in that year
+ * fabricYear, when set, draws the anonymous fabric and vegetation as in that year
  * whatever the selected year (a contemporary base without dates).
  */
 export function createView({ origin, container, compass, base, landUse, urbanFabric, vegetation, tramways, scenes, startYear = -Infinity, fabricYear = null, reducedMotion, onSelect, getState, onEvent }) {
@@ -127,7 +127,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   if (!urbanFabric) layer(base.buildings.filter((_, i) => !excluded.has(base.buildings_id[i])), COLORS.urbanFabric, 0.08, true);
   // Hide buildings and roads occupying a former channel until the river moves.
   const channels = scenes.flatMap(({ scene }) => scene.objects.filter((o) => o.shift).map((o) => ({ line: o.geometry[0].line, radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4 })));
-  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear) : null;
+  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear, fabricYear != null) : null;
   if (dated) {
     groupBase.add(dated.buildings, dated.roads);
     // Keep buildings opaque over historical maps so their silhouettes remain legible.
@@ -158,7 +158,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   }
 
   // Show period figures on dated roads at close range.
-  let figures = urbanFabric ? createFigures({ world: world3d, roads: urbanFabric.roads, tramways: tramways?.lines ?? [], reducedMotion }) : null;
+  let figures = urbanFabric && fabricYear == null ? createFigures({ world: world3d, roads: urbanFabric.roads, tramways: tramways?.lines ?? [], reducedMotion }) : null;
 
   // Build scene objects.
   const objects = new Map(); // chiave "scena/oggetto"
@@ -193,7 +193,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const clickable = !layer && !o.shift && !["water", 'ghiaia'].includes(o.material) && !o.unselectable;
       const mat =
         o.material === "mapSheet"
-          ? materialMapSheet(o.geometry[0])
+          ? materialMapSheet(o.geometry[0], () => (dirty = true))
           : layer
             ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
             : o.facade && !hypothetical && !special
@@ -453,6 +453,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
 
   // Control the camera.
   let animationCamera = null;
+  controls.addEventListener('start', () => { animationCamera = null; });
   /** Transform a camera from a scene reference frame to world coordinates. */
   function cameraScene(idScene, name) {
     const scene = scenes.find((s) => s.scene.id === idScene).scene;
@@ -491,19 +492,24 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     return { position: target.clone().add(direction.multiplyScalar(distance)), target, overhead, radius: Math.max(110, radius * 3) };
   }
 
-  function goTo({ position, target, overhead, radius }, immediate = false) {
+  function goTo({ position, target, overhead, radius, arrival = false }, immediate = false) {
     controls.maxPolarAngle = overhead ? 0.0001 : THREE.MathUtils.degToRad(84);
     controls.minPolarAngle = 0;
     controls.enableRotate = !overhead;
     frameShadows(target.clone().setY(0), radius);
     if (immediate || reducedMotion) {
+      animationCamera = null;
       camera.position.copy(position);
       controls.target.copy(target);
       controls.update();
       dirty = true;
       return;
     }
-    animationCamera = { t0: performance.now(), duration: camera.position.distanceTo(position) > 600 ? 1400 : 800, from: camera.position.clone(), fromObj: controls.target.clone(), a: position, aObj: target };
+    const duration = camera.position.distanceTo(position) > 600 ? 1400 : 800;
+    animationCamera = {
+      t0: performance.now(), duration: arrival ? 1500 : duration, arrival, elapsed: 0,
+      from: camera.position.clone(), fromObj: controls.target.clone(), a: position, aObj: target,
+    };
   }
 
   // Pick a structure by raycasting.
@@ -565,7 +571,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   }
   function elevationLabel(et) {
     let elevation = -Infinity;
-    for (const r of et.growth) if (r.group.visible) elevation = Math.max(elevation, Math.min(r.plane.constant, r.hMax));
+    for (const r of et.growth) if (r.group.visible || r.construction?.visible) elevation = Math.max(elevation, Math.min(r.plane.constant, r.hMax));
     return elevation === -Infinity ? et.h : Math.min(et.h, elevation + 6);
   }
   // Prioritise labels to avoid overlapping names on screen.
@@ -707,14 +713,21 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     if (dust.update(dt)) dirty = true;
     // Isolate incidental figure errors so the city can still render.
     try {
-      if (figures && urbanFabricVisible && displayYear != null && figures.update({ year: fabricYear ?? displayYear, target: controls.target, distance, dt, t })) dirty = true;
+      if (figures && urbanFabricVisible && displayYear != null && figures.update({ year: displayYear, target: controls.target, distance, dt, t })) dirty = true;
     } catch (failure) {
       console.warn('Comparse disattivate:', failure);
       figures.group.visible = false;
       figures = null;
     }
     if (animationCamera) {
-      const k = Math.min(1, (t - animationCamera.t0) / animationCamera.duration);
+      // Shader work can stall the first few frames. Advance the arrival by at
+      // most one eighth per draw so that a slow first frame cannot skip it.
+      const elapsed = Math.max(0, t - animationCamera.t0);
+      if (animationCamera.arrival) {
+        animationCamera.elapsed += Math.min(elapsed, animationCamera.duration / 8);
+        animationCamera.t0 = t;
+      }
+      const k = Math.min(1, (animationCamera.arrival ? animationCamera.elapsed : elapsed) / animationCamera.duration);
       const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
       camera.position.lerpVectors(animationCamera.from, animationCamera.a, e);
       controls.target.lerpVectors(animationCamera.fromObj, animationCamera.aObj, e);

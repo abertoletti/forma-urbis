@@ -5,6 +5,13 @@
 const VIEW_KEYS = ['year', 'anno', 'place', 'luogo', 'scene', 'scena', 'camera', 'nearby', 'vicino'];
 const ID_KEYS = ['scene', 'scena', 'place', 'luogo', 'nearby', 'vicino'];
 
+/** Only dated releases belong in the recent list. Equal timestamps sort by city name. */
+export function recentCities(cities, limit = 3) {
+  return cities.filter(city => Number.isFinite(Date.parse(city.updatedAt)))
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt) || a.name.localeCompare(b.name, 'it'))
+    .slice(0, limit);
+}
+
 /** Map ISTAT code → { href, description, claims, verified } for the cities that declare a code. */
 export function availableCities(index) {
   const out = {};
@@ -28,4 +35,15 @@ export function bookmarkTarget(index, hash) {
   const cities = index.cities ?? [];
   const city = cities.find((c) => ids.some((id) => c.scenes.includes(id) || c.places.includes(id))) ?? cities[0];
   return city?.href ?? null;
+}
+
+/** Every capoluogo has a destination, including those without a package. */
+export function cityDestination(city, available) {
+  const contribution = './contribuire.html?' + new URLSearchParams({ city: city.name });
+  const release = available[city.id];
+  return {
+    contribution,
+    href: release?.href ?? contribution,
+    action: release ? 'Esplora in 3D' : 'Inizia a raccontarla',
+  };
 }

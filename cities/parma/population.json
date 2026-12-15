@@ -137,7 +137,7 @@
  },
  {
   "year": 1630,
-  "kind": "estimate",
+  "kind": "clue",
   "text": "la peste uccide 16–18.000 dei circa 30.000 abitanti",
   "base": {
    "revision": "population.1630.r1"

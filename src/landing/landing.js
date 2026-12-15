@@ -1,7 +1,12 @@
+import './feature.js';
+import { coastBands, placeCallout } from './map-callout.js';
+import { enterCity } from './arrival.js';
+import parma from './img/parma-1205.webp';
+import modena from './img/modena-1099.webp';
 import cities from './cities.json';
 import geography from './italy-map.json';
 import { bindAgentLink } from './agent-link.js';
-import { availableCities, bookmarkTarget } from './explorable.js';
+import { availableCities, bookmarkTarget, cityDestination, recentCities } from './explorable.js';
 
 // The explorable cities are the packages in cities/, listed at build time (tools/site.mjs).
 const index = await fetch('./cities/index.json').then(response => (response.ok ? response.json() : { cities: [] })).catch(() => ({ cities: [] }));
@@ -33,13 +38,13 @@ const height = 572;
 const levels = [1, 1.65, 2.65];
 let level = 0;
 let offset = [0, 0];
-// Preselect the first explorable city of the index (published first, then the most documented).
+// The default city is a keyboard and zoom anchor, not an initial selection.
 const defaultCity = cities.find(city => city.id === index.cities[0]?.istat) ?? cities[0];
 const cityFromAddress = () => {
   const name = new URLSearchParams(location.search).get('city');
   return cities.find(city => city.name === name);
 };
-let selected = cityFromAddress() ?? defaultCity;
+let selected = cityFromAddress();
 let onlyPublished = false;
 let matches = [];
 let activeOption = -1;
@@ -59,17 +64,78 @@ function svgElement(name, attrs, parent) {
 }
 
 const land = get('land');
-svgElement('path', { class: 'country', d: geography.outline }, land);
+svgElement('path', { id: 'coast', d: geography.outline }, land);
+for (const size of [25, 14, 6]) {
+  svgElement('use', { href: '#coast', fill: 'none', class: 'contour', 'stroke-width': size }, land);
+}
+svgElement('use', { href: '#coast', class: 'country' }, land);
+svgElement('use', { href: '#coast', fill: 'url(#engraving)' }, land);
 for (const d of geography.regions) svgElement('path', { class: 'region', d }, land);
 
-// Say plainly how far the atlas has come.
-{
-  const list = names => new Intl.ListFormat('it', { type: 'conjunction' }).format(names);
-  const ready = cities.filter(city => available[city.id]).map(city => city.name);
-  const missing = cities.length - ready.length;
-  get('atlas-status').textContent = `Un atlante aperto, costruito una città alla volta. ${ready.length ? `Oggi puoi esplorare ${list(ready)}. ` : ''}Le altre aspettano qualcuno che le racconti.`;
-  get('atlas-progress').textContent = `${missing} capoluoghi su ${cities.length} sono ancora da raccontare`;
+// Preview images are optional. Navigation always comes from the city index.
+const artwork = { parma, modena };
+function activate(city) {
+  choices.hidden = true;
+  clearHover();
+  const { href } = cityDestination(city, available);
+  if (available[city.id]) enterCity(city, href, pins.get(city.id));
+  else location.assign(href);
 }
+
+function followCity(event, city) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  activate(city);
+}
+
+const directory = get('atlas-status');
+const releases = new Map(index.cities.filter(item => item.istat).map(item => [item.istat, item]));
+const ready = cities.filter(city => available[city.id]);
+get('atlas-progress').textContent = `${cities.length - ready.length} capoluoghi su ${cities.length} sono ancora da raccontare`;
+const formatYear = year => year < 0 ? Math.abs(year) + ' a.C.' : year;
+const dateFormat = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric' });
+const recent = recentCities(index.cities);
+const all = [...index.cities].sort((a, b) => a.name.localeCompare(b.name, 'it'));
+const mode = get('directory-mode');
+mode.hidden = !recent.length || recent.length === all.length;
+
+function renderDirectory(latest) {
+  get('directory-title').textContent = latest ? 'Ultime città aggiornate' : 'Città esplorabili';
+  mode.textContent = latest ? `Tutte (${all.length})` : 'Più recenti';
+  directory.textContent = all.length ? '' : 'Nessuna città disponibile.';
+  for (const release of latest ? recent : all) {
+    const city = cities.find(item => item.id === release.istat);
+    const art = artwork[release.id];
+    const link = document.createElement('a');
+    link.href = release.href;
+    const title = document.createElement('span');
+    title.textContent = city?.name ?? release.name;
+    const period = document.createElement('small');
+    period.textContent = release.years.map(formatYear).join(' — ');
+    if (art) {
+      const image = new Image();
+      image.src = art;
+      image.alt = '';
+      link.append(image);
+    }
+    if (city) link.addEventListener('click', event => followCity(event, city));
+    link.append(title, period);
+    if (latest) {
+      const time = document.createElement('time');
+      time.dateTime = release.updatedAt;
+      time.textContent = dateFormat.format(new Date(release.updatedAt));
+      time.title = 'Ultimo aggiornamento dei contenuti';
+      link.append(time);
+    }
+    directory.append(link);
+  }
+}
+let showLatest = recent.length > 0;
+renderDirectory(showLatest);
+mode.addEventListener('click', () => {
+  showLatest = !showLatest;
+  renderDirectory(showLatest);
+});
 
 function status(city) {
   if (!available[city.id]) return 'Da aggiungere';
@@ -83,31 +149,79 @@ for (const city of cities) {
     transform: 'translate(' + city.point.join(' ') + ')',
   }, markers);
   if (available[city.id]) group.dataset.available = '';
-  svgElement('title', {}, group).textContent = city.name;
+  group.addEventListener('focus', () => showPrompt(city));
+  group.addEventListener('blur', clearHover);
   svgElement('circle', { class: 'pin-ring', r: 8.2 }, group);
   svgElement('circle', { class: 'pin-dot', r: available[city.id] ? 5.2 : 3.2 }, group);
   group.addEventListener('keydown', event => onPinKey(event, city));
   pins.set(city.id, group);
 }
-const labels = get('map-labels');
-const mapLabel = svgElement('text', { class: 'pin-label' }, labels);
-const hoverLabel = svgElement('text', { class: 'pin-label hover-label' }, labels);
+// A single callout serves every pin, including cities without a package.
+const prompt = get('map-prompt');
+const stage = get('map-stage');
+const leader = get('map-leader');
+const coast = coastBands(geography.outline);
+const controls = stage.querySelectorAll('.north, .map-tools, .map-credit');
+let hideTimer;
 
-function positionLabel(label, city) {
-  if (city && onlyPublished && !available[city.id]) city = undefined;
-  label.textContent = city?.name ?? '';
-  if (!city) return;
-  const [x, y] = city.point.map((point, i) => point * levels[level] + offset[i]);
-  label.setAttribute('x', x + (x > width * .7 ? -12 : 12));
-  label.setAttribute('y', y - 10);
-  label.setAttribute('text-anchor', x > width * .7 ? 'end' : 'start');
+function showPrompt(city) {
+  if (!city || !choices.hidden) return clearHover();
+  clearHover();
+  hovered = city;
+  const { href, action } = cityDestination(city, available);
+  prompt.href = href;
+  prompt.firstElementChild.textContent = city.name;
+  prompt.lastElementChild.textContent = action + ' →';
+  prompt.hidden = false;
+  const bounds = stage.getBoundingClientRect();
+  const rect = svg.getBoundingClientRect();
+  const unit = rect.width / width;
+  const scale = levels[level] * unit;
+  const projectX = x => rect.left - bounds.left + offset[0] * unit + x * scale;
+  const projectY = y => rect.top - bounds.top + offset[1] * unit + y * scale;
+  const point = { x: projectX(city.point[0]), y: projectY(city.point[1]) };
+  const obstacles = coast.map(r => ({
+    left: projectX(r.left), right: projectX(r.right), top: projectY(r.top), bottom: projectY(r.bottom),
+  }));
+  for (const control of controls) {
+    const r = control.getBoundingClientRect();
+    obstacles.push({ left: r.left - bounds.left, right: r.right - bounds.left, top: r.top - bounds.top, bottom: r.bottom - bounds.top });
+  }
+  const { left, top, endX, endY, docked } = placeCallout(point, prompt.getBoundingClientRect(), bounds, obstacles);
+  prompt.toggleAttribute('data-docked', Boolean(docked));
+  prompt.style.left = left + 'px';
+  prompt.style.top = top + 'px';
+  const dx = endX - point.x, dy = endY - point.y;
+  leader.style.left = point.x + 'px';
+  leader.style.top = point.y + 'px';
+  leader.style.width = Math.hypot(dx, dy) + 'px';
+  leader.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+  leader.hidden = false;
+  pins.get(city.id).setAttribute('data-highlight', '');
+  svg.setAttribute('data-pointing', '');
 }
 
 function clearHover() {
+  clearTimeout(hideTimer);
+  hideTimer = undefined;
+  if (hovered) pins.get(hovered.id).removeAttribute('data-highlight');
   hovered = undefined;
-  positionLabel(hoverLabel);
+  prompt.hidden = leader.hidden = true;
   svg.removeAttribute('data-pointing');
 }
+
+// Allow travel to the link through empty water. Another city always wins
+// immediately, even if it is under the line.
+function leavePin() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(clearHover, 450);
+}
+prompt.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+prompt.addEventListener('pointerleave', clearHover);
+prompt.addEventListener('pointerdown', event => event.preventDefault());
+prompt.addEventListener('click', event => followCity(event, hovered));
+stage.addEventListener('pointerleave', clearHover);
+window.addEventListener('resize', clearHover);
 
 function updateMap() {
   const scale = levels[level];
@@ -115,7 +229,6 @@ function updateMap() {
   content.style.transform = 'translate(' + offset[0] + 'px, ' + offset[1] + 'px) scale(' + scale + ')';
   content.style.setProperty('--pin-scale', String(1 / scale));
   clearHover();
-  positionLabel(mapLabel, selected);
   svg.toggleAttribute('data-pannable', level > 0);
   get('zoom-in').disabled = level === levels.length - 1;
   get('zoom-out').disabled = level === 0;
@@ -123,7 +236,7 @@ function updateMap() {
 }
 
 function centerSelection() {
-  offset = selected.point.map((point, i) => [width, height][i] / 2 - point * levels[level]);
+  offset = (selected ?? defaultCity).point.map((point, i) => [width, height][i] / 2 - point * levels[level]);
   updateMap();
 }
 
@@ -152,8 +265,8 @@ function showNearbyChoices(candidates, event) {
   for (const { city } of candidates) {
     const option = document.createElement('button');
     option.type = 'button';
-    option.textContent = city.name;
-    option.addEventListener('click', () => choose(city, { revealCard: true, focusPin: true, keepPosition: true }));
+    option.textContent = city.name + (available[city.id] ? ' · Esplora' : ' · Inizia');
+    option.addEventListener('click', () => activate(city));
     choices.append(option);
   }
   const stage = get('map-stage').getBoundingClientRect();
@@ -176,10 +289,11 @@ svg.addEventListener('click', event => {
   const uncertainty = Math.max(coarse ? 3 : 2.5, nearest.distance + (coarse ? 3.5 : 2.5));
   const plausible = candidates.filter(({ distance }) => distance <= uncertainty);
   if (plausible.length > 1) {
+    clearHover();
     showNearbyChoices(plausible, event);
     return;
   }
-  choose(nearest.city, { revealCard: true });
+  activate(nearest.city);
 });
 
 svg.addEventListener('pointerdown', event => {
@@ -192,10 +306,13 @@ svg.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) {
     if (event.pointerType !== 'mouse') return;
     const city = nearbyCities(event, 14)[0]?.city;
-    if (city === hovered) return;
-    hovered = city;
-    positionLabel(hoverLabel, city === selected ? undefined : city);
-    svg.toggleAttribute('data-pointing', Boolean(city));
+    if (!city) {
+      if (hovered && !hideTimer) leavePin();
+      return;
+    }
+    clearTimeout(hideTimer);
+    hideTimer = undefined;
+    if (city !== hovered) showPrompt(city);
     return;
   }
   const delta = [event.clientX - drag.start[0], event.clientY - drag.start[1]];
@@ -206,7 +323,9 @@ svg.addEventListener('pointermove', event => {
   offset = drag.offset.map((value, i) => value + delta[i] * ratio);
   updateMap();
 });
-svg.addEventListener('pointerleave', clearHover);
+svg.addEventListener('pointerleave', event => {
+  if (!prompt.contains(event.relatedTarget)) leavePin();
+});
 svg.addEventListener('lostpointercapture', () => {
   drag = undefined;
   delete svg.dataset.dragging;
@@ -220,22 +339,26 @@ function setMapSelection(city, pressed) {
   return pin;
 }
 
-function choose(city, { revealCard = false, focusPin = false, keepPosition = false, remember = true, syncSearch = true } = {}) {
+function choose(city, { revealCard = false, remember = true } = {}) {
   choices.hidden = true;
   clearHover();
   closeResults();
-  if (syncSearch) search.value = city.name;
+  search.value = city.name;
   clearSearch.hidden = !search.value;
-  setMapSelection(selected, false);
+  if (selected) setMapSelection(selected, false);
   selected = city;
+  markers.querySelector('[tabindex="0"]')?.setAttribute('tabindex', '-1');
   const pin = setMapSelection(city, true);
-  contributionCity = syncSearch ? city : undefined;
+  contributionCity = city;
   resetJoinCopy();
   markers.append(pin);
-  positionLabel(mapLabel, selected);
-  if (level && focusPin && !keepPosition) centerSelection();
-  if (focusPin) pin.focus({ preventScroll: true });
 
+  get('city-index').hidden = true;
+  get('city-card').hidden = false;
+  const preview = get('city-preview');
+  const art = artwork[releases.get(city.id)?.id];
+  preview.hidden = !art;
+  if (art) preview.src = art;
   const release = available[city.id];
   svg.toggleAttribute('data-other-selected', !release);
   const state = get('city-state');
@@ -253,7 +376,7 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
   }
   const action = get('city-action');
   action.hidden = !release;
-  cityContribute.href = './contribuire.html?' + new URLSearchParams({ city: city.name });
+  cityContribute.href = cityDestination(city, available).contribution;
   cityContribute.textContent = release ? 'Aggiungi una fonte' : 'Inizia la storia della città';
   if (release) {
     action.href = release.href;
@@ -275,7 +398,7 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
     card.animate([{ opacity: .5, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: 230, easing: 'ease-out' });
   }
-  if (revealCard && matchMedia('(max-width: 690px)').matches) {
+  if (revealCard && matchMedia('(max-width: 690px), (max-width: 900px) and (orientation: portrait)').matches) {
     card.scrollIntoView({ block: 'nearest' });
   }
 }
@@ -283,7 +406,7 @@ function choose(city, { revealCard = false, focusPin = false, keepPosition = fal
 function onPinKey(event, city) {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    choose(city, { revealCard: true });
+    activate(city);
     return;
   }
   const axes = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, -1], ArrowDown: [1, 1] };
@@ -295,7 +418,15 @@ function onPinKey(event, city) {
   const distance = candidate => Math.hypot(delta(candidate, axis), delta(candidate, 1 - axis) * 1.7);
   const next = visibleCities().filter(candidate => delta(candidate, axis) * sign > 0)
     .sort((a, b) => distance(a) - distance(b))[0];
-  if (next) choose(next, { focusPin: true });
+  if (!next) return;
+  pins.get(city.id).setAttribute('tabindex', '-1');
+  const pin = pins.get(next.id);
+  pin.setAttribute('tabindex', '0');
+  if (level) {
+    offset = next.point.map((point, i) => [width, height][i] / 2 - point * levels[level]);
+    updateMap();
+  }
+  pin.focus({ preventScroll: true });
 }
 
 function normalize(value) {
@@ -353,7 +484,7 @@ function chooseResult(city) {
 
 search.addEventListener('input', showResults);
 search.addEventListener('focus', () => {
-  if (search.value !== selected.name) showResults();
+  if (search.value !== selected?.name) showResults();
 });
 clearSearch.addEventListener('click', () => {
   search.value = '';
@@ -368,9 +499,10 @@ document.addEventListener('pointerdown', event => {
   if (!event.target.closest('#map-choices, #city-map')) choices.hidden = true;
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') clearHover();
   if (event.key === 'Escape' && !choices.hidden) {
     choices.hidden = true;
-    pins.get(selected.id).focus({ preventScroll: true });
+    pins.get((selected ?? defaultCity).id).focus({ preventScroll: true });
   }
   if (event.key === '/' && !event.target.matches('input, textarea, [contenteditable]') &&
       !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -407,35 +539,61 @@ search.addEventListener('keydown', event => {
 });
 
 function setPublishedFilter(value) {
+  clearHover();
   onlyPublished = value;
   filter.setAttribute('aria-pressed', String(onlyPublished));
-  const mapFocus = !onlyPublished || available[selected.id] ? selected : visibleCities()[0];
+  const anchor = selected ?? defaultCity;
+  const mapFocus = !onlyPublished || available[anchor.id] ? anchor : visibleCities()[0];
   for (const city of cities) {
     const pin = pins.get(city.id);
     pin.toggleAttribute('hidden', onlyPublished && !available[city.id]);
     pin.setAttribute('tabindex', city === mapFocus ? '0' : '-1');
   }
-  positionLabel(mapLabel, selected);
   updateFilterStatus();
 }
 
 function updateFilterStatus() {
-  const kept = onlyPublished && !available[selected.id];
+  const kept = onlyPublished && selected && !available[selected.id];
   get('filter-status').textContent = kept ?
     'La mappa mostra solo le città esplorabili. La tua selezione resta ' + selected.name + '.' : '';
 }
 
 filter.addEventListener('click', () => {
   setPublishedFilter(!onlyPublished);
-  if (onlyPublished && !available[selected.id] && level) setZoom(0);
+  if (onlyPublished && selected && !available[selected.id] && level) setZoom(0);
 });
 
-window.addEventListener('popstate', () => {
+function restoreView() {
   const city = cityFromAddress();
-  if (!city) search.value = '';
-  choose(city ?? defaultCity, { remember: false, syncSearch: Boolean(city) });
-  if (level && (!onlyPublished || available[selected.id])) centerSelection();
-});
+  if (city) {
+    choose(city, { remember: false });
+    if (level && (!onlyPublished || available[city.id])) centerSelection();
+    return;
+  }
+  if (selected) setMapSelection(selected, false);
+  selected = undefined;
+  contributionCity = undefined;
+  resetJoinCopy();
+  get('join-guide').href = './contribuire.html';
+  get('join-title').textContent = 'Aggiungi una fonte o una città';
+  get('city-index').hidden = false;
+  get('city-card').hidden = true;
+  svg.removeAttribute('data-other-selected');
+  search.value = '';
+  clearSearch.hidden = true;
+  closeResults();
+  setPublishedFilter(onlyPublished);
+  setZoom(0);
+}
 
-choose(selected, { remember: false, syncSearch: Boolean(cityFromAddress()) });
+get('city-action').addEventListener('click', event => followCity(event, selected));
+get('all-cities').addEventListener('click', () => {
+  const url = new URL(location.href);
+  url.searchParams.delete('city');
+  history.pushState(null, '', url);
+  restoreView();
+  directory.querySelector('a')?.focus({ preventScroll: true });
+});
+window.addEventListener('popstate', restoreView);
+restoreView();
 updateMap();

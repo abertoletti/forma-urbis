@@ -2,6 +2,7 @@
 // city.json becomes cities/<id>/ with the generic page (city.html) and the package files next to it;
 // the viewer fetches them at runtime. The same plugin serves one package of any location for
 // `npm run city -- preview`.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -65,9 +66,31 @@ export function entryOf({ city, published }) {
   };
 }
 
-/** The index of explorable cities, the most documented first. */
-export function cityIndex(reports) {
+/** Read the integration date of each package in one pass, independent of checkout mtimes. */
+export function cityUpdates(root) {
+  const updates = new Map();
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024 });
+  try {
+    // A shallow boundary would make unchanged files appear newly added.
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return updates;
+    const log = git('log', '--first-parent', '--no-renames', '--format=@%ct', '--name-only', '--', 'cities/');
+    let timestamp;
+    for (const line of log.split('\n')) {
+      if (/^@\d+$/.test(line)) timestamp = new Date(Number(line.slice(1)) * 1000).toISOString();
+      const match = /^cities\/([^/]+)\/.+\.(?:json|png|jpe?g|webp)$/.exec(line);
+      if (match && timestamp && !updates.has(match[1])) updates.set(match[1], timestamp);
+    }
+  } catch {
+    // Source archives and standalone previews have no reliable update dates.
+    return new Map();
+  }
+  return updates;
+}
+
+/** Keep the default order for legacy bookmarks independently of the home page sort. */
+export function cityIndex(reports, updates = new Map()) {
   const cities = reports.map(entryOf).sort((a, b) => b.claims - a.claims || a.id.localeCompare(b.id));
+  for (const city of cities) if (updates.has(city.id)) city.updatedAt = updates.get(city.id);
   return { cities };
 }
 
@@ -234,7 +257,7 @@ export function atlasSite({ root = repository, preview = null } = {}) {
     sites.catch(() => (sites = null));
     return sites;
   };
-  const index = (list) => cityIndex(list.map((site) => ({ city: site.city, published: site.published })));
+  const index = (list) => cityIndex(list, preview ? undefined : cityUpdates(root));
   return {
     name: 'atlas-site',
     enforce: 'post',

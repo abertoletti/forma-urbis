@@ -33,3 +33,11 @@
 .report-done p, .report-fallback p { margin-top: .9rem; }
 .report-done a:not(.button), .report-fallback .text-link { color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .18em; min-height: 0; }
 @media (max-width: 560px) { .chain > div { grid-template-columns: 1fr; } }
+
+.guide h1 { font-weight: 400; letter-spacing: -.06em; }
+.guide .lead { font: 400 clamp(1.2rem, 2vw, 1.55rem)/1.45 var(--serif); }
+.guide-document { border-color: var(--ink); }
+.guide-document h2 { font-weight: 400; letter-spacing: -.04em; color: var(--accent); }
+.guide-document p, .guide-document li { line-height: 1.7; }
+.guide .button, .report input, .report textarea { border-radius: 2px; }
+.guide .button:not(.button-secondary) { background: var(--accent); border-color: var(--accent); }
