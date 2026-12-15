@@ -2,7 +2,7 @@
 // in-memory model the atlas engine consumes (src/main.js and createView in src/rendering/viewer.js).
 // Browser- and Node-safe: no Node built-ins. Context files are loaded by the caller (see
 // contextFiles) and passed as a map from package-relative path to parsed JSON.
-import { prepareScene, valueAt, keyframes } from '../src/time/engine.js';
+import { prepareScene } from '../src/time/engine.js';
 import { osmRings } from './references.mjs';
 
 // Protocol enumerations → the vocabulary the atlas engine reads today.
@@ -163,8 +163,13 @@ function autoCameras(parts) {
   };
 }
 
-function basesNote(bases) {
-  const texts = Object.entries(bases ?? {}).map(([field, b]) => (b.illustrative ? b.illustrative : `${field}: misura documentata (revisione ${b.revision})`));
+function basesNote(bases, research) {
+  const texts = Object.entries(bases ?? {}).map(([field, b]) => {
+    if (b.illustrative) return b.illustrative;
+    const precision = research.claims.get(claimOf(research, b))?.precision;
+    const note = precision === 'documented' ? 'misura documentata' : precision === 'conventional' ? 'valore convenzionale' : 'misura stimata';
+    return `${field}: ${note} (revisione ${b.revision})`;
+  });
   return texts.length ? texts.join(' · ') : 'Geometria senza base dichiarata.';
 }
 
@@ -264,11 +269,11 @@ function compileObject(o, research, ctx, resolveFile) {
       shape: o.certainty.shape,
       position: engineValue(ENGINE.position, o.certainty.position),
       height: engineValue(ENGINE.height, o.certainty.height),
-      note: basesNote(o.bases),
+      note: basesNote(o.bases, research),
       ...optional('height_note', o.certainty.heightNote),
       ...optional('position_source', o.certainty.positionSource),
     }
-    : { ...(fallback?.rendering ?? { shape: 'schematic', position: 'estimated', height: 'estimated' }), note: basesNote(o.bases) };
+    : { ...(fallback?.rendering ?? { shape: 'schematic', position: 'estimated', height: 'estimated' }), note: basesNote(o.bases, research) };
   const construction = compileStaging(o.staging, phases);
   const labels = o.labels && Object.fromEntries(Object.entries(o.labels).map(([k, v]) => [ENGINE.labels[k], v]));
   const facade = a?.facade && {
@@ -296,6 +301,7 @@ function compileObject(o, research, ctx, resolveFile) {
     place_id: o.place ?? o.id,
     name: o.name,
     mode: a?.mode ?? fallback?.mode ?? 'growth',
+    ...(o.geometry.type === 'point' && { point_marker: true }),
     ...optional('material', a?.material && engineValue(ENGINE.material, a.material)),
     ...optional('opacity', a?.opacity),
     rendering,
@@ -314,22 +320,20 @@ function compileObject(o, research, ctx, resolveFile) {
   };
 }
 
-/** Split an object with 2.0 configurations into one atlas object per configuration. */
-function splitConfigurations(o, compiled) {
-  const configurations = [...(o.configurations ?? [])].sort((x, y) => x.year - y.year);
-  if (!configurations.length) return [compiled];
-  const prepared = { ...compiled, _points: keyframes(compiled) };
-  const present = (year) => valueAt(prepared, year).value > 0.001;
-  const segments = [{ id: o.id, geometry: compiled.geometry, from: -Infinity }, ...configurations.map((c) => ({
-    id: `${o.id}~${c.id}`, geometry: partsFrom20({ ...o, geometry: c.geometry, bases: c.bases }).parts, from: c.year,
-  }))];
-  return segments.map((segment, k) => {
-    const to = segments[k + 1]?.from ?? Infinity;
-    const phases = compiled.phases.filter((f) => (f.year ?? f.from) >= segment.from && (f.year ?? f.from) < to);
-    if (k > 0 && present(segment.from)) phases.unshift({ type: 'appearance', year: segment.from, entry: phases[0]?.entry ?? compiled.phases[0]?.entry, precision: 'documented' });
-    if (to !== Infinity && present(to)) phases.push({ type: 'demolition', year: to, entry: compiled.phases[0]?.entry, precision: 'documented' });
-    return { ...compiled, id: segment.id, geometry: segment.geometry, phases };
-  });
+/** Geometry changes share the original life cycle, including any ongoing work. */
+function compileForms(o, research, ctx, resolveFile) {
+  const original = compileObject(o, research, ctx, resolveFile);
+  if (!o.configurations?.length) return [original];
+  const changes = [...o.configurations].sort((a, b) => a.year - b.year);
+  return [
+    { ...original, geometry_until: changes[0].year },
+    ...changes.map((c, i) => ({
+      ...compileObject({ ...o, geometry: c.geometry, bases: c.bases }, research, ctx, resolveFile),
+      id: `${o.id}~${c.id}`,
+      geometry_from: c.year,
+      ...optional('geometry_until', changes[i + 1]?.year),
+    })),
+  ];
 }
 
 function compilePlace(l) {
@@ -389,7 +393,7 @@ function synthesizePlaces(scene, research) {
       description: (o.historicalNotes ?? []).map((n) => n.note).join(' ') || o.name,
       point_label: [center[0], top + 8, center[1]],
       entries: claims,
-      objects: [o.id, ...(o.configurations ?? []).map((c) => `${o.id}~${c.id}`)],
+      objects: [o.id],
       ...(!physical && { informational: true }),
     });
   }
@@ -399,16 +403,18 @@ function synthesizePlaces(scene, research) {
 function compileScene(scene, index, p, research, ctx, resolveFile) {
   const [start, end] = p.manifest.years;
   const role = scene.role ?? (index === 0 ? 'city' : 'detail');
-  const compiledObjects = scene.objects.flatMap((o) => splitConfigurations(o, compileObject(o, research, ctx, resolveFile)));
-  const withheld = new Set(scene.objects.filter((o) => o.appearance?.inAtlas === false).map((o) => o.id));
+  const forms = new Map(scene.objects.filter((o) => o.appearance?.inAtlas !== false)
+    .map((o) => [o.id, compileForms(o, research, ctx, resolveFile)]));
+  const compiledObjects = [...forms.values()].flat();
   const synthesized = scene.places ? null : synthesizePlaces(scene, research);
   let places = synthesized ? synthesized.places : scene.places.map(compilePlace);
   let events = synthesized ? synthesized.events : (scene.events ?? []).map((e) => ({
     id: e.id, year: e.year, place_id: e.place, entry: claimOf(research, e.base), title: e.title, ...optional('state', e.state),
   }));
   // Records kept out of the 3D scene leave with the places they alone made up and their events.
-  const kept = new Set(places.filter((l) => !l.objects.length || l.objects.some((id) => !withheld.has(id))).map((l) => l.id));
-  places = places.filter((l) => kept.has(l.id));
+  places = places.filter((l) => !l.objects.length || l.objects.some((id) => forms.has(id)))
+    .map((l) => ({ ...l, objects: l.objects.flatMap((id) => (forms.get(id) ?? []).map((o) => o.id)) }));
+  const kept = new Set(places.map((l) => l.id));
   events = events.filter((e) => kept.has(e.place_id));
   const parts = compiledObjects.flatMap((o) => o.geometry.filter((g) => !['mapSheet', 'land_use', 'outline_osm', 'footprint_osm'].includes(g.shape)));
   const t = scene.timeline ?? {};
@@ -447,7 +453,7 @@ function compileScene(scene, index, p, research, ctx, resolveFile) {
     ...optional('excluded_base', scene.excludedBase),
     ...optional('discarded', scene.rejectedCandidates),
     ...((scene.events || synthesized) && { events }),
-    objects: compiledObjects.filter((o) => !withheld.has(o.id)),
+    objects: compiledObjects,
     places,
   };
   return { role, scene: raw };

@@ -1,5 +1,5 @@
 import { atlasBackground, createGround, lightScene, resizeCamera } from './atlas-scene.js';
-import { applyCameraMode } from './camera-mode.js';
+import { applyCameraMode, framePlace } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -351,14 +351,15 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           }
         }
         // Apply the initial state immediately and honour reduced motion.
-        if (r.presence == null || reducedMotion) {
+        if (r.presence == null || reducedMotion || s.condition === 'inactive' || r.inactive) {
           r.presence = r.presenceTarget;
           drawPresence(r);
         }
+        r.inactive = s.condition === 'inactive';
         continue;
       }
       // Release a dust puff when an entire structure is demolished.
-      if (r.wasVisible && !s.visible && mode === "growth" && !reducedMotion && !r.layer && r.hMax - r.hMin > 1.5) dust.emit(r.center, Math.min(30, Math.max(4, (r.hMax - r.hMin) * 0.4)), r.hMax * 0.5);
+      if (r.wasVisible && !s.visible && s.condition !== 'inactive' && mode === "growth" && !reducedMotion && !r.layer && r.hMax - r.hMin > 1.5) dust.emit(r.center, Math.min(30, Math.max(4, (r.hMax - r.hMin) * 0.4)), r.hMax * 0.5);
       r.wasVisible = s.visible;
       r.group.visible = s.visible;
       if (mode === "growth") {
@@ -465,31 +466,21 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   /** Frame a place from its volumes or the declared label position. */
   function cameraPlace(idScene, keys, pointLabel, overhead = false) {
     const box = new THREE.Box3();
+    let markersOnly = true;
     for (const k of keys) {
       const r = objects.get(k);
       if (!r) continue;
+      if (!r.data.point_marker) markersOnly = false;
       r.group.updateMatrixWorld(true);
       for (const m of r.mesh) box.expandByObject(m);
     }
-    let center;
-    let radius;
-    let height;
     if (box.isEmpty()) {
       const g = groupsScene.get(idScene);
       g.updateMatrixWorld(true);
-      center = P(pointLabel[0], 0, pointLabel[2]).applyMatrix4(g.matrixWorld);
-      radius = 25;
-      height = 10;
-    } else {
-      center = box.getCenter(new THREE.Vector3());
-      const dim = box.getSize(new THREE.Vector3());
-      radius = Math.max(14, Math.hypot(dim.x, dim.z) / 2);
-      height = dim.y;
+      box.expandByPoint(P(pointLabel[0], 0, pointLabel[2]).applyMatrix4(g.matrixWorld));
+      markersOnly = true;
     }
-    const target = new THREE.Vector3(center.x, Math.min(height * 0.3, 12), center.z);
-    const distance = Math.max(75, radius * 3.4, height * 2.4);
-    const direction = overhead ? new THREE.Vector3(0, 1, 0.0001) : new THREE.Vector3(-0.62, 0.62, 0.48).normalize();
-    return { position: target.clone().add(direction.multiplyScalar(distance)), target, overhead, radius: Math.max(110, radius * 3) };
+    return framePlace(box, markersOnly, overhead);
   }
 
   function goTo({ position, target, overhead, radius, arrival = false }, immediate = false) {
@@ -590,7 +581,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     candidate.length = 0;
     for (const et of labels) {
       // Scene markers serve distant views. Show their internal labels on approach.
-      const allowed = !et.element.hidden && (et.scale === "city" ? distance > 300 : et.scale === "place" ? distance < 900 : et.scale === "nearby" ? distance < 1300 || et.selected : true);
+      const allowed = !et.element.hidden && (et.selected || (et.scale === "city" ? distance > 300 : et.scale === "place" ? distance < 900 : et.scale === "nearby" ? distance < 1300 : true));
       if (!allowed) {
         hide(et, true);
         continue;
@@ -607,7 +598,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       candidate.push(et);
     }
     // Give an already-visible label precedence at equal priority to reduce flicker.
-    candidate.sort((p, q) => p.priority - q.priority || (q.selected ? 1 : 0) - (p.selected ? 1 : 0) || (p.hidden === false ? 0 : 1) - (q.hidden === false ? 0 : 1) || p.depth - q.depth);
+    candidate.sort((p, q) => Number(q.selected) - Number(p.selected) || p.priority - q.priority || (p.hidden === false ? 0 : 1) - (q.hidden === false ? 0 : 1) || p.depth - q.depth);
     // Batch reads before writes to avoid repeated browser layout.
     for (const et of candidate) {
       if (!et.width) {
