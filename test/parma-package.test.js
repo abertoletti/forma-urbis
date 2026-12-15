@@ -11,7 +11,7 @@ import { validatePackage, validateContext } from '../protocol/validate.mjs';
 import { compileAtlas, contextFiles, contextAssets, placeResearch } from '../protocol/atlas.mjs';
 import { atlasDigest } from '../protocol/atlas-digest.mjs';
 import { cityStateAt, prepareCity, yearIndex } from '../protocol/engine.mjs';
-import { stateAt } from '../src/time/engine.js';
+import { stateAt, placeObjectIds, lastVisibleYear } from '../src/time/engine.js';
 
 const root = new URL('../', import.meta.url);
 const path = (relative) => fileURLToPath(new URL(relative, root));
@@ -97,6 +97,53 @@ test('Packages without atlas fields compile with defaults', async () => {
       for (const place of scene.places) assert(placeResearch(atlas, `${scene.id}/${place.id}`), place.id);
     }
     assert(atlas.entries.length > 0, `${dir}: entries`);
+  }
+});
+
+test('A declared place tracks its active geometry in both directions until a real demolition', () => {
+  const pkg = minimal();
+  const raw = pkg.scenes[0];
+  const bridge = raw.objects[0];
+  bridge.place = 'passaggio';
+  raw.places = [{ id: bridge.place, name: 'Passaggio', label: [0, 0, 1], objects: [bridge.id], claims: ['c1'] }];
+  const base = { revision: 'r1', illustrative: 'Esempio grafico.' };
+  bridge.configurations = [1353, 1300].map(year => ({
+    id: 'forma-' + year, year, base, bases: bridge.bases, geometry: { type: 'point', position: [1, 2] },
+  }));
+  bridge.phases.push({ id: 'rimozione', type: 'demolition', year: 1900, base });
+  assert.deepEqual(validatePackage(pkg), []);
+  const { scene } = compileAtlas(pkg).scenes[0];
+  const place = scene.places[0];
+  for (const [year, id, condition] of [
+    [1199, 'ponte', 'not_yet_present'], [1299, 'ponte', 'present'],
+    [1300, 'ponte~forma-1300', 'present'], [1352, 'ponte~forma-1300', 'present'],
+    [1353, 'ponte~forma-1353', 'present'], [1663, 'ponte~forma-1353', 'present'],
+    [1900, 'ponte~forma-1353', 'gone'], [1352, 'ponte~forma-1300', 'present'], [1200, 'ponte', 'present'],
+  ]) {
+    const state = stateAt(scene, year);
+    assert.deepEqual(placeObjectIds(place, state), [id]);
+    assert.equal(state.objects[id].condition, condition);
+    assert.equal(Object.values(state.objects).filter(o => o.visible).length, Number(condition === 'present'));
+  }
+  assert.equal(Math.max(...scene.objects.map(o => lastVisibleYear(o, 1200, 2026))), 1899);
+  bridge.appearance = { inAtlas: false };
+  const hidden = compileAtlas(pkg).scenes[0].scene;
+  assert.deepEqual(hidden.objects, []);
+  assert.deepEqual(hidden.places, []);
+});
+
+test('A configuration change during construction preserves progress and does not create a second site', async () => {
+  const { pkg } = await load(path('trials/bologna/city.json'));
+  const tower = pkg.scenes[0].objects[0];
+  tower.configurations[0].year = 1114;
+  tower.configurations[0].base = { revision: tower.configurations[0].base.revision, illustrative: 'Prova di un cambio di geometria durante i lavori.' };
+  const { scene } = compileAtlas(pkg).scenes[0];
+  for (const year of [1113, 1114, 1115, 1113]) {
+    const state = stateAt(scene, year);
+    const ids = placeObjectIds(scene.places[0], state);
+    assert.equal(ids.length, 1);
+    assert.equal(state.objects[ids[0]].value, (year - 1109) / 10);
+    assert.equal(Object.values(state.objects).filter(s => s.condition === 'under_construction').length, 1);
   }
 });
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Scene, Vector3 } from 'three';
 import { createAxis, parseYear, shiftYear, century } from '../src/time/axis.js';
+import { phaseNote } from '../src/time/phase-note.js';
 import { createFigures } from '../src/rendering/street-life.js';
 import { model, scene } from './helpers/parma-model.mjs';
 
@@ -57,4 +58,20 @@ test('The Parma theatre names match the transitions and the 1630 observation sta
   assert.equal(name(1859), 'Teatro Reale');
   assert.equal(name(1860), 'Teatro Regio');
   assert.equal(model.population.find(item => item.year === 1630).type, 'clue');
+});
+
+test('An interval is not evidence that the site was active for that duration', () => {
+  const phase = { type: 'construction', from: 1075, a: 1100, precision: 'estimated', note: 'Datazione dei mattoni.' };
+  const state = { phase, condition: 'under_construction', value: 0.6 };
+  const entry = { time: { precision: 'interval', year_from: 1075, end_year: 1100 } };
+  const note = precision => phaseNote(state, 1090, { precision }, entry);
+  assert.match(note('estimated'), /1075–1100 è indicativo.*60%.*Datazione dei mattoni/);
+  assert.doesNotMatch(note('documented'), /documentat/);
+  phase.precision = 'documented';
+  assert.doesNotMatch(note('estimated'), /documentat/);
+  assert.match(note('documented'), /Lavori documentati/);
+  assert.match(note('conventional'), /convenzionali/);
+  phase.start_value = phase.end_value = 1;
+  assert.match(note('estimated'), /ponteggi/);
+  assert.doesNotMatch(note('estimated'), /documentat|60%/);
 });

@@ -1,5 +1,6 @@
 import { bindYearSlider } from './time/slider.js';
-import { stateAt, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
+import { phaseNote } from "./time/phase-note.js";
+import { stateAt, placeObjectIds, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
 import { yearIndex, yearFromIndex } from "../protocol/engine.mjs";
 import { createAxis, formatYear, century, parseYear, shiftYear } from "./time/axis.js";
 import { createView } from "./rendering/viewer.js";
@@ -163,7 +164,10 @@ function placeYears(k) {
   const { l, scene } = placeByKey.get(k);
   const years = [];
   for (const v of l.entries.map((id) => entryById.get(id)).filter(Boolean)) years.push(v.time.year_from, v.time.end_year);
-  for (const o of l.objects.map((id) => findObject(scene, id)).filter(Boolean)) for (const f of o.phases) years.push(f.year, f.from, f.a);
+  for (const o of l.objects.map((id) => findObject(scene, id))) {
+    if (o.geometry_from != null) years.push(o.geometry_from);
+    else for (const f of o.phases) years.push(f.year, f.from, f.a);
+  }
   for (const e of scene.events ?? []) if (e.place_id === l.id) years.push(e.year);
   return years.filter((a) => a != null && a >= WINDOW.from && a <= WINDOW.a);
 }
@@ -239,7 +243,13 @@ function buildAxis() {
   }
   // Use one lane for construction and transformation intervals, merging overlaps.
   const BACKGROUND_LAYERS = new Set(["mapSheet", "land_use"]);
-  const phasesOf = (scene, l) => l.objects.flatMap((id) => (BACKGROUND_LAYERS.has(findObject(scene, id)?.material) ? [] : (findObject(scene, id)?.phases ?? [])).filter((f) => f.from != null && f.a != null && f.a > f.from && f.show_in_timeline !== false).map((f) => ({ f, name: placeName(scene, l, f.from, l.short_name ?? l.name) })));
+  const phasesOf = (scene, l) => l.objects.flatMap((id) => {
+    const o = findObject(scene, id);
+    // All forms of a structure share its phases. Draw the work interval once.
+    if (o.geometry_from != null || BACKGROUND_LAYERS.has(o.material)) return [];
+    return o.phases.filter((f) => f.from != null && f.a != null && f.a > f.from && f.show_in_timeline !== false)
+      .map((f) => ({ f, name: placeName(scene, l, f.from, l.short_name ?? l.name) }));
+  });
   let phases = [];
   if (ui.nearby) {
     const { l, scene } = placeByKey.get(ui.nearby);
@@ -349,7 +359,8 @@ function changeYears() {
       if (ids && !ids.includes(o.id)) continue;
       // Map and land-use editions compare surveys without adding playback stops.
       if (o.material === "mapSheet" || o.material === "land_use") continue;
-      for (const f of o.phases) for (const a of [f.year, f.from, f.a]) if (a != null) years.add(a);
+      if (o.geometry_from != null) years.add(o.geometry_from);
+      else for (const f of o.phases) for (const a of [f.year, f.from, f.a]) if (a != null) years.add(a);
     }
     for (const e of scene.events ?? []) if (!ids || ids.includes(e.place_id)) years.add(e.year);
   };
@@ -533,7 +544,8 @@ function updateYear(yearCursor) {
 /** Summarise the state of a place in the selected year. */
 function statePlace(scene, l) {
   const st = stateCurrent[scene.id];
-  const states = l.objects.map((id) => st.objects[id]).filter(Boolean);
+  const ids = placeObjectIds(l, st);
+  const states = ids.map((id) => st.objects[id]);
   const ev = st.places[l.id].lastEvent;
   if (!states.length) {
     // A standalone information marker follows its declared date bounds.
@@ -549,13 +561,13 @@ function statePlace(scene, l) {
     return { visible, gone, construction: false, informational: true, text: ev?.state ?? 'Punto informativo', badge: 'informational' };
   }
   const main = states.find((s) => s.condition !== "present" && selectable(s)) ?? states.find((s) => s.visible) ?? states[0];
-  const hypothetical = findObject(scene, l.objects[0])?.rendering?.shape === "hypothetical" && main === states[0];
+  const hypothetical = findObject(scene, ids[0])?.rendering?.shape === "hypothetical" && main === states[0];
   return {
     visible,
     gone,
     construction: inConstruction.length > 0 || states.some((s) => s.condition === "in_transition"),
     progress: inConstruction.length ? Math.max(...inConstruction.map((s) => s.value)) : null,
-    text: ev && ev.year === ui.year ? ev.state : main.label,
+    text: ev?.year === ui.year ? ev.state ?? main.label : main.label,
     badge: gone ? "gone" : main.estimated ? "estimate" : hypothetical ? "hypothesis" : "documented",
   };
 }
@@ -692,7 +704,7 @@ function updateInterface() {
   $("#state-list").replaceChildren(...list);
 }
 let openVanished = false;
-const TEXT_BADGE = { estimate: 'Quota o data stimata', hypothesis: 'Volume ipotetico', documented: 'Stato coerente con le date documentate', gone: 'Non più presente', informational: 'Punto informativo, senza geometria', enter: 'Scena di dettaglio' };
+const TEXT_BADGE = { estimate: 'Quota o data stimata', hypothesis: 'Volume ipotetico', documented: 'Presente nella ricostruzione', gone: 'Non più presente', informational: 'Punto informativo, senza geometria', enter: 'Scena di dettaglio' };
 
 // Navigate between city and detail scenes.
 /** Show the city, current scene and selected place in the breadcrumb. */
@@ -806,7 +818,7 @@ function closeDetails() {
 const LABELS_RENDERING = {
   shape: { schematic: 'Forma schematica, modellata per il progetto', hypothetical: 'Forma ipotetica', measured: 'Sagoma misurata' },
   position: { current_outline: 'Posizione dalla sagoma attuale (OSM)', estimated: 'Posizione stimata', hypothetical: 'Posizione ipotetica nella zona indicata dalla fonte', schematic: 'Tracciato schematico', documented: 'Posizione da cartografia datata' },
-  height: { estimated: 'Altezza indicativa, nessuna misura nelle fonti', measured: 'Altezza misurata', documented_final: 'Altezza finale documentata', hypothetical: 'Altezza ipotetica', unrepresented: 'Altezza non rappresentata' },
+  height: { estimated: 'Altezza stimata', measured: 'Altezza misurata', documented_final: 'Altezza finale documentata', hypothetical: 'Altezza ipotetica', unrepresented: 'Altezza non rappresentata' },
 };
 /** The height label, with the survey or source the package names for it. */
 const heightLabel = (r) => LABELS_RENDERING.height[r.height] && (r.height_note ? `${LABELS_RENDERING.height[r.height]} (${r.height_note})` : LABELS_RENDERING.height[r.height]);
@@ -822,13 +834,13 @@ function fillDetails(k) {
   const { l, scene } = placeByKey.get(k);
   const a = ui.year;
   const st = stateCurrent[scene.id];
-  const ogg = l.objects.map((oid) => ({ o: findObject(scene, oid), s: st.objects[oid] })).filter(({ o }) => o);
+  const ogg = placeObjectIds(l, st).map((oid) => ({ o: findObject(scene, oid), s: st.objects[oid] }));
   const entriesPlace = l.entries.map((v) => entryById.get(v)).filter(Boolean);
   const sl = statePlace(scene, l);
 
   // Describe the current state and identify estimates.
   const rowsYear = ogg.length && !sl.informational
-    ? ogg.filter(({ s }) => selectable(s) || l.objects.length <= 3).map(({ o, s }) => create('li', {}, create('b', {}, o.name), ': ', s.label.charAt(0).toLowerCase() + s.label.slice(1)))
+    ? ogg.filter(({ s }) => selectable(s) || ogg.length <= 3).map(({ o, s }) => create('li', {}, create('b', {}, o.name), ': ', s.label.charAt(0).toLowerCase() + s.label.slice(1)))
     : [create('li', {}, sl.text)];
   const notices = [];
   if (sl.informational && model.context.fabricYear) {
@@ -837,23 +849,11 @@ function fillDetails(k) {
   for (const { o, s } of ogg) {
     if (s.condition !== "under_construction" && s.condition !== "in_transition") continue;
     const f = s.phase;
-    const entry = entryById.get(f.entry);
-    if (f.type === "construction" && f.start_value != null && f.start_value === f.end_value) {
-      // An alteration of an existing building keeps the existing body present.
-      notices.push(`Lavori documentati tra il ${f.from} e il ${f.a} su un edificio esistente: i ponteggi indicano il cantiere, il volume resta la sagoma attuale.`);
-    } else if (f.precision === "conventional") {
-      notices.push(`La fonte data questa fase come «${entry?.time.label}». Gli estremi ${formatYear(f.from)}–${formatYear(f.a)} sono convenzionali e servono solo alla navigazione. ${s.condition === "in_transition" ? 'La dissolvenza è un confronto fra due stati: la sua durata non rappresenta il cambiamento reale.' : `Quello che vedi nel ${a} è una stima grafica.`}`);
-    } else if (entry?.time.precision === "interval" && entry.time.end_year != null && f.precision !== "documented") {
-      notices.push(`Il cantiere è documentato tra il ${entry.time.year_from} e il ${entry.time.end_year}. L’altezza che vedi per il ${a} è una stima grafica: avanzamento lineare del ${Math.round(s.value * 100)}%.${f.note ? ` ${f.note}` : ''}`);
-    } else if (f.precision === "documented") {
-      notices.push(`Il cantiere è documentato tra il ${f.from} e il ${f.a}. L’avanzamento del ${Math.round(s.value * 100)}% è una resa lineare: le quote intermedie non sono documentate.`);
-    } else {
-      notices.push(`${f.note ?? ''} L’altezza che vedi per il ${a} è una stima grafica (${Math.round(s.value * 100)}%).`.trim());
-    }
+    notices.push(phaseNote(s, a, model.research.claims.get(f.entry), entryById.get(f.entry)));
     if (o.construction && s.condition === "under_construction") notices.push(o.construction.note ?? STAGING_NOTES[o.construction.era] ?? STAGING_NOTES.medieval);
   }
   const gone = !l.existing && sl.gone;
-  const lastVisible = gone ? Math.max(...ogg.map(({ o }) => lastVisibleYear(o, WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
+  const lastVisible = gone ? Math.max(...l.objects.map(id => lastVisibleYear(findObject(scene, id), WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
 
   // Explain the certainty of the rendering.
   const rendering = ogg.map(({ o }) => o.rendering).filter(Boolean);
