@@ -69,11 +69,6 @@
    ],
    "unmodelled": [
     {
-     "from": 1080,
-     "to": 1108,
-     "text": "Se la termoluminescenza riferita da Marchi è giusta, le torri sono già in piedi. In scena il cantiere parte solo nel 1109."
-    },
-    {
      "from": 1390,
      "to": 1662,
      "text": "San Petronio è in cantiere. Nel 1401 esistono almeno due campate. La pianta intermedia non è ricostruita: fino al 1662 non c'è volume."
@@ -88,7 +83,7 @@
     {
      "from": 1201,
      "to": 1902,
-     "label": "Cinte, portici e altre chiese, non in questa bozza"
+     "label": "Cantieri ancora senza pianta propria"
     }
    ]
   },
@@ -147,7 +142,7 @@
     "name": "Piazza Maggiore",
     "period": "Primi anni del Duecento, anno convenzionale 1210",
     "existing": true,
-    "description": "Grandi scrive che nei primi anni del Duecento il comune aprì qui la piazza pubblica, davanti alla nuova sede. In scena, nel 1210, c'è solo il segnaposto all'origine. Il lastricato di oggi non è proposto come pianta duecentesca: il lato sud fu occupato dal cantiere di San Petronio dal 1390. Una pagina del Comune data al 1203 l'ultimazione del Palazzo del Comune e della piazza: è un'altra lettura, accanto al 1249 di Grandi per il palazzo di re Enzo.",
+    "description": "Grandi scrive che nei primi anni del Duecento il comune aprì qui la piazza pubblica. In scena, nel 1210, c'è solo il segnaposto: non è la media di due date. Bocchi legge nel 1203 una terminazione davanti al primo palazzo pubblico, non l'ultimazione. Il palazzo in cui fu chiuso Enzo è, per Grandi, appena terminato nel 1249.",
     "label": [
      0,
      0,
@@ -159,7 +154,7 @@
     "claims": [
      "c-piazza-apertura",
      "c-piazza-origine",
-     "c-palazzo-1203"
+     "c-palazzo-terminazione"
     ],
     "scale": "city",
     "wikidata": "Q634917",
@@ -168,9 +163,9 @@
    {
     "id": "torre-asinelli",
     "name": "Torre degli Asinelli",
-    "period": "1109–1119 nella scheda comunale; innalzata in un anno non fissato",
+    "period": "1075–1100 nel paper; 97,2 metri dal 1300 convenzionale",
     "existing": true,
-    "description": "La scheda del Comune la vuole costruita tra il 1109 e il 1119, alta poi 97,2 metri. Enciclopedia, paper universitario e un articolo dello stesso ufficio turistico la collocano più indietro, nel tardo XI secolo, e non datano l'innalzamento. Il 1200 è solo il punto di mezzo fra XII e XIII secolo. La pianta OSM è larga e verticale.",
+    "description": "Marchi et al. 2019 riferiscono una termoluminescenza che collocherebbe la torre nel 1075–1100. Art Bonus dà 1109–1119. L'innalzamento a 97,2 metri non ha un anno: in scena scatta nel 1300, ultimo anno del periodo «fra XII e XIII secolo», e non nel 1200 che era una media.",
     "label": [
      290.4,
      56.2,
@@ -180,9 +175,9 @@
      "asinelli"
     ],
     "claims": [
-     "c-asinelli-cantiere",
+     "c-asinelli-tl",
      "c-asinelli-60",
-     "c-asinelli-innalzamento",
+     "c-asinelli-quota",
      "c-asinelli-97",
      "c-asinelli-incendio",
      "c-asinelli-rocchetta",
@@ -195,9 +190,9 @@
    {
     "id": "torre-garisenda",
     "name": "Torre Garisenda",
-    "period": "Stessi anni dell'Asinelli nella scheda comunale; taglio navigato al 1353",
+    "period": "1075–1100 nel paper, senza anticipo; taglio al 1353",
     "existing": true,
-    "description": "Alta in origine circa 60 metri, inclinata già per Dante, abbassata a metà Trecento. Le pagine lette dicono 1350, 1353 o 1355, e 48, 47,50 o 47 metri. Si naviga il 1353 e i 48 metri. Nel 1293 un articolo riferisce la decisione di abbatterla, poi non eseguita: la torre non scompare.",
+    "description": "Marchi la vuole di pochi anni anteriore all'Asinelli del 1075–1100, senza un numero: in scena non si anticipa. Il taglio si naviga al 1353 e a 48 metri, quote del paper. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355 e 47 metri. Welcome scrive anche 47,50.",
     "label": [
      291.4,
      74.1,
@@ -207,7 +202,7 @@
      "garisenda"
     ],
     "claims": [
-     "c-garisenda-cantiere",
+     "c-garisenda-tl",
      "c-garisenda-60",
      "c-garisenda-1293",
      "c-garisenda-taglio",
@@ -243,9 +238,9 @@
    {
     "id": "palazzo-del-podesta",
     "name": "Palazzo del Podestà",
-    "period": "XIII secolo; facciata 1484–1494",
+    "period": "XIII secolo, dal 1201; facciata 1484–1494",
     "existing": true,
-    "description": "Le schede di biblioteca lo vogliono del XIII secolo, con la Torre dell'Arengo. Il 1250 è convenzionale. La facciata verso la piazza fu rifatta fra il 1484 e il 1494: il volume non cambia forma. Una scheda dice «forse» sul progetto di Aristotele Fieravanti.",
+    "description": "Le schede di biblioteca lo vogliono del XIII secolo, con la Torre dell'Arengo. Il 1201 è il primo anno del secolo. Il 1250, media del secolo, non si usa. La facciata verso la piazza fu rifatta fra il 1484 e il 1494: il volume non cambia forma. Una scheda dice «forse» sul progetto di Aristotele Fieravanti.",
     "label": [
      9.2,
      43.3,
@@ -256,9 +251,9 @@
      "arengo"
     ],
     "claims": [
-     "c-podesta-presenza",
+     "c-podesta-1201",
      "c-podesta-facciata",
-     "c-arengo"
+     "c-arengo-1201"
     ],
     "scale": "place",
     "wikidata": "Q2006730",
@@ -513,9 +508,9 @@
     "id": "san-domenico",
     "name": "Basilica di San Domenico",
     "shortName": "San Domenico",
-    "period": "1228–1240 nel cartiglio",
+    "period": "Dal 1221; il cartiglio dice 1228–1240",
     "existing": true,
-    "description": "Il cartiglio la costruisce tra il 1228 e il 1240. Un'altra scheda e la voce Treccani anticipano l'avvio al 1221. L'Arca è un evento del 1267.",
+    "description": "Treccani e una scheda Salaborsa fanno iniziare la chiesa nuova subito dopo il 1221. Il cartiglio la costruisce tra il 1228 e il 1240: non si mescolano le due letture. L'Arca è un evento del 1267. La pianta è quella di oggi, alta 18 metri schematici.",
     "label": [
      130.8,
      -458.9,
@@ -525,7 +520,7 @@
      "san-domenico"
     ],
     "claims": [
-     "c-domenico-cantiere",
+     "c-domenico-1221",
      "c-domenico-arca"
     ],
     "scale": "place"
@@ -631,28 +626,28 @@
    {
     "id": "e-asinelli-inizio",
     "place": "torre-asinelli",
-    "year": 1109,
-    "title": "Inizio dell'intervallo comunale",
+    "year": 1075,
+    "title": "Inizio dell'intervallo riferito",
     "base": {
-     "revision": "c-asinelli-cantiere-r1"
+     "revision": "c-asinelli-tl-r1"
     }
    },
    {
     "id": "e-asinelli-fine",
     "place": "torre-asinelli",
-    "year": 1119,
-    "title": "Fine dell'intervallo comunale",
+    "year": 1100,
+    "title": "Fine dell'intervallo riferito",
     "base": {
-     "revision": "c-asinelli-cantiere-r1"
+     "revision": "c-asinelli-tl-r1"
     }
    },
    {
     "id": "e-asinelli-quota",
     "place": "torre-asinelli",
-    "year": 1200,
-    "title": "Innalzamento, anno non identificato",
+    "year": 1300,
+    "title": "Fine del periodo in cui l'innalzamento non ha un anno",
     "base": {
-     "revision": "c-asinelli-innalzamento-r1"
+     "revision": "c-asinelli-quota-r1"
     }
    },
    {
@@ -676,19 +671,19 @@
    {
     "id": "e-garisenda-inizio",
     "place": "torre-garisenda",
-    "year": 1109,
-    "title": "Inizio dell'intervallo navigato",
+    "year": 1075,
+    "title": "Inizio dell'intervallo riferito",
     "base": {
-     "revision": "c-garisenda-cantiere-r1"
+     "revision": "c-garisenda-tl-r1"
     }
    },
    {
     "id": "e-garisenda-fine",
     "place": "torre-garisenda",
-    "year": 1119,
-    "title": "Fine dell'intervallo navigato",
+    "year": 1100,
+    "title": "Fine dell'intervallo riferito",
     "base": {
-     "revision": "c-garisenda-cantiere-r1"
+     "revision": "c-garisenda-tl-r1"
     }
    },
    {
@@ -721,10 +716,10 @@
    {
     "id": "e-podesta",
     "place": "palazzo-del-podesta",
-    "year": 1250,
-    "title": "Collocato nel XIII secolo",
+    "year": 1201,
+    "title": "Primo anno del XIII secolo",
     "base": {
-     "revision": "c-podesta-presenza-r1"
+     "revision": "c-podesta-1201-r1"
     }
    },
    {
@@ -938,9 +933,9 @@
     "id": "e-1203",
     "place": "piazza-maggiore",
     "year": 1203,
-    "title": "Palazzo del Comune ultimato, altra lettura",
+    "title": "Terminazione davanti al primo palazzo pubblico",
     "base": {
-     "revision": "c-palazzo-1203-r1"
+     "revision": "c-palazzo-terminazione-r1"
     }
    },
    {
@@ -1018,19 +1013,10 @@
    {
     "id": "e-domenico",
     "place": "san-domenico",
-    "year": 1228,
-    "title": "Inizio nel cartiglio",
+    "year": 1221,
+    "title": "Avvio dopo la morte di Reginaldo",
     "base": {
-     "revision": "c-domenico-cantiere-r1"
-    }
-   },
-   {
-    "id": "e-domenico-1240",
-    "place": "san-domenico",
-    "year": 1240,
-    "title": "Fine dell'intervallo del cartiglio",
-    "base": {
-     "revision": "c-domenico-cantiere-r1"
+     "revision": "c-domenico-1221-r1"
     }
    },
    {
@@ -1120,7 +1106,7 @@
       "type": "event",
       "year": 1203,
       "base": {
-       "revision": "c-palazzo-1203-r1"
+       "revision": "c-palazzo-terminazione-r1"
       }
      }
     ],
@@ -1181,13 +1167,13 @@
       "id": "cantiere",
       "type": "construction",
       "base": {
-       "revision": "c-asinelli-cantiere-r1"
+       "revision": "c-asinelli-tl-r1"
       },
-      "from": 1109,
-      "to": 1119,
+      "from": 1075,
+      "to": 1100,
       "precision": "estimated",
-      "label": "Cantiere 1109-1119",
-      "note": "Intervallo della scheda comunale. Altre letture anticipano la torre alla seconda metà o alla fine del secolo XI."
+      "label": "1075–1100 riferiti",
+      "note": "Intervallo di termoluminescenza riferito da Marchi. Art Bonus dà 1109–1119."
      },
      {
       "id": "incendio",
@@ -1211,7 +1197,7 @@
      "position": "currentOutline",
      "positionSource": "osm-2026",
      "height": "estimated",
-     "heightNote": "60 metri iniziali riferiti; 97,2 metri attuali. L'anno dell'innalzamento è convenzionale (1200)."
+     "heightNote": "60 metri iniziali riferiti fino al 1300 convenzionale; poi 97,2 metri. Il 1300 non è l'anno del cantiere."
     },
     "appearance": {
      "mode": "growth",
@@ -1225,9 +1211,9 @@
     "configurations": [
      {
       "id": "innalzata",
-      "year": 1200,
+      "year": 1300,
       "base": {
-       "revision": "c-asinelli-innalzamento-r1"
+       "revision": "c-asinelli-quota-r1"
       },
       "geometry": {
        "type": "volume",
@@ -1257,7 +1243,7 @@
       },
       "bases": {
        "ring": {
-        "illustrative": "Stessa pianta OSM del fusto iniziale. Il salto di quota al 1200 non è l'anno documentato del cantiere."
+        "illustrative": "Stessa pianta OSM del fusto iniziale. Il salto di quota al 1300 chiude il periodo fra XII e XIII secolo e non è l'anno documentato del cantiere."
        },
        "height": {
         "revision": "c-asinelli-97-r1"
@@ -1322,13 +1308,13 @@
       "id": "cantiere",
       "type": "construction",
       "base": {
-       "revision": "c-garisenda-cantiere-r1"
+       "revision": "c-garisenda-tl-r1"
       },
-      "from": 1109,
-      "to": 1119,
+      "from": 1075,
+      "to": 1100,
       "precision": "estimated",
-      "label": "Cantiere navigato con l'Asinelli",
-      "note": "Art Bonus la vuole coeva all'Asinelli. Altre letture la anticipano di poco o la dicono intorno al 1100."
+      "label": "1075–1100, senza anticipo inventato",
+      "note": "Marchi la vuole di pochi anni anteriore, senza un numero. Si tiene l'intervallo scritto per l'Asinelli."
      },
      {
       "id": "decisione",
@@ -1786,11 +1772,11 @@
       "id": "presenza",
       "type": "appearance",
       "base": {
-       "revision": "c-podesta-presenza-r1"
+       "revision": "c-podesta-1201-r1"
       },
-      "year": 1250,
+      "year": 1201,
       "precision": "conventional",
-      "label": "XIII secolo, anno convenzionale"
+      "label": "XIII secolo, dal 1201"
      }
     ],
     "certainty": {
@@ -1883,11 +1869,11 @@
       "id": "presenza",
       "type": "appearance",
       "base": {
-       "revision": "c-arengo-r1"
+       "revision": "c-arengo-1201-r1"
       },
-      "year": 1250,
+      "year": 1201,
       "precision": "conventional",
-      "label": "Con il palazzo, anno convenzionale"
+      "label": "XIII secolo, dal 1201"
      }
     ],
     "certainty": {
@@ -4662,15 +4648,14 @@
     },
     "phases": [
      {
-      "id": "cantiere",
-      "type": "construction",
-      "from": 1228,
-      "to": 1240,
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1221,
       "precision": "estimated",
-      "label": "1228–1240",
-      "note": "Intervallo del cartiglio. Altre pagine anticipano l'avvio al 1221.",
+      "label": "1221, contro il cartiglio",
+      "note": "Treccani e la scheda narrativa. Il cartiglio dà 1228–1240 e non è unito a questo avvio.",
       "base": {
-       "revision": "c-domenico-cantiere-r1"
+       "revision": "c-domenico-1221-r1"
       }
      },
      {

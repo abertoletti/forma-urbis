@@ -6,7 +6,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Grandi colloca l'acquisto delle case e l'apertura della piazza pubblica nei primi anni del Duecento, senza un anno. Il 1210 è solo l'anno di navigazione scelto dentro quel periodo.",
+  "rationale": "Grandi colloca l'apertura nei primi anni del Duecento, senza un anno e senza una seconda data con cui fare una media. Il 1210 è l'anno convenzionale per quell'espressione.",
   "evidence": [
    "grandi-piazza"
   ],
@@ -133,7 +133,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Art Bonus data al 1488 la ricostruzione in muratura della rocchetta. L'articolo Welcome dice che la rocchetta merlata fu aggiunta verso la metà del Quattrocento. Si naviga il 1488 e si tiene la formula più vaga come lettura diversa, non come secondo cantiere.",
+  "rationale": "Si usa il 1488 (scheda Art Bonus del Comune: rocchetta rifatta in muratura). L'articolo Welcome dice verso la metà del Quattrocento, senza un anno. Non si sposta il 1488 verso quella formula.",
   "evidence": [
    "art-asinelli",
    "blog-asinelli-1398"
@@ -222,7 +222,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "La frase principale di Marchi e l'articolo Welcome datano il taglio al 1353. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355. La scheda luogo dice metà del XIV secolo. Si naviga il 1353, dentro l'intervallo 1350-1355.",
+  "rationale": "Si usa il 1353 (Marchi et al. 2019, studio con rilievi: demolita fino a 48 metri). Lo stesso studio cita anche il 1350. Art Bonus dà il 1355. La scheda luogo dice metà del XIV secolo. L'articolo Welcome concorda sul 1353. Non si fa la media fra 1350 e 1355.",
   "evidence": [
    "marchi-altezze",
    "blog-garisenda",
@@ -246,7 +246,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Si disegnano 48 metri, la quota dopo il taglio nella frase principale di Marchi, vicina al tag OSM. Art Bonus e la scheda luogo dicono 47 metri. L'articolo Welcome dice 47,50 e un abbassamento di circa 12 metri, che da 60 porterebbe a 48 e non a 47,50.",
+  "rationale": "Si usano 48 metri (Marchi et al. 2019). Art Bonus e la scheda luogo danno 47 metri. L'articolo Welcome dà 47,50 metri e un taglio di circa 12 metri, che da 60 metri porterebbe a 48. Le quote sono vicine: non si fa la media, si tiene la quota dello studio.",
   "evidence": [
    "marchi-altezze",
    "art-garisenda",
@@ -366,7 +366,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno di navigazione per «inizio del Duecento». Non è la data di costruzione, che non è nelle fonti lette.",
+  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno convenzionale per «inizio del Duecento». Non è la media di due date e non è la data di costruzione, assente dalle fonti lette.",
   "evidence": [
    "blog-orologio"
   ],
@@ -413,7 +413,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Grandi data al 1286 l'acquisizione della casa di Accursio, primo edificio del palazzo comunale. La scheda Salaborsa, citando Bottino e Caliceti, data al 1287 la vendita del terreno da parte di Francesco Accursio. Si naviga il 1286. Nessuna delle due pagine è l'atto.",
+  "rationale": "Si usa il 1286 (Grandi, Enciclopedia dell'Arte Medievale: il comune acquisì la casa di Accursio). La scheda Salaborsa, citando Bottino e Caliceti, volume non aperto, data al 1287 la vendita del terreno da parte di Francesco Accursio. Non si media in un 1286,5. Possono essere due atti diversi.",
   "evidence": [
    "grandi-accursio",
    "sala-accursio-1287"
@@ -713,7 +713,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Galli individua la conclusione intorno al 1390. Il Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226, senza scrivere il 1376. Si tiene il 1390 come evento.",
+  "rationale": "Si usa il 1390 circa di Galli, Grilli e Lugli 2006, studio sulle mura. La pagina del Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226 e non scrive il 1376. Non si calcola quell'anno al posto del 1390.",
   "evidence": [
    "galli-tre-cerchia",
    "comune-1226"
@@ -730,7 +730,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "Galli scrive 420 ettari. Il Comune scrive 400. Il poligono schematico sulle dodici porte è un controllo del disegno, non la misura storica.",
+  "rationale": "Si usano 420 ettari (Galli, Grilli e Lugli 2006). La pagina del Comune scrive 400. Non sono abbastanza vicini per una media, e il poligono sulle dodici porte, circa 381 ettari, è solo un controllo del disegno.",
   "evidence": [
    "galli-tre-cerchia",
    "schema-porte",
@@ -1063,7 +1063,7 @@
   "state": "proposed",
   "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
   "date": "2026-12-15",
-  "rationale": "La voce dice che gli edifici sono in massima parte dei secoli XI-XII e che la fondazione al V secolo è tradizione. Il 1100 è convenzionale. La pianta è quella di oggi.",
+  "rationale": "La voce Treccani dice che gli edifici sono in massima parte dei secoli XI-XII. Il 1100 è l'inizio del XII secolo, uno dei due secoli nominati, non la media fra 1001 e 1200. La fondazione al V secolo resta tradizione. La pianta è quella di oggi.",
   "evidence": [
    "treccani-chiese"
   ],
@@ -1104,5 +1104,279 @@
    "osm-nuovi": "supporting"
   },
   "openQuestions": "Non confrontati con le tavole del Conti."
+ },
+ {
+  "id": "c-asinelli-cantiere-r2",
+  "claim": "c-asinelli-cantiere",
+  "previous": "c-asinelli-cantiere-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1109–1119 della scheda comunale è sostituito dall'intervallo riferito nel paper di Marchi.",
+  "evidence": [
+   "marchi-date",
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data",
+   "grandi-asinelli"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-asinelli": "opposing",
+   "luogo-asinelli": "opposing",
+   "blog-asinelli-data": "opposing",
+   "grandi-asinelli": "context"
+  },
+  "replacedBy": "c-asinelli-tl"
+ },
+ {
+  "id": "c-asinelli-tl-r1",
+  "claim": "c-asinelli-tl",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si usa 1075–1100 (Marchi et al. 2019, che riferisce la termoluminescenza di Bergonzoni 1991, volume non aperto). Lo stesso studio dice che i tempi esatti sono incerti, fra la fine dell'XI e l'inizio del XII secolo. Art Bonus e la scheda luogo di Bologna Welcome danno 1109–1119. L'articolo Welcome colloca l'Asinelli nella seconda metà dell'XI secolo. Non si fa la media. Grandi parla della fine del secolo XI, senza gli estremi 1075 e 1100.",
+  "evidence": [
+   "marchi-date",
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data",
+   "grandi-asinelli"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-asinelli": "opposing",
+   "luogo-asinelli": "opposing",
+   "blog-asinelli-data": "opposing",
+   "grandi-asinelli": "context"
+  },
+  "openQuestions": "Bergonzoni 1991, citato da Marchi per la termoluminescenza, non è stato aperto."
+ },
+ {
+  "id": "c-garisenda-cantiere-r2",
+  "claim": "c-garisenda-cantiere",
+  "previous": "c-garisenda-cantiere-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1109–1119 comunale è sostituito dall'unico intervallo numerico che Marchi riferisce per le due torri.",
+  "evidence": [
+   "marchi-date",
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-garisenda": "opposing",
+   "luogo-garisenda": "opposing",
+   "blog-garisenda": "opposing"
+  },
+  "replacedBy": "c-garisenda-tl"
+ },
+ {
+  "id": "c-garisenda-tl-r1",
+  "claim": "c-garisenda-tl",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Marchi et al. 2019 collocano la Garisenda pochi anni prima dell'Asinelli datata, nello stesso passo, al 1075–1100, senza un anno proprio. Non si anticipa di un numero inventato: in scena vale lo stesso intervallo, che è l'unico intervallo numerico del paper. Art Bonus dà 1109–1119 e la dice degli stessi anni. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100. Non si fa la media.",
+  "evidence": [
+   "marchi-date",
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-garisenda": "opposing",
+   "luogo-garisenda": "opposing",
+   "blog-garisenda": "opposing"
+  },
+  "openQuestions": "Bergonzoni 1991, citato da Marchi per la termoluminescenza, non è stato aperto. «Pochi anni prima» non è stato convertito in un numero."
+ },
+ {
+  "id": "c-asinelli-innalzamento-r2",
+  "claim": "c-asinelli-innalzamento",
+  "previous": "c-asinelli-innalzamento-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1200 era la media fra XII e XIII secolo. Si sostituisce con il 1300, ultimo anno di quel periodo.",
+  "evidence": [
+   "marchi-altezze",
+   "art-asinelli"
+  ],
+  "roles": {
+   "marchi-altezze": "supporting",
+   "art-asinelli": "opposing"
+  },
+  "replacedBy": "c-asinelli-quota"
+ },
+ {
+  "id": "c-asinelli-quota-r1",
+  "claim": "c-asinelli-quota",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Nessuna fonte letta dà l'anno dell'innalzamento a 97,2 metri. Non si usa il 1200, che era la media fra XII e XIII secolo. Si usa il 1300, ultimo anno del periodo scritto da Marchi et al. 2019 («anno non identificato fra XII e XIII secolo»). Art Bonus non dà un anno: dice «già dal secolo successivo» rispetto al cantiere 1109–1119.",
+  "evidence": [
+   "marchi-altezze",
+   "art-asinelli"
+  ],
+  "roles": {
+   "marchi-altezze": "supporting",
+   "art-asinelli": "context"
+  },
+  "openQuestions": "Manca l'anno dell'innalzamento. Il 1300 non è il cantiere."
+ },
+ {
+  "id": "c-podesta-presenza-r2",
+  "claim": "c-podesta-presenza",
+  "previous": "c-podesta-presenza-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1250 era la media del XIII secolo. Si sostituisce con il 1201, primo anno del secolo.",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting",
+   "sala-podesta-lunga": "supporting"
+  },
+  "replacedBy": "c-podesta-1201"
+ },
+ {
+  "id": "c-podesta-1201-r1",
+  "claim": "c-podesta-1201",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Le schede Salaborsa dicono il XIII secolo e non un anno. Non si usa il 1250, media del secolo. Si usa il 1201, primo anno del XIII secolo indicato dalle schede. Non è la data di un atto.",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting",
+   "sala-podesta-lunga": "supporting"
+  }
+ },
+ {
+  "id": "c-arengo-r2",
+  "claim": "c-arengo",
+  "previous": "c-arengo-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1250 era la media del secolo. Si sostituisce con il 1201.",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting"
+  },
+  "replacedBy": "c-arengo-1201"
+ },
+ {
+  "id": "c-arengo-1201-r1",
+  "claim": "c-arengo-1201",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda breve erige il palazzo nel XIII secolo insieme con la Torre dell'Arengo. Stesso anno convenzionale del salone, il 1201, primo anno del secolo. Non si usa il 1250. Nessuna fonte letta data la torre da sola.",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting"
+  }
+ },
+ {
+  "id": "c-domenico-cantiere-r2",
+  "claim": "c-domenico-cantiere",
+  "previous": "c-domenico-cantiere-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il cantiere 1228–1240 del cartiglio è sostituito dal 1221 della voce Treccani e dell'altra scheda.",
+  "evidence": [
+   "domenico-1221",
+   "treccani-chiese",
+   "domenico-1228"
+  ],
+  "roles": {
+   "domenico-1221": "supporting",
+   "treccani-chiese": "supporting",
+   "domenico-1228": "opposing"
+  },
+  "replacedBy": "c-domenico-1221"
+ },
+ {
+  "id": "c-domenico-1221-r1",
+  "claim": "c-domenico-1221",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si usa il 1221 (voce Treccani in linea e scheda Salaborsa: la nuova chiesa inizia subito dopo la morte di Reginaldo, il 6 agosto 1221). Il cartiglio Salaborsa dà 1228–1240. Non si uniscono il 1221 e il 1240 in un intervallo che nessuna fonte scrive, e non si fa la media. La pianta in scena è quella di oggi.",
+  "evidence": [
+   "domenico-1221",
+   "treccani-chiese",
+   "domenico-1228"
+  ],
+  "roles": {
+   "domenico-1221": "supporting",
+   "treccani-chiese": "supporting",
+   "domenico-1228": "opposing"
+  },
+  "openQuestions": "Ricci e Zucchini 2002, p. 41, e i volumi del cartiglio non sono stati aperti."
+ },
+ {
+  "id": "c-palazzo-1203-r2",
+  "claim": "c-palazzo-1203",
+  "previous": "c-palazzo-1203-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La formula «ultimato nel 1203» della pagina comunale è sostituita dalla terminazione letta da Bocchi. Il 1249 di Grandi resta un'altra fase.",
+  "evidence": [
+   "bocchi-1203",
+   "comune-1226",
+   "grandi-enzo"
+  ],
+  "roles": {
+   "bocchi-1203": "supporting",
+   "comune-1226": "opposing",
+   "grandi-enzo": "context"
+  },
+  "replacedBy": "c-palazzo-terminazione"
+ },
+ {
+  "id": "c-palazzo-terminazione-r1",
+  "claim": "c-palazzo-terminazione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si usa il 1203 di Bocchi, articolo scientifico: è la più antica terminazione davanti al primo palazzo pubblico, quindi il palazzo c'era già. Non è l'anno di ultimazione. La pagina del Comune dice ultimato nel 1203. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo: quell'anno resta sul palazzo di Re Enzo e non si media con il 1203.",
+  "evidence": [
+   "bocchi-1203",
+   "comune-1226",
+   "grandi-enzo"
+  ],
+  "roles": {
+   "bocchi-1203": "supporting",
+   "comune-1226": "opposing",
+   "grandi-enzo": "context"
+  },
+  "openQuestions": "Smurra e Venticelli, citati da Bocchi, e l'atto del 1203 non sono stati aperti."
  }
 ]

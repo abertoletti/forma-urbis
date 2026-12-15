@@ -9,7 +9,7 @@
    "grandi-piazza"
   ],
   "opposing": [],
-  "rationale": "Grandi colloca l'acquisto delle case e l'apertura della piazza pubblica nei primi anni del Duecento, senza un anno. Il 1210 è solo l'anno di navigazione scelto dentro quel periodo.",
+  "rationale": "Grandi colloca l'apertura nei primi anni del Duecento, senza un anno e senza una seconda data con cui fare una media. Il 1210 è l'anno convenzionale per quell'espressione.",
   "uncertainty": {
    "year": [
     1201,
@@ -162,7 +162,7 @@
   "opposing": [
    "blog-asinelli-1398"
   ],
-  "rationale": "Art Bonus data al 1488 la ricostruzione in muratura della rocchetta. L'articolo Welcome dice che la rocchetta merlata fu aggiunta verso la metà del Quattrocento. Si naviga il 1488 e si tiene la formula più vaga come lettura diversa, non come secondo cantiere.",
+  "rationale": "Si usa il 1488 (scheda Art Bonus del Comune: rocchetta rifatta in muratura). L'articolo Welcome dice verso la metà del Quattrocento, senza un anno. Non si sposta il 1488 verso quella formula.",
   "uncertainty": {
    "year": [
     1450,
@@ -267,7 +267,7 @@
    "art-garisenda",
    "luogo-garisenda"
   ],
-  "rationale": "La frase principale di Marchi e l'articolo Welcome datano il taglio al 1353. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355. La scheda luogo dice metà del XIV secolo. Si naviga il 1353, dentro l'intervallo 1350-1355.",
+  "rationale": "Si usa il 1353 (Marchi et al. 2019, studio con rilievi: demolita fino a 48 metri). Lo stesso studio cita anche il 1350. Art Bonus dà il 1355. La scheda luogo dice metà del XIV secolo. L'articolo Welcome concorda sul 1353. Non si fa la media fra 1350 e 1355.",
   "uncertainty": {
    "year": [
     1350,
@@ -296,7 +296,7 @@
    "luogo-garisenda",
    "blog-garisenda"
   ],
-  "rationale": "Si disegnano 48 metri, la quota dopo il taglio nella frase principale di Marchi, vicina al tag OSM. Art Bonus e la scheda luogo dicono 47 metri. L'articolo Welcome dice 47,50 e un abbassamento di circa 12 metri, che da 60 porterebbe a 48 e non a 47,50.",
+  "rationale": "Si usano 48 metri (Marchi et al. 2019). Art Bonus e la scheda luogo danno 47 metri. L'articolo Welcome dà 47,50 metri e un taglio di circa 12 metri, che da 60 metri porterebbe a 48. Le quote sono vicine: non si fa la media, si tiene la quota dello studio.",
   "title": "Altezza dopo il taglio",
   "category": "history",
   "precisionNote": "48 metri, con 47 e 47,50 in altre pagine"
@@ -436,7 +436,7 @@
    "blog-orologio"
   ],
   "opposing": [],
-  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno di navigazione per «inizio del Duecento». Non è la data di costruzione, che non è nelle fonti lette.",
+  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno convenzionale per «inizio del Duecento». Non è la media di due date e non è la data di costruzione, assente dalle fonti lette.",
   "uncertainty": {
    "year": [
     1201,
@@ -495,7 +495,7 @@
   "opposing": [
    "sala-accursio-1287"
   ],
-  "rationale": "Grandi data al 1286 l'acquisizione della casa di Accursio, primo edificio del palazzo comunale. La scheda Salaborsa, citando Bottino e Caliceti, data al 1287 la vendita del terreno da parte di Francesco Accursio. Si naviga il 1286. Nessuna delle due pagine è l'atto.",
+  "rationale": "Si usa il 1286 (Grandi, Enciclopedia dell'Arte Medievale: il comune acquisì la casa di Accursio). La scheda Salaborsa, citando Bottino e Caliceti, volume non aperto, data al 1287 la vendita del terreno da parte di Francesco Accursio. Non si media in un 1286,5. Possono essere due atti diversi.",
   "uncertainty": {
    "year": [
     1286,
@@ -850,7 +850,7 @@
   "opposing": [
    "comune-1226"
   ],
-  "rationale": "Galli individua la conclusione intorno al 1390. Il Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226, senza scrivere il 1376. Si tiene il 1390 come evento.",
+  "rationale": "Si usa il 1390 circa di Galli, Grilli e Lugli 2006, studio sulle mura. La pagina del Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226 e non scrive il 1376. Non si calcola quell'anno al posto del 1390.",
   "uncertainty": {
    "year": [
     1376,
@@ -878,7 +878,7 @@
   "opposing": [
    "comune-1226"
   ],
-  "rationale": "Galli scrive 420 ettari. Il Comune scrive 400. Il poligono schematico sulle dodici porte è un controllo del disegno, non la misura storica.",
+  "rationale": "Si usano 420 ettari (Galli, Grilli e Lugli 2006). La pagina del Comune scrive 400. Non sono abbastanza vicini per una media, e il poligono sulle dodici porte, circa 381 ettari, è solo un controllo del disegno.",
   "title": "Superficie della terza cerchia",
   "category": "history",
   "precisionNote": "420 ettari in Galli, 400 nella pagina del Comune"
@@ -1245,7 +1245,7 @@
    "treccani-chiese"
   ],
   "opposing": [],
-  "rationale": "La voce dice che gli edifici sono in massima parte dei secoli XI-XII e che la fondazione al V secolo è tradizione. Il 1100 è convenzionale. La pianta è quella di oggi.",
+  "rationale": "La voce Treccani dice che gli edifici sono in massima parte dei secoli XI-XII. Il 1100 è l'inizio del XII secolo, uno dei due secoli nominati, non la media fra 1001 e 1200. La fondazione al V secolo resta tradizione. La pianta è quella di oggi.",
   "uncertainty": {
    "year": [
     1001,
@@ -1294,5 +1294,202 @@
   },
   "category": "history",
   "precisionNote": "Tracciati OSM, non un censimento"
+ },
+ {
+  "id": "c-asinelli-tl",
+  "subject": "asinelli",
+  "property": "constructionPeriod",
+  "value": [
+   1075,
+   1100
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "rationale": "Si usa 1075–1100 (Marchi et al. 2019, che riferisce la termoluminescenza di Bergonzoni 1991, volume non aperto). Lo stesso studio dice che i tempi esatti sono incerti, fra la fine dell'XI e l'inizio del XII secolo. Art Bonus e la scheda luogo di Bologna Welcome danno 1109–1119. L'articolo Welcome colloca l'Asinelli nella seconda metà dell'XI secolo. Non si fa la media. Grandi parla della fine del secolo XI, senza gli estremi 1075 e 1100.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1119
+   ],
+   "to": [
+    1100,
+    1119
+   ]
+  },
+  "title": "Cantiere dell'Asinelli secondo il paper",
+  "dating": {
+   "label": "1075–1100 riferiti, contro il 1109–1119",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo di termoluminescenza riferito, non riletto sul volume"
+ },
+ {
+  "id": "c-garisenda-tl",
+  "subject": "garisenda",
+  "property": "constructionPeriod",
+  "value": [
+   1075,
+   1100
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "rationale": "Marchi et al. 2019 collocano la Garisenda pochi anni prima dell'Asinelli datata, nello stesso passo, al 1075–1100, senza un anno proprio. Non si anticipa di un numero inventato: in scena vale lo stesso intervallo, che è l'unico intervallo numerico del paper. Art Bonus dà 1109–1119 e la dice degli stessi anni. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100. Non si fa la media.",
+  "uncertainty": {
+   "from": [
+    1075,
+    1119
+   ],
+   "to": [
+    1100,
+    1119
+   ]
+  },
+  "title": "Cantiere della Garisenda secondo il paper",
+  "dating": {
+   "label": "1075–1100, pochi anni prima non quantificati",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Stesso intervallo riferito per l'Asinelli, senza spostamento inventato"
+ },
+ {
+  "id": "c-asinelli-quota",
+  "subject": "asinelli",
+  "property": "transformation",
+  "value": 1300,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-altezze"
+  ],
+  "opposing": [],
+  "rationale": "Nessuna fonte letta dà l'anno dell'innalzamento a 97,2 metri. Non si usa il 1200, che era la media fra XII e XIII secolo. Si usa il 1300, ultimo anno del periodo scritto da Marchi et al. 2019 («anno non identificato fra XII e XIII secolo»). Art Bonus non dà un anno: dice «già dal secolo successivo» rispetto al cantiere 1109–1119.",
+  "uncertainty": {
+   "year": [
+    1101,
+    1300
+   ]
+  },
+  "title": "Innalzamento dell'Asinelli",
+  "dating": {
+   "label": "Anno non identificato, fra XII e XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Ultimo anno del periodo, non la data del cantiere"
+ },
+ {
+  "id": "c-podesta-1201",
+  "subject": "podesta",
+  "property": "presence-start",
+  "value": 1201,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "opposing": [],
+  "rationale": "Le schede Salaborsa dicono il XIII secolo e non un anno. Non si usa il 1250, media del secolo. Si usa il 1201, primo anno del XIII secolo indicato dalle schede. Non è la data di un atto.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Palazzo del Podestà",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Primo anno del secolo, non un atto"
+ },
+ {
+  "id": "c-arengo-1201",
+  "subject": "arengo",
+  "property": "presence-start",
+  "value": 1201,
+  "precision": "conventional",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "opposing": [],
+  "rationale": "La scheda breve erige il palazzo nel XIII secolo insieme con la Torre dell'Arengo. Stesso anno convenzionale del salone, il 1201, primo anno del secolo. Non si usa il 1250. Nessuna fonte letta data la torre da sola.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Torre dell'Arengo",
+  "dating": {
+   "label": "XIII secolo",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Primo anno del secolo, insieme con il palazzo"
+ },
+ {
+  "id": "c-domenico-1221",
+  "subject": "san-domenico",
+  "property": "presence-start",
+  "value": 1221,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "opposing": [
+   "domenico-1228"
+  ],
+  "rationale": "Si usa il 1221 (voce Treccani in linea e scheda Salaborsa: la nuova chiesa inizia subito dopo la morte di Reginaldo, il 6 agosto 1221). Il cartiglio Salaborsa dà 1228–1240. Non si uniscono il 1221 e il 1240 in un intervallo che nessuna fonte scrive, e non si fa la media. La pianta in scena è quella di oggi.",
+  "uncertainty": {
+   "year": [
+    1221,
+    1228
+   ]
+  },
+  "title": "Avvio di San Domenico",
+  "dating": {
+   "label": "1221, contro il 1228–1240 del cartiglio",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di due pagine, non di un atto aperto"
+ },
+ {
+  "id": "c-palazzo-terminazione",
+  "subject": "piazza",
+  "property": "event",
+  "value": 1203,
+  "precision": "estimated",
+  "evidence": [
+   "bocchi-1203"
+  ],
+  "opposing": [
+   "comune-1226"
+  ],
+  "rationale": "Si usa il 1203 di Bocchi, articolo scientifico: è la più antica terminazione davanti al primo palazzo pubblico, quindi il palazzo c'era già. Non è l'anno di ultimazione. La pagina del Comune dice ultimato nel 1203. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo: quell'anno resta sul palazzo di Re Enzo e non si media con il 1203.",
+  "title": "Terminazione davanti al primo palazzo pubblico",
+  "dating": {
+   "label": "1203",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Termine letto in Bocchi, non l'atto"
  }
 ]
