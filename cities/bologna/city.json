@@ -1,0 +1,42 @@
+{
+ "protocol": "2.1",
+ "id": "bologna",
+ "name": "Bologna",
+ "istat": "037006",
+ "description": "Il centro storico dentro la terza cerchia, con le mura e, in maggiore dettaglio, Piazza Maggiore, i palazzi civici, San Petronio e le Due Torri.",
+ "origin": [
+  11.34311,
+  44.49369
+ ],
+ "years": [
+  1080,
+  2026
+ ],
+ "collections": {
+  "sources": "research/sources.json",
+  "evidence": "research/evidence.json",
+  "claims": "research/claims.json",
+  "revisions": "research/revisions.json",
+  "scenes": "scenes.json"
+ },
+ "legend": {
+  "volume": "Volume sulla pianta di oggi, oppure fascia schematica della cinta",
+  "estimate": "Cantiere: la quota cresce in modo lineare fra i due anni, ed è una convenzione di lettura",
+  "shell": "Ingombro finale durante il cantiere",
+  "hypothesis": "Quota o anno scelti in assenza di una misura o di un atto",
+  "scaffolding": "Ponteggi e operai illustrativi, non documentati per questi cantieri",
+  "outline": "Sagoma attuale",
+  "note": "Mura e porte sono schematiche, ancorate alle fonti e alle porte di oggi. Strade, isolati e canali (Reno, Savena, Moline, Navile, Cavaticcio) sono la base OpenStreetMap del 15 dicembre 2026, uguale in ogni anno e spegnibile. I portici non hanno una fase propria."
+ },
+ "credits": [
+  {
+   "label": "Piante",
+   "holder": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL"
+  }
+ ],
+ "context": {
+  "urban": "urban-context.json"
+ }
+}

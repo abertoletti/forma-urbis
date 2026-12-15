@@ -1,0 +1,299 @@
+[
+ {
+  "id": "grandi-piazza",
+  "source": "grandi-1992",
+  "locator": "Storia e urbanistica, capoverso che inizia con «Nei primi anni del Duecento»",
+  "observation": "Il comune costruì la nuova sede all'incrocio del decumano e del cardine massimo e acquistò case e terreni per aprirvi davanti la piazza pubblica, l'odierna Piazza Maggiore.",
+  "limits": "Datazione per periodo («primi anni del Duecento»), senza un anno. Non descrive l'estensione della piazza di allora. La piazza del mercato del 1219-1221, nello stesso capoverso, è un altro spazio, fuori dalle mura dei Torresotti."
+ },
+ {
+  "id": "grandi-enzo",
+  "source": "grandi-1992",
+  "locator": "Storia e urbanistica, stesso capitolo, frase sul 1249",
+  "observation": "Nel 1249 i Bolognesi rinchiusero Enzo, figlio di Federico II, nel palazzo del Comune appena terminato, e ve lo tennero fino alla morte nel 1272. L'edificio, al centro di Piazza Maggiore, si chiama ancora palazzo di re Enzo.",
+  "limits": "Il passo data la prigionia e dice il palazzo appena terminato. Non dà l'anno di avvio del cantiere, né una misura, né le aggiunte successive."
+ },
+ {
+  "id": "grandi-accursio",
+  "source": "grandi-1992",
+  "locator": "Storia e urbanistica, frase immediatamente successiva a quella su re Enzo",
+  "observation": "Nel 1286 il comune acquisì la casa che era stata di Accursio e ne fece il primo edificio dell'attuale palazzo Comunale, che ne conserva il nome.",
+  "limits": "Un solo anno, senza il documento. Altre schede lette dicono 1287. Non descrive la pianta."
+ },
+ {
+  "id": "grandi-asinelli",
+  "source": "grandi-1992",
+  "locator": "Storia e urbanistica, capoverso sulla fine del secolo XI",
+  "observation": "La costruzione della torre degli Asinelli risale alla fine del secolo XI. È detta la più antica torre bolognese. La mancanza di documentazione non permette di sapere se l'origine fu pubblica o privata.",
+  "limits": "Non cita il 1109 né il 1119, non dà un'altezza e non nomina la Garisenda in questo passo. «Fine del secolo XI» non è un intervallo di cantiere."
+ },
+ {
+  "id": "grandi-petronio",
+  "source": "grandi-1992",
+  "locator": "Architettura, capoverso su San Petronio nel Trecento",
+  "observation": "Il 7 giugno 1390 fu posta la prima pietra. L'8 agosto 1392 si collaudò il modello praticabile. Il 14 gennaio 1393 Antonio fu nominato caput et magister totius laborerii. Nel 1401 erano già costruite le due prime campate verso la piazza, quattro cappelle per parte. L'altezza della navata centrale e la terminazione, transetto compreso, restano discusse perché modelli e disegni sono perduti.",
+  "limits": "Voce enciclopedica, non l'atto notarile. Il passo non misura la navata e non dice che nel 1401 la chiesa avesse già la pianta di oggi."
+ },
+ {
+  "id": "dbi-1390",
+  "source": "ghidiglia-1961",
+  "locator": "Capoversi sul 1390 (31 gennaio, 26 febbraio, 3 giugno e prima pietra)",
+  "observation": "Il 31 gennaio 1390 il Consiglio dei Seicento deliberò di erigere la chiesa. Il 26 febbraio incaricò Antonio del modello secondo Andrea Manfredi. Il 3 giugno lo nominò capomastro. Quattro giorni dopo fu posta la prima pietra. In quattro mesi si era espropriata l'area e si erano rase case, torri e chiese.",
+  "limits": "Biografia del 1961 che rinvia a Guidicini e ad altri repertori. Gli atti non sono stati riletti. Il giorno è dedotto da «quattro giorni dopo» il 3 giugno."
+ },
+ {
+  "id": "dbi-campate",
+  "source": "ghidiglia-1961",
+  "locator": "Capoverso sulla direzione del cantiere dopo il 1391",
+  "observation": "Il primo valico fu compiuto nel 1393 e il successivo dal 1397 al 1400. Il basamento fu eseguito nel 1401-1402 dai tagliapietre veneziani. La morte di Antonio si può solo collocare tra l'aprile 1401 e il settembre 1402: la data 26 giugno 1402 è detta un'ipotesi arbitraria di Ricci.",
+  "limits": "Non è un giornale di cantiere. Non fissa l'altezza né la pianta delle campate."
+ },
+ {
+  "id": "dbi-mercanzia",
+  "source": "ghidiglia-1961",
+  "locator": "Primo capoverso biografico, anno 1384",
+  "observation": "Nel 1384, come gonfaloniere del popolo, Antonio fu preposto insieme con Lorenzo da Bagnomarino ai lavori della loggia della Mercanzia, poi proseguita dal solo Lorenzo.",
+  "limits": "Data un incarico, non la posa della prima pietra né la fine dei lavori. La frase sui Notai è un'altra notizia dello stesso capoverso."
+ },
+ {
+  "id": "dbi-notai",
+  "source": "ghidiglia-1961",
+  "locator": "Primo capoverso, frase sul palazzo dei Notai",
+  "observation": "Nel palazzo dei Notai, iniziato nella parte più antica verso San Petronio nel 1381 sotto Berto Cavalletto e Lorenzo da Bagnomarino, Antonio disegnò le finestre sulla piazza.",
+  "limits": "Data l'avvio della parte più antica, non il completamento dell'edificio che si vede oggi."
+ },
+ {
+  "id": "art-asinelli",
+  "source": "art-bonus",
+  "locator": "Descrizione di carattere storico artistico",
+  "observation": "La Torre degli Asinelli fu innalzata tra il 1109 e il 1119. Passò al Comune, che la elevò oltre gli originari 60 metri già dal secolo successivo. Oggi è alta 97,2 metri e ha 498 gradini. La rocchetta alla base, prima in legno, fu rifatta in muratura nel 1488.",
+  "limits": "Testo di una scheda di raccolta fondi, senza rimando a un documento o a un rilievo. «Già dal secolo successivo» non è un anno. I 60 metri sono detti originari, non misurati qui."
+ },
+ {
+  "id": "art-garisenda",
+  "source": "art-bonus",
+  "locator": "Stessa descrizione, periodo sulla Garisenda",
+  "observation": "La Garisenda fu edificata negli stessi anni da Filippo e Oddo dei Garisendi, alta in origine circa 60 metri. Per un cedimento durante la costruzione è sempre stata inclinata. Fu abbassata nel 1355 agli attuali 47 metri.",
+  "limits": "Stesso genere di testo. «Circa 60» e «attuali 47 metri» non sono accompagnati da un rilievo. Altre letture datano il taglio al 1350 o al 1353 e danno 48 metri o 47,50."
+ },
+ {
+  "id": "marchi-date",
+  "source": "marchi-2019",
+  "locator": "Section 2, Historical background, primo capoverso sulle due torri",
+  "observation": "Entrambe le torri furono costruite fra la fine dell'XI e l'inizio del XII secolo, ma i tempi esatti sono incerti. Prove di termoluminescenza sui mattoni, riferite a Bergonzoni 1991, collocherebbero l'Asinelli intorno al 1075-1100 e la Garisenda pochi anni prima.",
+  "limits": "Si legge il riassunto di Marchi, non l'articolo di Bergonzoni 1991 né Roversi 1989, citati e non aperti. La termoluminescenza non è ridiscussa qui."
+ },
+ {
+  "id": "marchi-altezze",
+  "source": "marchi-2019",
+  "locator": "Section 2, capoverso che inizia con «Originally, the Garisenda Tower was 60 m high»",
+  "observation": "La Garisenda era alta 60 metri e nel 1353 fu parzialmente demolita fino a 48 metri per la pendenza pericolosa. Gli storici direbbero che anche l'Asinelli era alta 60 metri e che, in un anno non identificato fra XII e XIII secolo, fu portata agli attuali 97,20 metri.",
+  "limits": "Il paper è geotecnico: riferisce gli storici e non pubblica il documento del taglio. Nello stesso paragrafo, più sotto, il 1350 compare al posto del 1353."
+ },
+ {
+  "id": "marchi-1350",
+  "source": "marchi-2019",
+  "locator": "Section 2, frase «after the demolition of the Garisenda top part in 1350»",
+  "observation": "Dopo avere scritto 1353, il testo parla della demolizione della parte alta della Garisenda nel 1350 e dice che in seguito non ci furono interventi strutturali significativi sulle due torri, a parte edifici addossati.",
+  "limits": "Contraddizione interna allo stesso articolo, non risolta nel testo. Non si è letta la didascalia della figura 2, che il paper indica come cronologia schematica."
+ },
+ {
+  "id": "marchi-fondazioni",
+  "source": "marchi-2019",
+  "locator": "Capoversi sulla geometria delle fondazioni (Asinelli; poi Garisenda)",
+  "observation": "La fondazione dell'Asinelli è un blocco di calce e ciottoli profondo 6,5 metri e largo 10,45. Il blocco della Garisenda è un parallelepipedo a base quadrata largo 8,75 metri e alto 3,30, con il piano di posa a 5,6 metri dal suolo. Le misure vengono da indagini georadar, sondaggi inclinati e un carotaggio del 2016.",
+  "limits": "Sono misure delle fondazioni, non del fusto fuori terra. Non sostituiscono la pianta OSM usata in scena. I rapporti di sondaggio non sono stati riletti."
+ },
+ {
+  "id": "luogo-asinelli",
+  "source": "welcome-luogo",
+  "locator": "Sezione Torre degli Asinelli",
+  "observation": "La torre fu costruita tra il 1109 e il 1119 dalla famiglia omonima e passò al Comune già nel secolo successivo. L'altezza indicata è 97,20 metri, con 498 gradini.",
+  "limits": "Scheda turistica, senza documento. Sulla data contrasta con l'articolo dello stesso ente, che parla della seconda metà dell'XI secolo."
+ },
+ {
+  "id": "luogo-garisenda",
+  "source": "welcome-luogo",
+  "locator": "Sezione Torre Garisenda",
+  "observation": "La Garisenda è coeva all'Asinelli, alta 47 metri, abbassata per timore di crollo a metà del XIV secolo. La pendenza è ricordata con il canto XXXI dell'Inferno.",
+  "limits": "Non dà l'anno del taglio né distingue 47 da 47,50 o 48. «Coeva» non è un intervallo misurato."
+ },
+ {
+  "id": "blog-asinelli-data",
+  "source": "welcome-blog",
+  "locator": "Scheda Torre degli Asinelli, prima frase",
+  "observation": "La torre, alta 97,20 metri, fu probabilmente eretta a scopo difensivo per volere imperiale nella seconda metà dell'XI secolo, e dall'inizio del XII appartenne agli Asinelli.",
+  "limits": "Articolo turistico. «Probabilmente» e «seconda metà dell'XI secolo» non fissano il 1109. La leggenda degli asinelli è raccontata come leggenda e non è usata."
+ },
+ {
+  "id": "blog-asinelli-1398",
+  "source": "welcome-blog",
+  "locator": "Stessa scheda, frase sull'incendio del 1398",
+  "observation": "Nel 1398 un incendio distrusse la struttura lignea interna e fuse in parte i muri di selenite alla base. Poi si fecero scale in muratura e una volta a 30 metri. Verso la metà del Quattrocento fu aggiunta la rocchetta merlata. Lo spiombo indicato è di 2,25 metri.",
+  "limits": "Non data le scale né la volta. «Metà del Quattrocento» è meno preciso del 1488 della scheda Art Bonus. Lo spiombo non è riportato in geometria: il kit non ha un prisma inclinato."
+ },
+ {
+  "id": "blog-garisenda",
+  "source": "welcome-blog",
+  "locator": "Scheda Torre Garisenda",
+  "observation": "Alta oggi 47,50 metri, edificata intorno al 1100, in origine circa 60 metri, con spiombo di 3,22 metri (4 gradi). Nel 1293 il Comune decise di abbatterla e offrì l'acquisto ai Garisendi; un anno dopo, senza il denaro, lasciò cadere l'idea. Nel 1353 Giovanni Visconti da Oleggio la fece abbassare di circa 12 metri, senza demolirla.",
+  "limits": "Articolo turistico. 60 meno circa 12 non coincide con 47,50. Il 1293 è una decisione non eseguita, non un abbattimento. Dante è solo richiamato, senza i versi."
+ },
+ {
+  "id": "blog-orologio",
+  "source": "welcome-blog",
+  "locator": "Scheda Torre dell'Orologio o Accursi",
+  "observation": "La torre, sul lato medievale di Palazzo d'Accursio, è alta 46 metri compresa la lanterna. Più volte rimaneggiata, all'inizio del Duecento era già dei beni del giurista Accursio. L'orologio meccanico che le dà il nome è del 1451.",
+  "limits": "Non è un rilievo. I 46 metri includono la lanterna, aggiunta rispetto al fusto duecentesco, di cui non è data l'altezza. Il tag OSM height della stessa torre vale 20, non usato per il volume."
+ },
+ {
+  "id": "welcome-fontana",
+  "source": "welcome-nettuno",
+  "locator": "Primo capoverso della scheda",
+  "observation": "La fontana, in marmo e bronzo, fu costruita dal Giambologna su progetto di Tommaso Laureti tra il 1563 e il 1566.",
+  "limits": "Unica fonte letta per l'intervallo. Non si è aperto un contratto o una delibera. Non dà l'altezza del gruppo scultoreo."
+ },
+ {
+  "id": "opd-storia",
+  "source": "opificio",
+  "locator": "Informazioni storico-descrittive",
+  "observation": "Il 7 giugno 1390 si pose la prima pietra sul lato meridionale di Piazza Maggiore. Sotto Antonio di Vincenzo (indicato 1350-1402) si costruirono facciata e fianchi, il basamento marmoreo, le volte delle navate minori, la copertura lignea della maggiore e un'abside provvisoria sulle prime due campate. A metà Cinquecento era chiaro che la basilica non si sarebbe compiuta. Tra il 1653 e il 1663 si decise di chiuderla: abside semicircolare, altare maggiore, navate minori chiuse da muri rettilinei.",
+  "limits": "Sintesi dell'istituto di restauro per il cantiere della facciata. Non sostituisce il regesto della Fabbriceria, citato nella stessa pagina e non letto. Le date di Antonio sono fra parentesi, senza discussione."
+ },
+ {
+  "id": "portici-1390",
+  "source": "portici-petronio",
+  "locator": "Primo capoverso",
+  "observation": "Il 7 giugno 1390 è posta la prima pietra. Il Comune incarica Antonio di Vincenzo insieme con Andrea da Faenza. Sul sito c'erano case, torri e chiese. Il campanile, 65 metri, è costruito fra il 1481 e il 1492. La facciata è rimasta incompiuta. All'interno si aprono 11 cappelle per lato.",
+  "limits": "Pagina divulgativa del Comune che rinvia a Fini 2007, p. 179, non aperto. Non localizza il campanile sulla pianta, quindi non è disegnato."
+ },
+ {
+  "id": "sala-petronio",
+  "source": "salaborsa-petronio",
+  "locator": "Primo capoverso e citazione di Ricci e Zucchini",
+  "observation": "Il 26 febbraio 1390 il Consiglio dei Seicento chiese il modello ad Antonio di Vincenzo. La prima pietra fu posta il 7 giugno. I lavori proseguirono fino al 1663, poi il progetto iniziale fu abbandonato. Oggi la chiesa è lunga 130 metri. Il rivestimento marmoreo della facciata fu iniziato nel 1556. La facciata è incompiuta.",
+  "limits": "Scheda di biblioteca. I 130 metri e il 1663 arrivano attraverso la Guida di Ricci e Zucchini, pp. 12-19, non aperta. L'asse maggiore dell'anello OSM misura circa 136 metri: lo scarto non è spiegato."
+ },
+ {
+  "id": "sala-podesta-lunga",
+  "source": "salaborsa-podesta",
+  "locator": "Capoverso sulla facciata romanica",
+  "observation": "La facciata romanica verso Piazza Maggiore del palatium vetus, detto del secolo XIII, era nel 1484 tanto rovinata che Giovanni II Bentivoglio la fece rifare in forme rinascimentali secondo un progetto di Aristotele Fieravanti del 1472. I lavori finirono nel 1494, senza i trafori delle finestre e senza il cornicione.",
+  "limits": "La scheda breve dello stesso istituto dice «forse» sul progetto di Fieravanti. Il 1472 è la data del progetto, non dell'avvio in cantiere. Non cambia la pianta usata in scena."
+ },
+ {
+  "id": "sala-podesta-breve",
+  "source": "salaborsa-podesta-breve",
+  "locator": "Frase di apertura della scheda",
+  "observation": "Il palazzo fu eretto nel XIII secolo insieme con la Torre dell'Arengo e fu rinnovato, forse su progetto di Aristotele Fieravanti, a partire dal 1484.",
+  "limits": "Scheda breve. «XIII secolo» e «forse» sono meno precisi della scheda lunga. Nessuna misura."
+ },
+ {
+  "id": "sala-accursio-1425",
+  "source": "salaborsa-accursio",
+  "locator": "Primo capoverso, attribuito in pagina a Bernabei 1995, pp. 10-19",
+  "observation": "A metà del XIII secolo il Comune si trasferì nelle case d'Accursio presso la torre dell'orologio. Nel 1365 Androino de la Roche costruì le mura intorno al palazzo. La facciata di Fioravante Fioravanti è del 1425. Nel 1509 si fece la parte occidentale del cortile e lo scalone. Il resto verso Piazza Nettuno è di metà Cinquecento. Nel 1568 vi fu sistemato il giardino di Ulisse Aldrovandi. Sull'area del giardino, nel 1886, fu costruita la Sala Borsa.",
+  "limits": "Il volume Bernabei non è stato aperto: si legge la scheda che lo cita. Le fasi non sono separate nella pianta OSM, che è unica."
+ },
+ {
+  "id": "sala-accursio-1287",
+  "source": "salaborsa-accursio",
+  "locator": "Curiosità storiche, con rinvio a Bottino e Caliceti 2006, pp. 28-29",
+  "observation": "Il terreno del primo nucleo del palazzo municipale fu venduto nel 1287 al Comune da Francesco Accursio, figlio del giurista.",
+  "limits": "Il libro non è stato aperto. L'anno contrasta con il 1286 di Grandi. Non è detto se la vendita coincida con l'insediamento di metà Duecento."
+ },
+ {
+  "id": "sala-scavi-1360",
+  "source": "salaborsa-storia",
+  "locator": "Capoverso sui vicari pontifici dopo i Visconti",
+  "observation": "Nel 1360 Androino de la Roche acquistò 35 case sul lato nord per un giardino cinto da mura, sul modello del palazzo di Avignone.",
+  "limits": "Racconto della biblioteca sugli scavi, non l'atto di acquisto. L'anno non è lo stesso del 1365 della scheda sul palazzo. Il giardino non è disegnato."
+ },
+ {
+  "id": "sala-scavi-1245",
+  "source": "salaborsa-storia",
+  "locator": "Capoverso sulla ripresa del XIII secolo nell'area di Sala Borsa",
+  "observation": "Intorno al 1245, dopo la demolizione dei resti precedenti, il palazzo sul lato nord divenne una fabbrica tardoromanica con portico verso la piazza e merli. Le case vicine erano state, fra le altre, di Francesco Accursio.",
+  "limits": "«Intorno al 1245» non è un anno d'archivio. Riguarda il lato di Piazza Nettuno, non tutta la sagoma attuale. Non è trasformato in una fase geometrica."
+ },
+ {
+  "id": "origine-giorno",
+  "source": "origine-petronio",
+  "locator": "Trascrizione Guidicini, notizia «1390, 7, o 17 giugno, in martedì»",
+  "observation": "La trascrizione data la benedizione e la posa della pietra con le armi del Comune al 7 o al 17 giugno 1390, un martedì, dopo la messa in San Pietro, e descrive il corteo fino alla piazza.",
+  "limits": "È la trascrizione del sito, non il volume del 1869 e non l'atto. Il giorno oscilla; l'anno no. Il controllo che il 7 o il 17 giugno 1390 fosse martedì non è stato rifatto.",
+  "witness": "guidicini-1869",
+  "url": "https://www.originebologna.com/strade/piazza-maggiore-o-piazza-maggiore-nuova/basilica-di-san-petronio/"
+ },
+ {
+  "id": "dante-garisenda",
+  "source": "wikisource-inf31",
+  "locator": "Versi 136-138",
+  "observation": "«Qual pare a riguardar la Carisenda / sotto 'l chinato, quando un nuvol vada / sovr'essa sì, ched ella incontro penda». La torre, scritta Carisenda, serve da termine di paragone per Anteo che si china.",
+  "limits": "Trascrizione senza edizione critica dichiarata. Descrive la pendenza vista dal basso e non dà un angolo, un'altezza né una data. Il taglio della torre, nelle altre fonti, cade decenni dopo la stesura usuale del canto: questa bozza non ha verificato la cronologia del poema su un'edizione.",
+  "url": "https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXXI"
+ },
+ {
+  "id": "osm-origine",
+  "source": "osm-2026",
+  "locator": "Relation 12719090, place=square, anello esterno ways 25695243 e 943545461",
+  "observation": "Il centroide shoelace dell'anello è 11.34311220 est, 44.49368725 nord. Arrotondato a cinque decimali, come origine della città: 11.34311, 44.49369. Con la proiezione locale il centroide dell'anello cade a circa 0,2 m est e 0,1 m sud, per via dell'arrotondamento.",
+  "limits": "È la piazza lastricata di oggi, non l'estensione dei primi anni del Duecento. San Petronio, sul lato sud, occupa un'area che le fonti dicono edificata fino al 1390."
+ },
+ {
+  "id": "osm-piante",
+  "source": "osm-2026",
+  "locator": "Anelli degli edifici elencati nella versione della fonte, proiettati sull'origine",
+  "observation": "Le piante in scena sono quegli anelli, in metri locali arrotondati al decimo. San Petronio: asse maggiore circa 136 m e larghezza circa 74 m. Garisenda: circa 8,1 per 7,5 m. Asinelli: pentagono di lato circa 15 m, più largo di un solo fusto. Torre dell'Orologio: circa 10 per 12 m. Il tag height OSM vale 97 sull'Asinelli, 48 sulla Garisenda, 20 sull'Orologio, 40 sull'Arengo, 14 su Palazzo d'Accursio (con building:levels 6) e 14 sui Notai.",
+  "limits": "Piante e tag di oggi. Non provano la forma all'anno mostrato. Il tag 20 dell'Orologio contrasta con i 46 metri della scheda turistica. Il 14 metri di Accursio con sei piani è poco credibile come altezza di gronda e non è corretto a tavolino. La way 148889976, un secondo poligono detto Garisenda con height 52, è scartata."
+ },
+ {
+  "id": "galli-tre-cerchia",
+  "source": "galli-2006",
+  "locator": "Apertura e nota 2",
+  "observation": "Delle tre cerchie resta poco. La selenite è detta probabilmente del VII secolo; la nota rinvia a Roversi 1985, p. 15, che la colloca intorno alla metà di quel secolo. I torresotti sono realizzati dal 1176 e restano visibili nelle porte; il resto è inglobato nel tessuto. Nel 1226 si decide l'allargamento: da 113 ettari dei torresotti a 420. Prima fase in legno con fossato; dal 1327, sotto Bertrand de Poujet, la cinta è rifatta in muratura e il cantiere dura circa 60 anni. La conclusione è indicata intorno al 1390. Il castello di Porta Galliera, iniziato allora, è distrutto dai bolognesi nel 1334.",
+  "limits": "Le date di nota 2 sono di Galli, che rinvia a Fanti 2005 e a Poli 2002, non aperti. Roversi 1985, p. 15, è citato e non aperto. Il PDF non contiene un tracciato georeferenziato."
+ },
+ {
+  "id": "galli-1902",
+  "source": "galli-2006",
+  "locator": "Secondo e terzo capoverso, e nota 4",
+  "observation": "La terza circla è in gran parte demolita dal 20 gennaio 1902, dopo la delibera del Consiglio comunale del 27 dicembre 1901. La giunta dice che le mura possono essere in parte demolite e di non volerne un abbattimento generale. Restano tratti, in particolare da Porta San Donato a Porta Mascarella e tra Porta Lame e via Don Minzoni. Delle dodici porte ne restano dieci: il sindaco Golinelli fa abbattere San Mamolo e Sant'Isaia.",
+  "limits": "La delibera è citata tramite Roversi, atti del 27 dicembre 1901, p. 75, non letti qui. Il modello toglie l'intero anello schematico nel 1902 e non disegna i tratti superstiti uno per uno."
+ },
+ {
+  "id": "galli-sezione",
+  "source": "galli-2006",
+  "locator": "Sezione presso la Madonna del Soccorso e rilievo a Porta San Donato",
+  "observation": "In una sezione di cantiere del 1902 il fossato è largo al massimo 11,6 metri e profondo 3,77, e dista 7,30 metri dalle mura. In quel tratto le mura sono alte 8,0 metri e spesse 99 centimetri; in genere l'altezza è fra 6 e 9 metri. Presso Porta San Donato il muro accanto alla porta è alto 9,6 metri e spesso circa 0,95 metri.",
+  "limits": "Sono una sezione e un tratto, non la media di tutta la cinta. Il fossato non è disegnato. La fascia in scena è larga 6 metri solo per essere leggibile: non è lo spessore misurato."
+ },
+ {
+  "id": "galli-1250",
+  "source": "galli-2006",
+  "locator": "Capoverso sulle chiese addossate alle mura",
+  "observation": "Nel 1250 il Comune aveva già individuato la fascia interna di circonvallazione come zona di rispetto, con divieto di edificare. Le chiese lungo le mura sono una deroga, dal XV secolo.",
+  "limits": "Non è trascritto il provvedimento del 1250. La fascia non è un poligono in scena."
+ },
+ {
+  "id": "comune-1226",
+  "source": "comune-2016",
+  "locator": "Capoverso unico della pagina",
+  "observation": "Dal 1226 si comincia la terza cerchia: terrapieno, palancato di legno e fossato. Completata solo 150 anni dopo, la città raggiunge 400 ettari. La stessa pagina dice che si demolisce un quartiere per il Palazzo del Comune, ultimato nel 1203, e per la piazza antistante, l'odierna Piazza Maggiore.",
+  "limits": "Pagina senza note. I 150 anni portano al 1376 solo se si fa la somma: la pagina non scrive 1376. Il 1203 del palazzo non coincide con il 1249 di Grandi. I 400 ettari non coincidono con i 420 della nota di Galli."
+ },
+ {
+  "id": "sala-1902",
+  "source": "salaborsa-1902",
+  "locator": "Apertura della scheda, 20 gennaio 1902",
+  "observation": "Il 20 gennaio 1902 iniziano gli abbattimenti a porta Santo Stefano e a porta Lame, poi a Castiglione e a San Mamolo. Il piano prevedeva anche l'eliminazione delle dodici porte; è attuato solo per San Mamolo e Sant'Isaia. Porta Maggiore è conservata dopo la scoperta del nucleo medievale sotto il rivestimento settecentesco.",
+  "limits": "Scheda di biblioteca. Le monografie citate in calce non sono state aperte. L'inizio dei lavori non è la fine: la scheda dice che restano tratti sbrecciati."
+ },
+ {
+  "id": "schema-porte",
+  "source": "osm-2026",
+  "locator": "Centroidi degli edifici historic=city_gate nell'estratto del 15 dicembre 2026, e due toponimi dove l'edificio non c'è",
+  "observation": "Il poligono che unisce in ordine le dodici porte misura circa 381.4 ettari. È un controllo del disegno, non una misura storica. Sant'Isaia e San Mamolo sono solo il toponimo sulla circonvallazione.",
+  "limits": "Il poligono taglia le curve. Non è il rilievo del Conti del 1756, citato da Galli e non letto in tavola. Non è l'asse dei viali."
+ }
+]

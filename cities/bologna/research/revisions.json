@@ -1,0 +1,904 @@
+[
+ {
+  "id": "c-piazza-apertura-r1",
+  "claim": "c-piazza-apertura",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Grandi colloca l'acquisto delle case e l'apertura della piazza pubblica nei primi anni del Duecento, senza un anno. Il 1210 è solo l'anno di navigazione scelto dentro quel periodo.",
+  "evidence": [
+   "grandi-piazza"
+  ],
+  "roles": {
+   "grandi-piazza": "supporting"
+  },
+  "openQuestions": "La frase di Grandi non è stata riscontrata su un atto di acquisto. L'estensione duecentesca della piazza non è disegnata: la sagoma OSM è quella di oggi."
+ },
+ {
+  "id": "c-piazza-origine-r1",
+  "claim": "c-piazza-origine",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il segnaposto è l'origine della città, cioè il centroide arrotondato della piazza attuale.",
+  "evidence": [
+   "osm-origine"
+  ],
+  "roles": {
+   "osm-origine": "supporting"
+  }
+ },
+ {
+  "id": "c-asinelli-cantiere-r1",
+  "claim": "c-asinelli-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "L'intervallo 1109-1119 è quello scritto dalla scheda Art Bonus del Comune e dalla scheda luogo di Bologna Welcome. Grandi parla della fine del secolo XI e di documentazione mancante. Marchi, riferendo Bergonzoni, indica circa 1075-1100 e tempi esatti incerti. L'articolo Welcome parla della seconda metà dell'XI secolo. Si naviga l'intervallo del Comune e si tengono le altre letture come contrarie.",
+  "evidence": [
+   "art-asinelli",
+   "luogo-asinelli",
+   "marchi-date",
+   "grandi-asinelli",
+   "blog-asinelli-data"
+  ],
+  "roles": {
+   "art-asinelli": "supporting",
+   "luogo-asinelli": "supporting",
+   "marchi-date": "opposing",
+   "grandi-asinelli": "opposing",
+   "blog-asinelli-data": "opposing"
+  },
+  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta."
+ },
+ {
+  "id": "c-asinelli-60-r1",
+  "claim": "c-asinelli-60",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Art Bonus dice originari 60 metri. Marchi attribuisce agli storici la stessa quota iniziale, pari a quella della Garisenda. Non è un rilievo del fusto nel XII secolo.",
+  "evidence": [
+   "art-asinelli",
+   "marchi-altezze"
+  ],
+  "roles": {
+   "art-asinelli": "supporting",
+   "marchi-altezze": "supporting"
+  }
+ },
+ {
+  "id": "c-asinelli-innalzamento-r1",
+  "claim": "c-asinelli-innalzamento",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Marchi scrive che l'anno dell'innalzamento a 97,20 metri non è identificato e cade fra XII e XIII secolo. Art Bonus dice «già dal secolo successivo» rispetto al 1109-1119. Il 1200 è il punto di mezzo scelto per la navigazione, non la data del cantiere.",
+  "evidence": [
+   "marchi-altezze",
+   "art-asinelli"
+  ],
+  "roles": {
+   "marchi-altezze": "supporting",
+   "art-asinelli": "supporting"
+  },
+  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta."
+ },
+ {
+  "id": "c-asinelli-97-r1",
+  "claim": "c-asinelli-97",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "97,2 metri è la quota attuale concordata da Art Bonus, da Marchi e dalle due pagine di Bologna Welcome. Il tag OSM arrotonda a 97. Non è stato rifatto un rilievo.",
+  "evidence": [
+   "art-asinelli",
+   "marchi-altezze",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "roles": {
+   "art-asinelli": "supporting",
+   "marchi-altezze": "supporting",
+   "luogo-asinelli": "supporting",
+   "blog-asinelli-data": "supporting"
+  }
+ },
+ {
+  "id": "c-asinelli-incendio-r1",
+  "claim": "c-asinelli-incendio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "L'articolo Welcome data al 1398 l'incendio della struttura interna. Non risulta, nelle pagine lette, una variazione dell'altezza.",
+  "evidence": [
+   "blog-asinelli-1398"
+  ],
+  "roles": {
+   "blog-asinelli-1398": "supporting"
+  },
+  "openQuestions": "Manca la fonte cronachistica dell'incendio. Le scale in muratura e la volta a 30 metri non hanno un anno in questa pagina."
+ },
+ {
+  "id": "c-asinelli-rocchetta-r1",
+  "claim": "c-asinelli-rocchetta",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Art Bonus data al 1488 la ricostruzione in muratura della rocchetta. L'articolo Welcome dice che la rocchetta merlata fu aggiunta verso la metà del Quattrocento. Si naviga il 1488 e si tiene la formula più vaga come lettura diversa, non come secondo cantiere.",
+  "evidence": [
+   "art-asinelli",
+   "blog-asinelli-1398"
+  ],
+  "roles": {
+   "art-asinelli": "supporting",
+   "blog-asinelli-1398": "opposing"
+  }
+ },
+ {
+  "id": "c-asinelli-fondazione-r1",
+  "claim": "c-asinelli-fondazione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Marchi riporta la larghezza del blocco di fondazione, 10,45 metri, da indagini dirette. Non è la larghezza del fusto disegnato.",
+  "evidence": [
+   "marchi-fondazioni"
+  ],
+  "roles": {
+   "marchi-fondazioni": "supporting"
+  }
+ },
+ {
+  "id": "c-garisenda-cantiere-r1",
+  "claim": "c-garisenda-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Art Bonus mette la Garisenda negli stessi anni dell'Asinelli e nomina Filippo e Oddo Garisendi. La scheda luogo la dice coeva. Marchi, via Bergonzoni, la vuole di pochi anni anteriore a un Asinelli del 1075-1100. L'articolo Welcome dice intorno al 1100. Si usa lo stesso intervallo di navigazione dell'Asinelli comunale.",
+  "evidence": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "marchi-date",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "art-garisenda": "supporting",
+   "luogo-garisenda": "supporting",
+   "marchi-date": "opposing",
+   "blog-garisenda": "opposing"
+  },
+  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta."
+ },
+ {
+  "id": "c-garisenda-60-r1",
+  "claim": "c-garisenda-60",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Le tre fonti dicono un'altezza originale di 60 metri o di circa 60. È una quota riferita, precedente al taglio.",
+  "evidence": [
+   "art-garisenda",
+   "marchi-altezze",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "art-garisenda": "supporting",
+   "marchi-altezze": "supporting",
+   "blog-garisenda": "supporting"
+  }
+ },
+ {
+  "id": "c-garisenda-1293-r1",
+  "claim": "c-garisenda-1293",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Nel 1293 il Comune decise di abbattere la torre e l'anno dopo rinunciò per mancanza di denaro. Non è una demolizione: in scena la torre resta all'altezza precedente.",
+  "evidence": [
+   "blog-garisenda"
+  ],
+  "roles": {
+   "blog-garisenda": "supporting"
+  },
+  "openQuestions": "Manca l'atto comunale del 1293. La notizia non è stata trovata in Grandi né in Marchi."
+ },
+ {
+  "id": "c-garisenda-taglio-r1",
+  "claim": "c-garisenda-taglio",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La frase principale di Marchi e l'articolo Welcome datano il taglio al 1353. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355. La scheda luogo dice metà del XIV secolo. Si naviga il 1353, dentro l'intervallo 1350-1355.",
+  "evidence": [
+   "marchi-altezze",
+   "blog-garisenda",
+   "marchi-1350",
+   "art-garisenda",
+   "luogo-garisenda"
+  ],
+  "roles": {
+   "marchi-altezze": "supporting",
+   "blog-garisenda": "supporting",
+   "marchi-1350": "opposing",
+   "art-garisenda": "opposing",
+   "luogo-garisenda": "opposing"
+  },
+  "openQuestions": "Restano da aprire Bergonzoni 1991 e Roversi 1989, citati da Marchi e non letti, e un atto che fissi il 1109, il taglio della Garisenda e l'innalzamento dell'Asinelli. Manca un rilievo del fusto distinto dalla rocchetta."
+ },
+ {
+  "id": "c-garisenda-48-r1",
+  "claim": "c-garisenda-48",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si disegnano 48 metri, la quota dopo il taglio nella frase principale di Marchi, vicina al tag OSM. Art Bonus e la scheda luogo dicono 47 metri. L'articolo Welcome dice 47,50 e un abbassamento di circa 12 metri, che da 60 porterebbe a 48 e non a 47,50.",
+  "evidence": [
+   "marchi-altezze",
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "marchi-altezze": "supporting",
+   "art-garisenda": "opposing",
+   "luogo-garisenda": "opposing",
+   "blog-garisenda": "opposing"
+  }
+ },
+ {
+  "id": "c-garisenda-pendenza-r1",
+  "claim": "c-garisenda-pendenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Dante usa la Carisenda vista dal basso, sotto il chinato, come immagine di qualcosa che pende incontro alla nuvola. L'articolo Welcome quantifica oggi 4 gradi e 3,22 metri di spiombo. La scena resta verticale: il kit di forme non ha un prisma inclinato.",
+  "evidence": [
+   "dante-garisenda",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "dante-garisenda": "supporting",
+   "blog-garisenda": "context"
+  }
+ },
+ {
+  "id": "c-garisenda-fondazione-r1",
+  "claim": "c-garisenda-fondazione",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Marchi descrive un blocco di fondazione a base quadrata di 8,75 metri. La pianta OSM fuori terra è circa 8,1 per 7,5 metri. Si disegna la pianta fuori terra, non il blocco interrato.",
+  "evidence": [
+   "marchi-fondazioni"
+  ],
+  "roles": {
+   "marchi-fondazioni": "supporting"
+  }
+ },
+ {
+  "id": "c-re-enzo-r1",
+  "claim": "c-re-enzo",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Grandi dice che nel 1249 il palazzo del Comune, appena terminato, ospitò Enzo, e che è l'edificio al centro della piazza ancora chiamato palazzo di re Enzo. La presenza in scena parte da quell'anno. L'avvio del cantiere non è datato.",
+  "evidence": [
+   "grandi-enzo"
+  ],
+  "roles": {
+   "grandi-enzo": "supporting"
+  },
+  "openQuestions": "Non si è letto il documento della prigionia. Le aggiunte del Terribilia, ricordate nella polemica su Rubbiani, non sono una fase a parte."
+ },
+ {
+  "id": "c-podesta-presenza-r1",
+  "claim": "c-podesta-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Le due schede Salaborsa collocano il palatium vetus nel XIII secolo, senza un anno. Il 1250 è il punto di mezzo del secolo, scelto per mostrare un volume. Non è la data di un atto.",
+  "evidence": [
+   "sala-podesta-breve",
+   "sala-podesta-lunga"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting",
+   "sala-podesta-lunga": "supporting"
+  },
+  "openQuestions": "Bernabei 1995, Bottino-Caliceti 2006 e la scheda lunga del Podestà rinviano a libri non aperti. 1286 e 1287, 1360 e 1365, e il «forse» sul progetto di Fieravanti vanno sciolti sugli atti."
+ },
+ {
+  "id": "c-podesta-facciata-r1",
+  "claim": "c-podesta-facciata",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda lunga data il rifacimento della facciata dal 1484 al 1494, su un progetto del 1472. La scheda breve dice «forse» e non cita il 1494. Il volume non cambia: la pianta è quella di oggi per tutto il periodo in cui il palazzo è presente.",
+  "evidence": [
+   "sala-podesta-lunga",
+   "sala-podesta-breve"
+  ],
+  "roles": {
+   "sala-podesta-lunga": "supporting",
+   "sala-podesta-breve": "context"
+  },
+  "openQuestions": "Il 1472 è la data dichiarata del progetto, non dell'apertura del cantiere, e non è un estremo della fase."
+ },
+ {
+  "id": "c-arengo-r1",
+  "claim": "c-arengo",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda breve dice il palazzo eretto nel XIII secolo con la Torre dell'Arengo. Stesso anno convenzionale del salone, 1250. Nessuna fonte letta data la torre da sola né conferma i 40 metri del tag OSM, usati solo come quota di resa.",
+  "evidence": [
+   "sala-podesta-breve"
+  ],
+  "roles": {
+   "sala-podesta-breve": "supporting"
+  }
+ },
+ {
+  "id": "c-orologio-presenza-r1",
+  "claim": "c-orologio-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "L'articolo Welcome dice che all'inizio del Duecento la torre era già di Accursio. Il 1210 è l'anno di navigazione per «inizio del Duecento». Non è la data di costruzione, che non è nelle fonti lette.",
+  "evidence": [
+   "blog-orologio"
+  ],
+  "roles": {
+   "blog-orologio": "supporting"
+  }
+ },
+ {
+  "id": "c-orologio-46-r1",
+  "claim": "c-orologio-46",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda turistica dice 46 metri compresa la lanterna. È la quota di oggi, disegnata anche prima del 1451 perché l'altezza del solo fusto non è data. Il tag OSM height vale 20 ed è registrato come lettura contraria, non usata.",
+  "evidence": [
+   "blog-orologio",
+   "osm-piante"
+  ],
+  "roles": {
+   "blog-orologio": "supporting",
+   "osm-piante": "opposing"
+  }
+ },
+ {
+  "id": "c-orologio-1451-r1",
+  "claim": "c-orologio-1451",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Lo stesso articolo data al 1451 l'orologio meccanico da cui la torre prende il nome. Non si cambia la geometria.",
+  "evidence": [
+   "blog-orologio"
+  ],
+  "roles": {
+   "blog-orologio": "supporting"
+  }
+ },
+ {
+  "id": "c-accursio-1286-r1",
+  "claim": "c-accursio-1286",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Grandi data al 1286 l'acquisizione della casa di Accursio, primo edificio del palazzo comunale. La scheda Salaborsa, citando Bottino e Caliceti, data al 1287 la vendita del terreno da parte di Francesco Accursio. Si naviga il 1286. Nessuna delle due pagine è l'atto.",
+  "evidence": [
+   "grandi-accursio",
+   "sala-accursio-1287"
+  ],
+  "roles": {
+   "grandi-accursio": "supporting",
+   "sala-accursio-1287": "opposing"
+  },
+  "openQuestions": "Bernabei 1995, Bottino-Caliceti 2006 e la scheda lunga del Podestà rinviano a libri non aperti. 1286 e 1287, 1360 e 1365, e il «forse» sul progetto di Fieravanti vanno sciolti sugli atti."
+ },
+ {
+  "id": "c-accursio-1425-r1",
+  "claim": "c-accursio-1425",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda data al 1425 la facciata di Fioravante Fioravanti, dopo avere ricordato il trasferimento comunale a metà Duecento e le mura del 1365. Il volume della sagoma attuale parte dal 1425. Quella sagoma include ali che la stessa scheda mette al 1509, a metà Cinquecento e alla Sala Borsa del 1886: non sono staccate.",
+  "evidence": [
+   "sala-accursio-1425"
+  ],
+  "roles": {
+   "sala-accursio-1425": "supporting"
+  },
+  "openQuestions": "1360 (acquisto di Androino nella pagina degli scavi), 1365 (mura), 1509, metà Cinquecento, 1568 e 1883-1886 non hanno volumi propri. Intorno al 1245 la pagina degli scavi descrive un'altra trasformazione del lato nord."
+ },
+ {
+  "id": "c-notai-1381-r1",
+  "claim": "c-notai-1381",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il DBI data al 1381 l'inizio della parte più antica, verso San Petronio. Il volume usa comunque l'intera pianta attuale e il tag di altezza OSM di 14 metri, non una misura storica.",
+  "evidence": [
+   "dbi-notai"
+  ],
+  "roles": {
+   "dbi-notai": "supporting"
+  }
+ },
+ {
+  "id": "c-mercanzia-1384-r1",
+  "claim": "c-mercanzia-1384",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Nel 1384 Antonio di Vincenzo fu preposto ai lavori della loggia insieme con Lorenzo da Bagnomarino. È un incarico, non la pianta dell'edificio. In scena c'è solo il punto OSM.",
+  "evidence": [
+   "dbi-mercanzia"
+  ],
+  "roles": {
+   "dbi-mercanzia": "supporting"
+  }
+ },
+ {
+  "id": "c-petronio-1390-r1",
+  "claim": "c-petronio-1390",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Grandi, il DBI, l'Opificio, il Comune e Salaborsa concordano sull'anno 1390 e, tranne il rinvio del DBI ai quattro giorni dopo il 3 giugno, sul 7 giugno. La trascrizione di Guidicini lascia il giorno incerto fra il 7 e il 17. L'anno non si sposta.",
+  "evidence": [
+   "grandi-petronio",
+   "dbi-1390",
+   "opd-storia",
+   "portici-1390",
+   "sala-petronio",
+   "origine-giorno"
+  ],
+  "roles": {
+   "grandi-petronio": "supporting",
+   "dbi-1390": "supporting",
+   "opd-storia": "supporting",
+   "portici-1390": "supporting",
+   "sala-petronio": "supporting",
+   "origine-giorno": "context"
+  },
+  "openQuestions": "Restano da leggere il regesto della Fabbriceria, Fini 2007 p. 179 e Ricci-Zucchini 2002 pp. 12-19. Il giorno 7 o 17 giugno e la pianta delle campate del 1401 non sono ricostruiti. Il campanile non è localizzato sulla sagoma."
+ },
+ {
+  "id": "c-petronio-1393-r1",
+  "claim": "c-petronio-1393",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il DBI dice compiuto nel 1393 il primo valico. Non se ne disegna la pianta.",
+  "evidence": [
+   "dbi-campate"
+  ],
+  "roles": {
+   "dbi-campate": "supporting"
+  }
+ },
+ {
+  "id": "c-petronio-1401-r1",
+  "claim": "c-petronio-1401",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Grandi scrive che nel 1401 le due prime campate verso la piazza, quattro cappelle per parte, erano già costruite. Il DBI mette il secondo valico fra 1397 e 1400. È un termine, non la pianta intermedia, che non è in scena.",
+  "evidence": [
+   "grandi-petronio",
+   "dbi-campate"
+  ],
+  "roles": {
+   "grandi-petronio": "supporting",
+   "dbi-campate": "supporting"
+  }
+ },
+ {
+  "id": "c-petronio-1530-r1",
+  "claim": "c-petronio-1530",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda Salaborsa, nel capoverso sull'incoronazione, data al 24 febbraio 1530 l'incoronazione di Carlo V da parte di Clemente VII in San Petronio. Non modifica la fabbrica. Il volume della chiesa, in questa bozza, compare solo dal 1663: nel 1530 si vede l'evento e non il corpo di fabbrica.",
+  "evidence": [
+   "sala-petronio"
+  ],
+  "roles": {
+   "sala-petronio": "supporting"
+  },
+  "openQuestions": "Il passo dipende da T. Costa e M. Poli, Conoscere Bologna, 2004, p. 24, non aperto."
+ },
+ {
+  "id": "c-petronio-1663-r1",
+  "claim": "c-petronio-1663",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "L'Opificio colloca fra il 1653 e il 1663 la decisione di chiudere la basilica rinunciando all'ampliamento. Salaborsa scrive che i lavori proseguirono fino al 1663. Il 1663 è l'anno da cui si mostra l'ingombro attuale, non la prova che ogni muro sia di quell'anno. Prima, la chiesa è solo negli eventi.",
+  "evidence": [
+   "opd-storia",
+   "sala-petronio"
+  ],
+  "roles": {
+   "opd-storia": "supporting",
+   "sala-petronio": "supporting"
+  },
+  "openQuestions": "Restano da leggere il regesto della Fabbriceria, Fini 2007 p. 179 e Ricci-Zucchini 2002 pp. 12-19. Il giorno 7 o 17 giugno e la pianta delle campate del 1401 non sono ricostruiti. Il campanile non è localizzato sulla sagoma."
+ },
+ {
+  "id": "c-petronio-130-r1",
+  "claim": "c-petronio-130",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Salaborsa dice che oggi la chiesa è lunga 130 metri, citando una guida non aperta. L'asse maggiore dell'anello OSM è circa 136 metri. Si tiene il 130 come misura pubblicata e non si deforma la pianta per farlo coincidere.",
+  "evidence": [
+   "sala-petronio",
+   "osm-piante"
+  ],
+  "roles": {
+   "sala-petronio": "supporting",
+   "osm-piante": "context"
+  }
+ },
+ {
+  "id": "c-campanile-r1",
+  "claim": "c-campanile",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La pagina del Comune dice il campanile costruito fra il 1481 e il 1492 e alto 65 metri. Non è un oggetto in scena: la pagina non lo separa dalla pianta della basilica.",
+  "evidence": [
+   "portici-1390"
+  ],
+  "roles": {
+   "portici-1390": "supporting"
+  },
+  "openQuestions": "Fini 2007, p. 179, non è stato aperto. Manca la posizione del campanile rispetto all'anello."
+ },
+ {
+  "id": "c-campanile-65-r1",
+  "claim": "c-campanile-65",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "65 metri è la cifra della stessa pagina comunale. Non entra in una geometria.",
+  "evidence": [
+   "portici-1390"
+  ],
+  "roles": {
+   "portici-1390": "supporting"
+  }
+ },
+ {
+  "id": "c-nettuno-r1",
+  "claim": "c-nettuno",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda Welcome è l'unica fonte letta: Giambologna su progetto di Laureti, tra il 1563 e il 1566. Manca il documento. L'altezza del gruppo non è data e il volume è basso, schematico.",
+  "evidence": [
+   "welcome-fontana"
+  ],
+  "roles": {
+   "welcome-fontana": "supporting"
+  }
+ },
+ {
+  "id": "c-selenite-r1",
+  "claim": "c-selenite",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli riferisce, tramite Roversi, una cerchia di selenite intorno alla metà del VII secolo. Non se ne disegna il tracciato.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  },
+  "openQuestions": "Roversi 1985, p. 15, non è stato aperto. I lacerti citati non sono localizzati in scena."
+ },
+ {
+  "id": "c-torresotti-1176-r1",
+  "claim": "c-torresotti-1176",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli scrive che la seconda cinta è realizzata dal 1176. In scena ci sono solo quattro torresotti con un edificio OSM. Non è l'elenco completo e non è il circuito continuo.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  },
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+ },
+ {
+  "id": "c-torresotti-ettari-r1",
+  "claim": "c-torresotti-ettari",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La nota 2 di Galli dice 113 ettari per la cerchia dei torresotti. L'area non è ridisegnata.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  }
+ },
+ {
+  "id": "c-circla-legno-r1",
+  "claim": "c-circla-legno",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Entrambe le pagine fanno cominciare la terza cerchia nel 1226, in legno su terrapieno e con fossato. Galli data al 1327 l'avvio della muratura. Il volume basso fra questi due anni è quella fase, con un'altezza schematica.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "comune-1226": "supporting"
+  },
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+ },
+ {
+  "id": "c-circla-muratura-r1",
+  "claim": "c-circla-muratura",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Dal 1327 la cinta è rifatta in muratura. In scena l'altezza passa in quell'anno alla quota muraria. Galli dice che il cantiere durò circa 60 anni: il salto del 1327 è l'inizio, non la fine.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  }
+ },
+ {
+  "id": "c-circla-1390-r1",
+  "claim": "c-circla-1390",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli individua la conclusione intorno al 1390. Il Comune dice soltanto che la cerchia fu completata 150 anni dopo il 1226, senza scrivere il 1376. Si tiene il 1390 come evento.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "comune-1226": "context"
+  }
+ },
+ {
+  "id": "c-circla-ettari-r1",
+  "claim": "c-circla-ettari",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli scrive 420 ettari. Il Comune scrive 400. Il poligono schematico sulle dodici porte è un controllo del disegno, non la misura storica.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "schema-porte",
+   "comune-1226"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "schema-porte": "context",
+   "comune-1226": "opposing"
+  }
+ },
+ {
+  "id": "c-circla-altezza-r1",
+  "claim": "c-circla-altezza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si usano 8 metri, la quota della sezione del 1902 presso la Madonna del Soccorso. Galli dice che in genere l'altezza sta fra 6 e 9 metri, e presso San Donato misura 9,6.",
+  "evidence": [
+   "galli-sezione"
+  ],
+  "roles": {
+   "galli-sezione": "supporting"
+  }
+ },
+ {
+  "id": "c-circla-1250-r1",
+  "claim": "c-circla-1250",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli scrive che nel 1250 la fascia interna era già zona di rispetto. Non se ne disegna il perimetro.",
+  "evidence": [
+   "galli-1250"
+  ],
+  "roles": {
+   "galli-1250": "supporting"
+  }
+ },
+ {
+  "id": "c-circla-1901-r1",
+  "claim": "c-circla-1901",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli data al 27 dicembre 1901 la delibera che consente una demolizione parziale. Gli atti non sono stati aperti.",
+  "evidence": [
+   "galli-1902"
+  ],
+  "roles": {
+   "galli-1902": "supporting"
+  }
+ },
+ {
+  "id": "c-circla-1902-r1",
+  "claim": "c-circla-1902",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli e Salaborsa datano al 20 gennaio 1902 l'inizio degli abbattimenti. In scena l'anello schematico scompare in quell'anno. È più di quanto avvenne: restano tratti e dieci porte.",
+  "evidence": [
+   "galli-1902",
+   "sala-1902"
+  ],
+  "roles": {
+   "galli-1902": "supporting",
+   "sala-1902": "supporting"
+  },
+  "openQuestions": "Restano da aprire Roversi 1985, Fanti 2005, Poli 2002 e le tavole di Antonio Conti del 1756. I tratti superstiti non sono separati dall'anello. Le date delle singole porte non sono in queste pagine."
+ },
+ {
+  "id": "c-porte-1390-r1",
+  "claim": "c-porte-1390",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Le dieci porte ancora in piedi sono mostrate dal 1390, anno in cui Galli chiude il cantiere. Non è la data di ciascuna porta. Salaborsa conferma che non furono abbattute nel 1902.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "sala-1902"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "sala-1902": "supporting"
+  }
+ },
+ {
+  "id": "c-porte-demolite-presenza-r1",
+  "claim": "c-porte-demolite-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Anche San Mamolo e Sant'Isaia sono collocate dal 1390, con la stessa cautela.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  }
+ },
+ {
+  "id": "c-porte-1902-r1",
+  "claim": "c-porte-1902",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Salaborsa e Galli dicono che l'abbattimento delle porte fu eseguito solo per San Mamolo e Sant'Isaia.",
+  "evidence": [
+   "galli-1902",
+   "sala-1902"
+  ],
+  "roles": {
+   "galli-1902": "supporting",
+   "sala-1902": "supporting"
+  }
+ },
+ {
+  "id": "c-castello-1327-r1",
+  "claim": "c-castello-1327",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Con la muratura del 1327 Galli dice che il cardinale inizia il castello di Porta Galliera. Non se ne ha la pianta: è un evento sul punto della porta.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  }
+ },
+ {
+  "id": "c-castello-1334-r1",
+  "claim": "c-castello-1334",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli scrive che i bolognesi distruggono quel castello nel 1334. Non è modellato un volume che scompare.",
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting"
+  }
+ },
+ {
+  "id": "c-palazzo-1203-r1",
+  "claim": "c-palazzo-1203",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La pagina del Comune dice ultimato nel 1203 il Palazzo del Comune, dopo la demolizione di un quartiere, insieme con la piazza. Grandi data al 1249 il palazzo appena terminato in cui fu chiuso Enzo. Le due letture restano affiancate.",
+  "evidence": [
+   "comune-1226",
+   "grandi-enzo"
+  ],
+  "roles": {
+   "comune-1226": "supporting",
+   "grandi-enzo": "opposing"
+  },
+  "openQuestions": "La pagina non cita l'atto del 1203. Non è chiaro se parli dello stesso edificio che Grandi chiama palazzo di re Enzo."
+ }
+]
