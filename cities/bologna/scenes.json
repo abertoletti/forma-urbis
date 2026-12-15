@@ -399,7 +399,7 @@
      "circla"
     ],
     "claims": [
-     "c-circla-legno",
+     "c-circla-legno-presenza",
      "c-circla-muratura",
      "c-circla-1390",
      "c-circla-ettari",
@@ -529,7 +529,7 @@
     ],
     "claims": [
      "c-domenico-1228",
-     "c-domenico-arca",
+     "c-domenico-arca-1267",
      "c-domenico-morte",
      "c-reginaldo-1220"
     ],
@@ -1010,7 +1010,7 @@
     "year": 1267,
     "title": "Arca di San Domenico",
     "base": {
-     "revision": "c-domenico-arca-r1"
+     "revision": "c-domenico-arca-1267-r1"
     }
    },
    {
@@ -4733,7 +4733,7 @@
       "type": "event",
       "year": 1267,
       "base": {
-       "revision": "c-domenico-arca-r1"
+       "revision": "c-domenico-arca-1267-r1"
       }
      }
     ],

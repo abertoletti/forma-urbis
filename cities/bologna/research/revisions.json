@@ -1668,5 +1668,47 @@
    "galli-tre-cerchia": "supporting",
    "comune-1226": "supporting"
   }
+ },
+ {
+  "id": "c-domenico-arca-r2",
+  "claim": "c-domenico-arca",
+  "previous": "c-domenico-arca-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda usata a sostegno attribuisce a Reginaldo la morte del 6 agosto 1221. La data dell'Arca si appoggia al cartiglio e alla voce della basilica, non a quel capoverso.",
+  "evidence": [
+   "domenico-1228",
+   "domenico-1221",
+   "wiki-domenico-1221",
+   "sala-domenico-scambio"
+  ],
+  "roles": {
+   "domenico-1228": "supporting",
+   "domenico-1221": "context",
+   "wiki-domenico-1221": "supporting",
+   "sala-domenico-scambio": "context"
+  },
+  "replacedBy": "c-domenico-arca-1267"
+ },
+ {
+  "id": "c-domenico-arca-1267-r1",
+  "claim": "c-domenico-arca-1267",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il cartiglio dà Nicola Pisano nel 1265-67. La voce della basilica dà il 1267. Si naviga il 1267. La scheda Salaborsa dice anch'essa «attorno al 1267», ma nello stesso capoverso attribuisce a Reginaldo la morte del 6 agosto 1221: quel record non è prova di questa data.",
+  "evidence": [
+   "domenico-1228",
+   "wiki-domenico-1221",
+   "sala-domenico-scambio"
+  ],
+  "roles": {
+   "domenico-1228": "supporting",
+   "wiki-domenico-1221": "supporting",
+   "sala-domenico-scambio": "context"
+  },
+  "openQuestions": "Il giorno di Reginaldo, 1 o 12 febbraio, non riguarda l'Arca."
  }
 ]

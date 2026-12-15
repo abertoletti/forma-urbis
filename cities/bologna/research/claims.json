@@ -1714,5 +1714,31 @@
   },
   "category": "history",
   "precisionNote": "Inizio documentato, senza durata di costruzione"
+ },
+ {
+  "id": "c-domenico-arca-1267",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1267,
+  "precision": "estimated",
+  "evidence": [
+   "domenico-1228",
+   "wiki-domenico-1221"
+  ],
+  "opposing": [],
+  "rationale": "Il cartiglio dà Nicola Pisano nel 1265-67. La voce della basilica dà il 1267. Si naviga il 1267. La scheda Salaborsa dice anch'essa «attorno al 1267», ma nello stesso capoverso attribuisce a Reginaldo la morte del 6 agosto 1221: quel record non è prova di questa data.",
+  "uncertainty": {
+   "year": [
+    1265,
+    1267
+   ]
+  },
+  "title": "Arca di San Domenico",
+  "dating": {
+   "label": "1265–1267",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Anno finale dell'intervallo, senza la scheda che scambia Reginaldo e Domenico"
  }
 ]

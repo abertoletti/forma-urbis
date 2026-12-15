@@ -371,7 +371,7 @@
   "source": "salaborsa-domenico",
   "locator": "Primo capoverso",
   "observation": "Nel 1219 San Nicolò delle Vigne fu ceduta a Reginaldo, morto il 6 agosto 1221. Subito dopo i frati iniziarono una nuova chiesa. L'Arca fu eseguita attorno al 1267.",
-  "limits": "La scheda attribuisce al beato Reginaldo la morte del 6 agosto 1221. È la data di san Domenico. Reginaldo era morto a Parigi nel febbraio 1220. «Subito dopo» non data l'ingrandimento del 1228-1240. Ricci e Zucchini, p. 41, non aperti."
+  "limits": "«Subito dopo» il 1221 non è il 1228 del cartiglio. Ricci e Zucchini, p. 41, non aperti."
  },
  {
   "id": "treccani-chiese",
@@ -435,5 +435,12 @@
   "locator": "Nota della scheda fotografica",
   "observation": "La nota dice che Porta Sant'Isaia fu atterrata nell'estate del 1903, dopo che nella primavera dello stesso anno il crollo di un cornicione aveva ucciso un cavallo e ferito un'ortolana. La distruzione era già programmata. Cita Roversi 1985, p. 288.",
   "limits": "Roversi non è stato aperto. L'estate non è un mese. Vianelli, in un'altra trascrizione, mette il crollo nella primavera del 1902."
+ },
+ {
+  "id": "sala-domenico-scambio",
+  "source": "salaborsa-domenico",
+  "locator": "Primo capoverso, lettura distinta da domenico-1221",
+  "observation": "La stessa scheda attribuisce a Reginaldo la morte del 6 agosto 1221 e dice che subito dopo i frati iniziarono una nuova chiesa, e che l'Arca fu eseguita attorno al 1267. Il 6 agosto 1221 è la morte di san Domenico. Reginaldo morì a Parigi nel febbraio 1220. La data dell'Arca non si prende da questo capoverso, perché confonde le due persone.",
+  "limits": "Non modifica il record domenico-1221. Ricci e Zucchini, p. 41, non aperti. Il giorno di Reginaldo resta il febbraio 1220, senza scegliere fra il 1 e il 12."
  }
 ]
