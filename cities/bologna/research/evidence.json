@@ -371,7 +371,7 @@
   "source": "salaborsa-domenico",
   "locator": "Primo capoverso",
   "observation": "Nel 1219 San Nicolò delle Vigne fu ceduta a Reginaldo, morto il 6 agosto 1221. Subito dopo i frati iniziarono una nuova chiesa. L'Arca fu eseguita attorno al 1267.",
-  "limits": "«Subito dopo» il 1221 non è il 1228 del cartiglio. Ricci e Zucchini, p. 41, non aperti."
+  "limits": "La scheda attribuisce al beato Reginaldo la morte del 6 agosto 1221. È la data di san Domenico. Reginaldo era morto a Parigi nel febbraio 1220. «Subito dopo» non data l'ingrandimento del 1228-1240. Ricci e Zucchini, p. 41, non aperti."
  },
  {
   "id": "treccani-chiese",
@@ -393,5 +393,47 @@
   "locator": "Way 148875188, 328022875, 1192911978, 845523936, 145037250; nodo 4556891292",
   "observation": "L'estratto contiene le piante di San Francesco, San Domenico e Santo Stefano, due ways historic=citywalls e il nodo della biblioteca dell'Archiginnasio. Il palazzo non ha un edificio way in questo estratto.",
   "limits": "Piante di oggi. I tratti di mura non sono stati confrontati con il Conti."
+ },
+ {
+  "id": "wiki-reginaldo-1220",
+  "source": "wiki-reginaldo",
+  "locator": "Intestazione e sezione Biografia",
+  "observation": "La voce data la morte a Parigi nel febbraio 1220. Il Martirologio Romano fissa la memoria al 1 febbraio; le comunità domenicane la ricordano il 12 febbraio. Fu sepolto a Parigi, nel cimitero benedettino di Notre-Dame-des-Champs.",
+  "limits": "Voce enciclopedica. Il giorno resta incerto fra il 1 e il 12 febbraio: in scena si usa solo l'anno."
+ },
+ {
+  "id": "convent-reginaldo-1220",
+  "source": "convent-santi",
+  "locator": "Scheda Beato Reginaldo di Orléans",
+  "observation": "Il convento indica gli anni 1180-1220. Reginaldo giunse a Bologna nel 1218 e trasferì la comunità a San Niccolò delle Vigne. La pagina non dice che morì a Bologna il 6 agosto 1221.",
+  "limits": "Scheda del convento senza la data del giorno. Non nomina Parigi in questa riga."
+ },
+ {
+  "id": "wiki-domenico-1221",
+  "source": "wiki-basilica-domenico",
+  "locator": "Sezione Storia, fino all'ingrandimento duecentesco",
+  "observation": "Domenico morì il 6 agosto 1221 a San Nicolò delle Vigne e fu sepolto dietro l'altare. Dal 1228 la chiesa fu ingrandita; i lavori della nuova basilica furono pressoché terminati nel 1240. Innocenzo IV la consacrò il 17 ottobre 1251. Nel 1267 i resti furono posti nel monumento di Nicola Pisano.",
+  "limits": "Voce enciclopedica. La pianta in scena è quella di oggi, non le due chiese separate dal tramezzo."
+ },
+ {
+  "id": "sala-1903-voti",
+  "source": "salaborsa-porte-1903",
+  "locator": "Apertura della scheda",
+  "observation": "Il 15 aprile 1903 la giunta vota la demolizione di porta San Mamolo, o d'Azeglio, per il traffico e la linea dei tram. Il 15 giugno 1903 vota la demolizione di porta Sant'Isaia, già Porta Pia, per la viabilità e perché giudicata poco stabile. Poco prima un cornicione era crollato su un cavallo, uccidendolo.",
+  "limits": "Sono voti della giunta, non i giorni dell'abbattimento. Gli atti non sono stati aperti."
+ },
+ {
+  "id": "vianelli-maggio",
+  "source": "storiaememoria-mamolo",
+  "locator": "Primo capoverso della trascrizione",
+  "observation": "La trascrizione di Vianelli dice che Porta San Mamolo si ergeva fino al maggio del 1903, data della sua demolizione per motivi di viabilità.",
+  "limits": "Si legge la trascrizione, non il volume del 1963. Il mese è l'esecuzione, non il voto del 15 aprile."
+ },
+ {
+  "id": "carisbo-estate",
+  "source": "carisbo-isaia",
+  "locator": "Nota della scheda fotografica",
+  "observation": "La nota dice che Porta Sant'Isaia fu atterrata nell'estate del 1903, dopo che nella primavera dello stesso anno il crollo di un cornicione aveva ucciso un cavallo e ferito un'ortolana. La distruzione era già programmata. Cita Roversi 1985, p. 288.",
+  "limits": "Roversi non è stato aperto. L'estate non è un mese. Vianelli, in un'altra trascrizione, mette il crollo nella primavera del 1902."
  }
 ]

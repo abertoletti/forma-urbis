@@ -1491,5 +1491,228 @@
   },
   "category": "history",
   "precisionNote": "Termine letto in Bocchi, non l'atto"
+ },
+ {
+  "id": "c-asinelli-presenza",
+  "subject": "asinelli",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data"
+  ],
+  "rationale": "Nessuna fonte letta dà la durata dei lavori. Il 1075-1100 di Marchi et al. 2019 è una datazione dei mattoni riferita a Bergonzoni, non un cantiere con inizio e fine. In scena la torre è presente dal 1100, ultimo anno di quell'intervallo, senza una percentuale di avanzamento. Art Bonus dà 1109-1119. Grandi dice la fine del secolo XI. L'articolo Welcome dice la seconda metà dell'XI secolo. L'incertezza resta 1075-1119.",
+  "uncertainty": {
+   "year": [
+    1075,
+    1119
+   ]
+  },
+  "title": "Presenza dell'Asinelli",
+  "dating": {
+   "label": "Datazione incerta, disegnata dal 1100",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale di presenza, non la fine dei lavori"
+ },
+ {
+  "id": "c-garisenda-presenza",
+  "subject": "garisenda",
+  "property": "presence-start",
+  "value": 1100,
+  "precision": "conventional",
+  "evidence": [
+   "marchi-date"
+  ],
+  "opposing": [
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "rationale": "Marchi colloca la Garisenda pochi anni prima, senza un numero e senza la durata dei lavori. Non si disegna un cantiere 1075-1100. La torre è presente dallo stesso anno convenzionale dell'Asinelli, il 1100, ultimo anno della datazione riferita. Art Bonus dà 1109-1119. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100.",
+  "uncertainty": {
+   "year": [
+    1075,
+    1119
+   ]
+  },
+  "title": "Presenza della Garisenda",
+  "dating": {
+   "label": "Datazione incerta, disegnata dal 1100",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale di presenza, senza anticipo inventato"
+ },
+ {
+  "id": "c-domenico-1228",
+  "subject": "san-domenico",
+  "property": "constructionPeriod",
+  "value": [
+   1228,
+   1240
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "wiki-domenico-1221",
+   "domenico-1228"
+  ],
+  "opposing": [
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "rationale": "Si usa 1228-1240 (voce Wikipedia della basilica e cartiglio Salaborsa: ingrandimento dal 1228, pressoché terminato nel 1240). Il 1221 è la morte di san Domenico, il 6 agosto, non l'inizio della basilica. La scheda Salaborsa che lo attribuisce a Reginaldo è errata: Reginaldo morì a Parigi nel febbraio 1220. La percentuale di cantiere è la convenzione lineare del viewer, non un giornale dei lavori.",
+  "title": "Ingrandimento di San Domenico",
+  "dating": {
+   "label": "1228–1240",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde fra la voce e il cartiglio"
+ },
+ {
+  "id": "c-domenico-morte",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1221,
+  "precision": "documented",
+  "evidence": [
+   "wiki-domenico-1221"
+  ],
+  "opposing": [
+   "domenico-1221"
+  ],
+  "rationale": "Il 6 agosto 1221 muore san Domenico a San Nicolò delle Vigne. Non è la morte di Reginaldo e non fa comparire la basilica ingrandita.",
+  "title": "Morte di san Domenico",
+  "dating": {
+   "label": "6 agosto 1221",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno della voce; il giorno è nel testo"
+ },
+ {
+  "id": "c-reginaldo-1220",
+  "subject": "san-domenico",
+  "property": "event",
+  "value": 1220,
+  "precision": "documented",
+  "evidence": [
+   "wiki-reginaldo-1220",
+   "convent-reginaldo-1220"
+  ],
+  "opposing": [
+   "domenico-1221"
+  ],
+  "rationale": "Reginaldo d'Orléans morì a Parigi nel febbraio 1220. Aveva trasferito la comunità a San Niccolò delle Vigne. Non morì a Bologna il 6 agosto 1221. Il giorno liturgico è il 1 o il 12 febbraio: in scena resta l'anno.",
+  "title": "Morte di Reginaldo a Parigi",
+  "dating": {
+   "label": "Febbraio 1220",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde; il giorno non è scelto"
+ },
+ {
+  "id": "c-mamolo-voto",
+  "subject": "porta-san-mamolo",
+  "property": "event",
+  "value": 1903,
+  "precision": "documented",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "opposing": [],
+  "rationale": "Il 15 aprile 1903 la giunta vota la demolizione di Porta San Mamolo. Non è il giorno dei lavori.",
+  "title": "Voto sulla demolizione di Porta San Mamolo",
+  "dating": {
+   "label": "15 aprile 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Voto della giunta, non i lavori"
+ },
+ {
+  "id": "c-mamolo-1903",
+  "subject": "porta-san-mamolo",
+  "property": "demolition",
+  "value": 1903,
+  "precision": "estimated",
+  "evidence": [
+   "vianelli-maggio"
+  ],
+  "opposing": [],
+  "rationale": "Vianelli, nella trascrizione del Museo del Risorgimento, data la demolizione al maggio 1903. Il voto è del 15 aprile. Il 1902 è l'avvio degli abbattimenti delle mura, non di questa porta.",
+  "title": "Demolizione di Porta San Mamolo",
+  "dating": {
+   "label": "Maggio 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Mese della trascrizione di Vianelli; in scena l'anno"
+ },
+ {
+  "id": "c-isaia-voto",
+  "subject": "porta-sant-isaia",
+  "property": "event",
+  "value": 1903,
+  "precision": "documented",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "opposing": [],
+  "rationale": "Il 15 giugno 1903 la giunta vota la demolizione di Porta Sant'Isaia. Non è l'esecuzione.",
+  "title": "Voto sulla demolizione di Porta Sant'Isaia",
+  "dating": {
+   "label": "15 giugno 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Voto della giunta, non i lavori"
+ },
+ {
+  "id": "c-isaia-1903",
+  "subject": "porta-sant-isaia",
+  "property": "demolition",
+  "value": 1903,
+  "precision": "estimated",
+  "evidence": [
+   "carisbo-estate"
+  ],
+  "opposing": [],
+  "rationale": "La scheda della Fondazione Carisbo data l'atterramento all'estate del 1903. Il voto è del 15 giugno. Vianelli mette il crollo del cornicione nella primavera del 1902; Salaborsa e Carisbo lo collocano poco prima del voto, nella primavera del 1903.",
+  "title": "Demolizione di Porta Sant'Isaia",
+  "dating": {
+   "label": "Estate 1903",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Stagione della scheda Carisbo; in scena l'anno"
+ },
+ {
+  "id": "c-circla-legno-presenza",
+  "subject": "circla-legno",
+  "property": "presence-start",
+  "value": 1226,
+  "precision": "estimated",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "opposing": [],
+  "rationale": "Galli e la pagina del Comune fanno cominciare la terza cerchia nel 1226, in legno su terrapieno. Non descrivono un cantiere che cresce fino al 1327. In scena la fascia bassa è presente dal 1226, tutta, e esce nel 1327 quando inizia la muratura. Non c'è una percentuale di avanzamento.",
+  "title": "Presenza del palancato",
+  "dating": {
+   "label": "Dal 1226",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio documentato, senza durata di costruzione"
  }
 ]

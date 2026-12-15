@@ -1378,5 +1378,295 @@
    "grandi-enzo": "context"
   },
   "openQuestions": "Smurra e Venticelli, citati da Bocchi, e l'atto del 1203 non sono stati aperti."
+ },
+ {
+  "id": "c-asinelli-tl-r2",
+  "claim": "c-asinelli-tl",
+  "previous": "c-asinelli-tl-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "L'intervallo 1075-1100 non è la durata di un cantiere. Si disegna la presenza dal 1100, senza percentuale.",
+  "evidence": [
+   "marchi-date",
+   "art-asinelli"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-asinelli": "context"
+  },
+  "replacedBy": "c-asinelli-presenza"
+ },
+ {
+  "id": "c-asinelli-presenza-r1",
+  "claim": "c-asinelli-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Nessuna fonte letta dà la durata dei lavori. Il 1075-1100 di Marchi et al. 2019 è una datazione dei mattoni riferita a Bergonzoni, non un cantiere con inizio e fine. In scena la torre è presente dal 1100, ultimo anno di quell'intervallo, senza una percentuale di avanzamento. Art Bonus dà 1109-1119. Grandi dice la fine del secolo XI. L'articolo Welcome dice la seconda metà dell'XI secolo. L'incertezza resta 1075-1119.",
+  "evidence": [
+   "marchi-date",
+   "art-asinelli",
+   "luogo-asinelli",
+   "blog-asinelli-data",
+   "grandi-asinelli"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-asinelli": "opposing",
+   "luogo-asinelli": "opposing",
+   "blog-asinelli-data": "opposing",
+   "grandi-asinelli": "context"
+  },
+  "openQuestions": "Bergonzoni 1991 non è stato aperto. Nessuna fonte letta misura la durata dei lavori."
+ },
+ {
+  "id": "c-garisenda-tl-r2",
+  "claim": "c-garisenda-tl",
+  "previous": "c-garisenda-tl-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Anche per la Garisenda il 1075-1100 non è un cantiere. Presenza dal 1100, senza percentuale.",
+  "evidence": [
+   "marchi-date",
+   "art-garisenda"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-garisenda": "context"
+  },
+  "replacedBy": "c-garisenda-presenza"
+ },
+ {
+  "id": "c-garisenda-presenza-r1",
+  "claim": "c-garisenda-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Marchi colloca la Garisenda pochi anni prima, senza un numero e senza la durata dei lavori. Non si disegna un cantiere 1075-1100. La torre è presente dallo stesso anno convenzionale dell'Asinelli, il 1100, ultimo anno della datazione riferita. Art Bonus dà 1109-1119. La scheda luogo la dice coeva. L'articolo Welcome dice intorno al 1100.",
+  "evidence": [
+   "marchi-date",
+   "art-garisenda",
+   "luogo-garisenda",
+   "blog-garisenda"
+  ],
+  "roles": {
+   "marchi-date": "supporting",
+   "art-garisenda": "opposing",
+   "luogo-garisenda": "opposing",
+   "blog-garisenda": "opposing"
+  },
+  "openQuestions": "Bergonzoni 1991 non è stato aperto. Nessuna fonte letta misura la durata dei lavori."
+ },
+ {
+  "id": "c-domenico-1221-r2",
+  "claim": "c-domenico-1221",
+  "previous": "c-domenico-1221-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1221 era stato letto come avvio della basilica e come morte di Reginaldo. È la morte di san Domenico. L'ingrandimento è 1228-1240.",
+  "evidence": [
+   "wiki-domenico-1221",
+   "domenico-1221",
+   "wiki-reginaldo-1220"
+  ],
+  "roles": {
+   "wiki-domenico-1221": "supporting",
+   "domenico-1221": "opposing",
+   "wiki-reginaldo-1220": "context"
+  },
+  "replacedBy": "c-domenico-1228"
+ },
+ {
+  "id": "c-domenico-1228-r1",
+  "claim": "c-domenico-1228",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Si usa 1228-1240 (voce Wikipedia della basilica e cartiglio Salaborsa: ingrandimento dal 1228, pressoché terminato nel 1240). Il 1221 è la morte di san Domenico, il 6 agosto, non l'inizio della basilica. La scheda Salaborsa che lo attribuisce a Reginaldo è errata: Reginaldo morì a Parigi nel febbraio 1220. La percentuale di cantiere è la convenzione lineare del viewer, non un giornale dei lavori.",
+  "evidence": [
+   "wiki-domenico-1221",
+   "domenico-1228",
+   "domenico-1221",
+   "treccani-chiese"
+  ],
+  "roles": {
+   "wiki-domenico-1221": "supporting",
+   "domenico-1228": "supporting",
+   "domenico-1221": "opposing",
+   "treccani-chiese": "opposing"
+  },
+  "openQuestions": "La guida Ricci-Zucchini, p. 41, non è stata aperta."
+ },
+ {
+  "id": "c-domenico-morte-r1",
+  "claim": "c-domenico-morte",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 6 agosto 1221 muore san Domenico a San Nicolò delle Vigne. Non è la morte di Reginaldo e non fa comparire la basilica ingrandita.",
+  "evidence": [
+   "wiki-domenico-1221",
+   "domenico-1221"
+  ],
+  "roles": {
+   "wiki-domenico-1221": "supporting",
+   "domenico-1221": "opposing"
+  }
+ },
+ {
+  "id": "c-reginaldo-1220-r1",
+  "claim": "c-reginaldo-1220",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Reginaldo d'Orléans morì a Parigi nel febbraio 1220. Aveva trasferito la comunità a San Niccolò delle Vigne. Non morì a Bologna il 6 agosto 1221. Il giorno liturgico è il 1 o il 12 febbraio: in scena resta l'anno.",
+  "evidence": [
+   "wiki-reginaldo-1220",
+   "convent-reginaldo-1220",
+   "domenico-1221"
+  ],
+  "roles": {
+   "wiki-reginaldo-1220": "supporting",
+   "convent-reginaldo-1220": "supporting",
+   "domenico-1221": "opposing"
+  },
+  "openQuestions": "Il giorno è il 1 febbraio nel Martirologio e il 12 nelle comunità domenicane. Non è scelto."
+ },
+ {
+  "id": "c-porte-1902-r2",
+  "claim": "c-porte-1902",
+  "previous": "c-porte-1902-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 1902 è l'avvio delle mura, non l'abbattimento delle due porte. I voti sono dell'aprile e del giugno 1903; i lavori seguono.",
+  "evidence": [
+   "sala-1903-voti",
+   "vianelli-maggio",
+   "carisbo-estate",
+   "sala-1902",
+   "galli-1902"
+  ],
+  "roles": {
+   "sala-1903-voti": "supporting",
+   "vianelli-maggio": "supporting",
+   "carisbo-estate": "supporting",
+   "sala-1902": "context",
+   "galli-1902": "context"
+  },
+  "replacedBy": "c-mamolo-1903"
+ },
+ {
+  "id": "c-mamolo-voto-r1",
+  "claim": "c-mamolo-voto",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 15 aprile 1903 la giunta vota la demolizione di Porta San Mamolo. Non è il giorno dei lavori.",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "roles": {
+   "sala-1903-voti": "supporting"
+  }
+ },
+ {
+  "id": "c-mamolo-1903-r1",
+  "claim": "c-mamolo-1903",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Vianelli, nella trascrizione del Museo del Risorgimento, data la demolizione al maggio 1903. Il voto è del 15 aprile. Il 1902 è l'avvio degli abbattimenti delle mura, non di questa porta.",
+  "evidence": [
+   "vianelli-maggio",
+   "sala-1903-voti",
+   "sala-1902",
+   "galli-1902"
+  ],
+  "roles": {
+   "vianelli-maggio": "supporting",
+   "sala-1903-voti": "context",
+   "sala-1902": "context",
+   "galli-1902": "context"
+  },
+  "openQuestions": "Il volume di Vianelli 1963 non è stato aperto, solo la trascrizione."
+ },
+ {
+  "id": "c-isaia-voto-r1",
+  "claim": "c-isaia-voto",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il 15 giugno 1903 la giunta vota la demolizione di Porta Sant'Isaia. Non è l'esecuzione.",
+  "evidence": [
+   "sala-1903-voti"
+  ],
+  "roles": {
+   "sala-1903-voti": "supporting"
+  }
+ },
+ {
+  "id": "c-isaia-1903-r1",
+  "claim": "c-isaia-1903",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "La scheda della Fondazione Carisbo data l'atterramento all'estate del 1903. Il voto è del 15 giugno. Vianelli mette il crollo del cornicione nella primavera del 1902; Salaborsa e Carisbo lo collocano poco prima del voto, nella primavera del 1903.",
+  "evidence": [
+   "carisbo-estate",
+   "sala-1903-voti"
+  ],
+  "roles": {
+   "carisbo-estate": "supporting",
+   "sala-1903-voti": "context"
+  },
+  "openQuestions": "Roversi 1985, p. 288, non è stato aperto. L'estate non è ridotta a un mese."
+ },
+ {
+  "id": "c-circla-legno-r2",
+  "claim": "c-circla-legno",
+  "previous": "c-circla-legno-r1",
+  "state": "superseded",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Il palancato non cresce dal 1226 al 1327. È presente dal 1226, senza percentuale.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "comune-1226": "supporting"
+  },
+  "replacedBy": "c-circla-legno-presenza"
+ },
+ {
+  "id": "c-circla-legno-presenza-r1",
+  "claim": "c-circla-legno-presenza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Agente di coding del repository Forma Urbis (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-15",
+  "rationale": "Galli e la pagina del Comune fanno cominciare la terza cerchia nel 1226, in legno su terrapieno. Non descrivono un cantiere che cresce fino al 1327. In scena la fascia bassa è presente dal 1226, tutta, e esce nel 1327 quando inizia la muratura. Non c'è una percentuale di avanzamento.",
+  "evidence": [
+   "galli-tre-cerchia",
+   "comune-1226"
+  ],
+  "roles": {
+   "galli-tre-cerchia": "supporting",
+   "comune-1226": "supporting"
+  }
  }
 ]

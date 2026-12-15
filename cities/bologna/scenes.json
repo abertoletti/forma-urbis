@@ -158,14 +158,17 @@
     ],
     "scale": "city",
     "wikidata": "Q634917",
-    "shortName": "Piazza Maggiore"
+    "shortName": "Piazza Maggiore",
+    "informational": true,
+    "visibleFrom": 1203,
+    "visibilityNote": "Selezionabile dal 1203, prima attestazione dello spazio. L'apertura di Grandi è l'anno convenzionale 1210."
    },
    {
     "id": "torre-asinelli",
     "name": "Torre degli Asinelli",
-    "period": "1075–1100 nel paper; 97,2 metri dal 1300 convenzionale",
+    "period": "Presente dal 1100 convenzionale; 97,2 metri dal 1300",
     "existing": true,
-    "description": "Marchi et al. 2019 riferiscono una termoluminescenza che collocherebbe la torre nel 1075–1100. Art Bonus dà 1109–1119. L'innalzamento a 97,2 metri non ha un anno: in scena scatta nel 1300, ultimo anno del periodo «fra XII e XIII secolo», e non nel 1200 che era una media.",
+    "description": "Nessuna fonte letta dà la durata dei lavori. Marchi riferisce una datazione dei mattoni al 1075-1100; Art Bonus dà 1109-1119. La torre è disegnata dal 1100, già in piedi, senza una percentuale. L'innalzamento a 97,2 metri non ha un anno: scatta nel 1300, ultimo anno del periodo indicato da Marchi.",
     "label": [
      290.4,
      56.2,
@@ -175,7 +178,7 @@
      "asinelli"
     ],
     "claims": [
-     "c-asinelli-tl",
+     "c-asinelli-presenza",
      "c-asinelli-60",
      "c-asinelli-quota",
      "c-asinelli-97",
@@ -190,9 +193,9 @@
    {
     "id": "torre-garisenda",
     "name": "Torre Garisenda",
-    "period": "1075–1100 nel paper, senza anticipo; taglio al 1353",
+    "period": "Presente dal 1100 convenzionale; taglio al 1353",
     "existing": true,
-    "description": "Marchi la vuole di pochi anni anteriore all'Asinelli del 1075–1100, senza un numero: in scena non si anticipa. Il taglio si naviga al 1353 e a 48 metri, quote del paper. Lo stesso paper scrive anche 1350. Art Bonus scrive 1355 e 47 metri. Welcome scrive anche 47,50.",
+    "description": "Nessuna durata dei lavori è stata letta. La torre è disegnata dal 1100, come l'Asinelli, senza anticiparla di un numero. Il taglio resta il 1353 e i 48 metri di Marchi. Lo stesso studio cita anche il 1350; Art Bonus dà 1355 e 47 metri.",
     "label": [
      291.4,
      74.1,
@@ -202,7 +205,7 @@
      "garisenda"
     ],
     "claims": [
-     "c-garisenda-tl",
+     "c-garisenda-presenza",
      "c-garisenda-60",
      "c-garisenda-1293",
      "c-garisenda-taglio",
@@ -375,7 +378,9 @@
     "scale": "place",
     "wikidata": "Q3361358",
     "shortName": "Mercanzia",
-    "informational": true
+    "informational": true,
+    "visibleFrom": 1384,
+    "visibilityNote": "Il punto compare con l'incarico del 1384, non prima."
    },
    {
     "id": "terza-cerchia",
@@ -383,7 +388,7 @@
     "shortName": "Circla",
     "period": "1226–1902",
     "existing": false,
-    "description": "Dal 1226, in legno su terrapieno e con fossato; dal 1327 in muratura, per un cantiere che Galli chiude intorno al 1390. L'anello unisce le dodici porte ed è schematico. Il 20 gennaio 1902 iniziano gli abbattimenti: in scena l'anello scompare, anche se restano tratti non disegnati a parte. La cerchia di selenite, forse di metà VII secolo, non ha pianta in questa bozza.",
+    "description": "Dal 1226 il palancato è presente, senza una crescita fino al 1327. Dal 1327 la fascia è muraria. Galli chiude il cantiere intorno al 1390. Il 20 gennaio 1902 iniziano gli abbattimenti delle mura: l'anello schematico esce di scena. Le due porte abbattute escono nel 1903, dopo i voti della giunta.",
     "label": [
      90,
      75,
@@ -441,9 +446,9 @@
     "id": "porte-demolite",
     "name": "Porta San Mamolo e Porta Sant'Isaia",
     "shortName": "Porte abbattute",
-    "period": "Abbattute nel 1902",
+    "period": "Abbattute nel 1903",
     "existing": false,
-    "description": "Salaborsa e Galli dicono che solo queste due porte furono abbattute nel piano del 1902. In mappa resta il toponimo, non l'edificio.",
+    "description": "Il 15 aprile 1903 la giunta vota Porta San Mamolo; i lavori sono del maggio, secondo Vianelli. Il 15 giugno vota Porta Sant'Isaia; l'atterramento è dell'estate, secondo la scheda Carisbo. Il 1902 è l'inizio degli abbattimenti delle mura, non di queste porte.",
     "label": [
      -376.1,
      -740.3,
@@ -455,7 +460,10 @@
     ],
     "claims": [
      "c-porte-demolite-presenza",
-     "c-porte-1902"
+     "c-mamolo-voto",
+     "c-mamolo-1903",
+     "c-isaia-voto",
+     "c-isaia-1903"
     ],
     "scale": "city"
    },
@@ -508,9 +516,9 @@
     "id": "san-domenico",
     "name": "Basilica di San Domenico",
     "shortName": "San Domenico",
-    "period": "Dal 1221; il cartiglio dice 1228–1240",
+    "period": "Ingrandita nel 1228–1240",
     "existing": true,
-    "description": "Treccani e una scheda Salaborsa fanno iniziare la chiesa nuova subito dopo il 1221. Il cartiglio la costruisce tra il 1228 e il 1240: non si mescolano le due letture. L'Arca è un evento del 1267. La pianta è quella di oggi, alta 18 metri schematici.",
+    "description": "Reginaldo d'Orléans morì a Parigi nel febbraio 1220. San Domenico morì qui il 6 agosto 1221. La basilica fu ingrandita dal 1228 e pressoché terminata nel 1240. La scheda che fa morire Reginaldo il 6 agosto 1221 scambia le due persone. L'Arca è un evento del 1267. La pianta è quella di oggi.",
     "label": [
      130.8,
      -458.9,
@@ -520,8 +528,10 @@
      "san-domenico"
     ],
     "claims": [
-     "c-domenico-1221",
-     "c-domenico-arca"
+     "c-domenico-1228",
+     "c-domenico-arca",
+     "c-domenico-morte",
+     "c-reginaldo-1220"
     ],
     "scale": "place"
    },
@@ -589,7 +599,9 @@
      "c-portici-1250",
      "c-portici-1288"
     ],
-    "scale": "city"
+    "scale": "city",
+    "visibleFrom": 1041,
+    "visibilityNote": "Dal contratto del 1041, prima citazione letta di una casa con portico."
    },
    {
     "id": "lacerti-mura",
@@ -626,19 +638,10 @@
    {
     "id": "e-asinelli-inizio",
     "place": "torre-asinelli",
-    "year": 1075,
-    "title": "Inizio dell'intervallo riferito",
-    "base": {
-     "revision": "c-asinelli-tl-r1"
-    }
-   },
-   {
-    "id": "e-asinelli-fine",
-    "place": "torre-asinelli",
     "year": 1100,
-    "title": "Fine dell'intervallo riferito",
+    "title": "Presenza convenzionale, senza durata dei lavori",
     "base": {
-     "revision": "c-asinelli-tl-r1"
+     "revision": "c-asinelli-presenza-r1"
     }
    },
    {
@@ -671,19 +674,10 @@
    {
     "id": "e-garisenda-inizio",
     "place": "torre-garisenda",
-    "year": 1075,
-    "title": "Inizio dell'intervallo riferito",
-    "base": {
-     "revision": "c-garisenda-tl-r1"
-    }
-   },
-   {
-    "id": "e-garisenda-fine",
-    "place": "torre-garisenda",
     "year": 1100,
-    "title": "Fine dell'intervallo riferito",
+    "title": "Presenza convenzionale, senza durata dei lavori",
     "base": {
-     "revision": "c-garisenda-tl-r1"
+     "revision": "c-garisenda-presenza-r1"
     }
    },
    {
@@ -890,7 +884,7 @@
     "year": 1226,
     "title": "Inizio della circla in legno",
     "base": {
-     "revision": "c-circla-legno-r1"
+     "revision": "c-circla-legno-presenza-r1"
     }
    },
    {
@@ -1011,15 +1005,6 @@
     }
    },
    {
-    "id": "e-domenico",
-    "place": "san-domenico",
-    "year": 1221,
-    "title": "Avvio dopo la morte di Reginaldo",
-    "base": {
-     "revision": "c-domenico-1221-r1"
-    }
-   },
-   {
     "id": "e-arca",
     "place": "san-domenico",
     "year": 1267,
@@ -1071,6 +1056,78 @@
     "title": "Progetto del teatro anatomico",
     "base": {
      "revision": "c-archiginnasio-1637-r1"
+    }
+   },
+   {
+    "id": "e-reginaldo",
+    "place": "san-domenico",
+    "year": 1220,
+    "title": "Morte di Reginaldo a Parigi",
+    "base": {
+     "revision": "c-reginaldo-1220-r1"
+    }
+   },
+   {
+    "id": "e-domenico-morte",
+    "place": "san-domenico",
+    "year": 1221,
+    "title": "Morte di san Domenico",
+    "base": {
+     "revision": "c-domenico-morte-r1"
+    }
+   },
+   {
+    "id": "e-domenico-1228",
+    "place": "san-domenico",
+    "year": 1228,
+    "title": "Inizio dell'ingrandimento",
+    "base": {
+     "revision": "c-domenico-1228-r1"
+    }
+   },
+   {
+    "id": "e-domenico-1240",
+    "place": "san-domenico",
+    "year": 1240,
+    "title": "Fine indicata dell'ingrandimento",
+    "base": {
+     "revision": "c-domenico-1228-r1"
+    }
+   },
+   {
+    "id": "e-mamolo-voto",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Voto del 15 aprile su Porta San Mamolo",
+    "base": {
+     "revision": "c-mamolo-voto-r1"
+    }
+   },
+   {
+    "id": "e-mamolo-maggio",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Demolizione di Porta San Mamolo, maggio",
+    "base": {
+     "revision": "c-mamolo-1903-r1"
+    }
+   },
+   {
+    "id": "e-isaia-voto",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Voto del 15 giugno su Porta Sant'Isaia",
+    "base": {
+     "revision": "c-isaia-voto-r1"
+    }
+   },
+   {
+    "id": "e-isaia-estate",
+    "place": "porte-demolite",
+    "year": 1903,
+    "title": "Demolizione di Porta Sant'Isaia, estate",
+    "base": {
+     "revision": "c-isaia-1903-r1"
     }
    }
   ],
@@ -1164,16 +1221,15 @@
     },
     "phases": [
      {
-      "id": "cantiere",
-      "type": "construction",
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1100,
+      "precision": "conventional",
+      "label": "Presente dal 1100, senza cantiere",
+      "note": "Datazione incerta. Nessuna durata dei lavori è stata letta, quindi non c'è una percentuale.",
       "base": {
-       "revision": "c-asinelli-tl-r1"
-      },
-      "from": 1075,
-      "to": 1100,
-      "precision": "estimated",
-      "label": "1075–1100 riferiti",
-      "note": "Intervallo di termoluminescenza riferito da Marchi. Art Bonus dà 1109–1119."
+       "revision": "c-asinelli-presenza-r1"
+      }
      },
      {
       "id": "incendio",
@@ -1251,13 +1307,6 @@
       }
      }
     ],
-    "staging": {
-     "era": "medieval",
-     "crane": true,
-     "workers": 6,
-     "stone": "brick",
-     "note": "Ponteggi e gru illustrano un cantiere medievale. Non sono documentati per questa torre."
-    },
     "historicalNotes": [
      {
       "revision": "c-asinelli-fondazione-r1",
@@ -1305,16 +1354,15 @@
     },
     "phases": [
      {
-      "id": "cantiere",
-      "type": "construction",
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1100,
+      "precision": "conventional",
+      "label": "Presente dal 1100, senza cantiere",
+      "note": "Datazione incerta. Nessuna durata dei lavori è stata letta, quindi non c'è una percentuale.",
       "base": {
-       "revision": "c-garisenda-tl-r1"
-      },
-      "from": 1075,
-      "to": 1100,
-      "precision": "estimated",
-      "label": "1075–1100, senza anticipo inventato",
-      "note": "Marchi la vuole di pochi anni anteriore, senza un numero. Si tiene l'intervallo scritto per l'Asinelli."
+       "revision": "c-garisenda-presenza-r1"
+      }
      },
      {
       "id": "decisione",
@@ -1380,13 +1428,6 @@
       }
      }
     ],
-    "staging": {
-     "era": "medieval",
-     "crane": true,
-     "workers": 4,
-     "stone": "brick",
-     "note": "Cantiere illustrativo, non documentato per questa torre."
-    },
     "historicalNotes": [
      {
       "revision": "c-garisenda-pendenza-r1",
@@ -3052,15 +3093,14 @@
     },
     "phases": [
      {
-      "id": "legno",
-      "type": "construction",
-      "from": 1226,
-      "to": 1327,
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1226,
       "precision": "estimated",
-      "label": "Terrapieno e palancato",
-      "note": "Dal 1226. La crescita lineare non descrive il cantiere reale.",
+      "label": "Palancato presente",
+      "note": "Presente per intero dal 1226. Non cresce fino al 1327.",
       "base": {
-       "revision": "c-circla-legno-r1"
+       "revision": "c-circla-legno-presenza-r1"
       }
      },
      {
@@ -3086,14 +3126,7 @@
      "mode": "growth",
      "color": "#b08968"
     },
-    "staging": {
-     "era": "medieval",
-     "crane": false,
-     "workers": 8,
-     "note": "Operai illustrativi sul cantiere della cinta, non documentati in questo tratto."
-    },
     "labels": {
-     "underConstruction": "Palancato in costruzione",
      "present": "Terrapieno e legno",
      "gone": "Sostituito in scena dalla muratura"
     }
@@ -3726,12 +3759,22 @@
       }
      },
      {
+      "id": "voto",
+      "type": "event",
+      "year": 1903,
+      "base": {
+       "revision": "c-mamolo-voto-r1"
+      }
+     },
+     {
       "id": "abbattuta",
       "type": "demolition",
-      "year": 1902,
-      "precision": "documented",
+      "year": 1903,
+      "precision": "estimated",
+      "label": "Maggio 1903",
+      "note": "Esecuzione nel maggio. Il voto della giunta è del 15 aprile, lo stesso anno.",
       "base": {
-       "revision": "c-porte-1902-r1"
+       "revision": "c-mamolo-1903-r1"
       }
      }
     ],
@@ -3778,12 +3821,22 @@
       }
      },
      {
+      "id": "voto",
+      "type": "event",
+      "year": 1903,
+      "base": {
+       "revision": "c-isaia-voto-r1"
+      }
+     },
+     {
       "id": "abbattuta",
       "type": "demolition",
-      "year": 1902,
-      "precision": "documented",
+      "year": 1903,
+      "precision": "estimated",
+      "label": "Estate 1903",
+      "note": "Esecuzione nell'estate. Il voto della giunta è del 15 giugno, lo stesso anno.",
       "base": {
-       "revision": "c-porte-1902-r1"
+       "revision": "c-isaia-1903-r1"
       }
      }
     ],
@@ -4648,14 +4701,31 @@
     },
     "phases": [
      {
-      "id": "presenza",
-      "type": "appearance",
-      "year": 1221,
+      "id": "cantiere",
+      "type": "construction",
+      "from": 1228,
+      "to": 1240,
       "precision": "estimated",
-      "label": "1221, contro il cartiglio",
-      "note": "Treccani e la scheda narrativa. Il cartiglio dà 1228–1240 e non è unito a questo avvio.",
+      "label": "1228–1240",
+      "note": "Ingrandimento detto dalle fonti. La percentuale è la convenzione lineare del viewer, non un giornale di cantiere.",
       "base": {
-       "revision": "c-domenico-1221-r1"
+       "revision": "c-domenico-1228-r1"
+      }
+     },
+     {
+      "id": "morte",
+      "type": "event",
+      "year": 1221,
+      "base": {
+       "revision": "c-domenico-morte-r1"
+      }
+     },
+     {
+      "id": "reginaldo",
+      "type": "event",
+      "year": 1220,
+      "base": {
+       "revision": "c-reginaldo-1220-r1"
       }
      },
      {

@@ -281,5 +281,59 @@
   "version": "Scheda del 1876, letta il 15 dicembre 2026.",
   "reuse": "Parafrasi. I giudizi di Fanti, Emiliani e Zucchini sono riportati dalla scheda; i testi originali non sono stati aperti.",
   "kind": "library-card"
+ },
+ {
+  "id": "wiki-reginaldo",
+  "title": "Reginaldo d'Orléans",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Reginaldo_d%27Orl%C3%A9ans",
+  "version": "Voce letta il 15 dicembre 2026.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "convent-santi",
+  "title": "I nostri santi",
+  "author": "Convento Patriarcale San Domenico, fra Roberto Viglino",
+  "reference": "https://sandomenicobologna.it/ordine-dei-predicatori/i-nostri-santi/",
+  "version": "Pagina del convento letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi della scheda del beato Reginaldo.",
+  "kind": "institutional-page"
+ },
+ {
+  "id": "wiki-basilica-domenico",
+  "title": "Basilica patriarcale di San Domenico",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Basilica_patriarcale_di_San_Domenico",
+  "version": "Voce letta il 15 dicembre 2026.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi della cronologia.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "salaborsa-porte-1903",
+  "title": "Decisa la demolizione di due porte dell'antica circla",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1903/demolizione_delle_porte_s_mamolo_e_s_isaia",
+  "version": "Scheda del 15 aprile 1903, aggiornata il 3 febbraio 2025, letta il 15 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "storiaememoria-mamolo",
+  "title": "Porta San Mamolo",
+  "author": "Athos Vianelli, trascrizione di Giulia Alvisi su Storia e Memoria di Bologna",
+  "reference": "https://www.storiaememoriadibologna.it/archivio/luoghi/porta-san-mamolo",
+  "version": "Trascrizione da Vianelli, Mura e porte di Bologna, Tamari, 1963, letta il 15 dicembre 2026. Il volume non è stato aperto.",
+  "reuse": "Parafrasi della trascrizione pubblicata dal Museo del Risorgimento.",
+  "kind": "library-card"
+ },
+ {
+  "id": "carisbo-isaia",
+  "title": "Bologna, Porta Sant'Isaia: esterno",
+  "author": "Fondazione Cassa di Risparmio in Bologna, Digital Humanities",
+  "reference": "https://digital.fondazionecarisbo.it/artwork/bologna-porta-sant-isaia-esterno-11637-2021-07-20t12-36-07-891z",
+  "version": "Scheda della fotografia Ambrosini, letta il 15 dicembre 2026. Roversi 1985, p. 288, citato e non aperto.",
+  "reuse": "Parafrasi della nota storico-artistica. L'immagine non è riprodotta.",
+  "kind": "catalogue"
  }
 ]
