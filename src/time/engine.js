@@ -44,6 +44,10 @@ export function keyframes(object) {
 
 /** Return presence and the phase that determines it for the selected year. */
 export function valueAt(object, year) {
+  // Only one geometry represents this object at a time. Switching geometry is not demolition.
+  if ((object.geometry_from != null && year < object.geometry_from) || (object.geometry_until != null && year >= object.geometry_until)) {
+    return { value: 0, activePhase: null, latestPhase: null, inactive: true };
+  }
   const points = object._points ?? keyframes(object);
   let value = object.initial_value ?? 0;
   let active = null;
@@ -79,10 +83,11 @@ export function prepareScene(scene) {
 export function stateAt(scene, year) {
   const objects = {};
   for (const o of scene.objects) {
-    const { value, activePhase, latestPhase } = valueAt(o, year);
+    const { value, activePhase, latestPhase, inactive } = valueAt(o, year);
     const visible = value > 0.001;
     let condition;
-    if (activePhase) condition = activePhase.type === "construction" ? "under_construction" : activePhase.type === "demolition" ? "under_demolition" : "in_transition";
+    if (inactive) condition = "inactive";
+    else if (activePhase) condition = activePhase.type === "construction" ? "under_construction" : activePhase.type === "demolition" ? "under_demolition" : "in_transition";
     else if (!visible) condition = latestPhase && (latestPhase.type === "demolition" || latestPhase.direction === "disappear") ? "gone" : "not_yet_present";
     else condition = "present";
     const estimated = Boolean(activePhase && activePhase.precision !== "documented");
@@ -109,9 +114,16 @@ export function stateAt(scene, year) {
   return { year, objects, places };
 }
 
+/** Preserve actually absent objects in the history while excluding alternative geometries. */
+export function placeObjectIds(place, state) {
+  return place.objects.filter(id => state.objects[id].condition !== 'inactive');
+}
+
 function labelObject(o, condition, phase, value) {
   const e = o.labels ?? {};
   switch (condition) {
+    case "inactive":
+      return "";
     case "under_construction":
       if (phase.start_value != null && phase.start_value === phase.end_value) return phase.label ?? "Restauro";
       return `${phase.label ?? e.under_construction ?? 'In costruzione'} · avanzamento grafico ${Math.round(value * 100)}%`;

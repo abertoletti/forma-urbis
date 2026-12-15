@@ -351,14 +351,15 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           }
         }
         // Apply the initial state immediately and honour reduced motion.
-        if (r.presence == null || reducedMotion) {
+        if (r.presence == null || reducedMotion || s.condition === 'inactive' || r.inactive) {
           r.presence = r.presenceTarget;
           drawPresence(r);
         }
+        r.inactive = s.condition === 'inactive';
         continue;
       }
       // Release a dust puff when an entire structure is demolished.
-      if (r.wasVisible && !s.visible && mode === "growth" && !reducedMotion && !r.layer && r.hMax - r.hMin > 1.5) dust.emit(r.center, Math.min(30, Math.max(4, (r.hMax - r.hMin) * 0.4)), r.hMax * 0.5);
+      if (r.wasVisible && !s.visible && s.condition !== 'inactive' && mode === "growth" && !reducedMotion && !r.layer && r.hMax - r.hMin > 1.5) dust.emit(r.center, Math.min(30, Math.max(4, (r.hMax - r.hMin) * 0.4)), r.hMax * 0.5);
       r.wasVisible = s.visible;
       r.group.visible = s.visible;
       if (mode === "growth") {
@@ -486,7 +487,8 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       radius = Math.max(14, Math.hypot(dim.x, dim.z) / 2);
       height = dim.y;
     }
-    const target = new THREE.Vector3(center.x, Math.min(height * 0.3, 12), center.z);
+    // Keep the summit of tall, narrow buildings in view, including later additions.
+    const target = new THREE.Vector3(center.x, height > 2 * radius ? center.y : Math.min(height * 0.3, 12), center.z);
     const distance = Math.max(75, radius * 3.4, height * 2.4);
     const direction = overhead ? new THREE.Vector3(0, 1, 0.0001) : new THREE.Vector3(-0.62, 0.62, 0.48).normalize();
     return { position: target.clone().add(direction.multiplyScalar(distance)), target, overhead, radius: Math.max(110, radius * 3) };
