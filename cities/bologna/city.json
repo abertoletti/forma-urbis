@@ -1,5 +1,5 @@
 {
- "protocol": "2.1",
+ "protocol": "2.3",
  "id": "bologna",
  "name": "Bologna",
  "istat": "037006",
@@ -20,12 +20,12 @@
   "scenes": "scenes.json"
  },
  "legend": {
-  "volume": "Volume sulla pianta di oggi, oppure fascia schematica della cinta",
+  "volume": "Sagome storiche e piante attuali, con dettagli ricostruttivi",
   "estimate": "Cantiere: la quota cresce in modo lineare fra i due anni, ed è una convenzione di lettura",
   "shell": "Ingombro finale durante il cantiere",
   "hypothesis": "Quota o anno scelti in assenza di una misura o di un atto",
   "scaffolding": "Ponteggi e operai illustrativi, non documentati per questi cantieri",
-  "outline": "Sagoma attuale",
+  "outline": "Ingombro di riferimento, avanzamento ignoto nei cantieri aperti",
   "note": "Mura e porte sono schematiche, ancorate alle fonti e alle porte di oggi. Due tratti OSM restano dopo il 1902 e non sono un inventario. Strade, isolati, canali (Reno, Savena, Moline, Navile, Cavaticcio) e i portici di oggi sono la base OpenStreetMap del 15 dicembre 2026, uguale in ogni anno e spegnibile. Il segnaposto dei portici registra la casa del 1041 e le norme del 1250 e del 1288, non i portici attuali."
  },
  "credits": [
