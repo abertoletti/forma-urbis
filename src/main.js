@@ -1,3 +1,7 @@
+import { bindReferenceImage } from './rendering/reference-image.js';
+import { validAt, components } from '../protocol/attributes.mjs';
+import { hasEvidence, renderingStatus } from './rendering/fidelity.js';
+import { interpretScene } from './time/engine.js';
 import { bindYearSlider } from './time/slider.js';
 import { phaseNote } from "./time/phase-note.js";
 import { stateAt, placeObjectIds, milestones as computeMilestones, lastVisibleYear } from "./time/engine.js";
@@ -66,7 +70,9 @@ const ui = { year: model.initialYear, focus: CITY, nearby: null, place: null, pl
 readAddress();
 let axis = createAxis(sceneById.get(ui.focus).axis);
 let listMilestones = milestonesBy(ui.focus);
-const stateAll = (year) => Object.fromEntries(SCENES.map(({ scene }) => [scene.id, stateAt(scene, year)]));
+let comparison = null;
+const reading = scene => comparison?.scene.id === scene.id ? comparison.scene : scene;
+const stateAll = (year) => Object.fromEntries(SCENES.map(({ scene }) => [scene.id, stateAt(reading(scene), year)]));
 
 // Create the 3D view.
 window.__loading?.step('Costruisco edifici, strade e alberi…');
@@ -130,11 +136,12 @@ const placeOfMarker = (scene, year) => {
 };
 // A work site can be open before its first course of masonry is visible.
 function selectable(state) {
-  return state?.visible || state?.condition === 'under_construction';
+  return state?.visible || state?.condition === 'under_construction' || state?.condition === 'construction_unknown';
 }
 /** A scene exists when a structure is present or under construction. Water and gravel alone do not count. */
 function sceneExists(scene) {
   const st = stateCurrent[scene.id];
+  if (ui.fidelity === 'evidence') return scene.objects.some(o => hasEvidence(st.objects[o.id],ui.year));
   return scene.objects.some((o) => o.material !== "water" && o.material !== 'ghiaia' && selectable(st.objects[o.id]));
 }
 for (const { scene } of SCENES) {
@@ -297,6 +304,11 @@ function updateSites() {
   const el = $("#sites-names");
   if (!el) return;
   const names = [...new Set(active.map((b) => b.name))];
+  for (const {scene} of SCENES) {
+    if (ui.focus !== CITY && scene.id !== ui.focus) continue;
+    for (const o of scene.objects) if (stateCurrent[scene.id].objects[o.id].condition === 'construction_unknown')
+      names.push(o.name + ' · fine ignota');
+  }
   el.classList.toggle('empty', !names.length);
   if (!names.length) {
     el.textContent = barsConstruction.length ? 'Cantieri e trasformazioni: nessuno in corso' : '';
@@ -304,7 +316,7 @@ function updateSites() {
     el.style.transform = 'none';
     return;
   }
-  const p = Math.min(...active.map((b) => b.sx)) * 100;
+  const p = active.length ? Math.min(...active.map((b) => b.sx)) * 100 : 0;
   el.textContent = `In cantiere: ${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`;
   el.style.left = `${p}%`;
   el.style.transform = `translateX(-${p}%)`;
@@ -548,27 +560,33 @@ function statePlace(scene, l) {
   const states = ids.map((id) => st.objects[id]);
   const ev = st.places[l.id].lastEvent;
   if (!states.length) {
+    if (ui.fidelity === 'evidence' && !ev) return { visible:false, gone:false, informational:true, text:'Nessuna prova datata', badge:'informational' };
     // A standalone information marker follows its declared date bounds.
     const visible = (l.visible_from == null || ui.year >= l.visible_from) && (l.visible_until == null || ui.year <= l.visible_until);
     return { visible, gone: false, construction: false, informational: true, text: ev ? ev.state : 'Punto informativo', badge: "informational" };
   }
   // A marker for an event can remain visible independently of its associated geometry.
   const withinLimits = (l.visible_from == null || ui.year >= l.visible_from) && (l.visible_until == null || ui.year <= l.visible_until);
-  const visible = l.informational ? withinLimits : states.some(selectable);
+  const visible = ui.fidelity === 'evidence'
+    ? states.some(s => hasEvidence(s,ui.year))
+    : l.informational ? withinLimits : states.some(selectable);
   const gone = !l.informational && !visible && states.every((s) => s.condition === "gone");
   const inConstruction = states.filter((s) => s.condition === "under_construction");
   if (l.informational && !states.some(selectable)) {
     return { visible, gone, construction: false, informational: true, text: ev?.state ?? 'Punto informativo', badge: 'informational' };
   }
   const main = states.find((s) => s.condition !== "present" && selectable(s)) ?? states.find((s) => s.visible) ?? states[0];
-  const hypothetical = findObject(scene, ids[0])?.rendering?.shape === "hypothetical" && main === states[0];
+  const object = findObject(scene, ids[states.indexOf(main)]);
+  const hypothetical = object?.rendering?.shape === 'hypothetical' || object?.rendering?.height === 'hypothetical';
+  const uncertain = object && renderingStatus(object, main, ui.year).uncertain;
   return {
     visible,
     gone,
-    construction: inConstruction.length > 0 || states.some((s) => s.condition === "in_transition"),
+    construction: inConstruction.length > 0 || states.some((s) => ['in_transition','construction_unknown'].includes(s.condition)),
+    unknownProgress: states.some(s => s.condition === 'construction_unknown'),
     progress: inConstruction.length ? Math.max(...inConstruction.map((s) => s.value)) : null,
     text: ev?.year === ui.year ? ev.state ?? main.label : main.label,
-    badge: gone ? "gone" : main.estimated ? "estimate" : hypothetical ? "hypothesis" : "documented",
+    badge: gone ? "gone" : hypothetical ? "hypothesis" : uncertain ? "estimate" : "documented",
   };
 }
 
@@ -598,7 +616,7 @@ function updateInterface() {
     population.title = source;
   } else population.replaceChildren();
   const context = $("#base-note");
-  context.hidden = !model.context.fabricYear;
+  context.hidden = !model.context.fabricYear || ui.fidelity === 'evidence';
   if (!context.hidden) context.textContent = ui.base
     ? `Base del ${model.context.fabricYear} · Edifici e strade di oggi`
     : 'Base contemporanea disattivata';
@@ -649,7 +667,7 @@ function updateInterface() {
       // Update DOM labels only when their state changes.
       const showGone = s.gone && ui.place === k;
       const name = placeName(scene, l, a, l.short_name ?? l.map_label ?? l.name);
-      const note = s.gone ? "scomparso" : s.progress != null ? `cantiere ${Math.round(s.progress * 100)}%`
+      const note = s.gone ? "scomparso" : s.unknownProgress ? "lavori · avanzamento ignoto" : s.progress != null ? `cantiere ${Math.round(s.progress * 100)}%`
         : l.informational && model.context.fabricYear ? (ui.place === k ? 'Punto storico' : 'Punto storico · Apri la scheda') : '';
       const signature = `${!s.visible && !showGone}|${s.gone}|${s.construction}|${ui.place === k}|${note}|${name}`;
       if (et._signature === signature) continue;
@@ -794,7 +812,14 @@ function exitFromNearby() {
 
 // Display the selected place details.
 const elDetails = $("#details");
+function clearComparison() {
+  if (!comparison) return;
+  comparison = null;
+  stateCurrent = stateAll(ui.year);
+  view.portA(ui.year,true);
+}
 function openDetails(k) {
+  if (k !== ui.place) clearComparison();
   if (!placeByKey.has(k)) return;
   ui.place = k;
   view.highlight(k);
@@ -807,6 +832,7 @@ function openDetails(k) {
   elDetails.scrollTop = 0;
 }
 function closeDetails() {
+  clearComparison();
   ui.place = null;
   view.highlight(null);
   elDetails.hidden = true;
@@ -830,6 +856,34 @@ const STAGING_NOTES = {
 };
 const CATEGORIES = { history: 'Evidenza storica', graphic_example: 'Esempio di resa', modern_survey: 'Rilievo moderno' };
 
+function interpretationControl(scene, object, phase) {
+  const id = object.id.split('~')[0];
+  const selected = comparison?.id === id && comparison.entry === phase.entry ? comparison.alt : '';
+  const pick = create('select', {onchange:event => {
+    const alt = event.target.value;
+    comparison = alt ? {id, entry:phase.entry, alt, scene:interpretScene(scene,id,phase.entry,alt)} : null;
+    stopPlayback();
+    setYear(ui.year, ui.year);
+  }}, create('option', {value:''}, 'Principale · ' + formatYear(phase.year)),
+    phase.alternatives.map(a => create('option', {value:a.id, selected:selected === a.id}, a.label + ' · ' + formatYear(a.year))));
+  const source = phase.alternatives.find(a => a.id === selected)?.evidence;
+  return create('label', {class:'interpretation'}, object.name + ' · confronta le date', pick,
+    create('small', {}, source ? 'Lettura temporanea · ' + model.research.sources.get(model.research.evidence.get(source).source).title +
+      '. Le prove e la cronologia generale restano quelle principali.' : 'La lettura principale si ripristina chiudendo la scheda.'));
+}
+
+function basisLink(basis) {
+  const id = model.research.revisions.get(basis.revision)?.claim;
+  if (!id) return null;
+  return create('button', {class:'jump', type:'button', onclick:() => {
+    const block = document.getElementById('evidence-' + id);
+    if (!block) return;
+    block.open = true;
+    block.querySelector('summary').focus({preventScroll:true});
+    block.scrollIntoView({block:'nearest'});
+  }}, 'Vedi prova');
+}
+
 function fillDetails(k) {
   const { l, scene } = placeByKey.get(k);
   const a = ui.year;
@@ -843,17 +897,48 @@ function fillDetails(k) {
     ? ogg.filter(({ s }) => selectable(s) || ogg.length <= 3).map(({ o, s }) => create('li', {}, create('b', {}, o.name), ': ', s.label.charAt(0).toLowerCase() + s.label.slice(1)))
     : [create('li', {}, sl.text)];
   const notices = [];
-  if (sl.informational && model.context.fabricYear) {
+  const interpretations = [];
+  const attributes = [];
+  for (const {o,s} of ogg) {
+    for (const f of o.phases) if (f.alternatives) interpretations.push(interpretationControl(scene,o,f));
+    if (s.phase?.illustrative && !s.phase.note) notices.push('Rappresentazione illustrativa. Consulta le prove per la datazione.');
+    if (s.phase?.note && !['under_construction','in_transition'].includes(s.condition)) notices.push(s.phase.note);
+    if (s.condition === 'construction_unknown') notices.push('Il tratteggio indica l’ingombro di riferimento. La data di completamento è ignota.');
+    if (s.phase?.uncertainty?.year) notices.push(o.name + ' · data incerta ' + s.phase.uncertainty.year.map(formatYear).join('–'));
+    if (o.survey) notices.push(o.name + ' · margine di posizione ' + o.survey.horizontalAccuracy + ' m' +
+      (o.survey.method ? ' · ' + o.survey.method : '') + (ui.fidelity === 'documentary' ? ' · anello arancione' : ''));
+    const labels = {height:'Altezza', loggias:'Ordini di logge', streetOpenings:'Passaggi stradali', facade:'Facciata'};
+    const label = name => Object.hasOwn(labels,name) ? labels[name] : name;
+    for (const item of o.attributes ?? []) {
+      const years = [item.validFrom,item.validUntil].map(y => y == null ? '…' : formatYear(y)).join('–');
+      const detail = [item.part !== item.property && label(item.part), label(item.property), item.value == null ? null : item.unit ? String(item.value) : claimValue(item), item.unit,
+        item.validFrom != null || item.validUntil != null ? years : null, PRECISION_CLAIM[item.precision], item.note,
+        item.basis.illustrative].filter(Boolean).join(' · ');
+      attributes.push(create('p', {class:validAt(item,a) ? 'cr-meta' : 'notice-estimate'},
+        validAt(item,a) ? detail : 'Fuori periodo · ' + detail, ' ', basisLink(item.basis)));
+    }
+    const seen = new Set();
+    for (const {part} of components(o.geometry)) {
+      if (!part.basis || (part.from ?? -Infinity) > a || a > (part.until ?? Infinity)) continue;
+      const explanation = part.basis.illustrative ?? model.research.claims.get(model.research.revisions.get(part.basis.revision)?.claim)?.title ?? part.name;
+      const key = JSON.stringify([explanation,part.basis.revision]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      attributes.push(create('p', {class:'cr-meta'}, explanation, ' ', basisLink(part.basis)));
+    }
+  }
+  if (sl.informational && model.context.fabricYear && ui.base && ui.fidelity !== 'evidence') {
     notices.push(`Il punto indica la posizione del luogo. La ricostruzione storica non è ancora disponibile. La base mostra gli edifici presenti nel ${model.context.fabricYear}.`);
   }
   for (const { o, s } of ogg) {
+    if (ui.fidelity === 'evidence' && !hasEvidence(s,a)) notices.push(o.name + ' · escluso dal livello Solo evidenze per questo anno.');
     if (s.condition !== "under_construction" && s.condition !== "in_transition") continue;
     const f = s.phase;
     notices.push(phaseNote(s, a, model.research.claims.get(f.entry), entryById.get(f.entry)));
     if (o.construction && s.condition === "under_construction") notices.push(o.construction.note ?? STAGING_NOTES[o.construction.era] ?? STAGING_NOTES.medieval);
   }
   const gone = !l.existing && sl.gone;
-  const lastVisible = gone ? Math.max(...l.objects.map(id => lastVisibleYear(findObject(scene, id), WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
+  const lastVisible = gone ? Math.max(...l.objects.map(id => lastVisibleYear(reading(scene).objects.find(o => o.id === id), WINDOW.from, WINDOW.a) ?? -Infinity)) : null;
 
   // Explain the certainty of the rendering.
   const rendering = ogg.map(({ o }) => o.rendering).filter(Boolean);
@@ -867,7 +952,7 @@ function fillDetails(k) {
   const notesRendering = [...new Set(rendering.map((r) => r.note))];
 
   // List the supporting sources.
-  const idSources = [...new Set([...entriesPlace.flatMap((v) => v.sources), ...rendering.map((r) => r.position_source).filter(Boolean)])];
+  const idSources = [...new Set([...entriesPlace.flatMap((v) => v.sources), ...rendering.map((r) => r.position_source).filter(Boolean), ...ogg.map(({o}) => o.survey?.source).filter(Boolean)])];
 
   const parts = [
     create(
@@ -876,7 +961,8 @@ function fillDetails(k) {
       create('div', {}, create('p', { class: 'eyebrow' }, scene.id === CITY ? CITY_NAME : nameScene(scene, a), ' · ', l.existing ? 'Luogo esistente' : 'Elemento scomparso', ' · ', l.period), create('h2', { id: "details-title" }, placeName(scene, l, a))),
       create('button', { type: 'button', class: "close", 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×'),
     ),
-    create('section', { class: "In-year" }, create('h3', {}, `Nel ${formatYear(a)}`), create('ul', {}, rowsYear), ...notices.map((t) => create('p', { class: "notice-estimate" }, t)), gone && Number.isFinite(lastVisible) ? create('p', { class: "returnValue" }, `Ultima fase visibile: ${formatYear(lastVisible)}. `, create('button', { type: 'button', onclick: () => setYear(lastVisible) }, `Torna al ${formatYear(lastVisible)}`)) : null),
+    ...interpretations,
+    create('section', { class: "In-year" }, create('h3', {}, `Nel ${formatYear(a)}`), create('ul', {}, rowsYear), ...[...new Set(notices)].map((t) => create('p', { class: "notice-estimate" }, t)), gone && Number.isFinite(lastVisible) ? create('p', { class: "returnValue" }, `Ultima fase visibile: ${formatYear(lastVisible)}. `, create('button', { type: 'button', onclick: () => setYear(lastVisible) }, `Torna al ${formatYear(lastVisible)}`)) : null),
     create(
       'p',
       { class: "detail-actions" },
@@ -905,6 +991,7 @@ function fillDetails(k) {
         ),
       ),
     ),
+    attributes.length ? create('section', {}, create('h3', {}, 'Caratteristiche e misure'), ...attributes) : null,
     evidenceChain(k),
     create(
       'section',
@@ -928,7 +1015,7 @@ function fillDetails(k) {
 // decisions and the cited evidence with its role, witness, source and reuse terms.
 const STATE_TEXT = { proposed: 'proposta', accepted: 'accettata', contested: 'contestata', rejected: 'respinta', superseded: 'superata' };
 const ROLE_TEXT = { supporting: 'A favore', opposing: 'Contraria', context: 'Contesto', discussed: 'Discussa nella revisione' };
-const PRECISION_CLAIM = { documented: 'documentata', estimated: 'stimata', conventional: 'convenzionale' };
+const PRECISION_CLAIM = { documented: 'documentata', estimated: 'stimata', conventional: 'convenzionale', unknown:'sconosciuta' };
 const BOUND_TEXT = { year: 'della data', from: 'dell’inizio', to: 'della fine' };
 const TEMPORAL = new Set(['event', 'attestation', 'work-start', 'presence', 'presence-start', 'presence-end', 'constructionPeriod', 'demolition', 'transformation']);
 const meters = new Intl.NumberFormat('it', { maximumFractionDigits: 2 });
@@ -972,7 +1059,7 @@ function claimBlock({ claim, revisions, current, citations }) {
   const earlier = revisions.slice(0, -1).reverse();
   const d = create(
     'details',
-    { class: 'ec-claim', open: openClaims.has(claim.id) },
+    { class: 'ec-claim', id:'evidence-' + claim.id, open: openClaims.has(claim.id) },
     create('summary', {}, create('span', { class: 'ec-title' }, claimTitle(claim)), create('span', { class: `ec-state ${current?.state ?? 'none'}` }, current ? STATE_TEXT[current.state] ?? current.state : 'senza revisione')),
     create('p', { class: 'cr-meta' }, `${claim.id} · ${claim.property} · valore ${claimValue(claim)} · precisione ${PRECISION_CLAIM[claim.precision] ?? claim.precision}`),
     ...Object.entries(claim.uncertainty ?? {}).map(([bound, [min, max]]) => create('p', { class: 'cr-meta' }, `Margine di incertezza ${BOUND_TEXT[bound] ?? bound}: da ${formatYear(min)} a ${formatYear(max)}`)),
@@ -1144,7 +1231,7 @@ function setupPage() {
     credit.hidden = !sheet;
     credit.replaceChildren(...(sheet ? [sheet.creditUrl ? create('a', { href: sheet.creditUrl, target: '_blank', rel: 'noopener' }, sheet.credit) : sheet.credit, ` · ${sheet.license} · carta di riferimento, indipendente dall’anno della scena.`] : []));
   });
-  $("#levels").hidden = [$("#btn-maps"), $("#btn-context"), $("#btn-cutaway"), $("#map-sheet-controls")].every((el) => el.hidden) && !SCENES.some(({ scene }) => scene.cutaway);
+  $("#levels").hidden = model.catalogue;
   elAxis.setAttribute('aria-valuemin', WINDOW.from);
   elAxis.setAttribute('aria-valuemax', WINDOW.a);
   if (model.catalogue) {
@@ -1176,10 +1263,24 @@ function updateCameraButtons() {
   document.body.dataset.camera = ui.camera;
 }
 $("#btn-context").addEventListener('click', (e) => setBase(e.currentTarget.getAttribute('aria-pressed') !== 'true'));
+$("#fidelity").addEventListener('change', event => setFidelity(event.target.value));
+function setFidelity(mode) {
+  ui.fidelity = mode;
+  $("#fidelity").value = mode;
+  $("#reading-guide").textContent = {
+    immersive:'Scena completa. Gli anelli indicano posizioni senza volume.',
+    documentary:'Ambra per forme illustrative, misure fuori periodo o datazioni incerte. Il tratteggio mostra gli ingombri di cantiere.',
+    evidence:'Presenze con data documentata. Un punto sostituisce le forme incerte. Le fonti possono essere ancora in revisione.',
+  }[mode];
+  for (const id of ['btn-context','btn-maps','map-sheet']) $('#'+id).disabled = mode === 'evidence';
+  view.setFidelity(mode);
+  setBase(ui.base);
+  if (ui.place) fillDetails(ui.place);
+}
 function setBase(v) {
   ui.base = v;
-  $("#btn-context").setAttribute('aria-pressed', String(v));
-  view.showBase(v);
+  $("#btn-context").setAttribute('aria-pressed', String(v && ui.fidelity !== 'evidence'));
+  view.showBase(v && ui.fidelity !== 'evidence');
   if (stateCurrent) updateInterface();
   writeAddress();
 }
@@ -1226,6 +1327,7 @@ function readAddress() {
   const p = new URLSearchParams(location.hash.slice(1));
   ui.maps = p.get('maps') === '1';
   ui.base = p.get('layer') !== 'none';
+  ui.fidelity = ['documentary','evidence'].includes(p.get('mode')) ? p.get('mode') : 'immersive';
   const year = p.get("year") ?? p.get("anno");
   if (year !== null) ui.year = parseYear(year, model.initialYear, WINDOW);
   // Legacy overhead-view bookmarks use the fixed camera.
@@ -1269,13 +1371,15 @@ function writeAddressNow() {
   if (ui.place) p.set("place", ui.place);
   if (ui.camera !== "fixed") p.set('camera', ui.camera);
   if (!ui.base) p.set('layer', 'none');
+  if (ui.fidelity !== 'immersive') p.set('mode',ui.fidelity);
   if (ui.maps) p.set('maps', '1');
   history.replaceState(null, '', `#${p}`);
 }
 window.addEventListener('hashchange', () => {
   stopPlayback();
+  clearComparison();
   readAddress();
-  setBase(ui.base);
+  setFidelity(ui.fidelity);
   setMaps(ui.maps);
   updateCameraButtons();
   view.setModeCamera(ui.camera);
@@ -1284,11 +1388,12 @@ window.addEventListener('hashchange', () => {
 });
 
 setupPage();
+bindReferenceImage(document);
 updateCameraButtons();
 view.setModeCamera(ui.camera);
 // The archive links to a year with the dated sheets already enabled.
 setMaps(ui.maps);
-if (!ui.base) setBase(false);
+setFidelity(ui.fidelity);
 stateCurrent = stateAll(ui.year);
 enterIn(ui.focus, { immediate: true });
 restoreSelection(true);

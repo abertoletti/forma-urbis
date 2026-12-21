@@ -17,6 +17,11 @@ export function keyframes(object) {
         points.push({ year: f.from, value: f.start_value ?? 0, interpolation: "linear", phase: f });
         points.push({ year: f.a, value: f.end_value ?? 1, interpolation: "step", phase: f });
         break;
+      case "openConstruction":
+        // No physical fraction is inferred. The viewer can still show the site's outline.
+        points.push({ year: f.year, value: 0, interpolation: "step", phase: f });
+        break;
+      case "attestation":
       case "appearance":
         points.push({ year: f.year, value: 1, interpolation: "step", phase: f });
         break;
@@ -79,6 +84,21 @@ export function prepareScene(scene) {
   };
 }
 
+/** A local reading changes one physical step. Keep the primary scene and research immutable. */
+export function interpretScene(scene, objectId, entry, alternativeId) {
+  const match = o => o.id.split('~')[0] === objectId;
+  const phase = scene.objects.find(match)?.phases.find(f => f.entry === entry && f.alternatives);
+  const alt = phase?.alternatives.find(a => a.id === alternativeId);
+  if (!alt) return scene;
+  const objects = scene.objects.map(o => !match(o) ? o : {
+    ...o, phases:o.phases.map(f => f.entry === entry && f.alternatives ?
+      {...f, year:alt.year, precision:'estimated', label:alt.label, note:alt.label} : f),
+  });
+  const events = scene.events?.map(e => e.entry === entry && e.year === phase.year && e.place_id === scene.objects.find(match).place_id
+    ? {...e, year:alt.year, state:alt.label, title:alt.label} : e);
+  return prepareScene({...scene,objects,events});
+}
+
 /** Return the complete state of a scene for one year. */
 export function stateAt(scene, year) {
   const objects = {};
@@ -88,16 +108,19 @@ export function stateAt(scene, year) {
     let condition;
     if (inactive) condition = "inactive";
     else if (activePhase) condition = activePhase.type === "construction" ? "under_construction" : activePhase.type === "demolition" ? "under_demolition" : "in_transition";
+    else if (latestPhase?.type === 'openConstruction') condition = 'construction_unknown';
+    else if (!latestPhase && o.initial_value == null) condition = 'presence_unknown';
     else if (!visible) condition = latestPhase && (latestPhase.type === "demolition" || latestPhase.direction === "disappear") ? "gone" : "not_yet_present";
     else condition = "present";
-    const estimated = Boolean(activePhase && activePhase.precision !== "documented");
+    const basis = activePhase ?? latestPhase;
+    const estimated = Boolean(basis && (basis.precision !== "documented" || basis.open_start || basis.uncertainty));
     objects[o.id] = {
       value,
       visible,
       condition,
       estimated,
       phase: activePhase ?? latestPhase,
-      label: labelObject(o, condition, activePhase, value),
+      label: labelObject(o, condition, basis, value),
     };
   }
 
@@ -122,6 +145,10 @@ export function placeObjectIds(place, state) {
 function labelObject(o, condition, phase, value) {
   const e = o.labels ?? {};
   switch (condition) {
+    case "presence_unknown":
+      return "Presenza non documentata";
+    case "construction_unknown":
+      return "Lavori attestati · avanzamento ignoto";
     case "inactive":
       return "";
     case "under_construction":
@@ -136,6 +163,8 @@ function labelObject(o, condition, phase, value) {
     case "not_yet_present":
       return e.not_yet_present ?? 'Non ancora costruito';
     default:
+      if (phase?.open_start) return "Inizio lavori noto · forma illustrativa";
+      if (phase?.type === 'attestation') return "Presenza attestata · origine ignota";
       return e.present ?? "Presente";
   }
 }

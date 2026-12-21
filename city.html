@@ -89,11 +89,29 @@
         <details class="levels" id="levels">
           <summary class="toggle">Livelli</summary>
           <div class="levels-menu">
+            <label class="reading-mode">Ricostruzione
+              <select id="fidelity">
+                <option value="immersive">Immersiva</option>
+                <option value="documentary">Documentaria</option>
+                <option value="evidence">Solo evidenze</option>
+              </select>
+            </label>
+            <p class="reading-guide" id="reading-guide" aria-live="polite"></p>
             <button type="button" id="btn-maps" class="entry-level" aria-pressed="false" title="Carte storiche datate" hidden>Carte storiche</button>
             <div id="map-years" role="group" aria-label="Vai all’anno di una carta"></div>
             <button type="button" id="btn-context" class="entry-level" aria-pressed="true" title="Edifici e strade anonimi datati per epoca, piazze, parchi e comparse. Corsi d’acqua e territorio restano sempre visibili." hidden>Tessuto della città</button>
             <button type="button" id="btn-cutaway" class="entry-level" aria-pressed="false" hidden>Spaccato</button>
             <label class="map-sheet-controls" id="map-sheet-controls" hidden>Carta storica <select id="map-sheet"><option value="">Nessuna carta</option></select></label>
+            <details class="reference-tool">
+              <summary>Confronta con una foto</summary>
+              <p>La foto rimane sul dispositivo. Allinea la vista con la telecamera libera.</p>
+              <label>Immagine di riferimento<input type="file" id="reference-file" accept="image/png,image/jpeg,image/webp"></label>
+              <div id="reference-controls" hidden>
+                <label>Opacità<input id="reference-opacity" type="range" min="0" max="100" value="45"></label>
+                <button type="button" class="jump" id="reference-clear">Rimuovi foto</button>
+              </div>
+              <span id="reference-error" role="status"></span>
+            </details>
             <p class="map-sheet-credit" id="map-sheet-credit" hidden></p>
           </div>
         </details>
@@ -103,6 +121,7 @@
 
     <main class="stage">
       <div id="scene" class="scene"></div>
+      <img alt="" hidden id="reference-photo">
       <div id="labels" class="labels" aria-label="Luoghi nella scena"></div>
       <div class="compass-rose" id="compass-rose" aria-hidden="true"><span>N</span></div>
 

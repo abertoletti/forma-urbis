@@ -115,7 +115,7 @@ test('A declared place tracks its active geometry in both directions until a rea
   const { scene } = compileAtlas(pkg).scenes[0];
   const place = scene.places[0];
   for (const [year, id, condition] of [
-    [1199, 'ponte', 'not_yet_present'], [1299, 'ponte', 'present'],
+    [1199, 'ponte', 'presence_unknown'], [1299, 'ponte', 'present'],
     [1300, 'ponte~forma-1300', 'present'], [1352, 'ponte~forma-1300', 'present'],
     [1353, 'ponte~forma-1353', 'present'], [1663, 'ponte~forma-1353', 'present'],
     [1900, 'ponte~forma-1353', 'gone'], [1352, 'ponte~forma-1300', 'present'], [1200, 'ponte', 'present'],

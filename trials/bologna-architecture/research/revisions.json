@@ -1,0 +1,313 @@
+[
+ {
+  "id": "c-artenisi-1141-r1",
+  "claim": "c-artenisi-1141",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Il 1141 viene da Ghirardacci, seguito da Alidosi, ed è riferito da Gozzadini. Nessun atto lo conferma. Gozzadini identifica quella torre con il troncone di via Giubbonerie.",
+  "evidence": [
+   "gozz-artenisi-1141"
+  ],
+  "roles": {
+   "gozz-artenisi-1141": "supporting"
+  },
+  "openQuestions": "Ghirardacci e Alidosi vanno letti direttamente. Il termine certo più antico è il crollo del 1201."
+ },
+ {
+  "id": "c-artenisi-1201-r1",
+  "claim": "c-artenisi-1201",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Gozzadini data al 7 maggio 1201 il crollo di gran parte della torre e cita in nota più cronache. La quota prima e dopo il crollo non è indicata.",
+  "evidence": [
+   "gozz-artenisi-1201"
+  ],
+  "roles": {
+   "gozz-artenisi-1201": "supporting"
+  },
+  "openQuestions": "Le cronache di Villola e Griffoni vanno lette per il numero dei morti e per la proprietà della torre."
+ },
+ {
+  "id": "c-artenisi-altezza-r1",
+  "claim": "c-artenisi-altezza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Gozzadini misura quasi 23 metri per il troncone. È la quota ottocentesca: prima del crollo del 1201 la torre doveva essere più alta.",
+  "evidence": [
+   "gozz-artenisi-misure"
+  ],
+  "roles": {
+   "gozz-artenisi-misure": "supporting"
+  },
+  "openQuestions": "La quota prima del 1201 resta ignota."
+ },
+ {
+  "id": "c-artenisi-1919-r1",
+  "claim": "c-artenisi-1919",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Il telegramma del 20 gennaio 1919 dice iniziata quella mattina la demolizione. Salaborsa la chiude entro il marzo 1919. La didascalia di Wikipedia, 1917-18, non ha una nota.",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919",
+   "wiki-torri-1917"
+  ],
+  "roles": {
+   "iccd-telegramma-1919": "supporting",
+   "iccd-macerie-1919": "supporting",
+   "sala-torri-1919": "supporting",
+   "wiki-torri-1917": "opposing"
+  },
+  "openQuestions": "Norma e Arbitrio 2001, p. 161, non è stato aperto."
+ },
+ {
+  "id": "c-artenisi-1916-r1",
+  "claim": "c-artenisi-1916",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Nell'autunno-inverno del 1916 furono demolite le case attorno alle torri, che restarono isolate fino all'abbattimento.",
+  "evidence": [
+   "iccd-isolamento-1916",
+   "sala-torri-1919"
+  ],
+  "roles": {
+   "iccd-isolamento-1916": "supporting",
+   "sala-torri-1919": "supporting"
+  },
+  "openQuestions": "Le fotografie non portano una data scritta."
+ },
+ {
+  "id": "c-riccadonna-1268-r1",
+  "claim": "c-riccadonna-1268",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Nel 1268 la torre è già proprietà degli eredi di Buvalello Riccadonna. Il 1268 è il primo anno in cui è attestata, non quello della costruzione, che è anteriore e ignota.",
+  "evidence": [
+   "gozz-riccadonna-1268"
+  ],
+  "roles": {
+   "gozz-riccadonna-1268": "supporting"
+  },
+  "openQuestions": "Il documento 29 di Gozzadini non è stato aperto. La data di costruzione è ignota."
+ },
+ {
+  "id": "c-riccadonna-altezza-r1",
+  "claim": "c-riccadonna-altezza",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Gozzadini dà 25 metri «attualmente», per la torre della casa n. 69 che identifica con quella dei Riccadonna.",
+  "evidence": [
+   "gozz-riccadonna-misure"
+  ],
+  "roles": {
+   "gozz-riccadonna-misure": "supporting"
+  },
+  "openQuestions": "La quota medievale non è nota."
+ },
+ {
+  "id": "c-riccadonna-1919-r1",
+  "claim": "c-riccadonna-1919",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "La delibera è del gennaio 1919 e Salaborsa dice la torre demolita entro marzo. Il telegramma del 20 gennaio nomina la sola Artenisi. La didascalia di Wikipedia dice 1917-18, senza una nota.",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919",
+   "wiki-torri-1917"
+  ],
+  "roles": {
+   "iccd-telegramma-1919": "supporting",
+   "iccd-macerie-1919": "supporting",
+   "sala-torri-1919": "supporting",
+   "wiki-torri-1917": "opposing"
+  },
+  "openQuestions": "Il giorno di inizio per questa torre non è indicato."
+ },
+ {
+  "id": "c-guidozagni-1270-r1",
+  "claim": "c-guidozagni-1270",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Nel 1270 due torri dei Guidozagni in Porta Ravegnana sono già in piedi. Il 1270 è la prima attestazione letta e non la costruzione. Che l'avanzo demolito nel Novecento sia una delle due è, per Gozzadini, solo possibile.",
+  "evidence": [
+   "gozz-guidozagni-1270",
+   "gozz-guidozagni-avanzo"
+  ],
+  "roles": {
+   "gozz-guidozagni-1270": "supporting",
+   "gozz-guidozagni-avanzo": "supporting"
+  },
+  "openQuestions": "Resta da provare che l'avanzo novecentesco sia una delle due torri del 1270."
+ },
+ {
+  "id": "c-guidozagni-1917-r1",
+  "claim": "c-guidozagni-1917",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Salaborsa dà mese e anno, aprile 1917, e distingue questa torre dalle altre due. La scheda ICCD la mette invece fra le tre scomparse dopo la delibera del gennaio 1919 e riserva il 1917 alla torre Tantidenari. Si usa la notizia più precisa e si registra il conflitto.",
+  "evidence": [
+   "sala-torri-1919",
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919"
+  ],
+  "roles": {
+   "sala-torri-1919": "supporting",
+   "iccd-telegramma-1919": "opposing",
+   "iccd-macerie-1919": "context"
+  },
+  "openQuestions": "Masetti Zannini 1918 e Tassinari 1966 (Strenna storica bolognese, pp. 335-347) potrebbero sciogliere il conflitto fra 1917 e 1919. Non sono stati aperti."
+ },
+ {
+  "id": "c-domus-1460-r1",
+  "claim": "c-domus-1460",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Nadi, che lavorò al cantiere, data l'inizio dello scavo al 12 marzo e la prima pietra al 24 aprile 1460. Antonelli conferma l'anno. La fine non è documentata: nel 1475 il palazzo era ancora incompiuto.",
+  "evidence": [
+   "guid-domus-1460",
+   "antonelli-domus-1460",
+   "dbi-pagno-domus"
+  ],
+  "roles": {
+   "guid-domus-1460": "supporting",
+   "antonelli-domus-1460": "supporting",
+   "dbi-pagno-domus": "supporting"
+  },
+  "openQuestions": "Va letto il diario di Gaspare Nadi. Guidicini mette la morte di Sante nel 1462, Antonelli e il DBI nel 1463."
+ },
+ {
+  "id": "c-domus-1475-r1",
+  "claim": "c-domus-1475",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "La transazione del 23 febbraio 1475 nomina il palazzo e lo dice non ancora finito.",
+  "evidence": [
+   "guid-domus-1475",
+   "antonelli-domus-1475"
+  ],
+  "roles": {
+   "guid-domus-1475": "supporting",
+   "antonelli-domus-1475": "supporting"
+  },
+  "openQuestions": "Manca una data di fine dei lavori."
+ },
+ {
+  "id": "c-domus-1507-r1",
+  "claim": "c-domus-1507",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "La distruzione comincia il 3 maggio 1507 e ai primi di giugno restano solo pochi avanzi. In scena il volume esce per intero nel 1507.",
+  "evidence": [
+   "guid-domus-1507",
+   "antonelli-domus-1507",
+   "dbi-pagno-domus"
+  ],
+  "roles": {
+   "guid-domus-1507": "supporting",
+   "antonelli-domus-1507": "supporting",
+   "dbi-pagno-domus": "supporting"
+  },
+  "openQuestions": "Alessandro Gozzadini, citato da Antonelli, dice che una parte rimase in piedi: non si sa quale e non è disegnata."
+ },
+ {
+  "id": "c-domus-guasto-r1",
+  "claim": "c-domus-guasto",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Guidicini dà al Guasto 194 per 410 piedi. Con il piede bolognese di 0,38 metri sono circa 74 per 156 metri. L'isolato di oggi è profondo circa 150 metri ma più stretto: la massa in scena segue le strade di oggi e copre circa 0,8 ettari, contro 1,1 del rettangolo di Guidicini.",
+  "evidence": [
+   "guid-domus-misure",
+   "osm-guasto"
+  ],
+  "roles": {
+   "guid-domus-misure": "supporting",
+   "osm-guasto": "supporting"
+  },
+  "openQuestions": "I disegni del palazzo nell'archivio di Ferrara, ricordati e messi in dubbio da Guidicini, non sono stati visti."
+ },
+ {
+  "id": "c-banchi-1407-r1",
+  "claim": "c-banchi-1407",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Il primo loggiato è avviato il 7 dicembre 1407 e finito nel 1412. Salaborsa lo dice tardo trecentesco. Non ha una pianta propria e non è disegnato.",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi",
+   "sala-banchi"
+  ],
+  "roles": {
+   "guid-banchi": "supporting",
+   "portici-banchi": "supporting",
+   "sala-banchi": "opposing"
+  },
+  "openQuestions": "La forma del portico del 1407-1412 non è ricostruita."
+ },
+ {
+  "id": "c-banchi-cantiere-r1",
+  "claim": "c-banchi-cantiere",
+  "previous": null,
+  "state": "proposed",
+  "author": "Claude Code, agente di coding (bozza), su incarico di Alessandro Bertoletti",
+  "date": "2026-12-21",
+  "rationale": "Tre testi concordano sul 1565-1568. Guidicini dà i giorni: 23 luglio 1565 e 2 settembre 1568.",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi",
+   "sala-banchi",
+   "osm-palazzi"
+  ],
+  "roles": {
+   "guid-banchi": "supporting",
+   "portici-banchi": "supporting",
+   "sala-banchi": "supporting",
+   "osm-palazzi": "context"
+  },
+  "openQuestions": "Il cantiere riguarda la facciata: gli edifici dietro sono più antichi e non hanno una data."
+ },
+ {
+  "id": "c-banchi-passaggi-r1",
+  "claim": "c-banchi-passaggi",
+  "previous": null,
+  "state": "proposed",
+  "author": "Codex",
+  "date": "2026-12-21",
+  "evidence": [
+   "portici-banchi-passaggi"
+  ],
+  "rationale": "La lettura riguarda il numero di varchi maggiori. Le dimensioni del modello sono illustrative.",
+  "openQuestions": "Confrontare posizione e larghezza delle aperture con un prospetto quotato."
+ }
+]

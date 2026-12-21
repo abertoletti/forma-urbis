@@ -1,0 +1,339 @@
+[
+ {
+  "id": "c-artenisi-1141",
+  "subject": "artenisi",
+  "property": "presence-start",
+  "value": 1141,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-artenisi-1141"
+  ],
+  "opposing": [],
+  "rationale": "Il 1141 viene da Ghirardacci, seguito da Alidosi, ed è riferito da Gozzadini. Nessun atto lo conferma. Gozzadini identifica quella torre con il troncone di via Giubbonerie.",
+  "title": "Costruzione della torre Artenisi",
+  "dating": {
+   "label": "1141, secondo Ghirardacci",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di storici posteriori"
+ },
+ {
+  "id": "c-artenisi-1201",
+  "subject": "artenisi",
+  "property": "event",
+  "value": 1201,
+  "precision": "documented",
+  "evidence": [
+   "gozz-artenisi-1201"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini data al 7 maggio 1201 il crollo di gran parte della torre e cita in nota più cronache. La quota prima e dopo il crollo non è indicata.",
+  "title": "Crollo della torre Artenisi",
+  "dating": {
+   "label": "7 maggio 1201",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Cronache lette di seconda mano, non aperte"
+ },
+ {
+  "id": "c-artenisi-altezza",
+  "subject": "artenisi",
+  "property": "height",
+  "value": 23,
+  "precision": "documented",
+  "evidence": [
+   "gozz-artenisi-misure"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini misura quasi 23 metri per il troncone. È la quota ottocentesca: prima del crollo del 1201 la torre doveva essere più alta.",
+  "title": "Altezza del troncone Artenisi",
+  "category": "history",
+  "precisionNote": "«Quasi 23 metri» nel testo del 1875"
+ },
+ {
+  "id": "c-artenisi-1919",
+  "subject": "artenisi",
+  "property": "demolition",
+  "value": 1919,
+  "precision": "documented",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "wiki-torri-1917"
+  ],
+  "rationale": "Il telegramma del 20 gennaio 1919 dice iniziata quella mattina la demolizione. Salaborsa la chiude entro il marzo 1919. La didascalia di Wikipedia, 1917-18, non ha una nota.",
+  "title": "Demolizione della torre Artenisi",
+  "dating": {
+   "label": "Dal 20 gennaio 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio in un telegramma citato da un catalogo"
+ },
+ {
+  "id": "c-artenisi-1916",
+  "subject": "artenisi",
+  "property": "event",
+  "value": 1916,
+  "precision": "estimated",
+  "evidence": [
+   "iccd-isolamento-1916",
+   "sala-torri-1919"
+  ],
+  "opposing": [],
+  "rationale": "Nell'autunno-inverno del 1916 furono demolite le case attorno alle torri, che restarono isolate fino all'abbattimento.",
+  "title": "Le torri isolate dalle case",
+  "dating": {
+   "label": "Autunno-inverno 1916",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Datazione del catalogatore delle fotografie"
+ },
+ {
+  "id": "c-riccadonna-1268",
+  "subject": "riccadonna",
+  "property": "presence-start",
+  "value": 1268,
+  "precision": "conventional",
+  "evidence": [
+   "gozz-riccadonna-1268"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1268 la torre è già proprietà degli eredi di Buvalello Riccadonna. Il 1268 è il primo anno in cui è attestata, non quello della costruzione, che è anteriore e ignota.",
+  "title": "Prima attestazione della torre Riccadonna",
+  "dating": {
+   "label": "Attestata nel 1268",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Prima attestazione, usata come inizio della presenza"
+ },
+ {
+  "id": "c-riccadonna-altezza",
+  "subject": "riccadonna",
+  "property": "height",
+  "value": 25,
+  "precision": "documented",
+  "evidence": [
+   "gozz-riccadonna-misure"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini dà 25 metri «attualmente», per la torre della casa n. 69 che identifica con quella dei Riccadonna.",
+  "title": "Altezza della torre Riccadonna",
+  "category": "history",
+  "precisionNote": "Misura del 1875, usata in ogni anno"
+ },
+ {
+  "id": "c-riccadonna-1919",
+  "subject": "riccadonna",
+  "property": "demolition",
+  "value": 1919,
+  "precision": "documented",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "wiki-torri-1917"
+  ],
+  "rationale": "La delibera è del gennaio 1919 e Salaborsa dice la torre demolita entro marzo. Il telegramma del 20 gennaio nomina la sola Artenisi. La didascalia di Wikipedia dice 1917-18, senza una nota.",
+  "title": "Demolizione della torre Riccadonna",
+  "dating": {
+   "label": "Fra gennaio e marzo 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde in due schede"
+ },
+ {
+  "id": "c-guidozagni-1270",
+  "subject": "guidozagni",
+  "property": "presence-start",
+  "value": 1270,
+  "precision": "conventional",
+  "evidence": [
+   "gozz-guidozagni-1270",
+   "gozz-guidozagni-avanzo"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1270 due torri dei Guidozagni in Porta Ravegnana sono già in piedi. Il 1270 è la prima attestazione letta e non la costruzione. Che l'avanzo demolito nel Novecento sia una delle due è, per Gozzadini, solo possibile.",
+  "title": "Prima attestazione delle torri Guidozagni",
+  "dating": {
+   "label": "Attestate nel 1270",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Prima attestazione, usata come inizio della presenza"
+ },
+ {
+  "id": "c-guidozagni-1917",
+  "subject": "guidozagni",
+  "property": "demolition",
+  "value": 1917,
+  "precision": "estimated",
+  "evidence": [
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "iccd-telegramma-1919"
+  ],
+  "rationale": "Salaborsa dà mese e anno, aprile 1917, e distingue questa torre dalle altre due. La scheda ICCD la mette invece fra le tre scomparse dopo la delibera del gennaio 1919 e riserva il 1917 alla torre Tantidenari. Si usa la notizia più precisa e si registra il conflitto.",
+  "uncertainty": {
+   "year": [
+    1917,
+    1919
+   ]
+  },
+  "title": "Demolizione della torre Guidozagni",
+  "dating": {
+   "label": "Aprile 1917, oppure 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Due fonti in disaccordo, nessuna media"
+ },
+ {
+  "id": "c-domus-1460",
+  "subject": "domus-bentivoglio",
+  "property": "work-start",
+  "value": 1460,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1460",
+   "antonelli-domus-1460",
+   "dbi-pagno-domus"
+  ],
+  "opposing": [],
+  "rationale": "Nadi, che lavorò al cantiere, data l'inizio dello scavo al 12 marzo e la prima pietra al 24 aprile 1460. Antonelli conferma l'anno. La fine non è documentata: nel 1475 il palazzo era ancora incompiuto.",
+  "title": "Inizio della Domus Magna dei Bentivoglio",
+  "dating": {
+   "label": "Marzo-aprile 1460",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Diario di un muratore del cantiere, letto in trascrizione"
+ },
+ {
+  "id": "c-domus-1475",
+  "subject": "domus-bentivoglio",
+  "property": "attestation",
+  "value": 1475,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1475",
+   "antonelli-domus-1475"
+  ],
+  "opposing": [],
+  "rationale": "La transazione del 23 febbraio 1475 nomina il palazzo e lo dice non ancora finito.",
+  "title": "Il palazzo è ancora incompiuto",
+  "dating": {
+   "label": "23 febbraio 1475",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Atto riferito da due autori, non aperto"
+ },
+ {
+  "id": "c-domus-1507",
+  "subject": "domus-bentivoglio",
+  "property": "demolition",
+  "value": 1507,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1507",
+   "antonelli-domus-1507",
+   "dbi-pagno-domus"
+  ],
+  "opposing": [],
+  "rationale": "La distruzione comincia il 3 maggio 1507 e ai primi di giugno restano solo pochi avanzi. In scena il volume esce per intero nel 1507.",
+  "title": "Distruzione della Domus Magna",
+  "dating": {
+   "label": "Dal 3 maggio 1507",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Giorno concorde in più testi"
+ },
+ {
+  "id": "c-domus-guasto",
+  "subject": "domus-bentivoglio",
+  "property": "length",
+  "value": 156,
+  "precision": "estimated",
+  "evidence": [
+   "guid-domus-misure",
+   "osm-guasto"
+  ],
+  "opposing": [],
+  "rationale": "Guidicini dà al Guasto 194 per 410 piedi. Con il piede bolognese di 0,38 metri sono circa 74 per 156 metri. L'isolato di oggi è profondo circa 150 metri ma più stretto: la massa in scena segue le strade di oggi e copre circa 0,8 ettari, contro 1,1 del rettangolo di Guidicini.",
+  "title": "Misura del Guasto dei Bentivoglio",
+  "category": "history",
+  "precisionNote": "Lunghezza convertita da 410 piedi bolognesi"
+ },
+ {
+  "id": "c-banchi-1407",
+  "subject": "palazzo-banchi",
+  "property": "event",
+  "value": 1407,
+  "precision": "documented",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi"
+  ],
+  "opposing": [
+   "sala-banchi"
+  ],
+  "rationale": "Il primo loggiato è avviato il 7 dicembre 1407 e finito nel 1412. Salaborsa lo dice tardo trecentesco. Non ha una pianta propria e non è disegnato.",
+  "title": "Primo portico dei Banchi",
+  "dating": {
+   "label": "7 dicembre 1407",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio del loggiato poi inglobato"
+ },
+ {
+  "id": "c-banchi-cantiere",
+  "subject": "palazzo-banchi",
+  "property": "constructionPeriod",
+  "value": [
+   1565,
+   1568
+  ],
+  "precision": "documented",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi",
+   "sala-banchi"
+  ],
+  "opposing": [],
+  "rationale": "Tre testi concordano sul 1565-1568. Guidicini dà i giorni: 23 luglio 1565 e 2 settembre 1568.",
+  "title": "La facciata del Vignola",
+  "dating": {
+   "label": "1565–1568",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde"
+ },
+ {
+  "id": "c-banchi-passaggi",
+  "subject": "palazzo-banchi",
+  "title": "Passaggi stradali dei Banchi",
+  "property": "streetOpenings",
+  "value": 2,
+  "precision": "documented",
+  "evidence": [
+   "portici-banchi-passaggi"
+  ],
+  "opposing": [],
+  "rationale": "I due varchi maggiori collegano la piazza alle strade retrostanti."
+ }
+]

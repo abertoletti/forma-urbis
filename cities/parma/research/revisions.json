@@ -5839,5 +5839,31 @@
   "roles": {
    "population.2021.POP-ISTAT-SERIE": "supporting"
   }
+ },
+ {
+  "id": "battistero-esterno.r1",
+  "claim": "battistero-esterno",
+  "previous": null,
+  "state": "proposed",
+  "author": "Codex",
+  "date": "2026-12-21",
+  "rationale": "Proposta limitata alla forma esterna. Restano indicative le dimensioni delle singole parti.",
+  "evidence": [
+   "battistero-esterno"
+  ],
+  "openQuestions": "Verificare il rilievo dei prospetti e la datazione del coronamento."
+ },
+ {
+  "id": "battistero-archi-ciechi.r1",
+  "claim": "battistero-archi-ciechi",
+  "previous": null,
+  "state": "proposed",
+  "author": "Codex",
+  "date": "2026-12-21",
+  "rationale": "Proposta limitata alla forma esterna. Restano indicative le dimensioni delle singole parti.",
+  "evidence": [
+   "battistero-esterno"
+  ],
+  "openQuestions": "Verificare il rilievo dei prospetti e la datazione del coronamento."
  }
 ]

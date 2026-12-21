@@ -1,7 +1,8 @@
-// Compile a validated city package (protocol 2.0 or 2.1) and its loaded context files into the
+// Compile a validated city package (protocol 2.0–2.2) and its loaded context files into the
 // in-memory model the atlas engine consumes (src/main.js and createView in src/rendering/viewer.js).
 // Browser- and Node-safe: no Node built-ins. Context files are loaded by the caller (see
 // contextFiles) and passed as a map from package-relative path to parsed JSON.
+import { attributeBases } from './attributes.mjs';
 import { prepareScene } from '../src/time/engine.js';
 import { osmRings } from './references.mjs';
 
@@ -112,6 +113,12 @@ export function placeResearch(model, key) {
   };
   for (const o of objects) {
     for (const f of o.phases) add(f.base);
+    for (const [, base] of attributeBases(o)) add(base);
+    for (const c of o.configurations ?? []) {
+      add(c.base);
+      for (const base of Object.values(c.bases)) add(base);
+    }
+    for (const n of o.historicalNotes ?? []) add(n);
     for (const base of Object.values(o.bases ?? {})) if (base.revision) add(base);
   }
   for (const e of place.events) add(e.base);
@@ -134,6 +141,24 @@ export function placeResearch(model, key) {
 function partPoints(part) {
   const out = [];
   const push = (p) => Array.isArray(p) && p.length >= 2 && typeof p[0] === 'number' && out.push(p);
+  if (part.shape === 'component') {
+    const [x,y] = part.offset ?? [0,0];
+    const [dx,dy] = part.step ?? [0,0];
+    const [sx,sy] = part.scale ?? [1,1];
+    const points = part.parts.flatMap(partPoints);
+    for (let i=0; i<(part.repeat ?? 1); i++) {
+      const t = ((part.rotation ?? 0) + i*(part.turn ?? 0))*Math.PI/180;
+      for (const [a,b] of points.length ? points : [[0,0]]) push([x+dx*i+sx*a*Math.cos(t)-sy*b*Math.sin(t), y+dy*i+sx*a*Math.sin(t)+sy*b*Math.cos(t)]);
+    }
+    return out;
+  }
+  if (part.shape === 'mesh') return part.vertices;
+  if (part.shape === 'arcade') return [[0,0],[part.width,0],[0,part.depth],[part.width,part.depth]];
+  if (part.shape === 'profile') {
+    if (part.depth) return part.points.flatMap(([u]) => [[u,0],[u,part.depth]]);
+    const r = part.points.reduce((max,[radius]) => Math.max(max,radius),0);
+    return [[-r,-r],[r,r],[-r,r],[r,-r]];
+  }
   for (const key of ['points', 'line', 'inner', 'outer']) for (const p of part[key] ?? []) push(p);
   for (const key of ['center', 'from', 'to']) push(part[key]);
   if (Array.isArray(part.u) && Array.isArray(part.v)) for (const u of part.u) for (const v of part.v) out.push([u, v]);
@@ -142,12 +167,27 @@ function partPoints(part) {
   return out;
 }
 
+function partTop(p) {
+  if (p.shape === 'component') {
+    const top = p.parts.reduce((z, child) => Math.max(z, partTop(child)),0);
+    return top * (p.scale?.[2] ?? 1) + (p.offset?.[2] ?? 0) +
+      Math.max(0, (p.step?.[2] ?? 0) * ((p.repeat ?? 1)-1));
+  }
+  if (p.shape === 'mesh') return p.vertices.reduce((top,v) => Math.max(top,v[2]),0);
+  if (p.shape === 'profile') return p.points.reduce((top,v) => Math.max(top,v[1]),0);
+  if (p.shape === 'arcade') return p.height;
+  return Array.isArray(p.h) ? Math.max(...p.h) : 0;
+}
+
 function frameOf(parts) {
   const points = parts.flatMap(partPoints);
-  const top = Math.max(4, ...parts.map((p) => (Array.isArray(p.h) ? Math.max(...p.h) : 0)));
+  const top = parts.reduce((z,p) => Math.max(z,partTop(p)),4);
   if (!points.length) return { center: [0, 0], radius: 40, top };
-  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+  for (const [x,y] of points) {
+    x0 = Math.min(x0,x); x1 = Math.max(x1,x);
+    y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+  }
   return { center: [(x0 + x1) / 2, (y0 + y1) / 2], radius: Math.max(30, Math.hypot(x1 - x0, y1 - y0) / 2), top };
 }
 
@@ -214,6 +254,13 @@ function compilePhase(f, research, object) {
     ...optional('start_value', f.startValue),
     ...optional('end_value', f.endValue),
     entry: claim?.id,
+    ...optional('illustrative', f.base.illustrative),
+    ...optional('alternatives', f.alternatives),
+    ...(claim?.precision === 'documented' && [object.id,object.place,...object.aliases ?? []].includes(claim.subject) &&
+      claim.category !== 'graphicExample' && ['work-start','attestation','constructionPeriod','presence','presence-start','opening_construction','opening_at_culto','consacrazione','incomplete','inaugurazione','foundation'].includes(claim.property)
+      && { evidence_year: Array.isArray(claim.value) ? claim.value[0] : claim.value }),
+    ...optional('uncertainty', claim?.uncertainty),
+    ...(claim?.property === 'work-start' && f.type === 'appearance' && { open_start:true }),
     ...optional('label', f.label),
     ...optional('note', f.note),
     precision: f.precision ?? claim?.precision ?? 'estimated',
@@ -263,7 +310,9 @@ function compileObject(o, research, ctx, resolveFile) {
   const phases = o.phases.map((f) => compilePhase(f, research, o)).filter(Boolean);
   const a = o.appearance;
   const fallback = o.geometry.type === 'composite' ? null : partsFrom20(o);
-  const geometry = fallback ? fallback.parts : compileParts(o.geometry.parts, ctx, resolveFile);
+  const geometry = o.geometry.type === 'point' && o.certainty?.height === 'unrepresented'
+    ? [{ shape:'marker', center:o.geometry.position }]
+    : fallback ? fallback.parts : compileParts(o.geometry.parts, ctx, resolveFile);
   const rendering = o.certainty
     ? {
       shape: o.certainty.shape,
@@ -305,6 +354,10 @@ function compileObject(o, research, ctx, resolveFile) {
     ...optional('material', a?.material && engineValue(ENGINE.material, a.material)),
     ...optional('opacity', a?.opacity),
     rendering,
+    ...optional('attributes', o.attributes),
+    ...optional('survey', o.survey),
+    ...optional('maskBase', o.maskBase),
+    ...(Object.values(o.bases).some(b => b.illustrative) && { illustrative_geometry:true }),
     phases,
     geometry,
     ...optional('labels', labels),

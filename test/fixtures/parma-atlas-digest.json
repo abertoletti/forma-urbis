@@ -6,11 +6,11 @@
   "places": 162,
   "events": 160,
   "entries": 330,
-  "sources": 308,
+  "sources": 309,
   "population": 27,
-  "claims": 360,
-  "evidence": 421,
-  "revisions": 360
+  "claims": 362,
+  "evidence": 422,
+  "revisions": 362
  },
  "model": {
   "city": {
@@ -65,26 +65,26 @@
   "initialYear": 1853,
   "population": "d9e9e28a7769adc14e4bb91f0795d90cab1df20c2a07e344928d88edd8e39ab2",
   "entries": "b08d8f5f3fba8b6ed67d3efffa6502e9ef5910701bc497d668a72eb703274fc3",
-  "sources": "2afa77df3c4ec151efded01b9b6a20505a65edd702e909a6b09eab52cf52d8ae",
+  "sources": "38e16daa1c8b1061a6bcd308768004948dc451f0550098c7855a027b5ef0ef8d",
   "scenes": {
    "parma": {
-    "scene": "d56a2ca970601493f4d40596f6a0f374045f0392de4eade33507d97c4aeedb07",
+    "scene": "80dfea7752e6b15129fa6a3e798d4118e1f05bcdef4f86846f30b329300f166d",
     "osm": null
    },
    "piazza-duomo": {
-    "scene": "5c5e911268137def78ac1f776e7c6cc697201e65c6305483262ad05669ba5ba4",
+    "scene": "9b0a86c17ea0f8d998beeb070929921ffb579b191ef142a9f65282a261badf7c",
     "osm": "de1f3144a4c018a64f3d8e38c8b88f8efe1606ffc8c5650ccc4a68fc58456bdc"
    },
    "piazza-ghiaia": {
-    "scene": "d7d41ddd2978d25722cb307ff874d32679cf5c80373fdba88c86d36fbe21a96d",
+    "scene": "568bd25c75f90760fc2009a1277dcbf873045c3b1be973cb98d245d720a9bfda",
     "osm": "f5009e590fb9d5fab78f7640505fd1f2f535420ea4a89da520989ca32a907cd6"
    },
    "teatro-regio": {
-    "scene": "e4d3d26f04e0f75bde67f6ef6a3544dc2d1ab3a3ff006bc860890514370b669d",
+    "scene": "717e46c2f913043bbf97bf346a641df2a33210051cbc49dfc03fec3b97196d55",
     "osm": null
    },
    "patrimonio": {
-    "scene": "029f411309bec5b56b4cfda8aa2e462a35366db9cbfb30c31f89caa4c89c8e07",
+    "scene": "bd60d0ac28aa1b9e5ff2465967d66b641a31ad16e5384026903cb6c0fe92a8e9",
     "osm": null
    }
   },
@@ -97,13 +97,13 @@
    "layers": "84536a8151d18740d545cff4ae55eb8a0a555c01d11e07c52d70f7ae23861059",
    "maps": "677de1b0202194bc98db81896ed6a246ba58ed237fb3a19c8c45df0863ded2ef"
   },
-  "research": "de34709bafca5cc68371a95dfda04e1160ef96fa89f9d53acaeb394dfd1cd70c"
+  "research": "01d6d291537db5434ddd694079b6e35ce4e41679a88e1abdc01d5306774469e6"
  },
  "states": {
-  "parma": "579766102e01bb7934b4e3d1e7961aa2e4522ad38c75e5499c7c05451191a8ce",
-  "piazza-duomo": "2b6edeade1ff8a33c859c539c679ee3dba5815d54d155b06bf4f7050b620e10d",
-  "piazza-ghiaia": "8881885ed95c95dee339ebdbf3b9e987f89c234ebe805d989d61466e244591c9",
-  "teatro-regio": "7221fa110160b6c27c91a9002cc116efdca3ef0cf7fceec5bcb301bf9e2327d0",
-  "patrimonio": "ff1ee12c007f7c6844de57ed88776e8e52fdbc1a741da6685a1d6a8ad9227a49"
+  "parma": "39d8ba0f262f5f0f554674023b09f34bd2b9bffd5afd2c9bd45ef546fc1da424",
+  "piazza-duomo": "ca072c86e1165cfb997e558f09203320abd89abc64242d80ea9b2fc3dc1c04ec",
+  "piazza-ghiaia": "833fdfea301d12423489b0c511ea4170548003cee1dea933c8a6a0ecb6309213",
+  "teatro-regio": "c0cdfc31e93eca3e0303dfaedbf9ec55196271dad30daa93986e64513d1ab1f9",
+  "patrimonio": "057e80afc88e770f97ffc134f26fa966aa6c62350c3d38029485d156ad4e7d55"
  }
 }

@@ -3695,5 +3695,15 @@
   "period": "Rilievo 2012",
   "coverage": "Parma",
   "description": "Altezza di ciascun volume degli edifici (campo H_uvl), primo caricamento 2012 dal GIS comunale."
+ },
+ {
+  "id": "tesori-cattedrali",
+  "title": "Tesori e segreti delle cattedrali romaniche di Modena e Parma",
+  "author": "Guida ospitata dalla Provincia di Modena",
+  "reference": "https://www.provincia.modena.it/wp-content/uploads/2020/02/Tesori-e-segreti-delle-Cattedrali-Romaniche.pdf",
+  "version": "PDF consultato il 21 dicembre 2026, pp. 37–39",
+  "reuse": "Osservazioni parafrasate. Nessuna immagine riprodotta.",
+  "kind": "Architettura",
+  "description": "Esterno del Battistero di Parma."
  }
 ]

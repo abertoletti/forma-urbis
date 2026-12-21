@@ -3275,5 +3275,13 @@
   "locator": "Scheda della fonte nel suo insieme: il dato v1 non indica un passo.",
   "observation": "Il dato v1 riporta: «195.436 abitanti (censimento permanente ISTAT)»",
   "limits": "Localizzatore e osservazione sono quelli della voce v1; il passo non è stato riverificato."
+ },
+ {
+  "id": "battistero-esterno",
+  "source": "tesori-cattedrali",
+  "locator": "La Cattedrale e il Battistero di Parma, pp. 37–39, Il Battistero, Esterno",
+  "url": "https://www.provincia.modena.it/wp-content/uploads/2020/02/Tesori-e-segreti-delle-Cattedrali-Romaniche.pdf#page=37",
+  "observation": "La guida distingue i tre portali a ovest, nord e sud dalle arcate cieche. Descrive quattro ordini aperti con sostegni e architravi, poi archi acuti ciechi.",
+  "limits": "La descrizione non fornisce rilievi quotati. La sintesi a p. 37 include il coronamento entro il 1270, in disaccordo con la cronologia della scena. Qui si usa solo la descrizione delle forme."
  }
 ]

@@ -1,0 +1,203 @@
+[
+ {
+  "id": "gozz-artenisi-1141",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo «Il Ghirardacci seguito dall'Alidosi narra»",
+  "observation": "Ghirardacci, seguito da Alidosi, narra che nel 1141 gli Artenisi fecero costruire una torre in via Giubbonerie, verso Porta Ravegnana.",
+  "limits": "Notizia di storici molto più tardi, riferita da Gozzadini. Nessun atto del 1141.",
+  "witness": "ghirardacci-historia",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-artenisi-1201",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo sul 7 maggio 1201 e nota 9",
+  "observation": "Il 7 maggio 1201 la torre, passata agli Alberici, precipitò in gran parte e uccise trentasette persone. Alcuni proprietari fecero allora mozzare le proprie torri. In nota: Villola, Historia miscella, Griffoni, Alberti, Ghirardacci, Savioli, Guidicini.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Le cronache in nota non sono state aperte. L'altezza prima del crollo non è detta.",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-artenisi-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo «Il troncone di torre rimasto»",
+  "observation": "Il troncone in via Giubbonerie, nella casa con porta in via Caprarie 1259, è alto quasi 23 metri e largo 8,14, un poco inclinato a levante.",
+  "limits": "Trascrizione in linea, non il volume a stampa. È lo stato visto da Gozzadini nell'Ottocento.",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-riccadonna-1268",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, passo «La torre dei Riccadonna»",
+  "observation": "Nel 1268 la torre apparteneva agli eredi di Buvalello Riccadonna, nel Cambio, in via Castiglione, vicino alle due torri degli eredi di Guido Zagni.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Il documento 29 non è stato aperto. È una proprietà attestata, non una data di costruzione.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "gozz-riccadonna-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, passo «Attualmente alta met. 25»",
+  "observation": "La torre della casa n. 69, presso le Caprarie, è alta 25 metri e larga 5,47 per 6,02. Gozzadini crede che sia quella dei Riccadonna, passata poi ai Pepoli.",
+  "limits": "Trascrizione in linea, non il volume a stampa. L'identificazione è una sua deduzione dai confini del 1294.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "gozz-guidozagni-1270",
+  "source": "gozzadini-1875",
+  "locator": "Voce Guidozagni, passo «Due altre torri dei Guidozagni erano nel Cambio»",
+  "observation": "Nel 1270 la metà di due torri in Porta Ravegnana, presso i Riccadonna, fu restituita a Guglielmo Guidozagni. Nel 1273 Guglielmo vendette case e torri a Ugolino de' Medici per 6.500 lire.",
+  "limits": "Trascrizione in linea, non il volume a stampa. I documenti 48 e 91 non sono stati aperti.",
+  "url": "https://www.originebologna.com/torri/guidozagni-e-talvolta-zagni/"
+ },
+ {
+  "id": "gozz-guidozagni-avanzo",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, ultima frase",
+  "observation": "Nella casa d'angolo sul Mercato di Mezzo c'è un avanzo di torre che, per Gozzadini, «potrebb' essere una delle due dei Guidozagni».",
+  "limits": "L'identificazione è dubitativa e senza misure.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "iccd-telegramma-1919",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303480, campo NSC, Notizie storico-critiche",
+  "observation": "La scheda cita il telegramma del soprintendente Luigi Corsini del 20 gennaio 1919: «Stamane Comune Bologna iniziata demolizione Torre Artenisi». Le tre torri scomparvero dopo la delibera comunale del gennaio 1919. Nel 1917 era stata atterrata la torre Tantidenari.",
+  "limits": "Il telegramma è citato da Norma e Arbitrio 2001, p. 161, nota 94, non aperto. Per la Guidozagni la data è in conflitto con Salaborsa.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303480"
+ },
+ {
+  "id": "iccd-isolamento-1916",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303488, campi DTS e NSC",
+  "observation": "Nell'autunno-inverno del 1916 furono abbattuti gli edifici più vicini alle torri. La fotografia mostra Riccadonna e Artenisi già libere, prima del 20 gennaio 1919.",
+  "limits": "Datazione ragionata dal catalogatore, non scritta sul negativo.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303488"
+ },
+ {
+  "id": "iccd-macerie-1919",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303492, campi SGTD e DTT",
+  "observation": "La fotografia mostra piazza della Mercanzia con le macerie delle tre torri, dopo il gennaio 1919 e prima del Palazzo del Commercio.",
+  "limits": "Termine finale largo, circa 1925.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303492"
+ },
+ {
+  "id": "sala-torri-1919",
+  "source": "salaborsa-torri-1919",
+  "locator": "Testo della scheda, ultime due frasi",
+  "observation": "La prima torre demolita, nell'aprile del 1917, è la Guidozagni, in cattive condizioni. Entro il marzo 1919 seguono la Riccadonna e l'Artenisi.",
+  "limits": "La scheda non lega ogni frase a una fonte. Fra i volumi elencati uno ha nel titolo «demolite nel 1918» e non è stato aperto."
+ },
+ {
+  "id": "wiki-torri-1917",
+  "source": "wiki-torri",
+  "locator": "Didascalia dell'immagine nella sezione «Le torri»",
+  "observation": "La didascalia dice le torri Artenisi e Riccadonna abbattute nel 1917-18.",
+  "limits": "Didascalia senza nota."
+ },
+ {
+  "id": "guid-domus-1460",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, passi dal 1 febbraio 1460",
+  "observation": "Le case da sostituire si abbattono dal primo febbraio 1460. Guidicini trascrive Gaspare Nadi: il 12 marzo si comincia a scavare e il 24 aprile a murare, e Nadi mette la prima pietra. Sante muore il primo ottobre 1462.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-1475",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, transazione del 23 febbraio 1475",
+  "observation": "La transazione fra Giovanni ed Ercole Bentivoglio chiama il palazzo non finito e lo dice confinante con Strada San Donato, via dei Castagnoli e un'altra via di dietro.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-1507",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, passo sul 3 maggio 1507",
+  "observation": "La distruzione comincia il 3 maggio 1507 con Ercole Marescotti e continua per tutto il mese. Al principio di giugno restano pochi muri isolati e pochi avanzi delle logge terrene. Le macerie formano l'altura detta Guasto.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-misure",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, prima frase e descrizione del palazzo",
+  "observation": "Il guasto era largo 194 piedi e lungo 410, cioè circa 74 per 156 metri con il piede bolognese di 0,38 metri. Il palazzo aveva più cortili e un giardino piccolo, con lati su Strada San Donato, via dei Castagnoli, una via vicinale e in parte Borgo della Paglia. I disegni noti non combinano con le misure del guasto.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "antonelli-domus-1460",
+  "source": "antonelli-2020",
+  "locator": "Pp. 18-19",
+  "observation": "I lavori iniziano nel 1460 per Sante Bentivoglio. Alla sua morte, che Antonelli mette nel 1463, il palazzo non è compiuto ma il fronte con i balconi doveva essere già eretto. Il disegno è di Pagno di Lapo Portigiani secondo la cronaca di Borselli.",
+  "limits": "«Doveva essere già eretto» è una deduzione dell'autore."
+ },
+ {
+  "id": "antonelli-domus-1475",
+  "source": "antonelli-2020",
+  "locator": "P. 22",
+  "observation": "Un documento del 1475 descrive il palazzo con il balcone ma «nondum finitum».",
+  "limits": "Il documento è letto nella citazione di Antonelli."
+ },
+ {
+  "id": "antonelli-domus-1507",
+  "source": "antonelli-2020",
+  "locator": "Pp. 31-34",
+  "observation": "Il 3 maggio 1507 comincia l'abbattimento popolare. Una lettera del consiglio dei quaranta ne riferisce le cause il 5 maggio. Secondo Alessandro Gozzadini una parte rimase in piedi.",
+  "limits": "La parte rimasta non è localizzata nel passo letto."
+ },
+ {
+  "id": "dbi-pagno-domus",
+  "source": "dbi-pagno",
+  "locator": "Passo su Palazzo Bentivoglio",
+  "observation": "La voce cita Borselli, che nomina «magistro Pagno florentino architecto», e dice il palazzo distrutto nel 1507.",
+  "limits": "La cronaca di Borselli è letta nella citazione della voce."
+ },
+ {
+  "id": "osm-guasto",
+  "source": "osm-palazzi-2026",
+  "locator": "Edifici e strade fra via Zamboni, Largo Respighi, via del Guasto e via delle Belle Arti",
+  "observation": "L'isolato di oggi, seguito sui bordi degli edifici, misura circa 150 metri in profondità e una sessantina di metri sul fronte.",
+  "limits": "Strade ed edifici di oggi. Largo Respighi e via del Guasto sono qui letti come la via dei Castagnoli e la via vicinale di Guidicini: è una deduzione."
+ },
+ {
+  "id": "sala-banchi",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La facciata del Vignola è costruita fra il 1565 e il 1568 e ingloba un loggiato tardo trecentesco.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-dei-banchi-2d16cf"
+ },
+ {
+  "id": "portici-banchi",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Un loggiato su pilastri ottagonali è costruito fra il 1407 e il 1412. I lavori del Vignola vanno dal 1565 al 1568 e creano un edificio-facciata. Due torri previste non furono fatte.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-dei-banchi"
+ },
+ {
+  "id": "guid-banchi",
+  "source": "guidicini-palazzi",
+  "locator": "Portico dei Banchi",
+  "observation": "La fabbrica del Vignola comincia il 23 luglio 1565 e finisce il 2 settembre 1568, conservando le volte del portico avviato il 7 dicembre 1407 su decreto del 1400.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/piazza-maggiore-o-piazza-maggiore-nuova/portico-dei-banchi/"
+ },
+ {
+  "id": "osm-palazzi",
+  "source": "osm-palazzi-2026",
+  "locator": "Anelli delle ways e relations elencate, proiettati sull'origine",
+  "observation": "Gli undici anelli danno l'ingombro di oggi. Cinque palazzi con cortile sono relations e mancavano nella base contemporanea del pacchetto.",
+  "limits": "Piante di oggi. Non provano la forma all'anno di costruzione."
+ },
+ {
+  "id": "portici-banchi-passaggi",
+  "source": "portici-palazzi",
+  "locator": "Palazzo dei Banchi, descrizione dei prospetti su Piazza Maggiore",
+  "observation": "La facciata distingue due grandi aperture in corrispondenza delle strade e due ordini architettonici.",
+  "limits": "La descrizione non fornisce un rilievo quotato.",
+  "url": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-dei-banchi"
+ }
+]

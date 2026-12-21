@@ -1,3 +1,7 @@
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { footprints } from './footprints.js';
+import { createContextMask } from './context-mask.js';
+import { finishes, hasEvidence, detailLevel, minimumDetail, renderingStatus } from './fidelity.js';
 import { atlasBackground, createGround, lightScene, resizeCamera } from './atlas-scene.js';
 import { applyCameraMode, framePlace } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
@@ -16,6 +20,27 @@ import { createUrbanSurface, URBAN_SURFACES } from "./urban-surfaces.js";
 import { createUrbanFabricDated } from "./urban-fabric.js";
 import { distancePolyline, ringInPoints } from "./paths.js";
 import { createVegetation } from "./vegetation.js";
+
+// Combine repeated details only when their material, time bounds and visibility agree.
+function batchDetails(geometries) {
+  const groups = new Map();
+  for (const g of geometries) {
+    const meta = g.userData.component;
+    if (!meta.detail) {
+      g.computeBoundingBox();
+      meta.detail = ['city','district','square','close'][minimumDetail(g,meta)];
+    }
+    const key = JSON.stringify([meta,Object.keys(g.attributes).sort(),!!g.index]);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(g);
+  }
+  return [...groups.values()].map(group => {
+    if (group.length === 1) return group[0];
+    const g = mergeGeometries(group);
+    g.userData.component = group[0].userData.component;
+    return g;
+  });
+}
 
 const COLORS = {
   urbanFabric: 0xdcd5c8,
@@ -99,6 +124,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   const terrainGroup = new THREE.Group();
   world3d.add(groupBase, terrainGroup);
   const materialsBase = [];
+  const maskMaterials = [];
   const layer = (rings, color, elevation, withBorder = false, group = groupBase) => {
     const surface = createUrbanSurface(rings, color, elevation, withBorder);
     if (!surface) return;
@@ -124,12 +150,17 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   const shaderUniformsWaterways = { uDry: { value: 0 }, uWaterTime: { value: 0 }, uLine: { value: Array.from({ length: 24 }, () => new THREE.Vector2(1e6, 1e6)) }, uN: { value: 0 }, uRadius: { value: 0 } };
   if (materialWaterways) maskWaterways(materialWaterways, shaderUniformsWaterways);
   // Use the dated fabric for buildings and roads when available.
-  if (!urbanFabric) layer(base.buildings.filter((_, i) => !excluded.has(base.buildings_id[i])), COLORS.urbanFabric, 0.08, true);
+  if (!urbanFabric) {
+    const start = materialsBase.length;
+    layer(base.buildings.filter((_, i) => !excluded.has(base.buildings_id[i])), COLORS.urbanFabric, 0.08, true);
+    maskMaterials.push(...materialsBase.slice(start));
+  }
   // Hide buildings and roads occupying a former channel until the river moves.
   const channels = scenes.flatMap(({ scene }) => scene.objects.filter((o) => o.shift).map((o) => ({ line: o.geometry[0].line, radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4 })));
   const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear, fabricYear != null) : null;
   if (dated) {
     groupBase.add(dated.buildings, dated.roads);
+    maskMaterials.push(dated.materialBuildings, dated.materialRoads, dated.buildings.customDepthMaterial);
     // Keep buildings opaque over historical maps so their silhouettes remain legible.
     materialsBase.push(dated.materialRoads);
   }
@@ -146,6 +177,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     const ml = new THREE.LineBasicMaterial({ color: 0xc9bca5, transparent: true });
     groupBase.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points), ml));
     materialsBase.push(ml);
+    maskMaterials.push(ml);
   }
 
   /** Find an OSM ring in the city base or the scene geometry, in city coordinates. */
@@ -207,6 +239,9 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const matBorder = new THREE.LineBasicMaterial({ color: hypothetical ? 0x8a5a10 : COLORS.border, transparent: true, opacity: hypothetical ? 0.9 : special ? 0.25 : 0.45, clippingPlanes: [plane] });
       const matShell = new THREE.LineDashedMaterial({ color: 0xa8641c, dashSize: 1.2, gapSize: 0.9, transparent: true, opacity: 0.55 });
       const mesh = [];
+      const surfaces = new Map();
+      const marker = o.geometry[0]?.shape === 'marker';
+      const documentary = new THREE.MeshStandardMaterial({color:0xc68942, side:THREE.DoubleSide, opacity:0.55, transparent:true, depthWrite:false, clippingPlanes:[plane]});
       const shell = new THREE.Group();
       let hMin = Infinity;
       let hMax = -Infinity;
@@ -241,17 +276,32 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           continue;
         }
         const groundLayer = isLayerReference(prim);
-        const geometries = groundLayer ? buildLayer(prim, { landUse, origin }) : buildPart(prim);
-        for (let g of geometries) {
+        const geometries = marker ? [new THREE.RingGeometry(1.05, 2.45, 32).rotateX(-Math.PI/2)
+          .translate(prim.center[0], 0.32, -prim.center[1])] : groundLayer ? buildLayer(prim, { landUse, origin }) : buildPart(prim);
+        for (let g of prim.shape === 'component' ? batchDetails(geometries) : geometries) {
           // Remove coincident bottom faces from ground-level volumes to prevent z-fighting when clipping construction.
           if (prim.h?.[0] != null && prim.h[0] <= 0.05 && !groundLayer) g = withoutBottom(g, prim.h[0]);
           g.computeBoundingBox();
           hMin = Math.min(hMin, g.boundingBox.min.y);
           hMax = Math.max(hMax, g.boundingBox.max.y);
           const dome = !groundLayer && usesRoofMaterial(prim);
-          const m = new THREE.Mesh(g, dome ? matDome : mat);
-          if (dome) m.userData.ownMaterial = matDome;
-          m.castShadow = !hypothetical && !special && !layer;
+          const component = g.userData.component;
+          let surface = dome ? matDome : mat;
+          if (marker) surface = new THREE.MeshBasicMaterial({color:0x9a481d, side:THREE.DoubleSide, depthTest:false, depthWrite:false, transparent:true});
+          if (component?.material || component?.color) {
+            const tint = component.color ?? finishes[component.material];
+            const key = tint + component.material;
+            if (!surfaces.has(key)) surfaces.set(key, materialBase(tint, hypothetical, [plane], {
+              roughness:component.material === 'marble' ? 0.38 : 0.85, metalness:component.material === 'metal' ? 0.7 : 0,
+            }));
+            surface = surfaces.get(key);
+          }
+          const m = new THREE.Mesh(g, surface);
+          m.userData.ownMaterial = surface;
+          m.userData.component = component;
+          m.userData.detail = minimumDetail(g, component, prim.shape);
+          if (marker) m.renderOrder = 20;
+          m.castShadow = !marker && !hypothetical && !special && !layer;
           // Give transparent layers a fixed drawing order with maps beneath the built-up area.
           if (o.material === "mapSheet") m.renderOrder = -30 + (prim.elevation ?? 0) * 100;
           else if (o.material === "land_use") m.renderOrder = -10 + (prim.elevation ?? 0);
@@ -260,7 +310,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           mesh.push(m);
           if (clickable) pickabili.push(m);
           group.add(m);
-          if (layer || dome) continue;
+          if (layer || dome || marker) continue;
           const edges = new THREE.EdgesGeometry(g, 28);
           const lb = new THREE.LineSegments(edges, matBorder);
           if (hypothetical || o.dashed_border) {
@@ -271,6 +321,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           const li = new THREE.LineSegments(edges, matShell);
           li.computeLineDistances();
           shell.add(li);
+          m.userData.edges = [lb,li];
         }
       }
       shell.visible = false;
@@ -306,14 +357,46 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       // Prepare construction props for objects with building phases.
       let construction = null;
       if (o.mode === "growth" && o.construction !== false && o.phases.some((f) => f.type === "construction") && mesh.length) {
-        construction = createConstruction({ footprints: scaffoldFootprints(primitives, hMin), hMin, hMax, config: o.construction ?? {}, reducedMotion });
-        container.add(construction.group);
+        const outlines = scaffoldFootprints(primitives, hMin);
+        if (!outlines.length) for (const {ring} of footprints(primitives)) outlines.push({points:ring,closed:true,top:hMax});
+        if (outlines.length) {
+          construction = createConstruction({ footprints: outlines, hMin, hMax, config: o.construction ?? {}, reducedMotion });
+          container.add(construction.group);
+        }
       }
       gScene.updateMatrixWorld(true);
-      objects.set(key, { data: o, scene: scene.id, layer: Boolean(scene.layer), container, group, mesh, mat: shift?.material ?? mat, matEstimate, matConstruction, shaderUniforms, matBorder, plane, shell, hMin, hMax, construction, shift, duration: o.shift?.duration_seconds ?? 0.9, yearEvent: o.shift ? o.phases.find((f) => f.type === "demolition")?.year : null, presence: null, center: centerObject(mesh) });
+      const plans = layer || o.maskBase === false || o.shift || o.point_marker || (special && !o.maskBase && ['water','ghiaia'].includes(o.material))
+        ? [] : footprints(primitives, scene.reference);
+      let evidencePin = null;
+      if (clickable && mesh.length) {
+        const bounds = new THREE.Box3();
+        for (const m of mesh) bounds.union(m.geometry.boundingBox);
+        const center = bounds.getCenter(new THREE.Vector3());
+        evidencePin = new THREE.Mesh(new THREE.CircleGeometry(2.6,20).rotateX(-Math.PI/2),
+          new THREE.MeshBasicMaterial({color:0x28675d,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
+        evidencePin.position.copy(center).setY(0.35);
+        evidencePin.visible = false;
+        evidencePin.renderOrder = 20;
+        evidencePin.userData = { scene:scene.id, place:o.place_id, object:key };
+        container.add(evidencePin);
+        pickabili.push(evidencePin);
+      }
+      let accuracy = null;
+      if (o.survey?.horizontalAccuracy > 0 && evidencePin) {
+        const radius = o.survey.horizontalAccuracy;
+        accuracy = new THREE.Mesh(new THREE.RingGeometry(radius * 0.94,radius,64).rotateX(-Math.PI/2),
+          new THREE.MeshBasicMaterial({color:0xc0702a,opacity:0.72,transparent:true,side:THREE.DoubleSide,depthTest:false,depthWrite:false}));
+        accuracy.position.copy(evidencePin.position);
+        accuracy.renderOrder = 19;
+        accuracy.visible = false;
+        container.add(accuracy);
+      }
+      objects.set(key, { accuracy, evidencePin, plans, documentary, marker, environmental:layer || !!o.shift || ['water','ghiaia'].includes(o.material), data: o, scene: scene.id, layer: Boolean(scene.layer), container, group, mesh, mat: shift?.material ?? mat, matEstimate, matConstruction, shaderUniforms, matBorder, plane, shell, hMin, hMax, construction, shift, duration: o.shift?.duration_seconds ?? 0.9, yearEvent: o.shift ? o.phases.find((f) => f.type === "demolition")?.year : null, presence: null, center: centerObject(mesh) });
     }
   }
 
+  const mask = createContextMask(objects, maskMaterials);
+  let fidelity = 'immersive';
   // Track the selected year with a damped display year.
   let selected = null;
   let sheetMesh = null;
@@ -336,6 +419,34 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const s = states[r.scene]?.objects[r.data.id];
       if (!s) continue;
       const mode = r.data.mode;
+      const status = renderingStatus(r.data, s, states[r.scene].year);
+      const unknown = s.condition === 'construction_unknown';
+      const highlightEstimate = !r.environmental && !r.marker &&
+        ((fidelity === 'documentary' && status.uncertain) || s.phase?.open_start || status.expired);
+      r.filtered = fidelity === 'evidence' && (r.environmental || !status.documented || !hasEvidence(s,states[r.scene].year));
+      if (r.evidencePin) r.evidencePin.visible = !r.environmental && r.filtered && hasEvidence(s,states[r.scene].year);
+      r.occupies = !r.filtered && (s.visible || unknown || s.condition === 'under_construction');
+      const disputed = s.phase?.uncertainty?.year;
+      const trace = fidelity === 'documentary' && s.condition === 'gone' && disputed && states[r.scene].year < disputed[1];
+      r.shell.visible = !!(unknown || trace);
+      r.unknown = !!(unknown || trace);
+      r.locatable = s.visible || r.unknown;
+      for (const m of r.mesh) {
+        const part = m.userData.component;
+        m.userData.inPeriod = !part || (part.from <= states[r.scene].year && part.until >= states[r.scene].year);
+        m.userData.active = !r.unknown && (!part || (m.userData.inPeriod &&
+          !(fidelity === 'evidence' && part.illustrative)));
+        if (!r.environmental) m.material = highlightEstimate || (fidelity === 'documentary' && part?.illustrative)
+          ? r.documentary : m.userData.ownMaterial;
+      }
+      if (r.unknown || r.filtered) {
+        r.group.visible = r.unknown && !r.filtered;
+        r.construction?.set(0,false,states[r.scene].year);
+        r.presence = null;
+        r.presenceTarget = 0;
+        r.wasVisible = false;
+        continue;
+      }
       if (mode === "presence") {
         r.presenceTarget = s.visible ? 1 : 0;
         // Animate river events on forward transitions.
@@ -367,7 +478,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         const construction = s.condition === "under_construction";
         r.plane.constant = s.value >= 0.999 ? 1000 : elevation;
         r.shaderUniforms.uElevation.value = construction ? elevation : 1000;
-        for (const m of r.mesh) m.material = construction ? (s.estimated ? r.matEstimate : r.matConstruction) : (m.userData.ownMaterial ?? r.mat);
+        if (construction) for (const m of r.mesh) m.material = (s.estimated || highlightEstimate) ? r.matEstimate : r.matConstruction;
         r.shell.visible = construction;
         // Set up scaffolding at the first construction year while progress is still zero.
         r.construction?.set(elevation, construction, states[r.scene].year);
@@ -384,6 +495,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     }
     // Pass the displayed year to the shader so buildings and streets observe their dates.
     const yearState = Object.values(states)[0]?.year;
+    mask(yearState);
     if (dated && yearState != null) dated.shaderUniforms.uYear.value = fabricYear ?? yearState;
     // Reduce the prominence of present-day context while historical maps are visible.
     let mapSheet = 0;
@@ -418,7 +530,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   function updatePresences(dt) {
     let active = false;
     for (const r of objects.values()) {
-      if (r.data.mode !== "presence" || r.presence == null) continue;
+      if (r.data.mode !== "presence" || r.presence == null || r.filtered || r.unknown) continue;
       const before = r.presence;
       if (r.presence !== r.presenceTarget) {
         const direction = Math.sign(r.presenceTarget - r.presence);
@@ -447,7 +559,8 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     selected = keyPlace;
     for (const r of objects.values()) {
       const active = keyPlace && `${r.scene}/${r.data.place_id}` === keyPlace;
-      for (const mat of [r.mat, r.matEstimate, r.matConstruction]) mat.emissive?.setHex(active ? 0x1d3d66 : 0x000000);
+      if (r.accuracy) r.accuracy.visible = !!active && fidelity === 'documentary' && r.locatable;
+      for (const mat of [r.mat, r.matEstimate, r.matConstruction, r.documentary, ...r.mesh.map(m => m.userData.ownMaterial).filter(Boolean)]) mat.emissive?.setHex(active ? 0x1d3d66 : 0x000000);
     }
     dirty = true;
   }
@@ -523,7 +636,8 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     radius.setFromCamera(pointer, camera);
     return radius.intersectObjects(pickabili, false).find((h) => {
       const r = objects.get(h.object.userData.object);
-      if (!r.group.visible || r.data.unselectable) return false;
+      if (h.object === r.evidencePin) return r.container.visible && h.object.visible;
+      if (!r.group.visible || !r.container.visible || !h.object.visible || r.data.unselectable) return false;
       if (r.data.mode === "opacity" && r.mat.opacity < 0.2) return false;
       return h.point.y <= r.plane.constant + 0.01;
     });
@@ -737,6 +851,21 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         shadowsDirty = false;
         framesWithoutShadows = 0;
       }
+      for (const r of objects.values()) {
+        if (!r.group.visible) continue;
+        const level = detailLevel(camera.position.distanceTo(r.center));
+        const first = r.mesh.find(m => m.userData.active !== false);
+        const fallback = r.mesh.some(m => m.userData.active !== false && (m.userData.detail ?? 0) <= level) ? null : first;
+        for (const m of r.mesh) {
+          const show = m === fallback || (m.userData.detail ?? 0) <= level;
+          const visible = show && m.userData.active !== false;
+          if (visible !== m.visible) shadowsDirty = true;
+          m.visible = visible;
+          const [edges, shell] = m.userData.edges ?? [];
+          if (edges) edges.visible = visible;
+          if (shell) shell.visible = show && m.userData.inPeriod && (r.shell.visible || visible);
+        }
+      }
       renderer.render(world3d, camera);
       updateLabels();
       // Schedule another frame if the shadow map is still dirty.
@@ -801,12 +930,19 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     get modeCamera() {
       return modeCamera;
     },
+    setFidelity(mode) {
+      fidelity = mode;
+      terrainGroup.visible = mode !== 'evidence';
+      if (sheetMesh) sheetMesh.visible = mode !== 'evidence';
+      if (displayYear != null) applyState(getState(displayYear));
+    },
     setCutaway(v) {
       shadowsDirty = true;
       for (const r of objects.values()) {
         if (r.data.cutaway === "hide") r.container.visible = !v;
         else if (r.data.cutaway === "show") r.container.visible = v;
       }
+      if (displayYear != null) mask(displayYear);
       dirty = true;
     },
     showMaps(v) {
@@ -830,6 +966,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         material.opacity = sheet.opacity ?? 0.85;
         sheetMesh = new THREE.Mesh(geometryMapSheet(part, origin), material);
         sheetMesh.renderOrder = -30;
+        sheetMesh.visible = fidelity !== 'evidence';
         world3d.add(sheetMesh);
       }
       shadowsDirty = dirty = true;

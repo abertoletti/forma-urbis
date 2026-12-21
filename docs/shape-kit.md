@@ -46,6 +46,21 @@ Read the contract for the meaning of each parameter.
 | `prism` | Regular right prism | `center`, `radius`, `sides`, `rotation`, `h` |
 | `pyramid` | Regular pyramid | `center`, `radius`, `sides`, `rotation`, `h` |
 | `ribbon` | Band along a centre line (canals, walls, roads) | `line`, `width`, `h` |
+| `arcade` | Open arcade along local u, depth towards +v | width, depth, height, bays, pier, spring, rise, optional pointed |
+| `profile` | Extrusion or revolution | points and either depth with optional holes, or segments |
+| `mesh` | Free triangulated surface | vertices, faces |
+| `component` | Named assembly of kit parts | parts and optional transformations, finish, dates, source and detail |
+
+### Custom architecture (2.2)
+
+Start with the plan and the surviving silhouette. Add distinctive parts at the scale supported by the evidence. Run `node tools/architecture.mjs palace` for an editable JSON component. Other starting points are `tower`, `basilica`, `townHall`, `portico`, `gate`, `theatre` and `cloister`. Change any dimension or remove the template entirely. Replace the illustrative basis as measurements become available. Templates carry no historical authority.
+
+- An arcade has equal bays and one more pier than bays. The arch begins at `spring`, with its crown at `spring + rise` below the top. Combine several runs for unequal openings.
+- Extrude a profile of [u, height] points towards +v with `depth`. Add opening contours in `holes`. Alternatively revolve [radius, height] points around the vertical axis using `segments`.
+- For a free mesh, give [u, v, height] vertices in metres and triples of zero-based vertex indices in counterclockwise order as seen from outside.
+- Group kit parts in a component. Supply a stable `name` for references from attributes. Each copy applies positive `scale` along [u, v, height], then `rotation` in degrees about the local origin, then `offset` in parent metres. `repeat` includes the first copy. `step` and `turn` add translation and angle per copy. Nested components inherit enclosing dates by intersection. Use a child offset to rotate a feature around a courtyard. Keep context references at the top level. Depth is limited to eight nested levels and expansion to 20,000 parts per root, with at most 128 copies per component.
+- Use `material` (stone, marble, brick, tile, metal, wood or plaster) or a hex `color`. Optional `detail` selects the minimum view scale, from `city` to `district`, `square` and `close`. Keep the main silhouette at city scale. The viewer groups compatible repeated geometry and infers detail from size when unspecified.
+- Optional inclusive `from` and `until` years need a `basis` identifying a revision or explaining illustrative timing. This selects details within the object's physical history. Use configurations for mutually exclusive forms. See [Parma](../cities/parma/scenes.json) for the Baptistery's layered galleries.
 
 ### References are not shapes
 

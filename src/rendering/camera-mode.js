@@ -19,8 +19,8 @@ export function framePlace(box, markersOnly, overhead = false) {
   const radius = Math.max(markersOnly ? 82 : 14, Math.hypot(dim.x, dim.z) / 2);
   const height = dim.y;
   // Keep the summit of tall, narrow buildings in view, including later additions.
-  const target = new THREE.Vector3(center.x, height > 2 * radius ? center.y : Math.min(height * 0.3, 12), center.z);
-  const distance = Math.max(75, radius * 3.4, height * 2.4);
+  const target = new THREE.Vector3(center.x, height > 2 * radius ? center.y : Math.max(center.y, Math.min(height * 0.3, 12)), center.z);
+  const distance = Math.max(91, radius * 4.1, height * 2.6);
   const direction = overhead ? new THREE.Vector3(0, 1, 0.0001) : new THREE.Vector3(-0.62, markersOnly ? 1 : 0.62, 0.48).normalize();
   return { position: target.clone().add(direction.multiplyScalar(distance)), target, overhead, radius: Math.max(110, radius * 3) };
 }

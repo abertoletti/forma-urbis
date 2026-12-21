@@ -1,3 +1,4 @@
+import { attributeBases } from './attributes.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { validateManifest } from "./validate.mjs";
@@ -100,7 +101,9 @@ export function impact(p, type, id) {
   const uses = [];
   for (const scene of p.scenes) {
     for (const o of scene.objects) {
-      const bases = [...Object.entries(o.bases), ...o.phases.map((f) => ["phases/" + f.id, f.base])];
+      if (type === 'sources' && o.survey?.source === id)
+        uses.push({ scene:scene.id, object:o.id, field:'survey/source', revision:null });
+      const bases = [...attributeBases(o), ...Object.entries(o.bases), ...o.phases.map((f) => ["phases/" + f.id, f.base])];
       for (const note of o.historicalNotes ?? []) bases.push(["historicalNotes/" + note.revision, note]);
       for (const configuration of o.configurations ?? []) {
         const field = "configurations/" + configuration.id;

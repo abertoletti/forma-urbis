@@ -1,0 +1,112 @@
+[
+ {
+  "id": "gozzadini-1875",
+  "title": "Delle torri gentilizie di Bologna e delle famiglie alle quali prima appartennero",
+  "author": "Giovanni Gozzadini, trascrizione di Origine di Bologna",
+  "reference": "https://www.originebologna.com/le-torri-2/",
+  "version": "Edizione del 1875, letta il 21 dicembre 2026 nella trascrizione in linea, voci Artenisi, Azzoguidi, Galluzzi, Guidozagni, Prendiparte e Riccadonna. Il volume a stampa non è stato aperto.",
+  "reuse": "Autore morto nel 1887, testo in pubblico dominio. Solo parafrasi e brevi citazioni. Le figure non sono riprodotte.",
+  "kind": "transcription"
+ },
+ {
+  "id": "ghirardacci-historia",
+  "title": "Historia di Bologna, vol. 1",
+  "author": "Cherubino Ghirardacci",
+  "reference": "Citata da Gozzadini 1875, voce Artenisi, note 6 e 9 (vol. 1, pp. 60 e 108)",
+  "version": "Letta solo attraverso Gozzadini.",
+  "reuse": "Nessuna riproduzione.",
+  "kind": "book",
+  "note": "Non consultata direttamente. È uno storico molto più tardo dei fatti del 1141."
+ },
+ {
+  "id": "iccd-633-mercanzia",
+  "title": "Schede F dei negativi sulle demolizioni di via Mercato di Mezzo e piazza della Mercanzia",
+  "author": "Soprintendenza BAP di Bologna, Modena e Reggio Emilia; ICCD, Catalogo generale dei beni culturali",
+  "reference": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303480",
+  "version": "Schede ICCD12303480, 12303488, 12303490, 12303492 e 12303500, PDF letti il 21 dicembre 2026.",
+  "reuse": "Nelle schede lette non è indicata una licenza di riuso. Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "catalogue"
+ },
+ {
+  "id": "salaborsa-torri-1919",
+  "title": "Abbattimento delle torri Artenisi, Guidozagni e Riccadonna",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1919/abbattimento_delle_torri_artenisi_guidozagni_e_riccadonna",
+  "version": "Scheda del marzo 1919, letta il 21 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "wiki-torri",
+  "title": "Torri di Bologna",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Torri_di_Bologna",
+  "version": "Voce letta il 21 dicembre 2026. La voce stessa segnala che le fonti sono insufficienti.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "catasto-gregoriano-1835",
+  "title": "Catasto Gregoriano di Bologna, particolare di vicolo Zibonerie",
+  "author": "Archivio di Stato di Roma, progetto Imago II; ritaglio pubblicato da Origine di Bologna",
+  "reference": "https://www.originebologna.com/strade/zibonarie/",
+  "version": "Ritaglio datato 1835 dalla pagina, 667 per 827 pixel, consultato il 21 dicembre 2026. Il foglio intero non è stato aperto.",
+  "reuse": "Condizioni di riuso non indicate nella pagina. Il ritaglio non è riprodotto: se ne ricavano solo coordinate.",
+  "kind": "dataset"
+ },
+ {
+  "id": "guidicini-palazzi",
+  "title": "Cose notabili della città di Bologna, voci su dieci palazzi",
+  "author": "Giuseppe Guidicini, trascrizione di Origine di Bologna",
+  "reference": "https://www.originebologna.com/",
+  "version": "Letta il 21 dicembre 2026 nella trascrizione in linea: Teatro Nuovo e Guasto, Pepoli, Isolani, Sanuti Bevilacqua, Fantuzzi, Poggi, Magnani, Bargellini, Ercolani e Portico dei Banchi. Il volume a stampa non è stato aperto.",
+  "reuse": "Autore ottocentesco, testo in pubblico dominio. Solo parafrasi e brevi citazioni.",
+  "kind": "transcription"
+ },
+ {
+  "id": "salaborsa-palazzi",
+  "title": "Schede dei palazzi in Bologna Online",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/",
+  "version": "Undici schede lette il 21 dicembre 2026. I volumi in approfondimento non sono stati aperti.",
+  "reuse": "Condizioni di riuso non indicate nelle schede lette. Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "library-card",
+  "note": "Molte schede ripetono quasi parola per parola i cartigli del Comune: non sono una conferma indipendente."
+ },
+ {
+  "id": "portici-palazzi",
+  "title": "Schede di Casa Isolani, Palazzo Ghisilardi, Palazzo dei Banchi, Palazzo Poggi, Palazzo Hercolani e Teatro Comunale",
+  "author": "Comune di Bologna, Portici Patrimonio Mondiale",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore",
+  "version": "Sei schede lette il 21 dicembre 2026. Rinviano a Ceccarelli e Pascale Guidotti Magnani, Il portico bolognese, 2021, non aperto.",
+  "reuse": "Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "antonelli-2020",
+  "title": "«Poi se n'andò a chaxa in stra' San Donado in la chaxa che fo di suoi passati». Affermazione e declino dei Bentivoglio e delle loro dimore cittadine",
+  "author": "Armando Antonelli",
+  "reference": "https://maes.unibo.it/article/download/11823/11772/40894",
+  "version": "I quaderni del m.æ.s., XVIII, 2020. PDF letto il 21 dicembre 2026, passi sul palazzo di strada San Donato.",
+  "reuse": "Solo parafrasi e brevi citazioni. Nessuna figura riprodotta.",
+  "kind": "paper"
+ },
+ {
+  "id": "dbi-pagno",
+  "title": "Pagno di Lapo Portigiani",
+  "author": "Dizionario Biografico degli Italiani, Treccani",
+  "reference": "https://www.treccani.it/enciclopedia/pagno-di-lapo-portigiani_(Dizionario-Biografico)/",
+  "version": "Voce in linea letta il 21 dicembre 2026, passo su Palazzo Bentivoglio.",
+  "reuse": "Solo parafrasi e brevi citazioni.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "osm-palazzi-2026",
+  "title": "Piante OpenStreetMap di undici palazzi e isolato del Guasto",
+  "author": "Contributori OpenStreetMap",
+  "reference": "https://www.openstreetmap.org/copyright",
+  "version": "Estrazioni del 21 dicembre 2026. Ways 148753535 v12, 148845026 v2, 148846382 v4, 149031802 v7, 149638161 v4, 149034701 v9. Relations 2007605 v5, 2007770 v2, 2014994 v3, 2017345 v7, 2018955 v4. Edifici e strade fra 44.4952,11.3485 e 44.4975,11.3520 per il Guasto.",
+  "reuse": "ODbL 1.0, © OpenStreetMap contributors. Derivati solo anelli locali.",
+  "kind": "dataset"
+ }
+]

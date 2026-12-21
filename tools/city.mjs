@@ -8,10 +8,11 @@ import { fetchMapRaster } from "../pipeline/wms-map.mjs";
 
 const usage = `Usage: npm run city -- COMMAND MANIFEST_OR_SNAPSHOT [arguments]
   validate [--publication]    Validate a draft or check publication readiness
+  audit                       List research tasks, conflicting accounts and potential overlaps
   state YEAR                  Inspect the city in a historical year (BCE is negative)
   details YEAR OBJECT_ID      Resolve the geometry and sources of an object or alias
   impact COLLECTION ID        List claims, revisions and scene fields affected by a record
-  history PREVIOUS            Compare with the last published manifest or snapshot
+  history PREVIOUS            Check record integrity against a draft or release
   export [--output FILE]      Write a publication-ready snapshot to stdout or a new file
   context SOUTH,WEST,NORTH,EAST OUTPUT [--snapshot FILE] [--date YYYY-MM-DD]
                               Generate an urban context from OSM
@@ -72,11 +73,14 @@ async function main([command, path, ...args]) {
       }
       if (args.length) throw new Error(usage);
       return show(p);
+    case "audit": {
+      if (args.length || snapshot && declaresContext) throw new Error('Use a manifest with its context files for audit.');
+      const {auditPackage} = await import('../protocol/audit.mjs');
+      return show(auditPackage(p,context?.files));
+    }
     case "history": {
       if (args.length !== 1) throw new Error(usage);
       const previous = await readPackage(args[0]);
-      const issuesBase = validatePackage(previous, { publication: true });
-      if (issuesBase.length) throw new Error('Previous package: ' + issuesBase.join('\n'));
       const { checkHistory } = await import("../protocol/history.mjs");
       const problems = checkHistory(previous, p);
       if (problems.length) throw new Error(problems.join('\n'));
@@ -102,6 +106,8 @@ async function main([command, path, ...args]) {
           ...(object.place && { place: scene.places?.find(l => l.id === object.place) ?? null }),
           geometry: configuration.geometry, bases: configuration.bases, transformation: configuration.base ?? null,
           phases: object.phases.filter(f => f.id === current.phase || current.events.includes(f.id)),
+          ...(object.attributes && { attributes: object.attributes }),
+          ...(object.survey && { survey: object.survey }),
           historicalNotes: object.historicalNotes ?? [],
         });
       }

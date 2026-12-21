@@ -6869,5 +6869,31 @@
   ],
   "opposing": [],
   "rationale": "195.436 abitanti (censimento permanente ISTAT)"
+ },
+ {
+  "id": "battistero-esterno",
+  "subject": "battistero",
+  "title": "Prospetti del Battistero",
+  "property": "facade",
+  "value": "Tre portali e quattro ordini di logge",
+  "precision": "documented",
+  "evidence": [
+   "battistero-esterno"
+  ],
+  "opposing": [],
+  "rationale": "La guida distingue gli ordini architettonici senza misurarli."
+ },
+ {
+  "id": "battistero-archi-ciechi",
+  "subject": "coronamento-battistero",
+  "title": "Ultimo ordine",
+  "property": "facade",
+  "value": "Archi ciechi a sesto acuto",
+  "precision": "documented",
+  "evidence": [
+   "battistero-esterno"
+  ],
+  "opposing": [],
+  "rationale": "La guida distingue gli ordini architettonici senza misurarli."
  }
 ]

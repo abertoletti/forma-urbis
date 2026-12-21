@@ -13,6 +13,8 @@ export function build(p) {
   return [g];
 }
 
+export function plan(p) { return scaffold(p).points; }
+
 export function summit(p, top) {
   return { u: p.center[0], v: p.center[1], top };
 }

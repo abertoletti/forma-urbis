@@ -10,6 +10,8 @@ export function build(p) {
   return [g];
 }
 
+export function plan(p) { return scaffold(p).points; }
+
 export function summit(p, top) {
   return { u: (p.u[0] + p.u[1]) / 2, v: (p.v[0] + p.v[1]) / 2, top };
 }

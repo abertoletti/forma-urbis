@@ -1,3 +1,4 @@
+import { attributeBases, components } from './attributes.mjs';
 import Ajv from 'ajv';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -228,7 +229,9 @@ function supportsGeometry(g, a, illustrative) {
 
 // A claim must support the phase semantics as well as its date.
 export const temporalProperties = {
-  event: ["event", "attestation", "work-start"],
+  event: ["event", "attestation", "work-start", "incomplete"],
+  openConstruction: ["work-start", "incomplete"],
+  attestation: ["attestation"],
   appearance: ["presence", "presence-start"],
   construction: ["constructionPeriod"],
   demolition: ["demolition"],
@@ -329,13 +332,16 @@ function validateTimeline21(object, context, issues) {
     const start = f.year ?? f.from;
     if (start < end) issues.push(`${context}/${f.id}: overlaps the previous physical phase (starts ${start}, previous ends ${end})`);
     const removes = f.type === "demolition" || f.type === "disappearance" || (f.type === "fade" && f.direction === "disappear");
-    const adds = f.type === "appearance" || (f.type === "fade" && f.direction === "appear");
+    const adds = ["appearance", "attestation"].includes(f.type) || (f.type === "fade" && f.direction === "appear");
     if (removes && presence === 0) issues.push(`${context}/${f.id}: ${f.type} of an object that is not present; add an earlier phase or initialPresence`);
     if (adds && presence === 1) issues.push(`${context}/${f.id}: ${f.type} of an object that is already present`);
     if (f.type === "construction") {
       const from = f.startValue ?? 0, to = f.endValue ?? 1;
       if (to < from) issues.push(`${context}/${f.id}: construction progress decreases (startValue ${from} > endValue ${to})`);
       presence = to;
+    } else if (f.type === 'openConstruction') {
+      if (presence === 1) issues.push(context + ': open construction on an already complete object');
+      presence = 0.5; // Only a sentinel for validating the next transition.
     } else presence = removes ? 0 : adds ? 1 : presence;
     end = f.year ?? f.to;
   }
@@ -426,11 +432,50 @@ function validateObject21(scene, object, location, indices, history, publication
   }
 }
 
+function validateExtensions(o, manifest, where, indices, history, publication, issues) {
+  const parts = [o, ...o.configurations ?? []].flatMap(f => f.geometry.parts ?? []);
+  const modern = o.attributes || o.survey || o.maskBase != null ||
+    o.phases.some(f => f.alternatives || ['openConstruction', 'attestation'].includes(f.type)) ||
+    parts.some(p => ['component', 'profile', 'arcade', 'mesh'].includes(p.shape));
+  if (!modern) return;
+  if (manifest.protocol !== '2.2') issues.push(where + ': requires protocol "2.2" in the manifest');
+  const names = new Set();
+  for (const {part, field} of components(parts)) {
+    if (part.name) names.add(part.name);
+    if ((part.from != null || part.until != null) && !part.basis) issues.push(where + '/' + field + ': explain component dates in basis');
+  }
+  for (const [field, base] of attributeBases(o)) {
+    if (base.revision) activeBasis(base, o, where + '/' + field, indices, history, publication, issues);
+  }
+  for (const attr of o.attributes ?? []) {
+    if (!attr.basis.illustrative && attr.value !== undefined) {
+      const claim = indices.claims.get(indices.revisions.get(attr.basis.revision)?.claim);
+      if (claim?.property === attr.property && !isDeepStrictEqual(claim.value,attr.value))
+        issues.push(where + ': attribute value differs from claim ' + claim.id + ', explain with illustrative');
+    }
+    if (attr.validFrom > attr.validUntil) issues.push(where + ': inverted attribute validity');
+    if (attr.part && !names.has(attr.part)) issues.push(where + ': unknown component ' + attr.part);
+  }
+  if (o.survey?.source) checkReferences([o.survey.source], indices.sources, where + '/survey', issues);
+  for (const f of o.phases.filter(f => f.alternatives)) {
+    const at = where + '/' + f.id;
+    if (f.year == null || f.type === 'event') issues.push(at + ': alternatives require a physical step');
+    const claim = indices.claims.get(indices.revisions.get(f.base.revision)?.claim);
+    const [min, max] = claim?.uncertainty?.year ?? manifest.years;
+    indexRecords(f.alternatives, at + '/alternatives', issues);
+    for (const alt of f.alternatives) {
+      if (!claim || ![...claim.evidence, ...claim.opposing].includes(alt.evidence)) issues.push(at + ': alternative must cite evidence of this claim');
+      if (alt.year === f.year || alt.year < Math.max(min, manifest.years[0]) || alt.year > Math.min(max, manifest.years[1])) issues.push(at + ': invalid alternative year');
+      validateTimeline21({...o, phases:o.phases.map(p => p === f ? {...p,year:alt.year} : p)}, at + '/' + alt.id, issues);
+    }
+  }
+}
+
 export function validatePackage(cityPackage, { publication = false } = {}) {
   const issues = validateStructure(cityPackage);
   if (issues.length) return issues;
   issues.push(...validateManifest(cityPackage.manifest));
-  const v21 = cityPackage.manifest.protocol === "2.1";
+  const v21 = cityPackage.manifest.protocol !== "2.0";
   if (!v21) {
     for (const feature of features21(cityPackage)) issues.push(`${feature}: requires protocol "2.1" in the manifest`);
     if (issues.length) return issues;
@@ -474,6 +519,7 @@ export function validatePackage(cityPackage, { publication = false } = {}) {
       for (const note of object.historicalNotes ?? []) {
         activeBasis(note, object, location + "/historicalNotes", indices, history, publication, issues);
       }
+      validateExtensions(object, cityPackage.manifest, location, indices, history, publication, issues);
       validateConfiguration(object, location, object, indices, history, publication, issues);
       const configurations = [...(object.configurations ?? [])].sort((a, b) => a.year - b.year);
       indexRecords(configurations, location + "/configurations", issues);

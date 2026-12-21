@@ -11,6 +11,10 @@
  * - `locate(part, { planPoints })` (optional): the part with relative anchors resolved against the object's plan;
  * - `surface` (optional): `'roof'` to draw the part with the object's roofing material and without edges.
  */
+import * as component from './component.js';
+import * as mesh from './mesh.js';
+import * as profile from './profile.js';
+import * as arcade from './arcade.js';
 import * as apse from './apse.js';
 import * as band from './band.js';
 import * as colonnade from './colonnade.js';
@@ -26,7 +30,7 @@ import * as prism from './prism.js';
 import * as pyramid from './pyramid.js';
 import * as ribbon from './ribbon.js';
 
-const modules = [apse, band, colonnade, column, cuboid, dome, gable, grandstand, horseshoe, pinnacles, polygon, prism, pyramid, ribbon];
+const modules = [component, mesh, profile, arcade, apse, band, colonnade, column, cuboid, dome, gable, grandstand, horseshoe, pinnacles, polygon, prism, pyramid, ribbon];
 
 /** Shape modules keyed by shape id. */
 export const builders = Object.freeze(Object.fromEntries(modules.map((m) => [m.id, m])));
@@ -42,7 +46,8 @@ export function shapeOf(part) {
 }
 
 export function buildPart(part) {
-  return shapeOf(part).build(part);
+  const shape = shapeOf(part);
+  return shape === component ? shape.build(part, {buildPart, locateParts}) : shape.build(part);
 }
 
 /** Outer plan ring of a kit part, or null for parts without a plan outline or outside the kit. */

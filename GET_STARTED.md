@@ -22,11 +22,11 @@ Open the local address printed by the last command. Select the Baptistery in 119
 ## Create a contribution
 
 1. **Choose a place, period and question.** A first attestation, a construction interval and a change of footprint are different claims. Write down what evidence would let someone verify the one you are making.
-2. **Create the package.** For an existing city, edit its collections in place and preserve published IDs. For a new city, copy `examples/parma-baptistery/` to `cities/<city-id>/`, using a lowercase ID that matches the manifest. The commands below use `cities/my-city/` as an example. Keep the file structure, replace the example records and set the city ID, display name, geographic origin and inclusive year range in [city.json](examples/parma-baptistery/city.json). Declare `protocol: "2.1"` and the six-digit `istat` municipality code to link the city from the Italy map. For a first package, choose a reproducible city-wide origin as described below. Each collection starts as a JSON array. Empty arrays allow you to begin with the research alone. A package can also live in its own repository. Pass its manifest path to the same commands.
+2. **Create the package.** For an existing city, edit its collections in place and preserve published IDs. For a new city, copy `examples/parma-baptistery/` to `cities/<city-id>/`, using a lowercase ID that matches the manifest. The commands below use `cities/my-city/` as an example. Keep the file structure, replace the example records and set the city ID, display name, geographic origin and inclusive year range in [city.json](examples/parma-baptistery/city.json). Declare `protocol: "2.2"` and the six-digit `istat` municipality code to link the city from the Italy map. For a first package, choose a reproducible city-wide origin as described below. Each collection starts as a JSON array. Empty arrays allow you to begin with the research alone. A package can also live in its own repository. Pass its manifest path to the same commands.
 3. **Catalogue the sources you consulted.** In [sources.json](examples/parma-baptistery/research/sources.json), identify each work, author or institution, edition or access date, reference and reuse terms. An archive shelfmark works for an offline source. In [evidence.json](examples/parma-baptistery/research/evidence.json), record the page, folio, inscription, map feature or dataset cell, what you observed, and its limits. If two publications read the same inscription, link both readings to that original witness.
 4. **Propose a claim.** In [claims.json](examples/parma-baptistery/research/claims.json), give one independently correctable conclusion a stable ID. Specify its subject, property, value, precision, supporting evidence, opposing evidence and rationale. Record plausible date bounds when appropriate. Keep gaps visible.
 5. **Record the review.** Start a decision chain in [revisions.json](examples/parma-baptistery/research/revisions.json) with a `proposed` decision that records who made the proposal, when and why. A reviewer follows the locators, examines contrary readings and appends a dated decision referencing its predecessor. Use a real reviewer attribution. An agent can prepare a draft and identify what still needs checking.
-6. **Encode the scene.** In [scenes.json](examples/parma-baptistery/scenes.json), connect each historical phase to its exact revision. Supply a point, line or volume, or compose a monument from the parts of the [shared shape kit](docs/shape-kit.md). Group objects into places, and add cameras and timeline eras when the scene needs them. Document the basis for dimensions and mark illustrative choices. Use the shared construction staging when appropriate. [Parma](cities/parma/city.json) uses every feature of the protocol and serves as the full reference. The [technical reference](docs/city-protocol.md) specifies units, dates and phase behavior.
+6. **Encode the scene.** In [scenes.json](examples/parma-baptistery/scenes.json), connect each historical phase to its exact revision. Supply a point, line or volume, or compose a monument from the parts of the [shared shape kit](docs/shape-kit.md). Group objects into places, and add cameras and timeline eras when the scene needs them. Document the basis for dimensions and mark illustrative choices. Use the shared construction staging when appropriate. [Parma](cities/parma/city.json) provides a city-scale example. The [technical reference](docs/city-protocol.md) specifies units, dates and phase behavior.
 7. **Check and submit a draft.** Run the commands below from the repository root, replacing `my-city` with your city ID. A draft can cite `proposed` revisions in its scenes. Inspect the first, transition and last years in the preview and open the relevant evidence from the object card. In your pull request, list the changed records, the sources consulted, uncertainties and the years a reviewer should inspect. Flag the decisions still awaiting review.
 
 ```sh
@@ -40,6 +40,20 @@ Before releasing the package, run the publication check. It rejects scene refere
 ```sh
 npm run city -- validate cities/my-city/city.json --publication
 ```
+
+## Reconstruct a building from evidence
+
+Use a dated survey, cadastral plan or orthophoto to locate the footprint. Check identifiable corners against other views. Record the source date, scale, reuse terms and positional error. Compare elevations, ground-level photos, paintings, excavation records and written accounts for the period you want to show. Separate observations from reconstructions, especially where a later image shows a surviving fragment. Cite the consulted reproduction and its underlying witness separately.
+
+Use the [custom architecture guide](docs/shape-kit.md#custom-architecture-22) to model the building. A point can mark a site without a known plan. Leave progress unknown when only a work start survives. Run the audit for conflicts, missing information and overlaps, then compare the preview with a local photo under **Livelli → Confronta con una foto**. Match the camera, vary opacity and inspect the roofline and openings. Check the footprint again after demolition and with the base hidden.
+
+```sh
+node tools/architecture.mjs portico
+npm run city -- audit trials/bologna-architecture/city.json
+npm run city -- preview trials/bologna-architecture/city.json
+```
+
+See the [study notes](trials/bologna-architecture/README.md) for dates and expected results. Replace the trial path with your city manifest when checking your contribution.
 
 ## Add streets and surrounding buildings
 

@@ -1,0 +1,893 @@
+[
+ {
+  "id": "centro",
+  "name": "Bologna",
+  "role": "city",
+  "frame": {
+   "offset": [
+    0,
+    0
+   ],
+   "rotation": 0,
+   "note": "Origine nel centroide di Piazza Maggiore. Est e nord in metri."
+  },
+  "initialYear": 1918,
+  "rejectedCandidates": [
+   "way/148889976, secondo poligono detto Garisenda con tag height 52 e building=church (versione 4, 2026-08-27): scartato a favore di way/46965353."
+  ],
+  "places": [
+   {
+    "id": "torri-mercato-di-mezzo",
+    "name": "Torri Artenisi, Riccadonna e Guidozagni",
+    "period": "Abbattute fra il 1917 e il 1919",
+    "existing": false,
+    "description": "Tre torri accanto alle Due Torri, scomparse con l'apertura di via Rizzoli. Nel 1916 le case attorno furono demolite e le torri restarono isolate, fra proteste e petizioni. L'abbattimento dell'Artenisi iniziò il 20 gennaio 1919. Per la Guidozagni le fonti non concordano: aprile 1917 oppure 1919. Le posizioni sono stimate sul Catasto Gregoriano del 1835.",
+    "label": [
+     256,
+     32,
+     29
+    ],
+    "objects": [
+     "artenisi",
+     "riccadonna",
+     "guidozagni"
+    ],
+    "claims": [
+     "c-artenisi-1141",
+     "c-artenisi-1201",
+     "c-artenisi-altezza",
+     "c-artenisi-1919",
+     "c-artenisi-1916",
+     "c-riccadonna-1268",
+     "c-riccadonna-altezza",
+     "c-riccadonna-1919",
+     "c-guidozagni-1270",
+     "c-guidozagni-1917"
+    ],
+    "scale": "place",
+    "shortName": "Torri abbattute"
+   },
+   {
+    "id": "domus-magna-bentivoglio",
+    "name": "Domus Magna dei Bentivoglio",
+    "period": "1460–1507, distrutta",
+    "existing": false,
+    "description": "Il palazzo dei signori di Bologna in Strada San Donato, avviato da Sante Bentivoglio nel 1460 e continuato da Giovanni II. Dopo la cacciata della famiglia fu distrutto a furor di popolo dal 3 maggio 1507. Le macerie formarono il Guasto, che ha dato il nome alla via. In scena c'è la massa dell'area, non la pianta del palazzo.",
+    "label": [
+     566,
+     345,
+     21
+    ],
+    "objects": [
+     "domus-bentivoglio"
+    ],
+    "claims": [
+     "c-domus-1460",
+     "c-domus-1475",
+     "c-domus-1507",
+     "c-domus-guasto"
+    ],
+    "scale": "place",
+    "shortName": "Domus Bentivoglio"
+   },
+   {
+    "id": "palazzo-dei-banchi",
+    "name": "Palazzo dei Banchi",
+    "period": "Facciata del 1565–1568",
+    "existing": true,
+    "description": "La facciata del Vignola chiude il lato est di Piazza Maggiore e copre case e botteghe più antiche. Conserva le volte del portico avviato nel 1407. Due archi alti lasciano passare via Clavature e via Pescherie Vecchie.",
+    "label": [
+     67.6,
+     -4.5,
+     21
+    ],
+    "objects": [
+     "palazzo-banchi"
+    ],
+    "claims": [
+     "c-banchi-1407",
+     "c-banchi-cantiere"
+    ],
+    "scale": "place",
+    "wikidata": "Q1478440",
+    "shortName": "Banchi"
+   }
+  ],
+  "events": [
+   {
+    "id": "e-artenisi-1141",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1141,
+    "title": "Torre Artenisi, secondo Ghirardacci",
+    "base": {
+     "revision": "c-artenisi-1141-r1"
+    }
+   },
+   {
+    "id": "e-artenisi-1201",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1201,
+    "title": "Crolla gran parte della torre Artenisi",
+    "base": {
+     "revision": "c-artenisi-1201-r1"
+    }
+   },
+   {
+    "id": "e-riccadonna-1268",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1268,
+    "title": "Prima attestazione della torre Riccadonna",
+    "base": {
+     "revision": "c-riccadonna-1268-r1"
+    }
+   },
+   {
+    "id": "e-guidozagni-1270",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1270,
+    "title": "Prima attestazione delle torri Guidozagni",
+    "base": {
+     "revision": "c-guidozagni-1270-r1"
+    }
+   },
+   {
+    "id": "e-torri-1916",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1916,
+    "title": "Demolite le case attorno alle torri",
+    "base": {
+     "revision": "c-artenisi-1916-r1"
+    }
+   },
+   {
+    "id": "e-guidozagni-1917",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1917,
+    "title": "Demolizione della Guidozagni, data discussa",
+    "base": {
+     "revision": "c-guidozagni-1917-r1"
+    }
+   },
+   {
+    "id": "e-artenisi-1919",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1919,
+    "title": "Demolizione della torre Artenisi, dal 20 gennaio",
+    "base": {
+     "revision": "c-artenisi-1919-r1"
+    }
+   },
+   {
+    "id": "e-riccadonna-1919",
+    "place": "torri-mercato-di-mezzo",
+    "year": 1919,
+    "title": "Demolizione della torre Riccadonna, entro marzo",
+    "base": {
+     "revision": "c-riccadonna-1919-r1"
+    }
+   },
+   {
+    "id": "e-domus-1460",
+    "place": "domus-magna-bentivoglio",
+    "year": 1460,
+    "title": "Prima pietra della Domus Magna",
+    "base": {
+     "revision": "c-domus-1460-r1"
+    }
+   },
+   {
+    "id": "e-domus-1475",
+    "place": "domus-magna-bentivoglio",
+    "year": 1475,
+    "title": "Un atto dice il palazzo non ancora finito",
+    "base": {
+     "revision": "c-domus-1475-r1"
+    }
+   },
+   {
+    "id": "e-domus-1507",
+    "place": "domus-magna-bentivoglio",
+    "year": 1507,
+    "title": "Il palazzo è distrutto a furor di popolo",
+    "base": {
+     "revision": "c-domus-1507-r1"
+    }
+   },
+   {
+    "id": "e-banchi-1407",
+    "place": "palazzo-dei-banchi",
+    "year": 1407,
+    "title": "Inizia il primo portico dei Banchi",
+    "base": {
+     "revision": "c-banchi-1407-r1"
+    }
+   },
+   {
+    "id": "e-banchi-1565",
+    "place": "palazzo-dei-banchi",
+    "year": 1565,
+    "title": "Inizia la facciata del Vignola",
+    "base": {
+     "revision": "c-banchi-cantiere-r1"
+    }
+   },
+   {
+    "id": "e-banchi-1568",
+    "place": "palazzo-dei-banchi",
+    "year": 1568,
+    "title": "Fine della facciata",
+    "base": {
+     "revision": "c-banchi-cantiere-r1"
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "artenisi",
+    "name": "Torre Artenisi",
+    "place": "torri-mercato-di-mezzo",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       247.7,
+       42.4
+      ],
+      [
+       255,
+       38.9
+      ],
+      [
+       251.5,
+       31.6
+      ],
+      [
+       244.2,
+       35.1
+      ]
+     ],
+     "height": 23
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "Quadrato di 8,14 metri, misura di Gozzadini, posto nel mappale 773 del Catasto Gregoriano registrato sugli spigoli di oggi. Posizione stimata, con un errore di circa 5-10 metri."
+     },
+     "height": {
+      "revision": "c-artenisi-altezza-r1"
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1141,
+      "precision": "estimated",
+      "label": "Dal 1141, secondo Ghirardacci",
+      "note": "Si disegna il troncone ottocentesco anche prima del crollo del 1201: la quota precedente è ignota.",
+      "base": {
+       "revision": "c-artenisi-1141-r1"
+      }
+     },
+     {
+      "id": "crollo",
+      "type": "event",
+      "year": 1201,
+      "base": {
+       "revision": "c-artenisi-1201-r1"
+      }
+     },
+     {
+      "id": "isolata",
+      "type": "event",
+      "year": 1916,
+      "base": {
+       "revision": "c-artenisi-1916-r1"
+      }
+     },
+     {
+      "id": "abbattuta",
+      "type": "demolition",
+      "year": 1919,
+      "precision": "documented",
+      "label": "Dal 20 gennaio 1919",
+      "note": "Inizio il 20 gennaio 1919, fine entro marzo secondo Salaborsa.",
+      "base": {
+       "revision": "c-artenisi-1919-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "positionSource": "catasto-gregoriano-1835",
+     "height": "measured",
+     "heightNote": "Quasi 23 metri: il troncone misurato da Gozzadini, usato anche prima del crollo del 1201."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#8d4032",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "present": "Troncone in piedi",
+     "gone": "Torre abbattuta"
+    },
+    "survey": {
+     "source": "catasto-gregoriano-1835",
+     "method": "Stima sui mappali catastali",
+     "horizontalAccuracy": 10
+    },
+    "attributes": [
+     {
+      "property": "height",
+      "value": 23,
+      "precision": "documented",
+      "validFrom": 1875,
+      "validUntil": 1875,
+      "basis": {
+       "revision": "c-artenisi-altezza-r1"
+      },
+      "note": "Misura del troncone riferita nell’edizione del 1875."
+     }
+    ]
+   },
+   {
+    "id": "riccadonna",
+    "name": "Torre Riccadonna",
+    "place": "torri-mercato-di-mezzo",
+    "geometry": {
+     "type": "volume",
+     "ring": [
+      [
+       261.3,
+       26.6
+      ],
+      [
+       266.6,
+       25.5
+      ],
+      [
+       265.4,
+       19.6
+      ],
+      [
+       260,
+       20.7
+      ]
+     ],
+     "height": 25
+    },
+    "bases": {
+     "ring": {
+      "illustrative": "Rettangolo di 5,47 per 6,02 metri, misura di Gozzadini, posto nel braccio est del mappale 771 del Catasto Gregoriano, verso via Castiglione. Posizione e orientamento stimati, con un errore di circa 5-10 metri. Il tetto a quattro falde non è disegnato."
+     },
+     "height": {
+      "revision": "c-riccadonna-altezza-r1"
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1268,
+      "precision": "conventional",
+      "label": "Attestata nel 1268",
+      "note": "È già in piedi in quell'anno. La costruzione è anteriore e senza data.",
+      "base": {
+       "revision": "c-riccadonna-1268-r1"
+      }
+     },
+     {
+      "id": "abbattuta",
+      "type": "demolition",
+      "year": 1919,
+      "precision": "documented",
+      "label": "Entro marzo 1919",
+      "note": "Dopo la delibera comunale del gennaio 1919.",
+      "base": {
+       "revision": "c-riccadonna-1919-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "positionSource": "catasto-gregoriano-1835",
+     "height": "measured",
+     "heightNote": "25 metri misurati da Gozzadini nell'Ottocento, usati in ogni anno."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#8d4032",
+     "roofColor": "#6e3328",
+     "facade": {
+      "type": "wall",
+      "brick": true
+     }
+    },
+    "labels": {
+     "notYetPresent": "Non ancora attestata",
+     "present": "Torre in piedi",
+     "gone": "Torre abbattuta"
+    },
+    "survey": {
+     "source": "catasto-gregoriano-1835",
+     "method": "Stima sui mappali catastali",
+     "horizontalAccuracy": 10
+    }
+   },
+   {
+    "id": "guidozagni",
+    "name": "Torre Guidozagni di Porta Ravegnana",
+    "place": "torri-mercato-di-mezzo",
+    "geometry": {
+     "type": "point",
+     "position": [
+      261.7,
+      39.3
+     ]
+    },
+    "bases": {
+     "position": {
+      "illustrative": "Mappale 770 del Catasto Gregoriano, all'angolo fra Mercato di Mezzo e via Castiglione. Posizione stimata. Senza misure lette, non c'è un volume."
+     }
+    },
+    "phases": [
+     {
+      "id": "presenza",
+      "type": "appearance",
+      "year": 1270,
+      "precision": "conventional",
+      "label": "Attestata nel 1270",
+      "note": "Due torri della famiglia sono qui nel 1270. L'avanzo demolito nel Novecento potrebbe essere una delle due.",
+      "base": {
+       "revision": "c-guidozagni-1270-r1"
+      }
+     },
+     {
+      "id": "abbattuta",
+      "type": "demolition",
+      "year": 1917,
+      "precision": "estimated",
+      "label": "Aprile 1917, secondo Salaborsa",
+      "note": "Il catalogo ICCD la colloca invece fra le tre torri scomparse nel 1919.",
+      "base": {
+       "revision": "c-guidozagni-1917-r1"
+      },
+      "alternatives": [
+       {
+        "id": "iccd",
+        "label": "Lettura ICCD",
+        "year": 1919,
+        "evidence": "iccd-telegramma-1919"
+       }
+      ]
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "height": "unrepresented",
+     "positionSource": "catasto-gregoriano-1835"
+    },
+    "appearance": {
+     "mode": "presence"
+    },
+    "labels": {
+     "notYetPresent": "Non ancora attestata",
+     "present": "Segnaposto della torre",
+     "gone": "Torre abbattuta"
+    },
+    "survey": {
+     "source": "catasto-gregoriano-1835",
+     "method": "Stima sui mappali catastali",
+     "horizontalAccuracy": 10
+    }
+   },
+   {
+    "id": "domus-bentivoglio",
+    "name": "Domus Magna dei Bentivoglio",
+    "place": "domus-magna-bentivoglio",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         576.3,
+         282.8
+        ],
+        [
+         578.5,
+         279.4
+        ],
+        [
+         628.8,
+         304
+        ],
+        [
+         587,
+         371.5
+        ],
+        [
+         580.5,
+         415
+        ],
+        [
+         577.5,
+         434
+        ],
+        [
+         523.6,
+         425
+        ],
+        [
+         527.8,
+         396.8
+        ],
+        [
+         531.2,
+         382.7
+        ],
+        [
+         542.5,
+         346
+        ],
+        [
+         547.9,
+         335.8
+        ],
+        [
+         554.3,
+         316
+        ],
+        [
+         567,
+         298
+        ]
+       ],
+       "h": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Massa dell'isolato fra via Zamboni, Largo Respighi, via del Guasto e via delle Belle Arti, seguita sui bordi degli edifici di oggi. È l'area del Guasto, che Guidicini dice di 194 per 410 piedi, circa 74 per 156 metri: non è la pianta del palazzo. I cortili, il giardino e la torre non sono disegnati. È più stretta di quella misura. Quota di resa 16 metri. Finestre, tetto e colori sono una resa."
+     }
+    },
+    "phases": [
+     {
+      "type": "openConstruction",
+      "id": "presenza",
+      "year": 1460,
+      "base": {
+       "revision": "c-domus-1460-r1"
+      },
+      "note": "Il 23 febbraio 1475 il palazzo risulta ancora incompiuto. Il tratteggio delimita l’isolato, senza stimare le murature."
+     },
+     {
+      "id": "non-finito",
+      "type": "event",
+      "year": 1475,
+      "base": {
+       "revision": "c-domus-1475-r1"
+      }
+     },
+     {
+      "id": "distrutta",
+      "type": "demolition",
+      "year": 1507,
+      "precision": "documented",
+      "label": "Dal 3 maggio 1507",
+      "note": "I lavori di distruzione durano tutto maggio. Una parte rimase forse in piedi.",
+      "base": {
+       "revision": "c-domus-1507-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "estimated",
+     "positionSource": "osm-palazzi-2026",
+     "height": "hypothetical",
+     "heightNote": "16 metri schematici. Nessuna misura dell'altezza letta."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#b9795a",
+     "roofColor": "#8d5a44",
+     "facade": {
+      "type": "palace",
+      "brick": true,
+      "shutters": false,
+      "windows": [
+       4.6,
+       5.2,
+       1.4,
+       2.4
+      ]
+     }
+    },
+    "labels": {
+     "notYetPresent": "Non ancora costruito",
+     "present": "Palazzo, area del Guasto",
+     "gone": "Palazzo distrutto, resta il Guasto"
+    }
+   },
+   {
+    "id": "palazzo-banchi",
+    "name": "Palazzo dei Banchi",
+    "place": "palazzo-dei-banchi",
+    "geometry": {
+     "type": "composite",
+     "parts": [
+      {
+       "shape": "component",
+       "name": "facade",
+       "offset": [
+        61.5,
+        39.6,
+        0
+       ],
+       "rotation": -99.58,
+       "material": "plaster",
+       "color": "#dcaf82",
+       "detail": "city",
+       "basis": {
+        "revision": "c-banchi-passaggi-r1",
+        "illustrative": "La quinta segue il margine della pianta moderna. Sono indicativi la posizione e le dimensioni dei varchi, il numero delle campate minori e le quote."
+       },
+       "parts": [
+        {
+         "shape": "component",
+         "offset": [
+          0,
+          0,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 17,
+           "bays": 3,
+           "depth": 1.6,
+           "pier": 0.82,
+           "height": 10.8,
+           "spring": 4.7,
+           "rise": 2.55
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          17,
+          0,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 9,
+           "bays": 1,
+           "depth": 1.6,
+           "pier": 0.82,
+           "height": 10.8,
+           "spring": 6.6,
+           "rise": 3.9
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          26,
+          0,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 41,
+           "bays": 7,
+           "depth": 1.6,
+           "pier": 0.82,
+           "height": 10.8,
+           "spring": 4.7,
+           "rise": 2.55
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          67,
+          0,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 9,
+           "bays": 1,
+           "depth": 1.6,
+           "pier": 0.82,
+           "height": 10.8,
+           "spring": 6.6,
+           "rise": 3.9
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          76,
+          0,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 18,
+           "bays": 3,
+           "depth": 1.6,
+           "pier": 0.82,
+           "height": 10.8,
+           "spring": 4.7,
+           "rise": 2.55
+          }
+         ]
+        },
+        {
+         "shape": "cuboid",
+         "u": [
+          0,
+          94
+         ],
+         "v": [
+          0,
+          1.6
+         ],
+         "h": [
+          10.8,
+          16
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          0,
+          -0.34,
+          10.76
+         ],
+         "material": "stone",
+         "detail": "district",
+         "parts": [
+          {
+           "shape": "cuboid",
+           "u": [
+            0,
+            94
+           ],
+           "v": [
+            0,
+            2.1
+           ],
+           "h": [
+            0,
+            0.38
+           ]
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "offset": [
+          2,
+          -0.12,
+          12
+         ],
+         "repeat": 17,
+         "step": [
+          5.55,
+          0,
+          0
+         ],
+         "color": "#554136",
+         "detail": "square",
+         "parts": [
+          {
+           "shape": "cuboid",
+           "u": [
+            0,
+            1.45
+           ],
+           "v": [
+            0,
+            0.15
+           ],
+           "h": [
+            0,
+            2.45
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "bases": {
+     "geometry": {
+      "illustrative": "Il fronte è approssimato dalla linea occidentale della sagoma attuale solo come orientamento. Altezza e campate sono illustrative. Si disegna la sola quinta del Vignola."
+     }
+    },
+    "phases": [
+     {
+      "id": "primo-portico",
+      "type": "event",
+      "year": 1407,
+      "base": {
+       "revision": "c-banchi-1407-r1"
+      }
+     },
+     {
+      "id": "cantiere",
+      "type": "construction",
+      "from": 1565,
+      "to": 1568,
+      "precision": "documented",
+      "label": "1565–1568",
+      "note": "Dal 23 luglio 1565 al 2 settembre 1568. Il cantiere riguarda la facciata sulla piazza.",
+      "base": {
+       "revision": "c-banchi-cantiere-r1"
+      }
+     }
+    ],
+    "certainty": {
+     "shape": "schematic",
+     "position": "currentOutline",
+     "positionSource": "osm-palazzi-2026",
+     "height": "hypothetical",
+     "heightNote": "16 metri schematici, come gli altri palazzi del pacchetto. Nessuna misura letta."
+    },
+    "appearance": {
+     "mode": "growth",
+     "color": "#d9b48a",
+     "roofColor": "#8d5a44"
+    },
+    "labels": {
+     "notYetPresent": "Facciata non ancora costruita",
+     "present": "Facciata sulla piazza",
+     "underConstruction": "In costruzione"
+    },
+    "staging": {
+     "era": "earlyModern",
+     "crane": false,
+     "workers": 6,
+     "note": "Ponteggi in legno e operai illustrano un cantiere di età moderna: non sono documentati per questo edificio."
+    },
+    "maskBase": false,
+    "attributes": [
+     {
+      "property": "streetOpenings",
+      "part": "facade",
+      "value": 2,
+      "precision": "documented",
+      "basis": {
+       "revision": "c-banchi-passaggi-r1"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

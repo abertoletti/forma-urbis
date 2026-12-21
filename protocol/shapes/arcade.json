@@ -1,0 +1,76 @@
+{
+  "id": "arcade",
+  "title": "Parametric arched openings in a wall",
+  "description": "Parametric arched openings in a wall in local metres. Coordinates are east, north, elevation.",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "shape": {
+        "const": "arcade",
+        "description": "Always \"arcade\"."
+      },
+      "width": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Total width."
+      },
+      "depth": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Thickness."
+      },
+      "height": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Overall height."
+      },
+      "spring": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Elevation of arch springing."
+      },
+      "rise": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Height above springing."
+      },
+      "pier": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Width of each support."
+      },
+      "bays": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 128,
+        "description": "Number of openings."
+      },
+      "pointed": {
+        "type": "boolean",
+        "description": "Use a pointed crown."
+      }
+    },
+    "required": [
+      "shape",
+      "width",
+      "depth",
+      "height",
+      "spring",
+      "rise",
+      "pier",
+      "bays"
+    ],
+    "additionalProperties": false
+  },
+  "example": {
+    "shape": "arcade",
+    "width": 12,
+    "depth": 1,
+    "height": 6,
+    "bays": 3,
+    "pier": 0.45,
+    "spring": 3,
+    "rise": 1.75
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "protocol": "2.2",
+ "id": "bologna",
+ "name": "Bologna",
+ "description": "Studio di ricostruzione delle torri, della Domus Magna e della facciata dei Banchi.",
+ "origin": [
+  11.34311,
+  44.49369
+ ],
+ "years": [
+  1041,
+  2026
+ ],
+ "collections": {
+  "sources": "research/sources.json",
+  "evidence": "research/evidence.json",
+  "claims": "research/claims.json",
+  "revisions": "research/revisions.json",
+  "scenes": "scenes.json"
+ },
+ "credits": [
+  {
+   "label": "Piante",
+   "holder": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL"
+  }
+ ]
+}

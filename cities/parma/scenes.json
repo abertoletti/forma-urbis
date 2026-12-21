@@ -12014,6 +12014,20 @@
        "rotation": 22.5,
        "h": [
         0,
+        9
+       ]
+      },
+      {
+       "shape": "prism",
+       "center": [
+        -4.5,
+        -47
+       ],
+       "radius": 11.35,
+       "sides": 8,
+       "rotation": 22.5,
+       "h": [
+        9,
         23
        ]
       },
@@ -12072,12 +12086,336 @@
         19.5,
         20
        ]
+      },
+      {
+       "shape": "component",
+       "name": "loggias",
+       "offset": [
+        -4.5,
+        -47,
+        9.5
+       ],
+       "repeat": 4,
+       "step": [
+        0,
+        0,
+        3.5
+       ],
+       "detail": "district",
+       "basis": {
+        "revision": "battistero-esterno.r1",
+        "illustrative": "Logge e portali seguono la descrizione alle pp. 37–39. Numero e interasse delle colonne, profondità e colori sono indicativi."
+       },
+       "material": "marble",
+       "color": "#f4dccc",
+       "parts": [
+        {
+         "shape": "component",
+         "name": "bay",
+         "repeat": 8,
+         "turn": 45,
+         "parts": [
+          {
+           "shape": "colonnade",
+           "from": [
+            -4.45,
+            -11.44
+           ],
+           "to": [
+            4.45,
+            -11.44
+           ],
+           "radius": 0.19,
+           "n": 5,
+           "h": [
+            0,
+            2.77
+           ]
+          },
+          {
+           "shape": "cuboid",
+           "u": [
+            -4.7,
+            4.7
+           ],
+           "v": [
+            -11.78,
+            -11.04
+           ],
+           "h": [
+            2.76,
+            3
+           ]
+          },
+          {
+           "shape": "component",
+           "name": "capitals",
+           "detail": "close",
+           "offset": [
+            -4.45,
+            -11.44,
+            2.5
+           ],
+           "repeat": 5,
+           "step": [
+            2.225,
+            0,
+            0
+           ],
+           "parts": [
+            {
+             "shape": "cuboid",
+             "u": [
+              -0.31,
+              0.31
+             ],
+             "v": [
+              -0.31,
+              0.31
+             ],
+             "h": [
+              0,
+              0.27
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "shape": "component",
+       "name": "lower-arches",
+       "offset": [
+        -4.5,
+        -47,
+        0
+       ],
+       "repeat": 8,
+       "turn": 45,
+       "detail": "square",
+       "basis": {
+        "revision": "battistero-esterno.r1",
+        "illustrative": "Logge e portali seguono la descrizione alle pp. 37–39. Numero e interasse delle colonne, profondità e colori sono indicativi."
+       },
+       "material": "marble",
+       "color": "#f4dccc",
+       "parts": [
+        {
+         "shape": "component",
+         "name": "arch",
+         "offset": [
+          -4.68,
+          -11.94,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 9.36,
+           "height": 8.98,
+           "depth": 0.46,
+           "bays": 1,
+           "pier": 1.04,
+           "spring": 4.75,
+           "rise": 3.64
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "shape": "component",
+       "name": "portal-south",
+       "offset": [
+        -4.5,
+        -47,
+        0
+       ],
+       "rotation": 0,
+       "detail": "square",
+       "basis": {
+        "revision": "battistero-esterno.r1"
+       },
+       "parts": [
+        {
+         "shape": "component",
+         "name": "door-south",
+         "color": "#644235",
+         "material": "wood",
+         "parts": [
+          {
+           "shape": "cuboid",
+           "u": [
+            -1.42,
+            1.42
+           ],
+           "v": [
+            -11.59,
+            -11.46
+           ],
+           "h": [
+            0,
+            4.35
+           ]
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "name": "frame-south",
+         "offset": [
+          -2.36,
+          -11.93,
+          0
+         ],
+         "material": "marble",
+         "color": "#f4dccc",
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 4.72,
+           "height": 6.25,
+           "depth": 0.41,
+           "bays": 1,
+           "pier": 0.87,
+           "spring": 4.4,
+           "rise": 1.5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "shape": "component",
+       "name": "portal-north",
+       "offset": [
+        -4.5,
+        -47,
+        0
+       ],
+       "rotation": 180,
+       "detail": "square",
+       "basis": {
+        "revision": "battistero-esterno.r1"
+       },
+       "parts": [
+        {
+         "shape": "component",
+         "name": "door-north",
+         "color": "#644235",
+         "material": "wood",
+         "parts": [
+          {
+           "shape": "cuboid",
+           "u": [
+            -1.42,
+            1.42
+           ],
+           "v": [
+            -11.59,
+            -11.46
+           ],
+           "h": [
+            0,
+            4.35
+           ]
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "name": "frame-north",
+         "offset": [
+          -2.36,
+          -11.93,
+          0
+         ],
+         "material": "marble",
+         "color": "#f4dccc",
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 4.72,
+           "height": 6.25,
+           "depth": 0.41,
+           "bays": 1,
+           "pier": 0.87,
+           "spring": 4.4,
+           "rise": 1.5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "shape": "component",
+       "name": "portal-west",
+       "offset": [
+        -4.5,
+        -47,
+        0
+       ],
+       "rotation": 270,
+       "detail": "square",
+       "basis": {
+        "revision": "battistero-esterno.r1"
+       },
+       "parts": [
+        {
+         "shape": "component",
+         "name": "door-west",
+         "color": "#644235",
+         "material": "wood",
+         "parts": [
+          {
+           "shape": "cuboid",
+           "u": [
+            -1.42,
+            1.42
+           ],
+           "v": [
+            -11.59,
+            -11.46
+           ],
+           "h": [
+            0,
+            4.35
+           ]
+          }
+         ]
+        },
+        {
+         "shape": "component",
+         "name": "frame-west",
+         "offset": [
+          -2.36,
+          -11.93,
+          0
+         ],
+         "material": "marble",
+         "color": "#f4dccc",
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 4.72,
+           "height": 6.25,
+           "depth": 0.41,
+           "bays": 1,
+           "pier": 0.87,
+           "spring": 4.4,
+           "rise": 1.5
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "bases": {
      "geometry": {
-      "illustrative": "Ottagono dalla sagoma OSM (circa 23 m fra lati opposti). Quattro logge rese come fasce. Altezze indicative."
+      "illustrative": "Ottagono dalla sagoma OSM. Logge e portali schematici. Quote stimate."
      }
     },
     "certainty": {
@@ -12164,6 +12502,18 @@
        "illustrative": "Fase dell’atlante v1 resa dalla voce battistero-in-uso (1216): la voce (opening_at_culto) non data una fase di tipo construction."
       }
      }
+    ],
+    "attributes": [
+     {
+      "property": "loggias",
+      "part": "loggias",
+      "value": 4,
+      "precision": "documented",
+      "basis": {
+       "revision": "battistero-esterno.r1"
+      },
+      "note": "Ordini di logge con architravi."
+     }
     ]
    },
    {
@@ -12214,6 +12564,48 @@
        "h": [
         27.5,
         32
+       ]
+      },
+      {
+       "shape": "component",
+       "name": "blind-arches",
+       "offset": [
+        -4.5,
+        -47,
+        23
+       ],
+       "repeat": 8,
+       "turn": 45,
+       "detail": "square",
+       "material": "marble",
+       "color": "#f4dccc",
+       "basis": {
+        "revision": "battistero-archi-ciechi.r1",
+        "illustrative": "Ritmo schematico e quota illustrativa."
+       },
+       "parts": [
+        {
+         "shape": "component",
+         "name": "screen",
+         "offset": [
+          -4.58,
+          -11.48,
+          0
+         ],
+         "parts": [
+          {
+           "shape": "arcade",
+           "width": 9.16,
+           "depth": 0.34,
+           "bays": 5,
+           "pier": 0.24,
+           "height": 4.48,
+           "spring": 2.55,
+           "rise": 1.45,
+           "pointed": true
+          }
+         ]
+        }
        ]
       }
      ]
