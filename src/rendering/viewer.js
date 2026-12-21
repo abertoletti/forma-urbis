@@ -1,11 +1,12 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { fabricObstacles, frameWithContext } from './sightlines.js';
 import { footprints, activePlan } from './footprints.js';
+import { buildingReplacements } from './building-replacements.js';
 import { createContextMask } from './context-mask.js';
 import { occupiesGround } from '../time/engine.js';
 import { finishes, hasEvidence, highlightPart, showDetail, minimumDetail, renderingStatus } from './fidelity.js';
 import { atlasBackground, createGround, lightScene, resizeCamera } from './atlas-scene.js';
-import { applyCameraMode, framePlace } from './camera-mode.js';
+import { applyCameraMode, framePlace, framingRecords } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -162,8 +163,9 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   }
   // Hide buildings and roads occupying a former channel until the river moves.
   const channels = scenes.flatMap(({ scene }) => scene.objects.filter((o) => o.shift).map((o) => ({ line: o.geometry[0].line, radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4 })));
+  const replacements = urbanFabric && buildingReplacements(scenes);
   const obstacles = fabricObstacles(urbanFabric, excluded);
-  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear, fabricYear != null) : null;
+  const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear, fabricYear != null, replacements) : null;
   if (dated) {
     groupBase.add(dated.buildings, dated.roads);
     maskMaterials.push(dated.materialBuildings, dated.materialRoads, dated.buildings.customDepthMaterial);
@@ -424,7 +426,11 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     }
   }
 
-  const mask = createContextMask(objects, maskMaterials);
+  const maskGround = createContextMask(objects, maskMaterials);
+  function mask(year) {
+    maskGround(year);
+    replacements?.update(objects,year);
+  }
   let fidelity = 'immersive';
   // Track the selected year with a damped display year.
   let selected = null;
@@ -634,12 +640,11 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     return { position: new THREE.Vector3(...c.position).applyMatrix4(g.matrixWorld), target: new THREE.Vector3(...c.target).applyMatrix4(g.matrixWorld), overhead: name === "overhead", radius: c.radius_shadows ?? 170 };
   }
   /** Frame a place from its volumes or the declared label position. */
-  function cameraPlace(idScene, keys, pointLabel, overhead = false, viewBearing) {
+  function cameraPlace(idScene, keys, pointLabel, overhead = false, viewBearing, {front = false} = {}) {
     const box = new THREE.Box3();
     let markersOnly = true;
-    for (const k of keys) {
-      const r = objects.get(k);
-      if (!r || r.current === false) continue;
+    const records = framingRecords(keys.map(k => objects.get(k)),front);
+    for (const r of records) {
       if (!r.data.point_marker) markersOnly = false;
       r.group.updateMatrixWorld(true);
       for (const m of r.mesh) if (m.userData.inPeriod !== false) box.expandByObject(m);
@@ -652,8 +657,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     }
     const frame = framePlace(box,markersOnly,overhead,viewBearing);
     if (overhead || markersOnly || fidelity === 'evidence') return frame;
-    const records = new Set(keys.map(k => objects.get(k)));
-    if ([...records].some(r => r?.unknown && r.current)) {
+    if (records.some(r => r.unknown && r.current)) {
       const direction = frame.position.clone().sub(frame.target);
       const distance = direction.length();
       direction.y = Math.hypot(direction.x,direction.z)*1.6;
@@ -662,7 +666,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       return frame;
     }
     if (isolated) return frame;
-    return frameWithContext(frame,objects.values(),records,groupBase.visible ? obstacles : [],displayYear,fabricYear);
+    return frameWithContext(frame,objects.values(),new Set(records),groupBase.visible ? obstacles : [],displayYear,fabricYear,replacements?.active);
   }
 
   function goTo({ position, target, overhead, radius, arrival = false }, immediate = false) {
