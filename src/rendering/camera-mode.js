@@ -11,6 +11,15 @@ export function applyCameraMode(controls, canvas, mode) {
   canvas.dataset.mode = mode;
 }
 
+/** Keep the group overview unless the user specifically asks for a facade. */
+export function framingRecords(records, front) {
+  const current = records.filter(r => r && r.current !== false);
+  if (!front) return current;
+  const solids = current.filter(r => !r.data.point_marker && !r.unknown && !r.filtered &&
+    r.container.visible && r.group.visible && r.mesh.some(m => m.userData.active !== false));
+  return solids.length ? solids : current;
+}
+
 /** A marker locates a site, but its small mesh says nothing about the extent of the site. */
 export function framePlace(box, markersOnly, overhead = false, viewBearing) {
   const center = box.getCenter(new THREE.Vector3());

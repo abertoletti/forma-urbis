@@ -82,6 +82,10 @@ export function auditPackage(pkg, files = {}) {
         if (f.type === 'openConstruction') add('open-site','Find the next dated state of the construction site.',{year,claim:f.entry});
         if (f.type === 'attestation') add('first-attestation','Search for an earlier record of this building.',{year,claim:f.entry});
       }
+      for (const rule of o.baseReplacements ?? []) {
+        sample(rule.from);
+        sample(rule.until);
+      }
       for (const attr of o.attributes ?? []) {
         for (const y of [attr.observedYear,attr.validFrom,attr.validUntil]) sample(y);
       }
@@ -129,7 +133,14 @@ export function auditPackage(pkg, files = {}) {
         const use = occupiedDates.filter(y=>activePlan(f,y));
         if (!use.length) continue;
         const hit = overlap(f,buildings,Math.max(...use));
-        if (hit && hit.percent>=5) add('base-overlap','Inspect the overlap before clipping and check the base after removal.',{...hit,year:Math.max(...use),mask:o.maskBase!==false});
+        if (!hit || hit.percent < 5) continue;
+        const year = Math.max(...use);
+        const replacements = (o.baseReplacements ?? [])
+          .filter(rule => hit.buildings.includes(rule.way) && year >= (rule.from ?? -Infinity) && year <= (rule.until ?? Infinity))
+          .map(({way,ring}) => ({way,extent:ring ? 'partial' : 'whole'}));
+        add('base-overlap','Inspect the overlap before clipping and check the base after removal.',{
+          ...hit, year, mask:o.maskBase!==false, ...(replacements.length && {replacements}),
+        });
       }
     }
   }

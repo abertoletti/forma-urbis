@@ -1,10 +1,12 @@
-# City protocol 2.3
+# City protocol 2.4
 
 The protocol connects a change on the map to a historical claim, its review history and the precise evidence behind it. For example, the [Parma Baptistery](../examples/parma-baptistery/city.json) records the start of construction in 1196 while leaving the building’s height unknown.
 
 The [contributor workflow](../GET_STARTED.md) describes how to research and submit a city. This reference defines how a renderer or agent reads its records. [Package schema](../protocol/schema.json) · [Query result schemas](../protocol/results.schema.json) · [Atlas compiler](../protocol/atlas.mjs)
 
-Version 2.3 adds optional observation dates, persistence notes, event testimony and a preferred camera bearing. Set `protocol` to `"2.3"` to use these fields. Packages declaring 2.0 through 2.2 retain their existing fields and defaults.
+Version 2.4 adds optional, dated replacements for individual base buildings. Existing 2.0–2.3 packages keep their behaviour.
+
+Version 2.3 adds optional observation dates, persistence notes, event testimony and a preferred camera bearing. These fields require 2.3 or later. Packages declaring 2.0 through 2.2 retain their existing fields and defaults.
 
 Version 2.2 adds optional architectural assemblies, dated observations, survey accuracy, open construction sites and local alternative dates. Existing 2.0 and 2.1 packages remain readable. These representations require at least 2.2. See the [Bologna study](../trials/bologna-architecture/README.md) for executable examples.
 
@@ -12,7 +14,7 @@ Version 2.1 adds the fields an explorable atlas needs: places, composite geometr
 
 ## Manifest and identity
 
-`city.json` declares `protocol` (`"2.0"`, `"2.1"`, `"2.2"` or `"2.3"`), a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
+`city.json` declares `protocol` (`"2.0"`, `"2.1"`, `"2.2"`, `"2.3"` or `"2.4"`), a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
 
 A 2.1 manifest may also declare how the atlas presents the city. None of these fields carries a historical date.
 
@@ -102,6 +104,24 @@ An object may add any of the following fields.
 - `survey` records `horizontalAccuracy` in metres. Include an optional `method`, `source` ID and `controlPoints` pairing `local` coordinates in scene metres with `image` pixels measured from the top left. Describe how the error was estimated. This metadata supports manual verification.
 - `maskBase: false` opts out of automatic clipping of overlapping ordinary buildings and roads. The viewer rasterizes active ground-level plan rings in city coordinates and preserves courtyard holes. It restores the context on removal. Custom meshes and profiles without plan rings need a companion ground plan for clipping. Check thin edges at the actual city scale.
 
+### Replacing a base building (2.4)
+
+Use `baseReplacements` on a historical object when the ordinary footprint leaves a modern wall in an arch or a duplicate roof. The context must provide buildings through `urbanFabric` or `urban`. Each `way` must identify a building in the selected fabric that is not already in `excludedBase`. The identifiers below are examples.
+
+```json
+{
+  "baseReplacements": [
+    { "way": "way/123", "from": 1475, "until": 1506 },
+    { "way": "way/456", "ring": [[8, 2], [24, 2], [24, 9], [8, 9]] }
+  ]
+}
+```
+
+- Without `ring`, remove only the named building, including its shadow. For a frontage, give an open list of 3–64 distinct vertices in **city metres** [east, north]. The viewer closes the simple polygon and cuts only the part of that building inside it. Include the empty space below the arches. Allow for differences in survey registration without extending the historical geometry.
+- `from` and `until` are optional inclusive years. A rule applies while the active non-point configuration occupies the site, including an open construction site. Removal, filtering or switching to a point restores the context. Multiple active rules combine. No rule alters the roads or other buildings.
+- The ordinary plan mask runs independently. Use `maskBase: false` to disable that automatic cut while keeping explicit replacements. The global scene exclusion is permanent and cannot be reversed by a rule.
+- Check every date boundary in both directions with the base on and off. Compare the passage, rear, neighbouring buildings and shadows. Document the choice of way and margin in the city notes. The cut is a display decision, not a survey of a historical parcel. Audit overlap percentages measure geometry before clipping. On a matching overlap, `replacements` lists the active way IDs and their `whole` or `partial` extent for the sampled year. `mask` still refers to the automatic footprint.
+
 ### Dating a measurement or an event (2.3)
 
 An attribute's `observedYear` records when the observation was made. With neither validity bound, an observation dated this way is supported only in that year. Explicit `validFrom` and `validUntil` describe the represented period independently. A missing endpoint on an explicit interval remains open. Without dates the existing undated behavior applies. Use `persistence` to explain why an extrapolation is being displayed. The note never extends the period or promotes a hypothesis to evidence.
@@ -133,7 +153,7 @@ The `state` response includes `testimonies` with event and revision IDs only in 
 
 ### Reading modes
 
-A place may supply `viewBearing` (2.3), the observer's azimuth from the monument in city coordinates, in degrees clockwise from north, from 0 inclusive to 360 exclusive. Use 0 for a north-facing facade and 90 for an east-facing one. The viewer uses this bearing as a starting point for place focus. It may raise or turn the camera to reduce occlusion by nearby buildings. Overhead views keep the default framing. Isolation temporarily hides the surroundings and allows a direct front view when a bearing is supplied. Grouped markers expose individual labels on demand.
+A place may supply `viewBearing` (2.3), the observer's azimuth from the monument in city coordinates, in degrees clockwise from north, from 0 inclusive to 360 exclusive. Use 0 for a north-facing facade and 90 for an east-facing one. The viewer uses this bearing as a starting point for place focus. It may raise or turn the camera to reduce occlusion by nearby buildings. Overhead views keep the default framing. Isolation temporarily hides the surroundings and allows a direct front view when a bearing is supplied. Grouped markers expose individual labels on demand. A mixed group keeps its full extent in the overview. The isolated front view frames the current volumes without distant markers.
 
 When construction progress is unknown, the immersive and documentary views show a dashed ground reference where a plan is available, otherwise a point. The outline does not establish the footprint built in that year. Evidence mode continues to require dated support.
 
@@ -185,4 +205,4 @@ Run `node tools/city.mjs audit MANIFEST` to get advisory research tasks. The JSO
 
 Run `node tools/city.mjs --help` for command syntax. Query output is JSON on stdout. Errors go to stderr with a nonzero exit status. `state` returns the ordered scenes and objects, physical fraction, visibility, current or most recent physical phase, events, scene events and active configuration. `details` resolves the canonical object or an alias and returns effective geometry, bases, active phases, transformation, notes and its place. `impact` returns affected claims, revisions and uses. Inspect the result schema for each command. `preview` serves the atlas itself for one manifest or snapshot, wherever it is on disk, at `/cities/<id>/`.
 
-`export` produces a portable snapshot containing `manifest` and all collection arrays. For the spatial audit, supply a manifest with its context files. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0, 2.1, 2.2 or 2.3. Published IDs, free text and the previous release on disk retain their original spelling.
+`export` produces a portable snapshot containing `manifest` and all collection arrays. For the spatial audit, supply a manifest with its context files. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0, 2.1, 2.2, 2.3 or 2.4. Published IDs, free text and the previous release on disk retain their original spelling.

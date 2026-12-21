@@ -1,4 +1,4 @@
-// Compile a validated city package (protocol 2.0–2.3) and its loaded context files into the
+// Compile a validated city package (protocol 2.0–2.4) and its loaded context files into the
 // in-memory model the atlas engine consumes (src/main.js and createView in src/rendering/viewer.js).
 // Browser- and Node-safe: no Node built-ins. Context files are loaded by the caller (see
 // contextFiles) and passed as a map from package-relative path to parsed JSON.
@@ -358,6 +358,7 @@ function compileObject(o, research, ctx, resolveFile) {
     ...optional('attributes', o.attributes),
     ...optional('survey', o.survey),
     ...optional('maskBase', o.maskBase),
+    ...optional('baseReplacements', o.baseReplacements),
     ...(Object.values(o.bases).some(b => b.illustrative) && { illustrative_geometry:true }),
     phases,
     geometry,

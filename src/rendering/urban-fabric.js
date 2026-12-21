@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { installReplacementShader } from './building-replacements.js';
 import { GLSL_FACADES, GLSL_ERAS } from './facades.js';
 import { distancePolyline, simplifyLine } from './paths.js';
 
 export const ROAD_WIDTHS = { 1: 13, 2: 10, 3: 7, 4: 5, 5: 3.5 };
 
-export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channels = [], channelRoadsThrough = -Infinity, contemporary = false) {
+export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channels = [], channelRoadsThrough = -Infinity, contemporary = false, replacements = null) {
   // A dated snapshot represents complete buildings, including in its first displayed year.
   const growth = contemporary ? '1.0' : '0.25 + 0.75 * clamp((uYear - aYear) / 2.0, 0.0, 1.0)';
   // Keep the channel mask active until the old riverbed drains.
@@ -13,6 +14,7 @@ export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channe
   const onChannel = [];
   // Build the building geometry.
   const pos = [];
+  const slots = replacements ? [] : null;
   const years = [];
   const heights = [];
   const variants = [];
@@ -20,6 +22,7 @@ export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channe
   const centers = [];
   for (const e of urbanFabric.buildings) {
     if (excluded.has(`way/${e.id}`)) continue;
+    const slot = replacements?.heads.get('way/' + e.id) ?? 0;
     const pts = [];
     for (let i = 0; i < e.a.length; i += 2) pts.push(new THREE.Vector2(e.a[i], e.a[i + 1]));
     if (pts.length < 3) continue;
@@ -44,6 +47,7 @@ export function createUrbanFabricDated(urbanFabric, excluded = new Set(), channe
     const push = (x, y, z) => {
       pos.push(x, y, z);
       years.push(e.year);
+      if (slots) slots.push(slot);
       heights.push(h);
       variants.push(variant);
       axes.push(axis);
@@ -171,6 +175,11 @@ varying float vHidden;`,
       );
   };
   materialShadow.customProgramCacheKey = () => "urbanFabric-Shadow-" + growth;
+  if (replacements) {
+    ge.setAttribute('aReplacement',new THREE.Float32BufferAttribute(slots,1));
+    installReplacementShader(materialBuildings,replacements.texture);
+    installReplacementShader(materialShadow,replacements.texture);
+  }
   const buildings = new THREE.Mesh(ge, materialBuildings);
   buildings.customDepthMaterial = materialShadow;
   buildings.castShadow = true;
