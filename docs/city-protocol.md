@@ -1,16 +1,18 @@
-# City protocol 2.2
+# City protocol 2.3
 
 The protocol connects a change on the map to a historical claim, its review history and the precise evidence behind it. For example, the [Parma Baptistery](../examples/parma-baptistery/city.json) records the start of construction in 1196 while leaving the building’s height unknown.
 
 The [contributor workflow](../GET_STARTED.md) describes how to research and submit a city. This reference defines how a renderer or agent reads its records. [Package schema](../protocol/schema.json) · [Query result schemas](../protocol/results.schema.json) · [Atlas compiler](../protocol/atlas.mjs)
 
-Version 2.2 adds optional architectural assemblies, dated observations, survey accuracy, open construction sites and local alternative dates. Existing 2.0 and 2.1 packages remain readable. Declare 2.2 when using the new representations. See the [Bologna study](../trials/bologna-architecture/README.md) for executable examples.
+Version 2.3 adds optional observation dates, persistence notes, event testimony and a preferred camera bearing. Set `protocol` to `"2.3"` to use these fields. Packages declaring 2.0 through 2.2 retain their existing fields and defaults.
+
+Version 2.2 adds optional architectural assemblies, dated observations, survey accuracy, open construction sites and local alternative dates. Existing 2.0 and 2.1 packages remain readable. These representations require at least 2.2. See the [Bologna study](../trials/bologna-architecture/README.md) for executable examples.
 
 Version 2.1 adds the fields an explorable atlas needs: places, composite geometry, appearance, timelines, cameras, scene events, population and context files. It is additive. A package declaring `protocol: "2.0"` stays valid and is read with the defaults below. A 2.0 package that uses a 2.1 field fails validation with `…: requires protocol "2.1" in the manifest`.
 
 ## Manifest and identity
 
-`city.json` declares `protocol` (`"2.0"`, `"2.1"` or `"2.2"`), a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
+`city.json` declares `protocol` (`"2.0"`, `"2.1"`, `"2.2"` or `"2.3"`), a stable city `id`, a display `name`, WGS84 `origin` as [longitude, latitude], and an inclusive `years` pair. A partial reconstruction may declare a short period. Negative years indicate BCE. The year after −1 is 1.
 
 A 2.1 manifest may also declare how the atlas presents the city. None of these fields carries a historical date.
 
@@ -100,9 +102,42 @@ An object may add any of the following fields.
 - `survey` records `horizontalAccuracy` in metres. Include an optional `method`, `source` ID and `controlPoints` pairing `local` coordinates in scene metres with `image` pixels measured from the top left. Describe how the error was estimated. This metadata supports manual verification.
 - `maskBase: false` opts out of automatic clipping of overlapping ordinary buildings and roads. The viewer rasterizes active ground-level plan rings in city coordinates and preserves courtyard holes. It restores the context on removal. Custom meshes and profiles without plan rings need a companion ground plan for clipping. Check thin edges at the actual city scale.
 
+### Dating a measurement or an event (2.3)
+
+An attribute's `observedYear` records when the observation was made. With neither validity bound, an observation dated this way is supported only in that year. Explicit `validFrom` and `validUntil` describe the represented period independently. A missing endpoint on an explicit interval remains open. Without dates the existing undated behavior applies. Use `persistence` to explain why an extrapolation is being displayed. The note never extends the period or promotes a hypothesis to evidence.
+
+For example, a survey may document the size of an opening that is independently known to have survived a particular interval. Cite both observations in the supporting research.
+
+```json
+{
+  "part": "portal", "property": "width", "value": 2.5, "unit": "m",
+  "observedYear": 2019, "validFrom": 1908, "validUntil": 2019,
+  "persistence": "Earlier views suggest the same opening, but its width is uncertain.",
+  "basis": {"revision": "portal-width-r1"}
+}
+```
+
+Name the enclosing component for a measurement shared by its descendants. The viewer checks the current configuration and intersects all parent dates. One supported observation for a property and part covers that pair for that year. Another part's dates cannot cover it.
+
+An object phase of type `event` may include `testimony` with `kind` set to `presence` or `inUse` and an optional `part` naming a component active in that year. The basis must cite a documented, non-illustrative claim matching the event. Use this only when the cited passage explicitly establishes the presence or use. A record of a ceremony may establish use of one bay while the remaining works are unknown.
+
+```json
+{
+  "id": "service", "type": "event", "year": 1450,
+  "base": {"revision": "service-r1"},
+  "testimony": {"kind": "inUse", "part": "chapel"}
+}
+```
+
+The `state` response includes `testimonies` with event and revision IDs only in the event year. Physical progress, visibility and ground occupancy are unchanged. The viewer may show a location even when no volume can be established. Use a separate object with its own phases for a part whose physical history can be reconstructed. Generic events never establish continuing presence.
+
 ### Reading modes
 
-The default immersive view uses the primary interpretation. Documentary mode highlights inferred or extrapolated forms, traces disputed removals and shows a position error ring when available. Evidence mode hides environmental layers and uses location markers where the time is supported but the volume is uncertain. It filters on historical precision and geometry, independently of editorial acceptance. Drafts can contain documented observations awaiting review. Compare a local reference image from the layer menu by adjusting opacity and matching the camera manually.
+A place may supply `viewBearing` (2.3), the observer's azimuth from the monument in city coordinates, in degrees clockwise from north, from 0 inclusive to 360 exclusive. Use 0 for a north-facing facade and 90 for an east-facing one. The viewer uses this bearing as a starting point for place focus. It may raise or turn the camera to reduce occlusion by nearby buildings. Overhead views keep the default framing. Isolation temporarily hides the surroundings and allows a direct front view when a bearing is supplied. Grouped markers expose individual labels on demand.
+
+When construction progress is unknown, the immersive and documentary views show a dashed ground reference where a plan is available, otherwise a point. The outline does not establish the footprint built in that year. Evidence mode continues to require dated support.
+
+The default immersive view uses the primary interpretation and keeps surface finishes when a measurement falls outside its period. Documentary mode highlights inferred or extrapolated forms, traces disputed removals and shows a position error ring when available. Evidence mode hides environmental layers and uses location markers where the time is supported but the volume is uncertain. A dated testimony can supply a point independently of the current physical phase. Only a supported complete state with sufficiently documented geometry can show a solid. It filters on historical precision and geometry, independently of editorial acceptance. Drafts can contain documented observations awaiting review. Compare a local reference image from the layer menu by adjusting opacity and matching the camera manually.
 
 ## Scenes, places and the timeline (2.1)
 
@@ -144,10 +179,10 @@ A decision can be `proposed`, `accepted`, `contested`, `rejected` or `superseded
 
 Run `impact` while editing to locate affected claims, decisions and scene fields, including events, captions and population. The publication check verifies the current package. The separate `history` check compares it against another valid draft or release of the same city. It preserves research IDs, previous decisions, reviewed claims, used evidence and the editions of cited sources. A repaired catalogue URL can be tracked in Git. A new source edition receives a new record.
 
-Run `node tools/city.mjs audit MANIFEST` to get advisory research tasks. The JSON report includes `city`, `contextChecked` and `findings`. Each finding includes a `code` and a `task`, plus relevant IDs, dates or measurements. The audit samples candidate footprint overlaps with the available building fabric at transition years and reports coverage of at least 5% of a ring. Read the percentage with the reported grid step. A correctly clipped overlap can be intentional. Check period boundaries, sources and rendering in the preview. Only validation and the release checks enforce publication rules.
+Run `node tools/city.mjs audit MANIFEST` to get advisory research tasks. The JSON report includes `city`, `contextChecked` and `findings`. Each finding includes a `code` and a `task`, plus relevant IDs, dates or measurements. The audit samples candidate footprint overlaps with the available building fabric at transition years and reports coverage of at least 5% of a ring. Open sites and the first year of construction occupy the ground even at zero physical progress. An overlap finding identifies a sampled year and whether the viewer masks the base. A study perimeter can opt out with `maskBase: false`. Read the percentage with the reported grid step. A `measurement-period` finding groups observations by configuration, part and property, with the first sampled extrapolation year, dates, revision IDs and source IDs when available. A correctly clipped overlap can be intentional. Check period boundaries, sources and rendering in the preview. Only validation and the release checks enforce publication rules.
 
 ## Machine access
 
 Run `node tools/city.mjs --help` for command syntax. Query output is JSON on stdout. Errors go to stderr with a nonzero exit status. `state` returns the ordered scenes and objects, physical fraction, visibility, current or most recent physical phase, events, scene events and active configuration. `details` resolves the canonical object or an alias and returns effective geometry, bases, active phases, transformation, notes and its place. `impact` returns affected claims, revisions and uses. Inspect the result schema for each command. `preview` serves the atlas itself for one manifest or snapshot, wherever it is on disk, at `/cities/<id>/`.
 
-`export` produces a portable snapshot containing `manifest` and all collection arrays. For the spatial audit, supply a manifest with its context files. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0, 2.1 or 2.2. Published IDs, free text and the previous release on disk retain their original spelling.
+`export` produces a portable snapshot containing `manifest` and all collection arrays. For the spatial audit, supply a manifest with its context files. The reader imports version 1.0 at the input boundary for historical comparisons. Current exports and new contributions use 2.0, 2.1, 2.2 or 2.3. Published IDs, free text and the previous release on disk retain their original spelling.

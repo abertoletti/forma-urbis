@@ -1,3 +1,4 @@
+import { testimoniesOf } from './attributes.mjs';
 import { prepareScene, stateAt } from "../src/time/engine.js";
 
 // Contiguous indices for sliders and interpolation: 1 BCE maps to 0, 1 CE to 1.
@@ -49,7 +50,7 @@ export function prepareCity(cityPackage) {
             phases.push(physicalPhase(phase));
           }
         }
-        return { id: String(index), phases, ...(object.initialPresence !== undefined && { initial_value: object.initialPresence }) };
+        return { id: String(index), phases, ...testimoniesOf(object, yearIndex), ...(object.initialPresence !== undefined && { initial_value: object.initialPresence }) };
       });
       const sceneEvents = new Map();
       for (const e of scene.events ?? []) {
@@ -90,9 +91,10 @@ export function cityStateAt(city, year) {
             value: physical.value,
             visible: physical.value > 0,
             phase: physical.phase?.id ?? null,
+            ...(physical.testimonies && {testimonies:physical.testimonies}),
             events: [...(eventsYear?.get(id) ?? [])],
             ...(configurations && { configuration: configurations.findLast(a => a.year <= year)?.id ?? null }),
-            description: modelled ? physical.label : 'Presenza fisica non modellata per questo anno.',
+            description: modelled || physical.testimonies ? physical.label : 'Presenza fisica non modellata per questo anno.',
           };
         }),
       };

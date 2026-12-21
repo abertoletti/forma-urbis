@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "City protocol 2.0–2.2 query results",
+  "title": "City protocol 2.0–2.3 query results",
   "oneOf": [
     {
       "$ref": "#/definitions/state"
@@ -77,6 +77,20 @@
           "type": "array",
           "items": {
             "$ref": "schema.json#/definitions/id"
+          }
+        },
+        "testimonies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["event", "kind", "revision"],
+            "properties": {
+              "event": { "$ref": "schema.json#/definitions/id" },
+              "revision": { "$ref": "schema.json#/definitions/id" },
+              "kind": { "$ref": "schema.json#/definitions/phase/properties/testimony/properties/kind" },
+              "part": { "$ref": "schema.json#/definitions/id" }
+            },
+            "additionalProperties": false
           }
         },
         "configuration": {

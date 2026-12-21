@@ -27,6 +27,16 @@ async function tree(t, cities) {
   return root;
 }
 
+test('Public pages use the shared site icons and the right logo for their background', async () => {
+  for (const name of ['index','metodo','contribuire','docs/city-protocol','segnala','city']) {
+    const html = await readFile(new URL('../'+name+'.html',import.meta.url),'utf8');
+    assert.match(html,/rel="icon"[^>]+branding\/web\/favicon\.svg"/);
+    assert.match(html,/rel="apple-touch-icon"[^>]+branding\/web\/apple-touch-icon\.png"/);
+    assert.equal(html.match(/name="theme-color"/g)?.length,1);
+    if (name !== 'city') assert.ok(html.includes('branding/brand/logo-' + (name === 'index' ? 'reverse' : 'color') + '.svg'));
+  }
+});
+
 test('Every directory of cities/ with a city.json is discovered without a list', async (t) => {
   const root = await tree(t, { alfa: { istat: '034027' }, beta: { name: 'Beta' } });
   const reports = await discoverCities(root, { strict: true });
@@ -85,6 +95,7 @@ test('The city page template fills title, description, loading text and badge fr
   assert.match(page, /<title>Parma · Forma Urbis<\/title>/);
   assert.match(page, /<meta name="description" content="Dalla colonia &amp; oltre" \/>/);
   assert.match(page, /<h2 class="loading-title">Parma · Forma Urbis<\/h2>\s*<p class="loading-subtitle">dal 183 a\.C\. a oggi<\/p>/);
+  assert.ok(page.includes('<a class="city-brand" href="../../"><h1>Parma'));
   assert.match(page, /<h1>Parma · Forma Urbis<\/h1>/);
   assert.doesNotMatch(page, /Bozza/);
   assert.match(page, /href="\.\.\/\.\.\/segnala\.html\?city=Parma">Segnala un errore/);

@@ -10,6 +10,11 @@ const group = (name,parts,options) => ({shape:'component',name,parts,...options}
 const court = height => ({shape:'polygon',points:[[-15,-14],[15,-14],[15,14],[-15,14]],holes:[[[-8,-7],[8,-7],[8,7],[-8,7]]],h:[0,height]});
 
 export const templates = {
+  bay:[arcade(5,1),box([0,5],[0,1],[5.8,6.1])],
+  roofSlope:[{shape:'profile',points:[[0,0],[6,2.4],[6,2.65],[0,.25]],depth:9}],
+  portal:[{shape:'arcade',width:4,bays:1,height:6,depth:.5,pier:.45,spring:3.7,rise:1.55}],
+  bifora:[{shape:'arcade',width:2.5,bays:2,height:2.7,depth:.3,pier:.18,spring:1.8,rise:.49},
+    box([-.1,2.6],[-.08,.38],[-.16,0])],
   palace:[court(16),group('cornice',[box([-15.3,15.3],[-14.3,-13.7],[15,16])],{detail:'square',material:'stone'})],
   tower:[tower(0,0),group('merlons',[box([-3.5,-2.6],[-3.5,-2.6],[26,27])],{repeat:4,turn:90,detail:'square'})],
   basilica:[box([-6,6],[-18,18],[0,16]),roof([-6,6],[-18,18],[16,16.3,20]),

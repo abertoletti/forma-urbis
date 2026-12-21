@@ -1,0 +1,20 @@
+{
+  "name": "Forma Urbis",
+  "palette": {
+    "ink": "#193D36",
+    "paper": "#FAF5E7",
+    "brick": "#B9472D",
+    "sun": "#D87935",
+    "clay": "#EE805B",
+    "gold": "#FFBD60"
+  },
+  "wordmark": {
+    "family": "Fraunces",
+    "weight": 600,
+    "trackingEm": -0.046
+  },
+  "site": {
+    "headings": "Georgia, serif",
+    "body": "system-ui, sans-serif"
+  }
+}

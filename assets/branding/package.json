@@ -1,0 +1,13 @@
+{
+  "name": "forma-urbis-branding",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "5.3.2",
+    "fontkit": "3.1.1",
+    "sharp": "0.35.6"
+  }
+}

@@ -382,6 +382,7 @@ function validateScene21(scene, p, indices, history, publication, issues) {
   if ((scene.places || scene.events) && !scene.places?.length && scene.events?.length) issues.push(`${where}: events need places`);
   for (const l of scene.places ?? []) {
     const at = `${where}/places/${l.id}`;
+    if (l.viewBearing != null && p.manifest.protocol !== '2.3') issues.push(at + ': viewBearing requires protocol "2.3"');
     checkReferences(l.claims, indices.claims, at, issues);
     for (const id of l.objects) {
       const o = objects.get(id);
@@ -434,11 +435,13 @@ function validateObject21(scene, object, location, indices, history, publication
 
 function validateExtensions(o, manifest, where, indices, history, publication, issues) {
   const parts = [o, ...o.configurations ?? []].flatMap(f => f.geometry.parts ?? []);
-  const modern = o.attributes || o.survey || o.maskBase != null ||
+  const extended = o.phases.some(f => f.testimony) || o.attributes?.some(a => a.observedYear != null || a.persistence);
+  if (extended && manifest.protocol !== '2.3') issues.push(where + ': requires protocol "2.3" in the manifest');
+  const modern = extended || o.attributes || o.survey || o.maskBase != null ||
     o.phases.some(f => f.alternatives || ['openConstruction', 'attestation'].includes(f.type)) ||
     parts.some(p => ['component', 'profile', 'arcade', 'mesh'].includes(p.shape));
   if (!modern) return;
-  if (manifest.protocol !== '2.2') issues.push(where + ': requires protocol "2.2" in the manifest');
+  if (!['2.2','2.3'].includes(manifest.protocol)) issues.push(where + ': requires protocol "2.2" in the manifest');
   const names = new Set();
   for (const {part, field} of components(parts)) {
     if (part.name) names.add(part.name);
@@ -455,6 +458,18 @@ function validateExtensions(o, manifest, where, indices, history, publication, i
     }
     if (attr.validFrom > attr.validUntil) issues.push(where + ': inverted attribute validity');
     if (attr.part && !names.has(attr.part)) issues.push(where + ': unknown component ' + attr.part);
+  }
+  for (const f of o.phases.filter(f => f.testimony)) {
+    const at = where + '/' + f.id;
+    const claim = indices.claims.get(indices.revisions.get(f.base.revision)?.claim);
+    if (f.type !== 'event' || f.base.illustrative || claim?.category === 'graphicExample' ||
+        claim?.precision !== 'documented' || (f.precision && f.precision !== 'documented'))
+      issues.push(at + ': testimony needs a documented, non-illustrative event');
+    if (f.testimony.part) {
+      const form = (o.configurations ?? []).filter(c => c.year <= f.year).sort((a,b) => b.year-a.year)[0] ?? o;
+      if (![...components(form.geometry.parts)].some(c => c.part.name === f.testimony.part && c.from <= f.year && f.year <= c.until))
+        issues.push(at + ': testimony refers to an inactive or unknown component ' + f.testimony.part);
+    }
   }
   if (o.survey?.source) checkReferences([o.survey.source], indices.sources, where + '/survey', issues);
   for (const f of o.phases.filter(f => f.alternatives)) {

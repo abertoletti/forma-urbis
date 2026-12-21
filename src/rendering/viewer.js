@@ -1,7 +1,9 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { footprints } from './footprints.js';
+import { fabricObstacles, frameWithContext } from './sightlines.js';
+import { footprints, activePlan } from './footprints.js';
 import { createContextMask } from './context-mask.js';
-import { finishes, hasEvidence, detailLevel, minimumDetail, renderingStatus } from './fidelity.js';
+import { occupiesGround } from '../time/engine.js';
+import { finishes, hasEvidence, highlightPart, showDetail, minimumDetail, renderingStatus } from './fidelity.js';
 import { atlasBackground, createGround, lightScene, resizeCamera } from './atlas-scene.js';
 import { applyCameraMode, framePlace } from './camera-mode.js';
 // Place the modern urban base and dated scenes in the same Three.js world. Each scene keeps its own local coordinate system.
@@ -26,8 +28,10 @@ function batchDetails(geometries) {
   const groups = new Map();
   for (const g of geometries) {
     const meta = g.userData.component;
+    g.computeBoundingBox();
+    const {min,max} = g.boundingBox;
+    g.userData.detailSize = Math.max(max.x-min.x, max.y-min.y, max.z-min.z);
     if (!meta.detail) {
-      g.computeBoundingBox();
       meta.detail = ['city','district','square','close'][minimumDetail(g,meta)];
     }
     const key = JSON.stringify([meta,Object.keys(g.attributes).sort(),!!g.index]);
@@ -38,6 +42,7 @@ function batchDetails(geometries) {
     if (group.length === 1) return group[0];
     const g = mergeGeometries(group);
     g.userData.component = group[0].userData.component;
+    g.userData.detailSize = Math.max(...group.map(item => item.userData.detailSize));
     return g;
   });
 }
@@ -69,7 +74,7 @@ const P = (u, h, v) => new THREE.Vector3(u, h, -v);
  * fabricYear, when set, draws the anonymous fabric and vegetation as in that year
  * whatever the selected year (a contemporary base without dates).
  */
-export function createView({ origin, container, compass, base, landUse, urbanFabric, vegetation, tramways, scenes, startYear = -Infinity, fabricYear = null, reducedMotion, onSelect, getState, onEvent }) {
+export function createView({ origin, container, compass, base, landUse, urbanFabric, vegetation, tramways, scenes, startYear = -Infinity, fabricYear = null, reducedMotion, onSelect, onPoint, getState, onEvent }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -157,6 +162,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   }
   // Hide buildings and roads occupying a former channel until the river moves.
   const channels = scenes.flatMap(({ scene }) => scene.objects.filter((o) => o.shift).map((o) => ({ line: o.geometry[0].line, radius: (o.shift.width_riverbed ?? o.geometry[0].width) / 2 + 4 })));
+  const obstacles = fabricObstacles(urbanFabric, excluded);
   const dated = urbanFabric ? createUrbanFabricDated(urbanFabric, excluded, channels, startYear, fabricYear != null) : null;
   if (dated) {
     groupBase.add(dated.buildings, dated.roads);
@@ -242,6 +248,11 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const surfaces = new Map();
       const marker = o.geometry[0]?.shape === 'marker';
       const documentary = new THREE.MeshStandardMaterial({color:0xc68942, side:THREE.DoubleSide, opacity:0.55, transparent:true, depthWrite:false, clippingPlanes:[plane]});
+      const outside = o.attributes?.length ? documentary.clone() : null;
+      if (outside) {
+        outside.color.setHex(0xc66719);
+        outside.opacity = 0.83;
+      }
       const shell = new THREE.Group();
       let hMin = Infinity;
       let hMax = -Infinity;
@@ -287,7 +298,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
           const dome = !groundLayer && usesRoofMaterial(prim);
           const component = g.userData.component;
           let surface = dome ? matDome : mat;
-          if (marker) surface = new THREE.MeshBasicMaterial({color:0x9a481d, side:THREE.DoubleSide, depthTest:false, depthWrite:false, transparent:true});
+          if (marker) surface = new THREE.MeshBasicMaterial({color:0x9a481d, side:THREE.DoubleSide, depthTest:true, depthWrite:false, transparent:true});
           if (component?.material || component?.color) {
             const tint = component.color ?? finishes[component.material];
             const key = tint + component.material;
@@ -367,6 +378,24 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       gScene.updateMatrixWorld(true);
       const plans = layer || o.maskBase === false || o.shift || o.point_marker || (special && !o.maskBase && ['water','ghiaia'].includes(o.material))
         ? [] : footprints(primitives, scene.reference);
+      // An unknown construction site has a ground reference, never a wireframe
+      // of the finished monument. A study perimeter may opt out of clipping.
+      const site = [];
+      if (o.phases.some(p => p.type === 'openConstruction')) {
+        const ink = new THREE.LineDashedMaterial({color:0x9c461d, dashSize:2.5, gapSize:1,
+          depthTest:false, depthWrite:false, transparent:true});
+        for (const plan of footprints(primitives)) for (const ring of [plan.ring,...plan.holes]) {
+          const points = [...ring,ring[0]].map(([u,v]) => P(u,.22,v));
+          const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),ink);
+          line.computeLineDistances();
+          line.renderOrder = 16;
+          line.visible = false;
+          line.userData = {scene:scene.id, place:o.place_id, object:key, site:true};
+          if (clickable) pickabili.push(line);
+          container.add(line);
+          site.push({line,plan});
+        }
+      }
       let evidencePin = null;
       if (clickable && mesh.length) {
         const bounds = new THREE.Box3();
@@ -391,7 +420,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         accuracy.visible = false;
         container.add(accuracy);
       }
-      objects.set(key, { accuracy, evidencePin, plans, documentary, marker, environmental:layer || !!o.shift || ['water','ghiaia'].includes(o.material), data: o, scene: scene.id, layer: Boolean(scene.layer), container, group, mesh, mat: shift?.material ?? mat, matEstimate, matConstruction, shaderUniforms, matBorder, plane, shell, hMin, hMax, construction, shift, duration: o.shift?.duration_seconds ?? 0.9, yearEvent: o.shift ? o.phases.find((f) => f.type === "demolition")?.year : null, presence: null, center: centerObject(mesh) });
+      objects.set(key, { site, accuracy, evidencePin, plans, documentary, outside, marker, environmental:layer || !!o.shift || ['water','ghiaia'].includes(o.material), data: o, scene: scene.id, layer: Boolean(scene.layer), container, group, mesh, mat: shift?.material ?? mat, matEstimate, matConstruction, shaderUniforms, matBorder, plane, shell, hMin, hMax, construction, shift, duration: o.shift?.duration_seconds ?? 0.9, yearEvent: o.shift ? o.phases.find((f) => f.type === "demolition")?.year : null, presence: null, center: centerObject(mesh) });
     }
   }
 
@@ -399,6 +428,9 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   let fidelity = 'immersive';
   // Track the selected year with a damped display year.
   let selected = null;
+  let isolated = null;
+  let cutaway = false;
+  let baseEnabled = true;
   let sheetMesh = null;
   let mapsVisible = true;
   let urbanFabricVisible = true;
@@ -421,14 +453,20 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       const mode = r.data.mode;
       const status = renderingStatus(r.data, s, states[r.scene].year);
       const unknown = s.condition === 'construction_unknown';
-      const highlightEstimate = !r.environmental && !r.marker &&
-        ((fidelity === 'documentary' && status.uncertain) || s.phase?.open_start || status.expired);
-      r.filtered = fidelity === 'evidence' && (r.environmental || !status.documented || !hasEvidence(s,states[r.scene].year));
-      if (r.evidencePin) r.evidencePin.visible = !r.environmental && r.filtered && hasEvidence(s,states[r.scene].year);
-      r.occupies = !r.filtered && (s.visible || unknown || s.condition === 'under_construction');
+      r.current = s.condition !== 'inactive';
+      const supported = hasEvidence(s,states[r.scene].year);
+      r.filtered = fidelity === 'evidence' && (r.environmental || !status.documented || !supported);
+      let outline = false;
+      for (const {line,plan} of r.site) {
+        line.visible = unknown && !r.filtered && activePlan(plan,states[r.scene].year);
+        outline ||= line.visible;
+      }
+      if (r.evidencePin) r.evidencePin.visible = !r.environmental && (
+        (supported && (r.filtered || !occupiesGround(s))) || (unknown && !r.filtered && !outline));
+      r.occupies = !r.filtered && occupiesGround(s);
       const disputed = s.phase?.uncertainty?.year;
       const trace = fidelity === 'documentary' && s.condition === 'gone' && disputed && states[r.scene].year < disputed[1];
-      r.shell.visible = !!(unknown || trace);
+      r.shell.visible = !!trace;
       r.unknown = !!(unknown || trace);
       r.locatable = s.visible || r.unknown;
       for (const m of r.mesh) {
@@ -436,11 +474,13 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         m.userData.inPeriod = !part || (part.from <= states[r.scene].year && part.until >= states[r.scene].year);
         m.userData.active = !r.unknown && (!part || (m.userData.inPeriod &&
           !(fidelity === 'evidence' && part.illustrative)));
-        if (!r.environmental) m.material = highlightEstimate || (fidelity === 'documentary' && part?.illustrative)
-          ? r.documentary : m.userData.ownMaterial;
+        if (!r.environmental && !r.marker) {
+          const highlight = highlightPart(status,part,fidelity);
+          m.material = highlight === 'outside' ? r.outside : highlight ? r.documentary : m.userData.ownMaterial;
+        }
       }
       if (r.unknown || r.filtered) {
-        r.group.visible = r.unknown && !r.filtered;
+        r.group.visible = !!trace && !r.filtered;
         r.construction?.set(0,false,states[r.scene].year);
         r.presence = null;
         r.presenceTarget = 0;
@@ -478,7 +518,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         const construction = s.condition === "under_construction";
         r.plane.constant = s.value >= 0.999 ? 1000 : elevation;
         r.shaderUniforms.uElevation.value = construction ? elevation : 1000;
-        if (construction) for (const m of r.mesh) m.material = (s.estimated || highlightEstimate) ? r.matEstimate : r.matConstruction;
+        if (construction) for (const m of r.mesh) m.material = (s.estimated || highlightPart(status,m.userData.component,fidelity)) ? r.matEstimate : r.matConstruction;
         r.shell.visible = construction;
         // Set up scaffolding at the first construction year while progress is still zero.
         r.construction?.set(elevation, construction, states[r.scene].year);
@@ -555,12 +595,29 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     return active;
   }
 
+  // Derive visibility from independent display choices. Leaving isolation
+  // restores the user's current base, map and cutaway settings.
+  function syncLayers() {
+    terrainGroup.visible = !isolated && fidelity !== 'evidence';
+    if (sheetMesh) sheetMesh.visible = terrainGroup.visible;
+    groupBase.visible = urbanFabricVisible = terrainGroup.visible && baseEnabled;
+    if (figures && !urbanFabricVisible) figures.group.visible = false;
+    for (const r of objects.values()) {
+      const matches = !isolated || r.scene + '/' + r.data.place_id === isolated;
+      const section = r.data.cutaway;
+      r.container.visible = matches && (section === 'show' ? cutaway : section !== 'hide' || !cutaway)
+        && (r.data.material !== 'mapSheet' || mapsVisible);
+    }
+    if (displayYear != null) mask(displayYear);
+    shadowsDirty = dirty = true;
+  }
+
   function highlight(keyPlace) {
     selected = keyPlace;
     for (const r of objects.values()) {
       const active = keyPlace && `${r.scene}/${r.data.place_id}` === keyPlace;
       if (r.accuracy) r.accuracy.visible = !!active && fidelity === 'documentary' && r.locatable;
-      for (const mat of [r.mat, r.matEstimate, r.matConstruction, r.documentary, ...r.mesh.map(m => m.userData.ownMaterial).filter(Boolean)]) mat.emissive?.setHex(active ? 0x1d3d66 : 0x000000);
+      for (const mat of [r.mat, r.matEstimate, r.matConstruction, r.documentary, r.outside, ...r.mesh.map(m => m.userData.ownMaterial).filter(Boolean)]) mat?.emissive?.setHex(active ? 0x1d3d66 : 0x000000);
     }
     dirty = true;
   }
@@ -577,15 +634,15 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     return { position: new THREE.Vector3(...c.position).applyMatrix4(g.matrixWorld), target: new THREE.Vector3(...c.target).applyMatrix4(g.matrixWorld), overhead: name === "overhead", radius: c.radius_shadows ?? 170 };
   }
   /** Frame a place from its volumes or the declared label position. */
-  function cameraPlace(idScene, keys, pointLabel, overhead = false) {
+  function cameraPlace(idScene, keys, pointLabel, overhead = false, viewBearing) {
     const box = new THREE.Box3();
     let markersOnly = true;
     for (const k of keys) {
       const r = objects.get(k);
-      if (!r) continue;
+      if (!r || r.current === false) continue;
       if (!r.data.point_marker) markersOnly = false;
       r.group.updateMatrixWorld(true);
-      for (const m of r.mesh) box.expandByObject(m);
+      for (const m of r.mesh) if (m.userData.inPeriod !== false) box.expandByObject(m);
     }
     if (box.isEmpty()) {
       const g = groupsScene.get(idScene);
@@ -593,7 +650,19 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       box.expandByPoint(P(pointLabel[0], 0, pointLabel[2]).applyMatrix4(g.matrixWorld));
       markersOnly = true;
     }
-    return framePlace(box, markersOnly, overhead);
+    const frame = framePlace(box,markersOnly,overhead,viewBearing);
+    if (overhead || markersOnly || fidelity === 'evidence') return frame;
+    const records = new Set(keys.map(k => objects.get(k)));
+    if ([...records].some(r => r?.unknown && r.current)) {
+      const direction = frame.position.clone().sub(frame.target);
+      const distance = direction.length();
+      direction.y = Math.hypot(direction.x,direction.z)*1.6;
+      frame.target.y = 0;
+      frame.position.copy(frame.target).add(direction.setLength(distance));
+      return frame;
+    }
+    if (isolated) return frame;
+    return frameWithContext(frame,objects.values(),records,groupBase.visible ? obstacles : [],displayYear,fabricYear);
   }
 
   function goTo({ position, target, overhead, radius, arrival = false }, immediate = false) {
@@ -624,19 +693,22 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
   renderer.domElement.addEventListener('pointerup', (e) => {
     if (!pressed || Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 6) return;
     const hit = intersection(e);
-    onSelect(hit ? { scene: hit.object.userData.scene, place: hit.object.userData.place } : null);
+    onSelect(hit?.object.userData ?? null);
   });
   renderer.domElement.addEventListener('pointermove', (e) => {
     if (e.buttons) return;
-    renderer.domElement.style.cursor = intersection(e) ? 'pointer' : 'grab';
+    const hit = intersection(e);
+    renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+    onPoint?.(hit?.object.userData.object);
   });
+  renderer.domElement.addEventListener('pointerleave', () => onPoint?.(null));
   function intersection(e) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     radius.setFromCamera(pointer, camera);
     return radius.intersectObjects(pickabili, false).find((h) => {
       const r = objects.get(h.object.userData.object);
-      if (h.object === r.evidencePin) return r.container.visible && h.object.visible;
+      if (h.object.userData.site || h.object === r.evidencePin) return r.container.visible && h.object.visible;
       if (!r.group.visible || !r.container.visible || !h.object.visible || r.data.unselectable) return false;
       if (r.data.mode === "opacity" && r.mat.opacity < 0.2) return false;
       return h.point.y <= r.plane.constant + 0.01;
@@ -652,7 +724,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     const base = P(u, h, v).applyMatrix4(g.matrixWorld);
     // Cache growing objects whose height can move their label.
     const growth = keys.map((k) => objects.get(k)).filter((r) => r && r.data.mode === "growth");
-    const et = { element, scene: idScene, base, point: base.clone(), h, growth, scale, priority: PRIORITY[scale], hidden: null, x: NaN, y: NaN, width: 0, height: 0, selected: false };
+    const et = { element, location:element.classList.contains('location-tag'), scene: idScene, base, point: base.clone(), h, growth, scale, priority: PRIORITY[scale], hidden: null, x: NaN, y: NaN, width: 0, height: 0, selected: false };
     element._label = et;
     labels.push(et);
   }
@@ -671,7 +743,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     const et = element._label;
     if (!et) return;
     et.width = 0;
-    et.selected = element.classList.contains("selected");
+    et.selected = et.location || element.classList.contains("selected");
     dirty = true;
   }
   function elevationLabel(et) {
@@ -695,7 +767,7 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     candidate.length = 0;
     for (const et of labels) {
       // Scene markers serve distant views. Show their internal labels on approach.
-      const allowed = !et.element.hidden && (et.selected || (et.scale === "city" ? distance > 300 : et.scale === "place" ? distance < 900 : et.scale === "nearby" ? distance < 1300 : true));
+      const allowed = (!isolated || et.selected) && !et.element.hidden && (et.selected || (et.scale === "city" ? distance > 300 : et.scale === "place" ? distance < 900 : et.scale === "nearby" ? distance < 1300 : true));
       if (!allowed) {
         hide(et, true);
         continue;
@@ -721,7 +793,18 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
       }
     }
     occupied.length = 0;
+    const tagTop = Math.min(115, h / 3);
     for (const et of candidate) {
+      if (et.location) {
+        // Connect the projected ground point to the margin without placing a symbol on a roof.
+        const x = 14 + et.width / 2;
+        const y = Math.min(h - 12, Math.max(tagTop + et.height, et.py - 38));
+        const dx = et.px - x, dy = et.py - y;
+        et.element.style.setProperty('--leader-length',Math.hypot(dx,dy) + 'px');
+        et.element.style.setProperty('--leader-angle',Math.atan2(dy,dx) + 'rad');
+        et.px = x;
+        et.py = y;
+      }
       const r0 = et.px - et.width / 2 - 2;
       const r1 = et.py - et.height - 10;
       const r2 = et.px + et.width / 2 + 2;
@@ -851,13 +934,22 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         shadowsDirty = false;
         framesWithoutShadows = 0;
       }
+      const focalLength = renderer.domElement.clientHeight * camera.projectionMatrix.elements[5] / 2;
       for (const r of objects.values()) {
         if (!r.group.visible) continue;
-        const level = detailLevel(camera.position.distanceTo(r.center));
-        const first = r.mesh.find(m => m.userData.active !== false);
-        const fallback = r.mesh.some(m => m.userData.active !== false && (m.userData.detail ?? 0) <= level) ? null : first;
+        const distance = Math.max(1,camera.position.distanceTo(r.center));
+        let fallback = null, any = false;
         for (const m of r.mesh) {
-          const show = m === fallback || (m.userData.detail ?? 0) <= level;
+          const pixels = (m.geometry.userData.detailSize ?? 0) * focalLength / distance;
+          const data = m.userData;
+          data.showDetail = showDetail(data.detail ?? 0,distance,pixels,data.showDetail);
+          if (data.active !== false || (r.shell.visible && data.inPeriod)) {
+            fallback ??= m;
+            any ||= data.showDetail;
+          }
+        }
+        for (const m of r.mesh) {
+          const show = (!any && m === fallback) || m.userData.showDetail;
           const visible = show && m.userData.active !== false;
           if (visible !== m.visible) shadowsDirty = true;
           m.visible = visible;
@@ -930,25 +1022,23 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
     get modeCamera() {
       return modeCamera;
     },
+    isolate(place) {
+      isolated = place;
+      syncLayers();
+    },
     setFidelity(mode) {
       fidelity = mode;
-      terrainGroup.visible = mode !== 'evidence';
-      if (sheetMesh) sheetMesh.visible = mode !== 'evidence';
+      syncLayers();
       if (displayYear != null) applyState(getState(displayYear));
     },
     setCutaway(v) {
-      shadowsDirty = true;
-      for (const r of objects.values()) {
-        if (r.data.cutaway === "hide") r.container.visible = !v;
-        else if (r.data.cutaway === "show") r.container.visible = v;
-      }
-      if (displayYear != null) mask(displayYear);
-      dirty = true;
+      cutaway = v;
+      syncLayers();
     },
     showMaps(v) {
       shadowsDirty = true;
       mapsVisible = v;
-      for (const r of objects.values()) if (r.data.material === "mapSheet") r.container.visible = v;
+      syncLayers();
       if (displayYear != null) applyState(getState(displayYear));
     },
     /** Lay a map sheet of the layer catalogue on the ground, or remove it with null. */
@@ -966,17 +1056,14 @@ export function createView({ origin, container, compass, base, landUse, urbanFab
         material.opacity = sheet.opacity ?? 0.85;
         sheetMesh = new THREE.Mesh(geometryMapSheet(part, origin), material);
         sheetMesh.renderOrder = -30;
-        sheetMesh.visible = fidelity !== 'evidence';
+        sheetMesh.visible = !isolated && fidelity !== 'evidence';
         world3d.add(sheetMesh);
       }
       shadowsDirty = dirty = true;
     },
     showBase(v) {
-      shadowsDirty = true;
-      groupBase.visible = v;
-      urbanFabricVisible = v;
-      if (figures && !v) figures.group.visible = false;
-      dirty = true;
+      baseEnabled = v;
+      syncLayers();
     },
     // Expose the view for browser checks.
     _debug: { camera, controls, objects, renderer, groupsScene, world3d, drawPresence, cycle },

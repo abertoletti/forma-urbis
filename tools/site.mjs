@@ -109,7 +109,7 @@ export function cityPage(template, manifest, { depth = 2 } = {}) {
   const slots = {
     metadata: `<title>${escape(title)}</title>\n    <meta name="description" content="${escape(description)}" />`,
     loading: `<h2 class="loading-title">${escape(title)}</h2>\n        <p class="loading-subtitle">${escape(span)}</p>`,
-    badge: `<h1>${escape(title)}</h1>` +
+    badge: `<a class="city-brand" href="${up}"><h1>${escape(title)}</h1></a>` +
       `\n        <a class="contributor-link" href="${up}?city=${encodeURIComponent(place)}#mappa">Tutte le città</a>` +
       `\n        <a class="contributor-link" href="${up}metodo.html">Metodo</a>` +
       `\n        <a class="contributor-link" href="${up}contribuire.html?city=${encodeURIComponent(place)}">Partecipa</a>` +

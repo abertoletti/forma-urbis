@@ -2,7 +2,7 @@
   color-scheme: light;
   --paper: #f8f6ec;
   --surface: #fffdf6;
-  --ink: #232723;
+  --ink: #193D36;
   --muted: #53574f;
   --rule: #d8cdb9;
   --accent: #ab3921;
@@ -27,8 +27,8 @@ button { cursor: pointer; }
 
 .site-header, .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .site-header { min-height: 76px; border-bottom: 1px solid var(--rule); }
-.wordmark { display: flex; align-items: center; gap: .65rem; min-height: 44px; font: 600 1.75rem/1.1 var(--serif); letter-spacing: -.05em; text-decoration: none; }
-.seal { width: 32px; height: 36px; background: currentColor; mask: url('./arch.svg') center / contain no-repeat; }
+.wordmark { display: flex; align-items: center; min-height: 44px; flex-shrink: 0; }
+.wordmark img { height: 40px; width: auto; }
 .site-header nav { display: flex; gap: clamp(.85rem, 3vw, 2rem); align-items: center; }
 .site-header nav a, .site-footer a, .text-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650; text-underline-offset: .28em; }
 .site-header nav a { text-decoration: none; }
@@ -160,7 +160,6 @@ h3 { margin: 0; font: 600 1.32rem/1.2 var(--serif); letter-spacing: -.015em; }
 }
 @media (max-width: 690px) {
   .frame { width: calc(100% - 32px); }
-  .seal { width: 26px; height: 26px; }
   .site-header nav { gap: .7rem; }
   .site-header nav a { font-size: .8rem; }
   .atlas { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'map' 'city'; grid-template-rows: auto; gap: 1rem; padding-block: 1.15rem 2rem; }
@@ -180,7 +179,7 @@ h3 { margin: 0; font: 600 1.32rem/1.2 var(--serif); letter-spacing: -.015em; }
 .site-header nav { flex-wrap: wrap; row-gap: 0; }
 @media (max-width: 690px) {
   .site-header { flex-direction: column; padding-top: 6px; gap: 0; }
-  .wordmark { font-size: 1.4rem; }
+  .wordmark img { height: 32px; }
   .site-header nav { width: 100%; justify-content: space-evenly; column-gap: .35rem; }
   .site-header nav a { font-size: .75rem; }
 }

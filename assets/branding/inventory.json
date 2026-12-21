@@ -1,0 +1,208 @@
+[
+  {
+    "file": "brand/symbol-color.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "9e3136ab7b35a2bfe44019fd53f6c0d1769c35333efa07959d5382892f977f60"
+  },
+  {
+    "file": "brand/wordmark-color.svg",
+    "width": 439,
+    "height": 96,
+    "sha256": "28fd7a4aca366c0f3a712744a10f9bee163ec9b44fbf13eb3bb8a9364c2fbe82"
+  },
+  {
+    "file": "brand/logo-color.svg",
+    "width": 547,
+    "height": 96,
+    "sha256": "86dd79cb490dd0976cca587f3083dae1bccd62a6b17e534696452e7b1c773610"
+  },
+  {
+    "file": "brand/symbol-color-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "07f6a2b52f27c3cd83093122a0027251b504fd02a961dba1ca78b6ab3c15ff95"
+  },
+  {
+    "file": "brand/logo-color-1536.png",
+    "width": 1536,
+    "height": 270,
+    "sha256": "6ba2113420c28f1f429956ce794e50cb3f77ca78bdd879bc82cd20ce77471417"
+  },
+  {
+    "file": "brand/symbol-reverse.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "026b477c6f24da9e4f6f0a166284fc8297fc265983b783ee443a3fd087179677"
+  },
+  {
+    "file": "brand/wordmark-reverse.svg",
+    "width": 439,
+    "height": 96,
+    "sha256": "5b0d321dc6bb451d04c623cda580db621b9082d65005382549933d4b80e54b3e"
+  },
+  {
+    "file": "brand/logo-reverse.svg",
+    "width": 547,
+    "height": 96,
+    "sha256": "673f514a4853fcb03630c071b77f80040e23ed86996bb17cd645564d80ae7a9f"
+  },
+  {
+    "file": "brand/symbol-reverse-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "60c63b1eb0547f0abe7eb969508bdd9fd1e215edf630ee5a248d6331984d3873"
+  },
+  {
+    "file": "brand/logo-reverse-1536.png",
+    "width": 1536,
+    "height": 270,
+    "sha256": "c8e3b7454f821a403219507876cc3a24c7d794988acb29daeb8ac1baf6a1a2fe"
+  },
+  {
+    "file": "brand/symbol-black.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "a3aa8066574e01af7bdb4b41a4f05d4c3ed042b55104d2429c759eedc608e92f"
+  },
+  {
+    "file": "brand/wordmark-black.svg",
+    "width": 439,
+    "height": 96,
+    "sha256": "00ce2a76f27b7e1f96c696b97d0d57110c2075993d4871c1e6fcda42cceb3a9c"
+  },
+  {
+    "file": "brand/logo-black.svg",
+    "width": 547,
+    "height": 96,
+    "sha256": "9290c8fd95942660e2618e48412da65d39365fe1f0d8da722e023deeeada1a9c"
+  },
+  {
+    "file": "brand/symbol-black-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "df9683138b188da5cb48d5545b7946837166873f80cdd9ddff27608c6c1675fb"
+  },
+  {
+    "file": "brand/logo-black-1536.png",
+    "width": 1536,
+    "height": 270,
+    "sha256": "32174b10043dbf5b800f16d908cd3636a9338210a85004e328bb29f1057f92bf"
+  },
+  {
+    "file": "brand/symbol-white.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "afd5edadafbfbbeccaee9fa96059bfaf1fb6de886c6da148c94fbef9c37907e6"
+  },
+  {
+    "file": "brand/wordmark-white.svg",
+    "width": 439,
+    "height": 96,
+    "sha256": "35b1c0e028763a574d471cfd0d5a126c5c510a2d1f30af81055f8254bcd8d359"
+  },
+  {
+    "file": "brand/logo-white.svg",
+    "width": 547,
+    "height": 96,
+    "sha256": "65e13d5505987c9926224d85f74d7c0bf7b8253138cdcdee10499b47d0881d92"
+  },
+  {
+    "file": "brand/symbol-white-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "bbe84d36957d6b9c0718b74ca147d2235b9fefc0052ed340887530786d8d8e5b"
+  },
+  {
+    "file": "brand/logo-white-1536.png",
+    "width": 1536,
+    "height": 270,
+    "sha256": "8a4a48464e6b3005fdc1e3dffe8f602a692d7e3b8bd09a7813a998b4d8505000"
+  },
+  {
+    "file": "masters/app-icon.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "6774863ce12f2443b4a4e1170fa19ddb1465adc646135c05e780feeeca0d6f44"
+  },
+  {
+    "file": "masters/app-icon-1024.png",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "c4c5511e79477a1c4cb1329bb39e31742e54437a1bc59a730819a8479fe39cc6"
+  },
+  {
+    "file": "orca/forma-urbis.png",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "a3866e075b3b80542a7bc684b7ad6ef6da31d8e43641afa3a08c5f70d62f3f65"
+  },
+  {
+    "file": "web/favicon.svg",
+    "width": 96,
+    "height": 96,
+    "sha256": "45a81b2c38782dbdb6b29914983741e37ca2f7b4dffa11f43d02a79879457f6e"
+  },
+  {
+    "file": "web/icons/icon-16.png",
+    "width": 16,
+    "height": 16,
+    "sha256": "ab86c55f1709bae63728bed021b5201fc61b33c561e780967df13395a70f358c"
+  },
+  {
+    "file": "web/icons/icon-32.png",
+    "width": 32,
+    "height": 32,
+    "sha256": "f9dfb41cdebb724e629f725f7d4443174c5af1ead4d7970ff119e8bbcc268bf7"
+  },
+  {
+    "file": "web/icons/icon-48.png",
+    "width": 48,
+    "height": 48,
+    "sha256": "0907278ca91d5ff6459fd9e233eb0ecdbcf994f1220669c969dc4cf3f47382ef"
+  },
+  {
+    "file": "web/icons/icon-192.png",
+    "width": 192,
+    "height": 192,
+    "sha256": "b67935901a97abd281611ffce3600a448b86ba052529cefd8d8820678cf1ca9d"
+  },
+  {
+    "file": "web/icons/icon-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "97fcab3ec72becda60d47618988d93ea9c257902000da37fc27e49973f2017e7"
+  },
+  {
+    "file": "web/apple-touch-icon.png",
+    "width": 180,
+    "height": 180,
+    "sha256": "a1a69dc07730858247469f98acd9f7c8e5ffe32e7dd810ff2375f1e755a2f3bf"
+  },
+  {
+    "file": "web/favicon.ico",
+    "sha256": "d4b6a8529a824fda7714a0342e3dbad501d6709c381b1f5f329b1b7fb8272af3"
+  },
+  {
+    "file": "social/cover.svg",
+    "width": 1200,
+    "height": 630,
+    "sha256": "91104655fdbe109ee6915fd646177586f65908b50026739c169d1038b8bf7512"
+  },
+  {
+    "file": "social/cover.png",
+    "width": 1200,
+    "height": 630,
+    "sha256": "e7a39fe93504ecadfb32fdf713659d880b8a98dfd6cacf2d500a575a25fb3394"
+  },
+  {
+    "file": "preview.png",
+    "width": 1200,
+    "height": 925,
+    "sha256": "acec3d98d9a7810cdee139b49ac46c96d31a4122a9859787f21d52b5eea879c3"
+  },
+  {
+    "file": "source/Fraunces-LICENSE.txt",
+    "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e"
+  }
+]

@@ -1,5 +1,5 @@
 import { bindReferenceImage } from './rendering/reference-image.js';
-import { validAt, components } from '../protocol/attributes.mjs';
+import { validAt, components, activeAttributes, extrapolations } from '../protocol/attributes.mjs';
 import { hasEvidence, renderingStatus } from './rendering/fidelity.js';
 import { interpretScene } from './time/engine.js';
 import { bindYearSlider } from './time/slider.js';
@@ -96,9 +96,13 @@ const view = createView({
   fabricYear: model.context.fabricYear ?? null,
   scenes: SCENES.map(({ scene, osm }) => ({ scene, osm, excluded: scene.excluded_base ?? [] })),
   reducedMotion,
+  onPoint: id => {
+    if (ui.place && locationLabels.has(id)) previewPoint(id);
+    else if (hoveredPoint) previewPoint(null);
+  },
   onSelect: (hit) => {
     if (!hit) return closeDetails();
-    openPlace(key(hit.scene, hit.place));
+    openPlace(key(hit.scene, hit.place), hit.object);
   },
   getState: stateAll,
   onEvent: (e) => directionEvent(e),
@@ -106,6 +110,35 @@ const view = createView({
 
 // Use scene markers at city scale and place labels at detail scale.
 const labels = new Map();
+const locationLabels = new Map();
+let hoveredPoint = null;
+let chosenPoint = null;
+function previewPoint(id) {
+  if (hoveredPoint === id) return;
+  hoveredPoint = id;
+  updatePointLabels();
+}
+function updatePointLabels() {
+  const available = [];
+  if (ui.place) {
+    const {scene,l} = placeByKey.get(ui.place);
+    for (const id of l.objects) {
+      const k = key(scene.id,id);
+      const s = stateCurrent[scene.id].objects[id];
+      if (locationLabels.has(k) && (ui.fidelity === 'evidence' ? hasEvidence(s,ui.year) : selectable(s))) available.push(k);
+    }
+  }
+  if (!available.includes(hoveredPoint)) hoveredPoint = null;
+  if (!available.includes(chosenPoint)) chosenPoint = null;
+  const active = available.includes(hoveredPoint) ? hoveredPoint : chosenPoint ?? (available.length === 1 ? available[0] : null);
+  for (const [k,tag] of locationLabels) {
+    const hidden = active !== k;
+    if (tag.hidden === hidden) continue;
+    tag.hidden = hidden;
+    view.labelChanged(tag);
+  }
+  return active;
+}
 const marker = new Map();
 /** Choose the name appropriate to the selected year. */
 const markerAt = (scene, year) => scene.pin?.names?.find(n => year <= n.until);
@@ -118,12 +151,13 @@ function placeName(scene, place, year, fallback = place.name) {
 }
 /** Before the present site exists, its scene marker can stand for an earlier place. */
 /** Labels, meshes and list entries all open the same place. Background layers open their details in place. */
-function openPlace(k) {
+function openPlace(k, object) {
   const found = placeByKey.get(k);
   if (!found) return;
   const { l, scene } = found;
   const layer = l.objects.length > 0 && l.objects.every((id) => ["mapSheet", "land_use"].includes(findObject(scene, id)?.material));
-  layer ? openDetails(k) : exploreFromNearby(k);
+  const point = l.objects.length > 1 && locationLabels.has(object) ? object : null;
+  layer ? openDetails(k) : exploreFromNearby(k, {point});
 }
 /** A scene marker opens the scene or the place it represents in the selected year. */
 function openScene(scene) {
@@ -136,7 +170,7 @@ const placeOfMarker = (scene, year) => {
 };
 // A work site can be open before its first course of masonry is visible.
 function selectable(state) {
-  return state?.visible || state?.condition === 'under_construction' || state?.condition === 'construction_unknown';
+  return !!state?.testimonies?.length || state?.visible || state?.condition === 'under_construction' || state?.condition === 'construction_unknown';
 }
 /** A scene exists when a structure is present or under construction. Water and gravel alone do not count. */
 function sceneExists(scene) {
@@ -160,6 +194,18 @@ for (const { scene } of SCENES) {
     b._note = b.querySelector(".note");
     view.registerLabel(b, { scene: scene.id, point: l.point_label, objects: l.objects.map((id) => key(scene.id, id)), scale });
     labels.set(key(scene.id, l.id), b);
+    for (const id of l.objects) {
+      const o = findObject(scene,id);
+      if (!o?.point_marker) continue;
+      const [x,y] = o.geometry[0].center;
+      const note = ['estimated','hypothetical','schematic'].includes(o.rendering.position)
+        ? 'Posizione stimata · quota ignota' : 'Localizzazione · quota ignota';
+      const tag = create('div', {class:'label location-tag', hidden:true},
+        create('span',{class:'name'},o.name), create('span',{class:'note'},note));
+      $('#labels').append(tag);
+      view.registerLabel(tag,{scene:scene.id, point:[x,0.32,y], scale:'place'});
+      locationLabels.set(key(scene.id,id),tag);
+    }
   }
 }
 
@@ -616,7 +662,7 @@ function updateInterface() {
     population.title = source;
   } else population.replaceChildren();
   const context = $("#base-note");
-  context.hidden = !model.context.fabricYear || ui.fidelity === 'evidence';
+  context.hidden = !model.context.fabricYear || ui.fidelity === 'evidence' || ui.isolated;
   if (!context.hidden) context.textContent = ui.base
     ? `Base del ${model.context.fabricYear} · Edifici e strade di oggi`
     : 'Base contemporanea disattivata';
@@ -655,6 +701,7 @@ function updateInterface() {
     view.labelChanged(b);
   }
 
+  const activePoint = updatePointLabels();
   // Refresh place labels.
   const represented = new Set(SCENES.map(({ scene }) => !marker.get(scene.id)?.hidden && placeOfMarker(scene, a)).filter(Boolean));
   for (const { scene } of SCENES) {
@@ -663,6 +710,7 @@ function updateInterface() {
       const s = { ...statePlace(scene, l) };
       // Avoid duplicating the place already represented by a scene marker.
       if (represented.has(k) && ui.place !== k) s.visible = false;
+      if (activePoint && ui.place === k && l.objects.length === 1) s.visible = false;
       const et = labels.get(k);
       // Update DOM labels only when their state changes.
       const showGone = s.gone && ui.place === k;
@@ -777,24 +825,26 @@ function enterIn(idScene, { immediate = false, withoutCamera = false } = {}) {
 }
 
 /** Focus the camera, expand the timeline and open the details for a selected structure. */
-function exploreFromNearby(k, { immediate = false, restore = false } = {}) {
+function exploreFromNearby(k, { immediate = false, restore = false, point = null } = {}) {
   const found = placeByKey.get(k);
   if (!found) return;
   const { l, scene } = found;
   const detail = scene.id !== CITY && !scene.layer;
   if (detail && ui.focus !== scene.id) enterIn(scene.id, { immediate: true });
   if (!detail && ui.focus !== CITY) enterIn(CITY, { immediate: true });
+  if (ui.place !== k) resetFocus();
   ui.nearby = k;
   document.body.dataset.focus = "place";
   buildAxis();
-  const framing = view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label);
+  const years = placeYears(k);
+  const year = !restore && years.length ? Math.max(ui.year, Math.min(...years)) : ui.year;
+  // Resolve the target configuration before evaluating the line of sight.
+  if (year !== ui.year || view.displayYear !== year) setYear(year,year);
+  const framing = point ? pointFrame(scene.id,point) : view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label, false, l.viewBearing);
   distanceAnchor = framing.position.distanceTo(framing.target);
   view.goTo(framing, immediate);
   updatePath();
-  // Start at the earliest known date if the place does not yet exist.
-  const years = placeYears(k);
-  const year = !restore && years.length ? Math.max(ui.year, Math.min(...years)) : ui.year;
-  if (!restore) openDetails(k);
+  if (!restore) openDetails(k,point);
   setYear(year);
 }
 // Zooming away from a selected place returns to the city view.
@@ -812,30 +862,48 @@ function exitFromNearby() {
 
 // Display the selected place details.
 const elDetails = $("#details");
+let restorePanel = false;
 function clearComparison() {
   if (!comparison) return;
   comparison = null;
   stateCurrent = stateAll(ui.year);
   view.portA(ui.year,true);
 }
-function openDetails(k) {
-  if (k !== ui.place) clearComparison();
+function resetFocus() {
+  hoveredPoint = chosenPoint = null;
+  if (ui.isolated) setIsolation(false);
+  clearComparison();
+}
+function setIsolation(active) {
+  ui.isolated = active;
+  view.isolate(active ? ui.place : null);
+  for (const id of ['btn-context','btn-maps','map-sheet']) $('#'+id).disabled = active || ui.fidelity === 'evidence';
+}
+function openDetails(k,point = null) {
+  if (k !== ui.place) resetFocus();
   if (!placeByKey.has(k)) return;
+  if (!ui.place) restorePanel = $("#panel-state").open;
   ui.place = k;
+  if (point) {
+    hoveredPoint = null;
+    chosenPoint = point;
+  }
   view.highlight(k);
   fillDetails(k);
   elDetails.hidden = false;
   document.body.classList.add("with-details");
-  collapsePlaces();
+  $("#panel-state").open = false;
   updateInterface();
   writeAddress();
   elDetails.scrollTop = 0;
 }
 function closeDetails() {
-  clearComparison();
+  resetFocus();
   ui.place = null;
   view.highlight(null);
   elDetails.hidden = true;
+  if (restorePanel && !compactLayout.matches) $("#panel-state").open = true;
+  restorePanel = false;
   document.body.classList.remove("with-details");
   updateInterface();
   writeAddress();
@@ -884,6 +952,52 @@ function basisLink(basis) {
   }}, 'Vedi prova');
 }
 
+function pointFrame(sceneId,id) {
+  const frame = view.cameraPlace(sceneId,[id],[0,0,0]);
+  frame.position.sub(frame.target).setLength(155).add(frame.target);
+  return frame;
+}
+
+function pointChooser(scene, points) {
+  if (points.length < 2) return null;
+  const choices = create('div',{class:'point-choices',role:'group','aria-label':'Centra un punto sulla mappa'});
+  for (const {o} of points) {
+    const id = key(scene.id,o.id);
+    const button = create('button',{type:'button','aria-pressed':String(chosenPoint === id),
+      onpointerenter:() => previewPoint(id), onpointerleave:() => previewPoint(null),
+      onfocus:() => previewPoint(id), onblur:() => previewPoint(null),
+      onclick:() => {
+        chosenPoint = id;
+        for (const b of choices.children) b.setAttribute('aria-pressed',String(b === button));
+        updatePointLabels();
+        const frame = pointFrame(scene.id,id);
+        distanceAnchor = frame.position.distanceTo(frame.target);
+        view.goTo(frame);
+      }},o.name);
+    choices.append(button);
+  }
+  return create('section',{class:'point-list'},create('h3',{},'Centra sulla mappa'),choices);
+}
+
+function isolationControl(scene,l,hasVolume) {
+  const front = create('button',{type:'button',class:'jump',onclick:() => {
+    const ids = l.objects.map(id => key(scene.id,id));
+    view.goTo(view.cameraPlace(scene.id,ids,l.point_label,false,l.viewBearing));
+  }},'Vista frontale');
+  const button = create('button',{type:'button',class:'isolate-place',onclick:() => {
+    setIsolation(!ui.isolated);
+    refresh();
+    updateInterface();
+  }});
+  function refresh() {
+    button.setAttribute('aria-pressed',String(!!ui.isolated));
+    front.hidden = !ui.isolated || !hasVolume || l.viewBearing == null || ui.fidelity === 'evidence';
+    button.textContent = ui.isolated ? 'Mostra il contesto' : 'Isola il luogo';
+  }
+  refresh();
+  return create('div',{class:'focus-tools'},button,front);
+}
+
 function fillDetails(k) {
   const { l, scene } = placeByKey.get(k);
   const a = ui.year;
@@ -891,6 +1005,10 @@ function fillDetails(k) {
   const ogg = placeObjectIds(l, st).map((oid) => ({ o: findObject(scene, oid), s: st.objects[oid] }));
   const entriesPlace = l.entries.map((v) => entryById.get(v)).filter(Boolean);
   const sl = statePlace(scene, l);
+  const points = ogg.filter(({o,s}) => o.point_marker && (ui.fidelity === 'evidence' ? hasEvidence(s,a) : selectable(s)));
+  const canIsolate = !scene.layer && ogg.some(({o,s}) => !o.point_marker && selectable(s) &&
+    (ui.fidelity !== 'evidence' || hasEvidence(s,a)));
+  if (!canIsolate && ui.isolated) setIsolation(false);
 
   // Describe the current state and identify estimates.
   const rowsYear = ogg.length && !sl.informational
@@ -902,24 +1020,42 @@ function fillDetails(k) {
   for (const {o,s} of ogg) {
     for (const f of o.phases) if (f.alternatives) interpretations.push(interpretationControl(scene,o,f));
     if (s.phase?.illustrative && !s.phase.note) notices.push('Rappresentazione illustrativa. Consulta le prove per la datazione.');
-    if (s.phase?.note && !['under_construction','in_transition'].includes(s.condition)) notices.push(s.phase.note);
-    if (s.condition === 'construction_unknown') notices.push('Il tratteggio indica l’ingombro di riferimento. La data di completamento è ignota.');
+    if (s.condition === 'construction_unknown') {
+      if (ui.fidelity !== 'evidence') notices.push(s.phase?.note ??
+        'L’avanzamento dei lavori è ignoto. Dove disponibile, il tratteggio indica l’area di riferimento del cantiere.');
+    } else if (s.phase?.note && !['under_construction','in_transition'].includes(s.condition)) notices.push(s.phase.note);
+    if (ui.fidelity === 'evidence' && hasEvidence(s,a) && !renderingStatus(o,s,a).documented)
+      notices.push(o.name + ' · il punto indica una testimonianza. La forma completa non è documentata per questo anno.');
+    for (const t of s.testimonies ?? []) {
+      const what = t.kind === 'inUse' ? 'Uso attestato' : 'Presenza attestata';
+      const claim = model.research.claims.get(model.research.revisions.get(t.revision)?.claim);
+      rowsYear.push(create('li', {}, [o.name, t.part, what + ' nel ' + formatYear(a), claim?.title].filter(Boolean).join(' · '),
+        '. La testimonianza da sola non stabilisce il completamento dell’edificio. ', basisLink(t)));
+    }
     if (s.phase?.uncertainty?.year) notices.push(o.name + ' · data incerta ' + s.phase.uncertainty.year.map(formatYear).join('–'));
+    if (o.point_marker && selectable(s)) notices.push('Il richiamo indica la posizione in pianta. La quota e la forma non sono rappresentate.');
     if (o.survey) notices.push(o.name + ' · margine di posizione ' + o.survey.horizontalAccuracy + ' m' +
       (o.survey.method ? ' · ' + o.survey.method : '') + (ui.fidelity === 'documentary' ? ' · anello arancione' : ''));
-    const labels = {height:'Altezza', loggias:'Ordini di logge', streetOpenings:'Passaggi stradali', facade:'Facciata'};
+    const labels = {height:'Altezza', width:'Larghezza', depth:'Profondità', length:'Lunghezza',
+      position:'Posizione', inclination:'Inclinazione', crownHeight:'Altezza del coronamento',
+      setbackHeight:'Quota di arretramento', plinthHeight:'Altezza del basamento', porticoHeight:'Altezza del portico',
+      openings:'Aperture', loggias:'Ordini di logge', streetOpenings:'Passaggi stradali', streetPassages:'Passaggi stradali', facade:'Facciata'};
     const label = name => Object.hasOwn(labels,name) ? labels[name] : name;
-    for (const item of o.attributes ?? []) {
+    const outside = new Set(s.visible ? extrapolations(o,a) : []);
+    for (const item of activeAttributes(o,a)) {
+      if (!validAt(item,a) && !outside.has(item)) continue;
       const years = [item.validFrom,item.validUntil].map(y => y == null ? '…' : formatYear(y)).join('–');
       const detail = [item.part !== item.property && label(item.part), label(item.property), item.value == null ? null : item.unit ? String(item.value) : claimValue(item), item.unit,
-        item.validFrom != null || item.validUntil != null ? years : null, PRECISION_CLAIM[item.precision], item.note,
+        item.observedYear != null && 'Osservazione del ' + formatYear(item.observedYear),
+        item.validFrom != null || item.validUntil != null ? 'Periodo attestato ' + years : null,
+        PRECISION_CLAIM[item.precision], item.note, outside.has(item) && item.persistence,
         item.basis.illustrative].filter(Boolean).join(' · ');
-      attributes.push(create('p', {class:validAt(item,a) ? 'cr-meta' : 'notice-estimate'},
-        validAt(item,a) ? detail : 'Fuori periodo · ' + detail, ' ', basisLink(item.basis)));
+      attributes.push(create('p', {class:outside.has(item) ? 'notice-estimate' : 'cr-meta'},
+        outside.has(item) ? 'Fuori periodo · ' + detail : detail, ' ', basisLink(item.basis)));
     }
     const seen = new Set();
-    for (const {part} of components(o.geometry)) {
-      if (!part.basis || (part.from ?? -Infinity) > a || a > (part.until ?? Infinity)) continue;
+    for (const {part,from,until} of components(o.geometry)) {
+      if (!part.basis || from > a || a > until) continue;
       const explanation = part.basis.illustrative ?? model.research.claims.get(model.research.revisions.get(part.basis.revision)?.claim)?.title ?? part.name;
       const key = JSON.stringify([explanation,part.basis.revision]);
       if (seen.has(key)) continue;
@@ -961,6 +1097,8 @@ function fillDetails(k) {
       create('div', {}, create('p', { class: 'eyebrow' }, scene.id === CITY ? CITY_NAME : nameScene(scene, a), ' · ', l.existing ? 'Luogo esistente' : 'Elemento scomparso', ' · ', l.period), create('h2', { id: "details-title" }, placeName(scene, l, a))),
       create('button', { type: 'button', class: "close", 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×'),
     ),
+    canIsolate ? isolationControl(scene,l,ogg.some(({o,s}) => !o.point_marker && s.visible)) : null,
+    pointChooser(scene,points),
     ...interpretations,
     create('section', { class: "In-year" }, create('h3', {}, `Nel ${formatYear(a)}`), create('ul', {}, rowsYear), ...[...new Set(notices)].map((t) => create('p', { class: "notice-estimate" }, t)), gone && Number.isFinite(lastVisible) ? create('p', { class: "returnValue" }, `Ultima fase visibile: ${formatYear(lastVisible)}. `, create('button', { type: 'button', onclick: () => setYear(lastVisible) }, `Torna al ${formatYear(lastVisible)}`)) : null),
     create(
@@ -1118,6 +1256,7 @@ function openCatalogue(kind, id) {
       create('ul', { class: 'ec-evidence-list' }, items.map((evidence) => evidenceItem({ role: evidence.source === id ? 'context' : 'discussed', evidence, source, witness: evidence.witness ? model.research.sources.get(evidence.witness) : null }))),
     );
   }
+  resetFocus();
   ui.place = null;
   elDetails.replaceChildren(create('header', { class: 'details-head' }, create('div', {}, create('p', { class: 'eyebrow' }, `${CITY_NAME} · Catalogo della ricerca`), create('h2', { id: 'details-title' }, title)), create('button', { type: 'button', class: 'close', 'aria-label': 'Chiudi la scheda', onclick: closeDetails }, '×')), body);
   elDetails.hidden = false;
@@ -1251,7 +1390,7 @@ for (const b of document.querySelectorAll("[data-Mode]")) {
     if (ui.camera === "fixed") {
       if (ui.nearby) {
         const { l, scene } = placeByKey.get(ui.nearby);
-        view.goTo(view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label));
+        view.goTo(view.cameraPlace(scene.id, l.objects.map((id) => key(scene.id, id)), l.point_label, false, l.viewBearing));
       } else view.goTo(view.cameraScene(ui.focus, "oblique"));
     }
     updateCameraButtons();
@@ -1269,10 +1408,10 @@ function setFidelity(mode) {
   $("#fidelity").value = mode;
   $("#reading-guide").textContent = {
     immersive:'Scena completa. Gli anelli indicano posizioni senza volume.',
-    documentary:'Ambra per forme illustrative, misure fuori periodo o datazioni incerte. Il tratteggio mostra gli ingombri di cantiere.',
-    evidence:'Presenze con data documentata. Un punto sostituisce le forme incerte. Le fonti possono essere ancora in revisione.',
+    documentary:'Ambra chiara per forme o date incerte, più intensa per misure fuori periodo. Il tratteggio indica i cantieri.',
+    evidence:'Un punto indica presenza, uso o lavori attestati senza una forma certa. Le fonti possono essere ancora in revisione.',
   }[mode];
-  for (const id of ['btn-context','btn-maps','map-sheet']) $('#'+id).disabled = mode === 'evidence';
+  for (const id of ['btn-context','btn-maps','map-sheet']) $('#'+id).disabled = !!ui.isolated || mode === 'evidence';
   view.setFidelity(mode);
   setBase(ui.base);
   if (ui.place) fillDetails(ui.place);

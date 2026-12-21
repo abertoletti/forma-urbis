@@ -13,7 +13,7 @@
   --documented: #4f7a4a;
   --serif: Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --night: #171e1c;
+  --night: #193D36;
   --apricot: #ffbe83;
   --dock: 0px;
   color-scheme: light;
@@ -135,6 +135,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .label::after {
   content: ''; position: absolute; bottom: -7px; left: 50%; width: 1px; height: 7px; background: rgba(43, 36, 28, 0.5);
 }
+.label.location-tag {
+  pointer-events: none; margin: 0; z-index: 1; border-color: var(--estimate);
+  white-space: normal; max-width: min(220px, 52%); text-align: center;
+}
+.label.location-tag::after {
+  bottom: -1px; width: var(--leader-length); height: 1px; background: var(--estimate);
+  transform-origin: left center; transform: rotate(var(--leader-angle)); pointer-events: none;
+}
 .label .name { font-weight: 600; }
 .label .note { font-size: 0.7rem; color: var(--accent-2); }
 .label .note:empty { display: none; }
@@ -220,6 +228,17 @@ kbd { font: 0.75rem var(--sans); border: 1px solid var(--rule); border-bottom-wi
 .In-year h3 { margin-top: 10px; color: var(--ink); font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 1.05rem; }
 .In-year ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
 .notice-estimate { background: #fbf3e6; padding: 6px 10px; border-radius: 6px; }
+.focus-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.focus-tools .jump { margin: 0; padding-block: 8px; }
+.isolate-place, .point-choices button {
+  color: var(--night); background: transparent; font: 600 .82rem var(--sans);
+  padding: 8px 12px; border: 1px solid var(--rule); border-radius: 20px; cursor: pointer;
+}
+.isolate-place::before { content: '◎'; margin-right: 7px; }
+.isolate-place:hover, .point-choices button:is(:hover,:focus-visible) { background: var(--paper); border-color: var(--ink-2); }
+.isolate-place[aria-pressed=true], .point-choices button[aria-pressed=true] { background: var(--night); color: var(--paper-2); }
+.point-choices { display: flex; flex-wrap: wrap; gap: 5px; }
+.point-choices button { font-weight: 500; padding-inline: 9px; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
 .explore { border: 0; background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 0.9rem; box-shadow: 0 2px 8px rgba(43, 36, 28, 0.25); }
 .explore:hover { background: var(--accent-2); }
@@ -501,6 +520,11 @@ body[data-camera='free'] .camera-choices::before { transform: translateX(100%); 
 .loading.failure { --outline: #ffad98; }
 .page-header .badge { align-items: center; gap: .25rem 1rem; }
 .page-header h1 { letter-spacing: -.045em; margin-right: .5rem; }
+.city-brand { text-decoration: none; color: inherit; }
+.city-brand h1::before {
+  content: ''; display: inline-block; vertical-align: middle; margin: -.18em .35em 0 0;
+  width: 1.47em; height: 1.47em; background: url('../assets/branding/brand/symbol-reverse.svg') center / contain no-repeat;
+}
 .page-header .contributor-link { text-decoration: none; }
 .page-header .contributor-link:hover { color: var(--apricot); text-decoration: underline; }
 .page-header .toggle, .camera-choices { background: #2c3934; }
@@ -522,6 +546,7 @@ body[data-camera='free'] .camera-choices::before { transform: translateX(100%); 
   .controls { justify-content: center; }
 }
 @media (max-width: 720px) {
+  .page-header .city-brand { width: 100%; }
   .page-header h1 { width: 100%; text-align: center; margin: 0; }
   .page-header .badge { column-gap: 8px; }
   .page-header .contributor-link { font-size: clamp(.625rem, 3.1vw, .8rem); padding-block: 4px; }
@@ -544,6 +569,11 @@ body[data-camera='free'] .camera-choices::before { transform: translateX(100%); 
 #map-years [aria-current=true] { color: var(--night); background: var(--apricot); }
 
 /* The camera and projected labels share the space left by the detail sheet. */
+@media (min-width: 1051px) {
+  body.with-details :is(.scene, .labels) { right: 424px; }
+  body.with-details .labels { overflow: hidden; }
+  body.with-details .attribution { right: 435px; }
+}
 @media (max-width: 720px) {
   body.with-details .stage { --sheet-height: 44%; }
   body.with-details :is(.scene, .labels) { bottom: var(--sheet-height); }
@@ -563,6 +593,7 @@ body[data-camera='free'] .camera-choices::before { transform: translateX(100%); 
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .page-header { flex-direction: row; gap: .35rem; padding: 4px 10px; }
+  .page-header .city-brand { width: auto; }
   .page-header h1 { width: auto; font-size: 1rem; margin: 0; }
   .page-header .badge { flex: 1; justify-content: flex-start; gap: 2px 9px; }
   .page-header .contributor-link { font-size: .68rem; padding: 1px 0; }

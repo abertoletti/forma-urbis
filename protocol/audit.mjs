@@ -1,9 +1,9 @@
-import { validAt } from './attributes.mjs';
+import { components, extrapolations } from './attributes.mjs';
 import { compileAtlas } from './atlas.mjs';
 import { cityToScene, osmRings } from './references.mjs';
 import { activePlan, footprints, inFootprint, contains } from '../src/rendering/footprints.js';
 import { resolveReferences } from '../src/rendering/references.js';
-import { stateAt } from '../src/time/engine.js';
+import { occupiesGround, stateAt } from '../src/time/engine.js';
 
 // The audit is advisory. Missing knowledge is a research opportunity, not invalid data.
 function box(ring) {
@@ -67,18 +67,27 @@ export function auditPackage(pkg, files = {}) {
       if (['land_use','mapSheet','water','ghiaia'].includes(o.material)) continue;
       const first = Math.max(start,o.geometry_from ?? start);
       const last = Math.min(end,(o.geometry_until ?? end+1)-1);
+      if (first > last) continue;
       const dates = new Set([first,last]);
+      const sample = t => {
+        if (!Number.isFinite(t)) return;
+        for (const y of [t-1,t,t+1]) if (y && y>=first && y<=last) dates.add(y);
+      };
       for (const f of o.phases) {
         const year = f.year ?? f.from;
-        for (const t of [year, f.a]) if (t != null) for (const y of [t-1,t,t+1]) if (y && y>=first && y<=last) dates.add(y);
+        sample(year);
+        sample(f.a);
         if (year < first || year > last) continue;
         if (f.open_start) add('complete-at-start','Find evidence of completion or use openConstruction.',{year,claim:f.entry});
         if (f.type === 'openConstruction') add('open-site','Find the next dated state of the construction site.',{year,claim:f.entry});
         if (f.type === 'attestation') add('first-attestation','Search for an earlier record of this building.',{year,claim:f.entry});
       }
       for (const attr of o.attributes ?? []) {
-        for (const y of [attr.validFrom,attr.validUntil]) if (y != null)
-          for (const t of [y-1,y,y+1]) if (t && t>=first && t<=last) dates.add(t);
+        for (const y of [attr.observedYear,attr.validFrom,attr.validUntil]) sample(y);
+      }
+      for (const {from,until} of components(o.geometry)) {
+        sample(from);
+        sample(until);
       }
       const raw = research.objects.get(scene.id+'/'+o.id.split('~')[0]);
       for (const phase of raw?.phases ?? []) {
@@ -93,19 +102,34 @@ export function auditPackage(pkg, files = {}) {
       if (o.rendering.height==='unrepresented' && !o.point_marker && o.geometry.some(g=>g.h?.[1]>1))
         add('unrepresented-height','Check the volume against the declared absence of a height.');
       if (o.rendering.position==='estimated' && !o.survey) add('position','Estimate the horizontal error from identifiable control points.');
-      const activeDates = [...dates].filter(y=>y && stateAt({...scene,objects:[o],places:[]},y).objects[o.id].visible);
-      for (const a of o.attributes ?? []) {
-        const outside = activeDates.find(y => !o.attributes.some(b => a.property === b.property && a.part === b.part && validAt(b,y)));
-        if (outside!=null) add('measurement-period','Check whether the measurement applies in this year.',{property:a.property,year:outside});
+      const occupiedDates = [];
+      const reported = new Set();
+      for (const year of [...dates].sort((a,b) => a-b)) {
+        if (!year) continue;
+        const state = stateAt({...scene,objects:[o],places:[]},year).objects[o.id];
+        if (occupiesGround(state)) occupiedDates.push(year);
+        if (!state.visible) continue;
+        for (const {property,part} of extrapolations(o,year)) {
+          const key = JSON.stringify([property,part]);
+          if (reported.has(key)) continue;
+          reported.add(key);
+          const observations = o.attributes.filter(a => a.property === property && a.part === part)
+            .map(({observedYear,validFrom,validUntil,basis,persistence}) => {
+              const claim = research.claims.get(research.revisions.get(basis.revision)?.claim);
+              const sources = [...new Set((claim?.evidence ?? []).map(id => research.evidence.get(id)?.source).filter(Boolean))];
+              return {observedYear,validFrom,validUntil,persistence,revision:basis.revision,sources};
+            });
+          add('measurement-period','Check whether the measurement applies in this year.',{property,part,year,observations});
+        }
       }
-      if (!buildings.length || !activeDates.length || o.point_marker) continue;
+      if (!buildings.length || !occupiedDates.length || o.point_marker) continue;
       const frame = {offset:scene.reference.position_city,rotation:scene.reference.rotation_degrees};
       const parts = resolveReferences(o.geometry,{ringsOsm:id=>osmRings(id,model.context.base,osm).map(r=>r.map(p=>cityToScene(p,frame)))});
       for (const f of footprints(parts,scene.reference)) {
-        const use = activeDates.filter(y=>activePlan(f,y));
+        const use = occupiedDates.filter(y=>activePlan(f,y));
         if (!use.length) continue;
         const hit = overlap(f,buildings,Math.max(...use));
-        if (hit && hit.percent>=5) add('base-overlap','Inspect the overlap before clipping and check the base after removal.',{...hit,mask:o.maskBase!==false});
+        if (hit && hit.percent>=5) add('base-overlap','Inspect the overlap before clipping and check the base after removal.',{...hit,year:Math.max(...use),mask:o.maskBase!==false});
       }
     }
   }

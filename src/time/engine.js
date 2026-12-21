@@ -114,13 +114,18 @@ export function stateAt(scene, year) {
     else condition = "present";
     const basis = activePhase ?? latestPhase;
     const estimated = Boolean(basis && (basis.precision !== "documented" || basis.open_start || basis.uncertainty));
+    const testimonies = !inactive && o.testimonies?.filter(t => t.year === year)
+      .map(({year: recordedYear, ...item}) => item);
     objects[o.id] = {
+      ...(testimonies?.length && {testimonies}),
       value,
       visible,
       condition,
       estimated,
       phase: activePhase ?? latestPhase,
-      label: labelObject(o, condition, basis, value),
+      label: testimonies?.length && !visible && condition !== 'construction_unknown'
+        ? (testimonies.some(t => t.kind === 'inUse') ? 'Uso attestato' : 'Presenza attestata') + ' · volume ignoto'
+        : labelObject(o, condition, basis, value),
     };
   }
 
@@ -135,6 +140,11 @@ export function stateAt(scene, year) {
     places[l.id] = { lastEvent: last };
   }
   return { year, objects, places };
+}
+
+// An open site may occupy a plan even when no solid fraction is known.
+export function occupiesGround(state) {
+  return state.visible || state.condition === 'construction_unknown' || state.condition === 'under_construction';
 }
 
 /** Preserve actually absent objects in the history while excluding alternative geometries. */

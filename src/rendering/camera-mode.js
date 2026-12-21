@@ -12,7 +12,7 @@ export function applyCameraMode(controls, canvas, mode) {
 }
 
 /** A marker locates a site, but its small mesh says nothing about the extent of the site. */
-export function framePlace(box, markersOnly, overhead = false) {
+export function framePlace(box, markersOnly, overhead = false, viewBearing) {
   const center = box.getCenter(new THREE.Vector3());
   const dim = box.getSize(new THREE.Vector3());
   // Frame the surrounding streets for points. Keep the full extent of dispersed markers.
@@ -21,6 +21,9 @@ export function framePlace(box, markersOnly, overhead = false) {
   // Keep the summit of tall, narrow buildings in view, including later additions.
   const target = new THREE.Vector3(center.x, height > 2 * radius ? center.y : Math.max(center.y, Math.min(height * 0.3, 12)), center.z);
   const distance = Math.max(91, radius * 4.1, height * 2.6);
-  const direction = overhead ? new THREE.Vector3(0, 1, 0.0001) : new THREE.Vector3(-0.62, markersOnly ? 1 : 0.62, 0.48).normalize();
+  const azimuth = THREE.MathUtils.degToRad(viewBearing ?? 0);
+  const direction = overhead ? new THREE.Vector3(0, 1, 0.0001)
+    : viewBearing != null ? new THREE.Vector3(Math.sin(azimuth), markersOnly ? 1.33 : 0.35, -Math.cos(azimuth)).normalize()
+    : new THREE.Vector3(-0.62, markersOnly ? 1 : 0.62, 0.48).normalize();
   return { position: target.clone().add(direction.multiplyScalar(distance)), target, overhead, radius: Math.max(110, radius * 3) };
 }

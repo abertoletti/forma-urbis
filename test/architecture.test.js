@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { MeshBasicMaterial } from 'three';
+import { validAt } from '../protocol/attributes.mjs';
+import { framePlace } from '../src/rendering/camera-mode.js';
+import { MeshBasicMaterial, Box3, Vector3 } from 'three';
 import { readPackage, impact } from '../protocol/package.mjs';
 import { checkHistory } from '../protocol/history.mjs';
 import { auditPackage, overlap } from '../protocol/audit.mjs';
@@ -10,9 +12,9 @@ import { cityStateAt, prepareCity } from '../protocol/engine.mjs';
 import { compileAtlas, placeResearch } from '../protocol/atlas.mjs';
 import { shapes, validatePart } from '../protocol/shapes/index.mjs';
 import { templates, template } from '../tools/architecture.mjs';
-import { interpretScene, stateAt } from '../src/time/engine.js';
+import { interpretScene, stateAt, occupiesGround } from '../src/time/engine.js';
 import { buildPart } from '../src/rendering/shapes/index.js';
-import { detailLevel, minimumDetail, renderingStatus, hasEvidence } from '../src/rendering/fidelity.js';
+import { detailLevel, showDetail, highlightPart, minimumDetail, renderingStatus, hasEvidence } from '../src/rendering/fidelity.js';
 import { footprints, activePlan, inFootprint } from '../src/rendering/footprints.js';
 import { createContextMask } from '../src/rendering/context-mask.js';
 
@@ -93,6 +95,122 @@ test('A dated measurement is traceable and extrapolation remains visible', () =>
   assert.equal(report.contextChecked,false);
   for (const code of ['measurement-period','missing-plan','open-site','conflict','indirect','review'])
     assert(report.findings.some(f => f.code === code),code);
+});
+
+test('Observation dates are independent of historical bounds and explanations', () => {
+  const p = structuredClone(draft);
+  const a = object(p,'artenisi').attributes[0];
+  Object.assign(a,{observedYear:2020,persistence:'Estensione ipotetica del rilievo.'});
+  assert.match(validatePackage(p).join('\n'),/requires protocol "2.3"/);
+  p.manifest.protocol = '2.3';
+  assert.deepEqual(validatePackage(p),[]);
+  assert(validAt(a,1875));
+  assert(!validAt(a,2020));
+  const report = auditPackage(p);
+  const finding = report.findings.find(f => f.object === 'artenisi' && f.code === 'measurement-period');
+  assert.equal(finding.observations[0].observedYear,2020);
+  assert(finding.observations[0].sources.length);
+  delete a.validFrom;
+  delete a.validUntil;
+  assert(validAt(a,2020));
+  assert(!validAt(a,1875));
+  assert(!validAt(a,2021));
+});
+
+test('Extrapolation follows active configurations, parents and equivalent measurements', () => {
+  const part = {shape:'component',name:'facade',from:1600,until:1700,parts:[
+    {shape:'component',name:'arch',from:1500,parts:[courtyard]},
+  ]};
+  const item = {property:'height',part:'arch',observedYear:1610};
+  const o = {geometry:[part],attributes:[item,{...item,observedYear:1650}],geometry_until:1690};
+  const s = {visible:true,condition:'present',phase:{precision:'documented'}};
+  const status = y => renderingStatus(o,s,y);
+  for (const y of [1599,1610,1650,1690,1701]) assert.equal(status(y).expired,false);
+  assert(status(1600).expired);
+  assert(!status(1600).documented);
+  const c = buildPart(part)[0].userData.component;
+  assert.deepEqual(c.names,['facade','arch']);
+  assert.equal(highlightPart(status(1600),c,'documentary'),'outside');
+  const schematic = {...status(1600),inferred:true};
+  assert.equal(highlightPart(schematic,c,'documentary'),'outside');
+  assert.equal(highlightPart(schematic,{names:['roof']},'documentary'),'inferred');
+  assert(!highlightPart(status(1600),{names:['facade','window']},'documentary'));
+  assert(!highlightPart(status(1600),c,'immersive'));
+  item.part = 'facade';
+  assert(highlightPart(status(1650),c,'documentary'));
+});
+
+test('Documented testimony supports a location for one year without inventing a volume', () => {
+  const p = structuredClone(draft);
+  p.manifest.protocol = '2.3';
+  const id = 'domus-bentivoglio';
+  const o = object(p,id);
+  const event = o.phases[1];
+  event.testimony = {kind:'presence'};
+  // No physical timeline: the sole event must work independently.
+  o.phases = [event];
+  assert.deepEqual(validatePackage(p),[]);
+  const reading = compileAtlas(p).scenes[0].scene;
+  const engine = prepareCity(p);
+  for (const y of [1474,1475,1476,1475]) {
+    const s = state(y,id,reading);
+    const record = cityStateAt(engine,y).scenes[0].objects.find(o => o.id === id);
+    assert.deepEqual(record.testimonies,s.testimonies);
+    assert.equal(s.value,0);
+    assert.equal(s.visible,false);
+    assert.equal(hasEvidence(s,y),y === 1475);
+    assert(!renderingStatus({},s,y).documented);
+    assert(!occupiesGround(s));
+    if (y === 1475) assert.equal(s.testimonies[0].revision,event.base.revision);
+  }
+  event.testimony.part = 'lost';
+  assert.match(validatePackage(p).join('\n'),/inactive or unknown/);
+  delete event.testimony.part;
+  event.base.illustrative = 'Ipotesi';
+  assert.match(validatePackage(p).join('\n'),/non-illustrative/);
+});
+
+test('Open sites use the same clipping years in the audit and the viewer', () => {
+  const p = structuredClone(draft);
+  const id = 'domus-bentivoglio';
+  const o = object(p,id);
+  const ring = o.geometry.parts[0].points.flat();
+  p.manifest.context = {osm:'test.json'};
+  const files = {'test.json':{buildings:[ring], buildings_id:['way/9']}};
+  const hit = () => auditPackage(p,files).findings.find(f => f.code === 'base-overlap' && f.object === id);
+  assert.equal(hit().percent,100);
+  assert.equal(hit().year,1506);
+  assert.equal(hit().mask,true);
+  o.maskBase = false;
+  assert.equal(hit().mask,false);
+  for (const y of [1459,1460,1475,1506,1507,1475])
+    assert.equal(occupiesGround(state(y,id)),y>=1460 && y<1507);
+});
+
+test('Facade bearing is optional, measured from north and ignored overhead', () => {
+  const p = structuredClone(draft);
+  const place = p.scenes[0].places[0];
+  place.viewBearing = 90;
+  assert.match(validatePackage(p).join('\n'),/viewBearing requires/);
+  p.manifest.protocol = '2.3';
+  assert.deepEqual(validatePackage(p),[]);
+  const bearing = compileAtlas(p).scenes[0].scene.places[0].viewBearing;
+  const box = new Box3(new Vector3(0,0,0),new Vector3(20,25,30));
+  const east = framePlace(box,false,false,bearing);
+  assert(east.position.x > east.target.x);
+  assert(Math.abs(east.position.z-east.target.z) < 1e-6);
+  assert(framePlace(box,false,false,0).position.z < 0);
+  assert.deepEqual(framePlace(box,false,true,bearing),framePlace(box,false,true));
+  place.viewBearing = 360;
+  assert(validatePackage(p).length);
+});
+
+test('Large features stay visible across zoom thresholds without retaining tiny details', () => {
+  assert(showDetail(2,278,2));
+  assert(showDetail(2,281,2,true));
+  assert(!showDetail(2,330,2,true));
+  assert(showDetail(2,351,15));
+  assert(!showDetail(2,1500,3,true));
 });
 
 test('Impact includes survey sources and the cited component of a facade', () => {

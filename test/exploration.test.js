@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Box3, PerspectiveCamera, Scene, Vector3 } from 'three';
 import { resizeCamera } from '../src/rendering/atlas-scene.js';
+import { clearView, fabricObstacles, frameWithContext } from '../src/rendering/sightlines.js';
 import { framePlace } from '../src/rendering/camera-mode.js';
 import { createAxis, parseYear, shiftYear, century } from '../src/time/axis.js';
 import { phaseNote } from '../src/time/phase-note.js';
@@ -34,6 +35,39 @@ test('Camera framing still follows the size of buildings and groups of distant m
   assert.ok(distance(frame(small, false)) < distance(frame(small, true)));
   assert.ok(distance(frame(new Vector3(500, 8, 20), true)) > 500);
   assert.equal(frame(new Vector3(12, 96, 12), false).target.y, 48);
+});
+
+test('Preferred bearings look over a square but towards a building facade', () => {
+  const box = new Box3(new Vector3(-3,0,-3), new Vector3(3,8,3));
+  for (const marker of [false,true]) {
+    const {position,target} = framePlace(box,marker,false,90);
+    const d = position.sub(target);
+    assert.ok(Math.abs(d.z) < 1e-8 && d.x > 0);
+    assert.equal(d.y > d.x, marker);
+  }
+});
+
+test('Focus avoids a street front without changing scale or hiding the base', () => {
+  const frame = { position:new Vector3(0,4,30), target:new Vector3(0,2,0) };
+  const samples = [new Vector3(0,1,0)];
+  const fabric = { buildings:[{id:1,year:1900,h:8,a:[-10,-9,10,-9,10,-12,-10,-12]}] };
+  const obstacles = fabricObstacles(fabric,new Set());
+  const improved = clearView(frame,samples,obstacles);
+  assert.ok(improved.position.y > frame.position.y);
+  assert.ok(Math.abs(improved.position.distanceTo(frame.target) - frame.position.distanceTo(frame.target)) < 1e-8);
+  assert.equal(improved.target,frame.target);
+  const clipped = {ring:[[-15,-8],[15,-8],[15,-13],[-15,-13]],holes:[]};
+  assert.equal(clearView(frame,samples,obstacles,[clipped]),frame);
+  assert.deepEqual(fabricObstacles(fabric,new Set(['way/1'])),[]);
+  assert.equal(clearView(frame,samples,[]),frame);
+  assert.equal(frameWithContext(frame,[],new Set(),obstacles,2000),frame);
+});
+
+test('An open street inside an irregular footprint bounding box keeps the requested bearing', () => {
+  const frame = {position:new Vector3(0,4,30),target:new Vector3(0,2,0)};
+  const fabric = { buildings:[{id:2,year:1900,h:8,a:[-10,-9,-2,-9,-2,-32,2,-32,2,-9,10,-9,10,-34,-10,-34]}] };
+  const obstacles = fabricObstacles(fabric,new Set());
+  assert.equal(clearView(frame,[new Vector3(0,1,0)],obstacles),frame);
 });
 
 test('Calendar stops, keyboard steps and pointer positions all skip zero', () => {

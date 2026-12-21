@@ -10,6 +10,10 @@ One documented event is enough to extend an existing city or start a new one.
 - **Use your coding agent.** Give it the [agent guide](AGENT_GUIDE.md), a city and a question. Supply your sources or ask it to find some. Check the passages and the preview before submitting the draft pull request.
 - **Prepare the data yourself.** [Get started with a city](GET_STARTED.md) walks through the Baptistery example, research, scene encoding, review and corrections. The atlas supplies the interface for every city.
 
+## Visual identity
+
+[Brand guide](growth/brand.md) · [Preview](assets/branding/preview.png) · [Vector logo](assets/branding/brand/logo-color.svg) · [Orca project icon](assets/branding/orca/forma-urbis.png)
+
 ## Reference
 
 | Need | Start here |

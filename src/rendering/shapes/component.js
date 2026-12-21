@@ -19,6 +19,7 @@ export function build(p, {buildPart, locateParts}) {
     const inherited = child.userData.component ?? {};
     g.userData.component = {
       name: inherited.name ?? p.name,
+      names: p.name ? [p.name, ...inherited.names ?? []] : inherited.names ?? [],
       material: inherited.material ?? p.material,
       color: inherited.color ?? p.color,
       detail: inherited.detail ?? p.detail,
