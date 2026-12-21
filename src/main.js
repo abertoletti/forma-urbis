@@ -981,8 +981,10 @@ function pointChooser(scene, points) {
 
 function isolationControl(scene,l,hasVolume) {
   const front = create('button',{type:'button',class:'jump',onclick:() => {
-    const ids = l.objects.map(id => key(scene.id,id));
-    view.goTo(view.cameraPlace(scene.id,ids,l.point_label,false,l.viewBearing));
+    const ids = placeObjectIds(l,stateCurrent[scene.id]).map(id => key(scene.id,id));
+    const frame = view.cameraPlace(scene.id,ids,l.point_label,false,l.viewBearing,{front:true});
+    distanceAnchor = frame.position.distanceTo(frame.target);
+    view.goTo(frame);
   }},'Vista frontale');
   const button = create('button',{type:'button',class:'isolate-place',onclick:() => {
     setIsolation(!ui.isolated);

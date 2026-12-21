@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "City package 2.0–2.3",
+  "title": "City package 2.0–2.4",
   "type": "object",
   "properties": {
     "manifest": {
@@ -97,7 +97,8 @@
             "2.0",
             "2.1",
             "2.2",
-            "2.3"
+            "2.3",
+            "2.4"
           ],
           "description": "Minimum version for the features used."
         },
@@ -1165,6 +1166,29 @@
             "horizontalAccuracy"
           ],
           "additionalProperties": false
+        },
+        "baseReplacements": {
+          "description": "2.4: replace specific urban fabric buildings while this volume occupies its site. An optional open ring clips just that portion, in city metres.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["way"],
+            "additionalProperties": false,
+            "properties": {
+              "way": { "type": "string", "pattern": "^way/[1-9][0-9]*$" },
+              "from": { "$ref": "#/definitions/year" },
+              "until": { "$ref": "#/definitions/year" },
+              "ring": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": { "$ref": "#/definitions/point" }
+              }
+            }
+          }
         },
         "maskBase": {
           "type": "boolean"

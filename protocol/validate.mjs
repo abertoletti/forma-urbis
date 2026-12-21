@@ -382,7 +382,7 @@ function validateScene21(scene, p, indices, history, publication, issues) {
   if ((scene.places || scene.events) && !scene.places?.length && scene.events?.length) issues.push(`${where}: events need places`);
   for (const l of scene.places ?? []) {
     const at = `${where}/places/${l.id}`;
-    if (l.viewBearing != null && p.manifest.protocol !== '2.3') issues.push(at + ': viewBearing requires protocol "2.3"');
+    if (l.viewBearing != null && !['2.3','2.4'].includes(p.manifest.protocol)) issues.push(at + ': viewBearing requires protocol "2.3"');
     checkReferences(l.claims, indices.claims, at, issues);
     for (const id of l.objects) {
       const o = objects.get(id);
@@ -435,13 +435,25 @@ function validateObject21(scene, object, location, indices, history, publication
 
 function validateExtensions(o, manifest, where, indices, history, publication, issues) {
   const parts = [o, ...o.configurations ?? []].flatMap(f => f.geometry.parts ?? []);
+  if (o.baseReplacements) {
+    if (manifest.protocol !== '2.4') issues.push(where + ': baseReplacements requires protocol "2.4"');
+    if (!manifest.context?.urban && !manifest.context?.urbanFabric) issues.push(where + ': baseReplacements requires an urban context or urbanFabric');
+    if (![o, ...o.configurations ?? []].some(f => ['volume','composite'].includes(f.geometry.type))) {
+      issues.push(where + ': baseReplacements requires a volume or composite configuration');
+    }
+    for (const [i, rule] of o.baseReplacements.entries()) {
+      const field = where + '/baseReplacements/' + i;
+      if (rule.from > rule.until) issues.push(field + ': inverted interval');
+      if (rule.ring) validateGeometry({type:'volume', ring:rule.ring},field,issues);
+    }
+  }
   const extended = o.phases.some(f => f.testimony) || o.attributes?.some(a => a.observedYear != null || a.persistence);
-  if (extended && manifest.protocol !== '2.3') issues.push(where + ': requires protocol "2.3" in the manifest');
+  if (extended && !['2.3','2.4'].includes(manifest.protocol)) issues.push(where + ': requires protocol "2.3" in the manifest');
   const modern = extended || o.attributes || o.survey || o.maskBase != null ||
     o.phases.some(f => f.alternatives || ['openConstruction', 'attestation'].includes(f.type)) ||
     parts.some(p => ['component', 'profile', 'arcade', 'mesh'].includes(p.shape));
   if (!modern) return;
-  if (!['2.2','2.3'].includes(manifest.protocol)) issues.push(where + ': requires protocol "2.2" in the manifest');
+  if (!['2.2','2.3','2.4'].includes(manifest.protocol)) issues.push(where + ': requires protocol "2.2" in the manifest');
   const names = new Set();
   for (const {part, field} of components(parts)) {
     if (part.name) names.add(part.name);
@@ -635,6 +647,9 @@ export function validateContext(cityPackage, files) {
   if (urban && (urban.version !== 1 || urban.city !== manifest.id || !isDeepStrictEqual(urban.origin, manifest.origin))) {
     issues.push(`manifest.context.urban: ${context.urban} must have version 1, city "${manifest.id}" and the manifest origin`);
   }
+  const buildings = (fabric ?? urban?.historical ?? urban?.modern)?.buildings;
+  const ways = new Set(Array.isArray(buildings) ? buildings.map(b => 'way/' + b.id) : []);
+  for (const scene of cityPackage.scenes) for (const way of scene.excludedBase ?? []) ways.delete(way);
   const sheets = new Set((layers?.maps ?? []).map((m) => m.id));
   const editions = new Set((landUse?.editions ?? []).map((e) => e.year));
   for (const scene of cityPackage.scenes) {
@@ -644,6 +659,9 @@ export function validateContext(cityPackage, files) {
       if (!Array.isArray(sceneOsm.elements)) issues.push(`scene ${scene.id}/osm: ${scene.osm} needs an elements array`);
     }
     for (const object of scene.objects) {
+      for (const [i, rule] of (object.baseReplacements ?? []).entries()) {
+        if (!ways.has(rule.way)) issues.push(`${scene.id}/${object.id}/baseReplacements/${i}: missing or excluded urban building ${rule.way}`);
+      }
       if (object.geometry.type !== "composite") continue;
       for (const [i, part] of object.geometry.parts.entries()) {
         const at = `${scene.id}/${object.id}/geometry/parts/${i}`;
