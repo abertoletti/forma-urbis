@@ -442,5 +442,1124 @@
   "locator": "Primo capoverso, lettura distinta da domenico-1221",
   "observation": "La stessa scheda attribuisce a Reginaldo la morte del 6 agosto 1221 e dice che subito dopo i frati iniziarono una nuova chiesa, e che l'Arca fu eseguita attorno al 1267. Il 6 agosto 1221 è la morte di san Domenico. Reginaldo morì a Parigi nel febbraio 1220. La data dell'Arca non si prende da questo capoverso, perché confonde le due persone.",
   "limits": "Non modifica il record domenico-1221. Ricci e Zucchini, p. 41, non aperti. Il giorno di Reginaldo resta il febbraio 1220, senza scegliere fra il 1 e il 12."
+ },
+ {
+  "id": "gozz-prendiparte-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Prendiparte, passo «Questa torre Coronata è la seconda per altezza»",
+  "observation": "Gozzadini conta trentasei ponti, ne stima nove fino a terra e ricava circa 58 metri e mezzo. La torre è larga 8,36 metri, la corona è a circa 50 metri dal suolo e la base ha nove file di blocchi di gesso. La dice mozzata.",
+  "limits": "Trascrizione in linea, non il volume a stampa. L'altezza è calcolata dal numero dei ponti, non rilevata.",
+  "url": "https://www.originebologna.com/torri/prendiparte/"
+ },
+ {
+  "id": "gozz-prendiparte-carcere",
+  "source": "gozzadini-1875",
+  "locator": "Voce Prendiparte, passo sul seminario e sulle prigioni",
+  "observation": "Nel 1751 il seminario fu trasferito e la torre, con una delle case aderenti, fu ridotta a carcere del foro ecclesiastico, fino al 1796. Gozzadini copia iscrizioni datate 1778.",
+  "limits": "Trascrizione in linea, non il volume a stampa. L'atto del 1751 non è citato per esteso.",
+  "url": "https://www.originebologna.com/torri/prendiparte/"
+ },
+ {
+  "id": "welcome-prendiparte-testo",
+  "source": "welcome-prendiparte",
+  "locator": "Testo della scheda",
+  "observation": "La torre è attribuita al XII secolo, è alta 60 metri e in origine sembra dovesse essere più alta. Nel 1751 fu adattata a carcere dell'Arcivescovado.",
+  "limits": "Scheda turistica senza note. Nessun anno per la costruzione."
+ },
+ {
+  "id": "wiki-prendiparte-testo",
+  "source": "wiki-prendiparte",
+  "locator": "Sezioni «Struttura» e «Storia»",
+  "observation": "La torre è attribuita alla seconda metà del XII secolo ed è alta 59,50 metri, 61 con il pinnacolo.",
+  "limits": "Le due frasi non hanno una nota puntuale."
+ },
+ {
+  "id": "gozz-azzoguidi-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Azzoguidi, passi «Rimane gran parte di questa torre» e «La torre degli Azzoguidi è larga»",
+  "observation": "Dal numero dei ponti, quaranta di circa 1,40 metri più uno e la base, Gozzadini ricava circa 61 metri. La torre è larga 9,01 per 8,78 metri e i muri al primo piano sono grossi 2,28. La risega è a circa 28 metri. La torre doveva essere più alta.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Gozzadini scrive che l'altezza è approssimativa e che non importa precisarla.",
+  "url": "https://www.originebologna.com/torri/azzoguidi/"
+ },
+ {
+  "id": "gozz-azzoguidi-1486",
+  "source": "gozzadini-1875",
+  "locator": "Voce Azzoguidi, passo «Nel 1441 era proprietà indivisa»",
+  "observation": "Nel 1486 Baldassarre Azzoguidi vendette la torre a Lippo Muzzarelli per 308 lire.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Il documento citato in nota non è stato aperto.",
+  "url": "https://www.originebologna.com/torri/azzoguidi/"
+ },
+ {
+  "id": "wiki-azzoguidi-testo",
+  "source": "wiki-azzoguidi",
+  "locator": "Sezione «Struttura»",
+  "observation": "La torre è attribuita alla seconda metà del XII secolo ed è alta 61 metri.",
+  "limits": "Nessuna nota puntuale su questa frase; il riquadro della voce dice «fine XII secolo»."
+ },
+ {
+  "id": "gozz-altre-anteriori",
+  "source": "gozzadini-1875",
+  "locator": "Voce Galluzzi, passo sulla finestra ogivale",
+  "observation": "Gozzadini crede che la torre dei Galluzzi sia la sola rimasta della metà del XIII secolo e che tutte le altre siano anteriori.",
+  "limits": "È un'opinione fondata sulla forma delle finestre, non un documento per ogni torre.",
+  "url": "https://www.originebologna.com/torri/galluzzi/"
+ },
+ {
+  "id": "gozz-griffoni-1257",
+  "source": "gozzadini-1875",
+  "locator": "Voce Galluzzi, citazione di Griffoni alla nota 40",
+  "observation": "Il Memoriale di Griffoni, citato in latino, dice che nel 1257 i Galluzzi iniziarono una torre nella loro curia e che nello stesso anno ne furono fatti trenta ponti (triginta columbaria).",
+  "limits": "Letto nella citazione di Gozzadini. Griffoni scrive più di un secolo dopo.",
+  "witness": "griffoni-memoriale",
+  "url": "https://www.originebologna.com/torri/galluzzi/"
+ },
+ {
+  "id": "gozz-savioli-1257",
+  "source": "gozzadini-1875",
+  "locator": "Voce Galluzzi, citazione di Savioli alla nota 39",
+  "observation": "Savioli scrive che nel 1257 i Galluzzi posero i fondamenti e volevano salire a trenta punti, ma ritiene verosimile che il pretore abbia impedito di proseguire.",
+  "limits": "Savioli è letto nella citazione di Gozzadini. La sosta dei lavori è una congettura.",
+  "url": "https://www.originebologna.com/torri/galluzzi/"
+ },
+ {
+  "id": "gozz-galluzzi-1268",
+  "source": "gozzadini-1875",
+  "locator": "Voce Galluzzi, passo sull'atto del 1268",
+  "observation": "Un atto del 1268 distingue la torre nuova, donata per metà a Galluzzo Galluzzi, dalla torre vecchia. Gozzadini identifica la nuova con quella ancora in piedi.",
+  "limits": "Trascrizione in linea, non il volume a stampa. L'atto non è stato aperto. L'identificazione è di Gozzadini.",
+  "url": "https://www.originebologna.com/torri/galluzzi/"
+ },
+ {
+  "id": "gozz-galluzzi-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Galluzzi, passo «Essa è mozzata al ventesimoterzo ponte»",
+  "observation": "La torre è mozzata al ventitreesimo ponte. Con intervalli di 1,18 metri e una base di 3,13 Gozzadini calcola 30 metri. È larga 9,20 metri per lato, con muri di 3,13.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Altezza calcolata. L'anno del taglio non è indicato: Gozzadini scrive «forse» per una demolizione decretata.",
+  "url": "https://www.originebologna.com/torri/galluzzi/"
+ },
+ {
+  "id": "gozz-artenisi-1141",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo «Il Ghirardacci seguito dall'Alidosi narra»",
+  "observation": "Ghirardacci, seguito da Alidosi, narra che nel 1141 gli Artenisi fecero costruire una torre in via Giubbonerie, verso Porta Ravegnana.",
+  "limits": "Notizia di storici molto più tardi, riferita da Gozzadini. Nessun atto del 1141.",
+  "witness": "ghirardacci-historia",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-artenisi-1201",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo sul 7 maggio 1201 e nota 9",
+  "observation": "Il 7 maggio 1201 la torre, passata agli Alberici, precipitò in gran parte e uccise trentasette persone. Alcuni proprietari fecero allora mozzare le proprie torri. In nota: Villola, Historia miscella, Griffoni, Alberti, Ghirardacci, Savioli, Guidicini.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Le cronache in nota non sono state aperte. L'altezza prima del crollo non è detta.",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-artenisi-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Artenisi, passo «Il troncone di torre rimasto»",
+  "observation": "Il troncone in via Giubbonerie, nella casa con porta in via Caprarie 1259, è alto quasi 23 metri e largo 8,14, un poco inclinato a levante.",
+  "limits": "Trascrizione in linea, non il volume a stampa. È lo stato visto da Gozzadini nell'Ottocento.",
+  "url": "https://www.originebologna.com/torri/artenisi/"
+ },
+ {
+  "id": "gozz-riccadonna-1268",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, passo «La torre dei Riccadonna»",
+  "observation": "Nel 1268 la torre apparteneva agli eredi di Buvalello Riccadonna, nel Cambio, in via Castiglione, vicino alle due torri degli eredi di Guido Zagni.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Il documento 29 non è stato aperto. È una proprietà attestata, non una data di costruzione.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "gozz-riccadonna-misure",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, passo «Attualmente alta met. 25»",
+  "observation": "La torre della casa n. 69, presso le Caprarie, è alta 25 metri e larga 5,47 per 6,02. Gozzadini crede che sia quella dei Riccadonna, passata poi ai Pepoli.",
+  "limits": "Trascrizione in linea, non il volume a stampa. L'identificazione è una sua deduzione dai confini del 1294.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "gozz-guidozagni-1270",
+  "source": "gozzadini-1875",
+  "locator": "Voce Guidozagni, passo «Due altre torri dei Guidozagni erano nel Cambio»",
+  "observation": "Nel 1270 la metà di due torri in Porta Ravegnana, presso i Riccadonna, fu restituita a Guglielmo Guidozagni. Nel 1273 Guglielmo vendette case e torri a Ugolino de' Medici per 6.500 lire.",
+  "limits": "Trascrizione in linea, non il volume a stampa. I documenti 48 e 91 non sono stati aperti.",
+  "url": "https://www.originebologna.com/torri/guidozagni-e-talvolta-zagni/"
+ },
+ {
+  "id": "gozz-guidozagni-avanzo",
+  "source": "gozzadini-1875",
+  "locator": "Voce Riccadonna, ultima frase",
+  "observation": "Nella casa d'angolo sul Mercato di Mezzo c'è un avanzo di torre che, per Gozzadini, «potrebb' essere una delle due dei Guidozagni».",
+  "limits": "L'identificazione è dubitativa e senza misure.",
+  "url": "https://www.originebologna.com/torri/riccadonna/"
+ },
+ {
+  "id": "iccd-telegramma-1919",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303480, campo NSC, Notizie storico-critiche",
+  "observation": "La scheda cita il telegramma del soprintendente Luigi Corsini del 20 gennaio 1919: «Stamane Comune Bologna iniziata demolizione Torre Artenisi». Le tre torri scomparvero dopo la delibera comunale del gennaio 1919. Nel 1917 era stata atterrata la torre Tantidenari.",
+  "limits": "Il telegramma è citato da Norma e Arbitrio 2001, p. 161, nota 94, non aperto. Per la Guidozagni la data è in conflitto con Salaborsa.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303480"
+ },
+ {
+  "id": "iccd-posizioni",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303480, campo NSC",
+  "observation": "L'Artenisi stava a metà di via Zibonerie, sul lato orientale. La Riccadonna era incastonata nel fianco ovest di piazza della Mercanzia. Della Guidozagni sopravviveva, secondo la scheda, il solo arco inferiore.",
+  "limits": "Posizioni a parole, senza coordinate. La cartolina mostra per la Guidozagni un troncone più alto di un arco.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303480"
+ },
+ {
+  "id": "iccd-isolamento-1916",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303488, campi DTS e NSC",
+  "observation": "Nell'autunno-inverno del 1916 furono abbattuti gli edifici più vicini alle torri. La fotografia mostra Riccadonna e Artenisi già libere, prima del 20 gennaio 1919.",
+  "limits": "Datazione ragionata dal catalogatore, non scritta sul negativo.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303488"
+ },
+ {
+  "id": "iccd-macerie-1919",
+  "source": "iccd-633-mercanzia",
+  "locator": "ICCD12303492, campi SGTD e DTT",
+  "observation": "La fotografia mostra piazza della Mercanzia con le macerie delle tre torri, dopo il gennaio 1919 e prima del Palazzo del Commercio.",
+  "limits": "Termine finale largo, circa 1925.",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303492"
+ },
+ {
+  "id": "sala-torri-1919",
+  "source": "salaborsa-torri-1919",
+  "locator": "Testo della scheda, ultime due frasi",
+  "observation": "La prima torre demolita, nell'aprile del 1917, è la Guidozagni, in cattive condizioni. Entro il marzo 1919 seguono la Riccadonna e l'Artenisi.",
+  "limits": "La scheda non lega ogni frase a una fonte. Fra i volumi elencati uno ha nel titolo «demolite nel 1918» e non è stato aperto."
+ },
+ {
+  "id": "wiki-torri-1917",
+  "source": "wiki-torri",
+  "locator": "Didascalia dell'immagine nella sezione «Le torri»",
+  "observation": "La didascalia dice le torri Artenisi e Riccadonna abbattute nel 1917-18.",
+  "limits": "Didascalia senza nota."
+ },
+ {
+  "id": "catasto-registrazione",
+  "source": "catasto-gregoriano-1835",
+  "locator": "Ritaglio con vicolo Zibonerie, via Caprarie e via Castiglione; mappali 767-773",
+  "observation": "Il ritaglio è stato registrato con una similitudine su quattro spigoli ancora riconoscibili: isolato fra Strada Maggiore e Mercanzia, Palazzo degli Strazzaroli, due spigoli della Loggia della Mercanzia. Scala 0,135 metri per pixel, scarti di 1,7, 1,0, 0,2 e 0,5 metri. L'Artenisi è posta nel mappale 773, sul lato est del vicolo; la Riccadonna nel braccio est del 771, verso via Castiglione; l'avanzo Guidozagni nel 770, all'angolo.",
+  "limits": "La mappa non segna le torri: l'assegnazione ai mappali è una deduzione dai testi. Per ogni torre va messo in conto un errore di circa 5-10 metri. Gli spigoli di oggi potrebbero differire da quelli del 1835."
+ },
+ {
+  "id": "cartolina-disposizione",
+  "source": "cartolina-torri",
+  "locator": "Immagine e didascalia nella pagina di via Zibonerie",
+  "observation": "La didascalia riconosce a sinistra l'Artenisi, con il vicolo sul suo fianco. Al centro c'è un troncone più basso, a destra una torre con tetto a quattro falde, dietro una torre altissima e una cupola.",
+  "limits": "La didascalia nomina il gruppo e solo l'Artenisi per posizione. Che il troncone centrale sia la Guidozagni e la torre a destra la Riccadonna è una lettura di questa bozza."
+ },
+ {
+  "id": "osm-tre-torri",
+  "source": "osm-torri-2026",
+  "locator": "Ways 149211251, 149211257 e 149041210, proiettate sull'origine",
+  "observation": "Le piante misurano circa 8,7 per 8,9 metri per Prendiparte, 8,8 per 8,9 per Azzoguidi e 9 per 8,8 per Galluzzi. Gozzadini dà 8,36, poi 9,01 per 8,78, poi 9,20. I tag height sono 59,5, 61 e 30.",
+  "limits": "Ingombri e tag di oggi. Non provano la forma medievale."
+ },
+ {
+  "id": "guid-domus-1460",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, passi dal 1 febbraio 1460",
+  "observation": "Le case da sostituire si abbattono dal primo febbraio 1460. Guidicini trascrive Gaspare Nadi: il 12 marzo si comincia a scavare e il 24 aprile a murare, e Nadi mette la prima pietra. Sante muore il primo ottobre 1462.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-1475",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, transazione del 23 febbraio 1475",
+  "observation": "La transazione fra Giovanni ed Ercole Bentivoglio chiama il palazzo non finito e lo dice confinante con Strada San Donato, via dei Castagnoli e un'altra via di dietro.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-1507",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, passo sul 3 maggio 1507",
+  "observation": "La distruzione comincia il 3 maggio 1507 con Ercole Marescotti e continua per tutto il mese. Al principio di giugno restano pochi muri isolati e pochi avanzi delle logge terrene. Le macerie formano l'altura detta Guasto.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "guid-domus-misure",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, prima frase e descrizione del palazzo",
+  "observation": "Il guasto era largo 194 piedi e lungo 410, cioè circa 74 per 156 metri con il piede bolognese di 0,38 metri. Il palazzo aveva più cortili e un giardino piccolo, con lati su Strada San Donato, via dei Castagnoli, una via vicinale e in parte Borgo della Paglia. I disegni noti non combinano con le misure del guasto.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "antonelli-domus-1460",
+  "source": "antonelli-2020",
+  "locator": "Pp. 18-19",
+  "observation": "I lavori iniziano nel 1460 per Sante Bentivoglio. Alla sua morte, che Antonelli mette nel 1463, il palazzo non è compiuto ma il fronte con i balconi doveva essere già eretto. Il disegno è di Pagno di Lapo Portigiani secondo la cronaca di Borselli.",
+  "limits": "«Doveva essere già eretto» è una deduzione dell'autore."
+ },
+ {
+  "id": "antonelli-domus-1475",
+  "source": "antonelli-2020",
+  "locator": "P. 22",
+  "observation": "Un documento del 1475 descrive il palazzo con il balcone ma «nondum finitum».",
+  "limits": "Il documento è letto nella citazione di Antonelli."
+ },
+ {
+  "id": "antonelli-domus-1507",
+  "source": "antonelli-2020",
+  "locator": "Pp. 31-34",
+  "observation": "Il 3 maggio 1507 comincia l'abbattimento popolare. Una lettera del consiglio dei quaranta ne riferisce le cause il 5 maggio. Secondo Alessandro Gozzadini una parte rimase in piedi.",
+  "limits": "La parte rimasta non è localizzata nel passo letto."
+ },
+ {
+  "id": "dbi-pagno-domus",
+  "source": "dbi-pagno",
+  "locator": "Passo su Palazzo Bentivoglio",
+  "observation": "La voce cita Borselli, che nomina «magistro Pagno florentino architecto», e dice il palazzo distrutto nel 1507.",
+  "limits": "La cronaca di Borselli è letta nella citazione della voce."
+ },
+ {
+  "id": "osm-guasto",
+  "source": "osm-palazzi-2026",
+  "locator": "Edifici e strade fra via Zamboni, Largo Respighi, via del Guasto e via delle Belle Arti",
+  "observation": "L'isolato di oggi, seguito sui bordi degli edifici, misura circa 150 metri in profondità e una sessantina di metri sul fronte.",
+  "limits": "Strade ed edifici di oggi. Largo Respighi e via del Guasto sono qui letti come la via dei Castagnoli e la via vicinale di Guidicini: è una deduzione."
+ },
+ {
+  "id": "regione-teatro-1756",
+  "source": "regione-teatro-comunale",
+  "locator": "Descrizione approfondita",
+  "observation": "Il Senato affida il progetto ad Antonio Galli Bibiena nel gennaio 1756. Le fondamenta si gettano nella primavera del 1756, sull'area del palazzo distrutto nel 1507. L'inaugurazione è del 14 maggio 1763, con Il trionfo di Clelia di Gluck.",
+  "limits": "Scheda di catalogo di sintesi, con bibliografia non aperta."
+ },
+ {
+  "id": "regione-teatro-facciata",
+  "source": "regione-teatro-comunale",
+  "locator": "Descrizione approfondita, passo sul 1931 e sulla facciata",
+  "observation": "Un incendio distrugge il palcoscenico nel 1931. La facciata, rimasta incompiuta, è completata nel 1935-1936 da Umberto Ricci.",
+  "limits": "Il cognome è Rizzi nella scheda dei Portici."
+ },
+ {
+  "id": "guid-teatro-1756",
+  "source": "guidicini-palazzi",
+  "locator": "Teatro Nuovo e Guasto del Palazzo Bentivoglio, passi dal 12 aprile 1756",
+  "observation": "Il Reggimento compra il Guasto il 12 aprile 1756. La fabbrica inizia il 21 aprile con il capomastro Michelangelo Galletti. Il portico di dodici archi si apre il 24 settembre 1757 e gli ornati si completano entro il 1762.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "cartiglio-teatro",
+  "source": "cartigli-palazzi",
+  "locator": "Cartiglio del Teatro Comunale",
+  "observation": "Il cartiglio dice il teatro iniziato nel 1750, inaugurato nel 1763 e con la facciata completata nel 1935-37.",
+  "limits": "Targa trascritta da terzi. Il 1750 non è spiegato.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2595-teatro-nuovo-e-guasto-del-palazzo-bentivoglio/"
+ },
+ {
+  "id": "portici-teatro",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Il progetto è affidato a Bibiena nel 1755. Il piano superiore della facciata resta incompiuto fino agli anni Trenta del Novecento, quando è completato con la terrazza di Umberto Rizzi.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/node/174"
+ },
+ {
+  "id": "cartiglio-pepoli",
+  "source": "cartigli-palazzi",
+  "locator": "Cartiglio di Palazzo Pepoli Vecchio",
+  "observation": "Il numero 6 fu costruito per volontà di Taddeo Pepoli dal 1344. La facciata al numero 4 è della fine del Trecento. Al numero 8 c'è una loggia duecentesca, ripristinata nel 1923.",
+  "limits": "Targa trascritta da terzi.",
+  "url": "https://www.originebologna.com/strade/strada-castiglione/palazzo-dei-conti-pepoli-4/"
+ },
+ {
+  "id": "gozz-pepoli-1345",
+  "source": "gozzadini-1875",
+  "locator": "Voce Pepoli, passo su via Castiglione",
+  "observation": "Taddeo Pepoli «cominciò a fabbricare nel 1345» il palazzo merlato, con quattro grandi porte, e vi comprese una torre che si crede dei Tettalasina.",
+  "limits": "Trascrizione in linea, non il volume a stampa. Letta nella voce Pepoli, oltre alle sei indicate nel record della fonte.",
+  "url": "https://www.originebologna.com/torri/pepoli/"
+ },
+ {
+  "id": "wiki-pepoli-1344",
+  "source": "wiki-palazzi",
+  "locator": "Sezione «Storia»",
+  "observation": "Il primo nucleo è eretto nel 1344 da Taddeo Pepoli unendo proprietà di famiglia. Dal gennaio 2012 è sede del Museo della Storia di Bologna.",
+  "limits": "Voce di enciclopedia collaborativa; il testo citato in nota non è stato aperto.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Pepoli_Vecchio"
+ },
+ {
+  "id": "sala-pepoli-2012",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La Cassa di Risparmio acquista il palazzo nel 1914. Il recupero inizia nel 2005 su progetto di Mario Bellini. Il museo apre il 28 gennaio 2012.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/il_museo_della_storia_di_bologna_a_palazzo_pepoli"
+ },
+ {
+  "id": "guid-pepoli-1702",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo dei conti Pepoli",
+  "observation": "Un'altra casa della via passò ai Pepoli e fu rifatta nel 1702 in modo uniforme al palazzo.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-castiglione/palazzo-dei-conti-pepoli-4/"
+ },
+ {
+  "id": "sala-isolani",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La casa è una residenza del XIII secolo con portico su pilastri di quercia alti 9 metri. Raffaele Faccioli la restaura nel 1877.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/casa-isolani-ccf624"
+ },
+ {
+  "id": "portici-isolani",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Il portico ligneo è attribuito al XIII secolo e supera i 9 metri. La facciata è frutto del restauro di Faccioli. Due pilastri in laterizio affiancano la struttura lignea.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/la-serie/strada-maggiore/casa-isolani"
+ },
+ {
+  "id": "sala-isolani-1877",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Nel 1877 Faccioli scopre quattro archi al pianterreno e una serie di bifore; due bifore sono copiate da una più antica.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/restauro_di_casa_isolani"
+ },
+ {
+  "id": "guid-isolani-1374",
+  "source": "guidicini-palazzi",
+  "locator": "Casa Isolani",
+  "observation": "Nel 1374 Giovanni Battista e Lodovico Isolani hanno una casa in Strada Maggiore sotto San Michele dei Leprosetti.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-maggiore/n-263/"
+ },
+ {
+  "id": "sala-bevilacqua",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Il palazzo è iniziato per Nicolò Sanuti nel 1477 e passa a Giovanni II Bentivoglio nel 1484. Ospitò sedute del Concilio di Trento.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-sanuti-bevilacqua-2c4a58"
+ },
+ {
+  "id": "guid-bevilacqua-1484",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo già Sanuti, poi Bevilacqua",
+  "observation": "Sanuti muore nel 1482. Il palazzo «ancora imperfetto» va alla vedova Nicolosa Castellani, che lo termina e il 21 aprile 1484 lo dona a Giovanni II Bentivoglio.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/san-mamolo/n-107/"
+ },
+ {
+  "id": "guid-bevilacqua-1547",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo già Sanuti, poi Bevilacqua, passo sul Concilio",
+  "observation": "Tre sessioni del Concilio si tengono nella sala al pian terreno. La prima di Bologna è del 21 aprile 1547. Nel 1622 il palazzo era detto dei Diamanti.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/san-mamolo/n-107/"
+ },
+ {
+  "id": "portici-ghisilardi",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Mastro Zilio di Battista edifica il palazzo per Bartolomeo Ghisilardi fra il 1484 e il 1491. La facciata è restaurata nel 1915 dal Comitato per Bologna Storica e Artistica.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/la-serie/galliera/palazzo-ghisilardi"
+ },
+ {
+  "id": "wiki-ghisilardi",
+  "source": "wiki-palazzi",
+  "locator": "Sezione «Storia»",
+  "observation": "Il palazzo è edificato fra il 1484 e il 1491 per Bartolomeo Ghisilardi, su strutture medievali dei Conoscenti.",
+  "limits": "Voce di enciclopedia collaborativa; il testo citato in nota non è stato aperto.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Ghisilardi_Fava"
+ },
+ {
+  "id": "sala-ghisilardi",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "I Ghisilardi affidano la costruzione a mastro Zilio di Battista Montanari a partire dal 1483. All'interno restano tracce romane, della rocca imperiale e una torre duecentesca.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-ghisilardi-8a92ba"
+ },
+ {
+  "id": "sala-fantuzzi",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La facciata è costruita a partire dal 1521 per Francesco Fantuzzi, forse su progetto del Formigine. Lo scalone di Paolo Canali è del 1680.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-fantuzzi-c9a124"
+ },
+ {
+  "id": "guid-fantuzzi",
+  "source": "guidicini-palazzi",
+  "locator": "Il Palazzo senatorio Fantuzzi",
+  "observation": "L'11 settembre 1517 il Senato concede suolo pubblico a Francesco Fantuzzi. Il testamento del 16 gennaio 1521 obbliga gli eredi a finire la fabbrica. Il committente compra ancora una casa nel 1525 e muore nel 1533.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-vitale/n-118-palazzo-fantuzzi/"
+ },
+ {
+  "id": "wiki-fantuzzi",
+  "source": "wiki-palazzi",
+  "locator": "Riquadro e sezione «Storia»",
+  "observation": "I lavori iniziano nel 1521, ma solo nel 1535 Fantuzzi ottiene di alzare una facciata senza portico. Il riquadro dice 1517-1532.",
+  "limits": "Il testo e il riquadro non concordano. Il 1535 contrasta con la morte del committente nel 1533 in Guidicini.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Fantuzzi"
+ },
+ {
+  "id": "sala-poggi",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Il palazzo è costruito per il cardinale Giovanni Poggi nel 1549-56, con facciata di Bartolomeo Triachini. È adattato nel 1711 per l'Istituto delle Scienze. La torre dell'osservatorio è del 1712-25.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-poggi-d7964d"
+ },
+ {
+  "id": "guid-poggi",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo Poggi",
+  "observation": "Il primo febbraio 1549 si concede suolo pubblico per il portico. Il 12 agosto 1560 l'erede del cardinale vende marmi destinati al palazzo per finirne la fabbrica e la sala. Il 5 dicembre 1711 il palazzo è acquistato in permuta per l'Istituto.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2505-palazzo-poggi/"
+ },
+ {
+  "id": "wiki-poggi",
+  "source": "wiki-palazzi",
+  "locator": "Riquadro e sezione «Storia»",
+  "observation": "La costruzione è datata 1549-1560.",
+  "limits": "Voce di enciclopedia collaborativa; il testo citato in nota non è stato aperto.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Poggi"
+ },
+ {
+  "id": "portici-poggi",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Il palazzo è della metà del Cinquecento. Gli eredi proseguono i lavori dopo la morte del cardinale, ma non lo completano. Dal 1712 ospita l'Accademia delle Scienze.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/la-serie/universita-e-accademia/palazzo-poggi"
+ },
+ {
+  "id": "sala-banchi",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La facciata del Vignola è costruita fra il 1565 e il 1568 e ingloba un loggiato tardo trecentesco.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-dei-banchi-2d16cf"
+ },
+ {
+  "id": "portici-banchi",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Un loggiato su pilastri ottagonali è costruito fra il 1407 e il 1412. I lavori del Vignola vanno dal 1565 al 1568 e creano un edificio-facciata. Due torri previste non furono fatte.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-dei-banchi"
+ },
+ {
+  "id": "guid-banchi",
+  "source": "guidicini-palazzi",
+  "locator": "Portico dei Banchi",
+  "observation": "La fabbrica del Vignola comincia il 23 luglio 1565 e finisce il 2 settembre 1568, conservando le volte del portico avviato il 7 dicembre 1407 su decreto del 1400.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/piazza-maggiore-o-piazza-maggiore-nuova/portico-dei-banchi/"
+ },
+ {
+  "id": "sala-magnani",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "La costruzione è affidata a Domenico Tibaldi e datata 1577-92. Il fregio dei Carracci è del 1590-92 circa.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-magnani-53356c"
+ },
+ {
+  "id": "guid-magnani",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo Senatorio Magnani",
+  "observation": "Lorenzo Magnani conclude una convenzione per la fabbrica il 23 agosto 1576 e l'11 gennaio 1577 ha licenza per due pilastri nel portico della casa da edificarsi. Il 22 maggio 1587 il palazzo non è ancora finito.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-san-donato/n-2599/"
+ },
+ {
+  "id": "wiki-magnani",
+  "source": "wiki-palazzi",
+  "locator": "Sezione «Storia»",
+  "observation": "La costruzione inizia nel 1577 con Domenico Tibaldi, morto nel 1583 e sostituito da Floriano Ambrosini.",
+  "limits": "Sulla successione di Ambrosini la voce segnala che manca una fonte.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Magnani"
+ },
+ {
+  "id": "dbi-tibaldi-magnani",
+  "source": "dbi-tibaldi",
+  "locator": "Passo sulle commissioni private",
+  "observation": "La voce mette fra parentesi il 1576-77 per Palazzo Magnani e rinvia a Bettini 2009.",
+  "limits": "La data può riguardare il progetto e non tutto il cantiere."
+ },
+ {
+  "id": "sala-bargellini",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Camillo Bargellini fa costruire il palazzo dal 1638 su disegno di Bartolomeo Provaglia. È terminato nel 1658. Lo scalone è del 1730 circa.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-davia-bargellini-b75f08"
+ },
+ {
+  "id": "wiki-bargellini",
+  "source": "wiki-palazzi",
+  "locator": "Testo introduttivo",
+  "observation": "Il palazzo è costruito dal 1638 per Camillo Bargellini e non ha portico. Il museo vi nasce nel 1920 per volere di Francesco Malaguzzi Valeri.",
+  "limits": "Voce di enciclopedia collaborativa; il testo citato in nota non è stato aperto.",
+  "url": "https://it.wikipedia.org/wiki/Palazzo_Davia_Bargellini"
+ },
+ {
+  "id": "guid-bargellini",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo Bargellini",
+  "observation": "Astorre Bargellini «cominciò a fabbricarlo nel 1631».",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-maggiore/n-234/"
+ },
+ {
+  "id": "portici-hercolani",
+  "source": "portici-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "È l'ultimo dei palazzi senatori, porticato, costruito a partire dal 1793 su progetto di Angelo Venturoli.",
+  "limits": "Scheda divulgativa con un solo rinvio bibliografico in fondo.",
+  "url": "https://portici.comune.bologna.it/node/231"
+ },
+ {
+  "id": "sala-hercolani",
+  "source": "salaborsa-palazzi",
+  "locator": "Testo della scheda",
+  "observation": "Venturoli avvia il cantiere nel 1793. L'affresco dello scalone è del 1799. Giacomo De Maria lavora alle sculture fra la primavera del 1800 e l'autunno del 1802.",
+  "limits": "Scheda breve, senza una fonte legata alla frase.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/angelo_venturoli_e_giacomo_de_maria_a_palazzo_hercolani"
+ },
+ {
+  "id": "guid-hercolani",
+  "source": "guidicini-palazzi",
+  "locator": "Palazzo Ercolani",
+  "observation": "La casa Leonori è degli Ercolani dal 1573. Filippo Ercolani compra la casa Manzi nel 1788, la unisce al palazzo, rifà la facciata, l'atrio e lo scalone.",
+  "limits": "Trascrizione in linea, non il volume a stampa.",
+  "url": "https://www.originebologna.com/strade/strada-maggiore/n-286-286-2/"
+ },
+ {
+  "id": "osm-palazzi",
+  "source": "osm-palazzi-2026",
+  "locator": "Anelli delle ways e relations elencate, proiettati sull'origine",
+  "observation": "Gli undici anelli danno l'ingombro di oggi. Cinque palazzi con cortile sono relations e mancavano nella base contemporanea del pacchetto.",
+  "limits": "Piante di oggi. Non provano la forma all'anno di costruzione."
+ },
+ {
+  "id": "notaries-finish",
+  "source": "notaries-portico",
+  "locator": "Rifacimento e finiture",
+  "observation": "Il rifacimento è deliberato nel 1384 e le finiture arrivano al 1421. Il fronte aveva sei bifore, modificate fra il 1683 e il 1712.",
+  "limits": "La delibera non coincide necessariamente con i lavori alla parte più antica."
+ },
+ {
+  "id": "fantuzzi-dates",
+  "source": "fantuzzi-restoration",
+  "locator": "p. 2, finestre settima e decima",
+  "observation": "L’autore riferisce il 1517 per la fabbrica e il 1523 per il permesso di togliere il portico. Lega alle date 1532 e 1533 delle finestre la conclusione della facciata, con due portoni e colonne appaiate.",
+  "limits": "Iscrizioni già illeggibili nel 2013. Il retro continua a trasformarsi."
+ },
+ {
+  "id": "tower-geometry",
+  "source": "tower-axes",
+  "locator": "§ 2, testo relativo alla figura 2B",
+  "observation": "Asinelli: fusto 8,7 m alla base, portico 14,5 m, asse medio 1,5° a ovest. Garisenda: base 7,4 m, quota 48,16 m, inclinazioni 3,914° a est e 0,6651° a sud.",
+  "limits": "Le direzioni sono moderne. Le misure di Capra et al. (2011) e SOING (2018) sono riferite dallo studio. L’Asinelli ha tre tratti distinti. Si mantiene la quota arrotondata della lettura principale."
+ },
+ {
+  "id": "banks-front",
+  "source": "portici-palazzi",
+  "locator": "Palazzo dei Banchi, descrizione dei due ordini e foto frontale di 1Cinquantesimo",
+  "observation": "Due passaggi alti fra gli archi minori interrompono il mezzanino. Sopra il balcone continuo si vedono finestre maggiori e aperture basse sotto la cornice.",
+  "limits": "La fotografia mostra il prospetto attuale. Le larghezze sono stimate sulla base urbana, non sulla foto.",
+  "url": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-dei-banchi"
+ },
+ {
+  "id": "petronio-size",
+  "source": "petronio-front",
+  "locator": "Apertura, dimensioni del prospetto",
+  "observation": "Il fronte è largo 60 metri e alto 51. La Porta Magna ha un rivestimento marmoreo.",
+  "limits": "Dati divulgativi sul fronte odierno. Nessuna quota interna."
+ },
+ {
+  "id": "petronio-photo",
+  "source": "portici-petronio",
+  "locator": "Fotografia frontale e paragrafo sulle navate",
+  "observation": "Tre portali nel rivestimento inferiore chiaro. Sopra, tre livelli di falde in laterizio con una finestra ogivale centrale.",
+  "limits": "Rapporti visivi, senza rettifica prospettica. La foto non data la forma medievale.",
+  "url": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/basilica-di-san-petronio"
+ },
+ {
+  "id": "ghisilardi-support",
+  "source": "portici-palazzi",
+  "locator": "Palazzo Ghisilardi, descrizione del portico",
+  "observation": "Piano rialzato, pilastri in laterizio affiancati da semicolonne e archi con ghiere ornate.",
+  "limits": "Non sono date le luci.",
+  "url": "https://portici.comune.bologna.it/la-serie/galliera/palazzo-ghisilardi"
+ },
+ {
+  "id": "poggi-support",
+  "source": "portici-palazzi",
+  "locator": "Palazzo Poggi, descrizione dei sostegni",
+  "observation": "Colonne doriche e pilastri alle estremità e all’ingresso.",
+  "limits": "Interassi non rilevati.",
+  "url": "https://portici.comune.bologna.it/la-serie/universita-e-accademia/palazzo-poggi"
+ },
+ {
+  "id": "isolani-upper",
+  "source": "isolani-photo",
+  "locator": "Facciata sopra il portico",
+  "observation": "Quattro coppie di luci sul fronte chiaro, sporto di gronda e saette della carpenteria.",
+  "limits": "Vista obliqua contemporanea. Il restauro ha mutato il prospetto."
+ },
+ {
+  "id": "fantuzzi-order",
+  "source": "fantuzzi-restoration",
+  "locator": "p. 2, descrizione attribuita a Umberto Beseghi",
+  "observation": "Colonne bugnate a coppie inquadrano finestre su due livelli e due portoni.",
+  "limits": "Beseghi è citato di seconda mano. Non sono disponibili misure degli interassi."
+ },
+ {
+  "id": "chapel-inscriptions",
+  "source": "basilica-chapels",
+  "locator": "Cappelle, iscrizioni sulla transenna",
+  "observation": "La scheda riferisce la prima messa del 4 ottobre 1392 e l’incoronazione del 24 febbraio 1530.",
+  "limits": "Iscrizioni note attraverso la pagina della basilica. Le cerimonie non stabiliscono quali strutture fossero finite."
+ },
+ {
+  "id": "church-dimensions",
+  "source": "basilica-chapels",
+  "locator": "Introduzione, dimensioni generali",
+  "observation": "La scheda dà 132 m di lunghezza, 60 di larghezza e 44 di altezza.",
+  "limits": "Il riferimento verticale dei 44 m non è precisato. Il valore non sostituisce i 51 m riferiti alla sola facciata."
+ },
+ {
+  "id": "asinelli-summit",
+  "source": "welcome-tower-view",
+  "locator": "Veduta panoramica, sommità degli Asinelli",
+  "observation": "Il fusto si allarga sotto i merli. Dal terrazzo emerge un piccolo corpo con tetto a punta.",
+  "limits": "Foto moderna consultata nel 2026. Non data la cuspide e non misura la fascia sommitale."
+ },
+ {
+  "id": "asinelli-blocks",
+  "source": "tower-axes",
+  "locator": "Sezione sulle inclinazioni, blocchi 0–35, 35–60 e oltre 60 m",
+  "observation": "Lo studio distingue tre inclinazioni di 1,64°, 1,69° e 1,18° e riferisce la merlatura al Quattrocento.",
+  "limits": "Valori riportati da Capra et al. 2011. Si approssima la direzione con il solo ovest. Le sezioni non sono quotate qui."
+ },
+ {
+  "id": "podesta-order",
+  "source": "podesta-portico",
+  "locator": "Primo paragrafo, vicende nel Novecento e foto dalla piazza",
+  "observation": "La scheda chiude il cantiere del portico nel 1489. Nove archi su pilastri con colonne addossate, grandi finestre, oculi e tetto basso. La proposta di merlatura del 1909 non fu realizzata.",
+  "limits": "Le date 1472 e 1489 riguardano il rinnovo e il portico. Salaborsa pone al 1494 la conclusione della facciata. La foto è moderna."
+ },
+ {
+  "id": "arengo-bells",
+  "source": "civic-tower",
+  "locator": "Primo paragrafo, torre e Campanazzo. Foto del Podestà per la cella",
+  "observation": "La scheda menziona la torre nel 1212 e il Campanazzo nel 1453.",
+  "limits": "La campana non data la cella moderna. La scena conserva il 1201 convenzionale della bozza per il complesso."
+ },
+ {
+  "id": "enzo-restoration",
+  "source": "civic-tower",
+  "locator": "Restauri e immagine del fronte corto",
+  "observation": "Rubbiani interviene nel 1905. Il fronte corto presenta due trifore e un coronamento merlato.",
+  "limits": "La fotografia successiva al restauro non documenta lo stato del 1249."
+ },
+ {
+  "id": "vault-passages",
+  "source": "cross-vault",
+  "locator": "Descrizione del Voltone",
+  "observation": "Due strade si intersecano sotto la torre dell’Arengo.",
+  "limits": "Descrizione attuale indiretta. Né la luce né le fasi dei passaggi sono misurate."
+ },
+ {
+  "id": "bank-count",
+  "source": "bank-bays",
+  "locator": "Descrizione della facciata",
+  "observation": "La scheda conta quindici archi, due maggiori.",
+  "limits": "Conteggio divulgativo. La foto comunale orienta il ritmo senza dare le misure."
+ },
+ {
+  "id": "notaries-crown",
+  "source": "notaries-portico",
+  "locator": "Restauro del 1908 e fotografia di Giorgio Bianchi",
+  "observation": "Sei bifore ogivali sotto il coronamento a merli ghibellini. La scheda descrive la riduzione delle finestre e la copertura parziale dei merli prima del restauro.",
+  "limits": "L’assetto odierno include anche lavori novecenteschi successivi."
+ },
+ {
+  "id": "council-order",
+  "source": "communal-palace",
+  "locator": "Origini del portico, interventi cinquecenteschi e foto della piazza",
+  "observation": "Archi acuti sul lato della torre. Un portale monumentale divide il fronte. A destra si vedono bifore ogivali e in alto merli. La scheda distingue il progetto del 1547 e gli interventi di Alessi.",
+  "limits": "La fotografia contemporanea non stabilisce la cronologia delle singole finestre."
+ },
+ {
+  "id": "early-clock",
+  "source": "communal-palace",
+  "locator": "Le origini, torre di Accursio",
+  "observation": "La scheda riferisce orologio e campane al 1444.",
+  "limits": "Data diversa dal 1451 della scheda turistica. Non data il quadrante odierno."
+ },
+ {
+  "id": "clock-hands",
+  "source": "clock-change",
+  "locator": "Cronologia del 1867, evoluzione del quadrante",
+  "observation": "Una sola lancetta fino al 1868. Nel restauro del 1885–1887 si tolgono rilievi e binari del carosello.",
+  "limits": "Nessuna misura del disco. La fine del periodo a un solo indice non data tutte le parti del quadrante attuale."
+ },
+ {
+  "id": "clock-lantern",
+  "source": "clock-visit",
+  "locator": "Descrizione della sommità e foto in apertura",
+  "observation": "Lanterna a sezione ottagonale. Meccanismo del 1773 in sostituzione di quello del 1451.",
+  "limits": "Non sono datate le varie forme della lanterna."
+ },
+ {
+  "id": "cross-alignment",
+  "source": "cross-plan",
+  "locator": "Way v4 e ingresso principale node/11069149032",
+  "observation": "Anello allungato di circa 44 × 14 m con ingresso principale al centro del bordo corto nordovest [426.9, −173.3]. Il nome OSM è quello del complesso.",
+  "limits": "La way non distingue le chiese per nome. La posizione del fronte destro si deduce dal confronto fotografico."
+ },
+ {
+  "id": "cross-facade",
+  "source": "stephen-complex",
+  "locator": "Foto dalla piazza, fronte a destra della rotonda",
+  "observation": "Sul fronte a capanna si riconoscono un portale centrale, quattro luci strette, un oculo e un corpo rialzato sul fondo.",
+  "limits": "Veduta moderna. Non determina le date delle singole aperture."
+ },
+ {
+  "id": "cross-nave",
+  "source": "cross-church",
+  "locator": "Descrizione delle chiese viste dalla piazza, Crocifisso",
+  "observation": "Il Crocifisso ha una navata con capriate e presbiterio sopraelevato sulla cripta.",
+  "limits": "Le dimensioni e le date delle falde non si ricavano dal testo."
+ },
+ {
+  "id": "theatre-setback",
+  "source": "theatre-porch",
+  "locator": "Progetto di Bibiena, relazione del febbraio 1935 e descrizione dei due ordini",
+  "observation": "Prima dell’intervento il tetto in coppi copriva il portico fino alla sala. Il volume superiore novecentesco, attribuito a Rizzi, è arretrato sul filo della parete interna.",
+  "limits": "La relazione del 1935 non prova da sola la data di consegna. L’attribuzione a Ricci nella scheda regionale diverge."
+ },
+ {
+  "id": "theatre-windows",
+  "source": "portici-palazzi",
+  "locator": "Teatro, vedute dalla piazza e dalla terrazza",
+  "observation": "Finestre ad arco sopra una terrazza con balaustra, portico con colonne e archivolti, sala più alta sul retro.",
+  "limits": "Scorci prospettici. Il ritmo è regolarizzato e il numero delle luci è da verificare.",
+  "url": "https://portici.comune.bologna.it/node/174"
+ },
+ {
+  "id": "isolani-frame",
+  "source": "portici-palazzi",
+  "locator": "Casa Isolani, foto frontale del portico",
+  "observation": "Tre montanti lignei con saette, due rinforzi in laterizio interni alla fila e quattro finestre doppie in alto.",
+  "limits": "La vista attuale non fornisce la data dei rinforzi né le sezioni delle travi.",
+  "url": "https://portici.comune.bologna.it/la-serie/strada-maggiore/casa-isolani"
+ },
+ {
+  "id": "poggi-arches",
+  "source": "portici-palazzi",
+  "locator": "Palazzo Poggi, fotografia del portico",
+  "observation": "Archi collegano le colonne, con capitelli larghi.",
+  "limits": "Numero di campate e interassi non rilevati.",
+  "url": "https://portici.comune.bologna.it/la-serie/universita-e-accademia/palazzo-poggi"
+ },
+ {
+  "id": "san-francesco-photo",
+  "source": "san-francesco-view",
+  "locator": "Prima fotografia, facciata",
+  "observation": "Fronte alto con portale centrale, due lunghe luci, oculo e contrafforti.",
+  "limits": "Vista attuale. Le proporzioni sono visive."
+ },
+ {
+  "id": "san-francesco-date",
+  "source": "san-francesco-restoration",
+  "locator": "Restauro di Alfonso Rubbiani",
+  "observation": "Il restauro del fronte termina nel 1905.",
+  "limits": "Non data la sezione della navata medievale."
+ },
+ {
+  "id": "san-domenico-photo",
+  "source": "san-domenico-view",
+  "locator": "Prima fotografia, facciata",
+  "observation": "Fronte a capanna con ampio rosone sopra il portale.",
+  "limits": "Vista attuale. Le proporzioni sono visive."
+ },
+ {
+  "id": "san-domenico-date",
+  "source": "san-domenico-restoration",
+  "locator": "Restauro di Alfonso Rubbiani",
+  "observation": "La riapertura del rosone ad opera di Rubbiani è del 1909–10.",
+  "limits": "Non data la sezione della navata medievale."
+ },
+ {
+  "id": "palazzo-magnani-view",
+  "source": "salaborsa-palazzi",
+  "locator": "Foto del fronte e portico",
+  "observation": "Arcate su pilastri in pietra e finestre del piano nobile su via Zamboni.",
+  "limits": "Le fotografie pubblicate non permettono di datare ogni apertura. Passo stimato.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-magnani-53356c"
+ },
+ {
+  "id": "palazzo-hercolani-view",
+  "source": "portici-palazzi",
+  "locator": "Foto del fronte e portico",
+  "observation": "Colonne sotto archi a tutto sesto e finestre superiori incorniciate.",
+  "limits": "Le fotografie pubblicate non permettono di datare ogni apertura. Passo stimato.",
+  "url": "https://portici.comune.bologna.it/node/231"
+ },
+ {
+  "id": "davia-door",
+  "source": "salaborsa-palazzi",
+  "locator": "Palazzo Davia Bargellini, foto del portale e cartiglio",
+  "observation": "Due figure di pietra ai lati del portale sotto il balcone. Il cartiglio le data al 1658.",
+  "limits": "La luce e la profondità sono stimate. Non si ricostruiscono le figure.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-davia-bargellini-b75f08"
+ },
+ {
+  "id": "sanuti-loggia",
+  "source": "salaborsa-palazzi",
+  "locator": "Fotografie del cortile, loggiato",
+  "observation": "Due ordini di archi su colonne sottili separati da un fregio.",
+  "limits": "Non si identifica con certezza la corte nella relation.",
+  "url": "https://www.bibliotecasalaborsa.it/bolognaonline/objects/palazzo-sanuti-bevilacqua-2c4a58"
+ },
+ {
+  "id": "galluzzi-sill",
+  "source": "galluzzi-door",
+  "locator": "Ultimo paragrafo sulla porta e fotografia",
+  "observation": "La porta ad arco acuto si apre oltre sei metri da terra.",
+  "limits": "Il lato esatto, la quota della soglia e la permanenza del vano prima del 1875 non sono misurati."
+ },
+ {
+  "id": "prendiparte-crown",
+  "source": "prendiparte-view",
+  "locator": "Scorcio del coronamento dal basso",
+  "observation": "Motivo di cuspidi sotto il restringimento e strette aperture.",
+  "limits": "Si usa il dettaglio fotografico del fusto. La veduta panoramica comprende anche altre torri."
+ },
+ {
+  "id": "pepoli-street",
+  "source": "pepoli-edge",
+  "locator": "Nodi 1619068100 e 1619068176 e spigoli in comune con la way nominata",
+  "observation": "Due fasce anonime uniscono il corpo nominato alla linea continua sulla strada. Il bordo misura circa 36 m.",
+  "limits": "Identificazione ipotetica per continuità del fronte e nodi condivisi. La proprietà delle fasce non è determinata."
+ },
+ {
+  "id": "pepoli-picture",
+  "source": "pepoli-card",
+  "locator": "Vista lungo via Castiglione verso la torre",
+  "observation": "Due portali ogivali distanti tra loro sotto una linea di merli. Le aperture ai piani superiori hanno forme diverse.",
+  "limits": "Scorcio del Novecento. Le porte visibili non esauriscono il numero degli ingressi di tutte le epoche."
+ },
+ {
+  "id": "pepoli-modern-door",
+  "source": "pepoli-door",
+  "locator": "Particolare della porta ad arco acuto",
+  "observation": "Aperture ogivali sopra il portale e cornice in laterizio aggettante.",
+  "limits": "Una sola campata visibile da vicino."
+ },
+ {
+  "id": "notaries-registers",
+  "source": "notaries-portico",
+  "locator": "Fotografia frontale di Giorgio Bianchi, lato Piazza Maggiore",
+  "observation": "Quattro archi acuti nella metà sinistra verso San Petronio. Sette luci più piccole al livello intermedio, quattro a sinistra e tre a destra, sotto le sei bifore.",
+  "limits": "Il tendone copre parte delle aperture a terra. La fotografia non documenta lo stato preciso del 1908."
+ },
+ {
+  "id": "pepoli-six",
+  "source": "pepoli-iccd",
+  "locator": "Notizie storico-critiche, civici 6 e 6 bis",
+  "observation": "Il 6 ha un portale acuto. Al 6 bis il carraio a tutto sesto ha ancora sopra una finestra del mezzanino, poi chiusa per rialzare il varco. Il cancello ligneo a due battenti è del 1922.",
+  "limits": "Data del rialzo ignota. Il faldone BO M 125 citato nella scheda non è stato consultato. Lettura del testo indicizzato, senza esame della stampa originale."
+ },
+ {
+  "id": "pepoli-numbers",
+  "source": "pepoli-edge",
+  "locator": "OSM, nodi 1704580385 e 1704582471 e ways 148845066 e 148845062",
+  "observation": "Il 6 e il 6/2 sono circa 14 m l’uno dall’altro a ridosso delle due fasce. Le fasce non hanno nome.",
+  "limits": "Il 6/2 è solo un indizio per collocare il 6 bis. Le particelle e gli assi dei portali restano da verificare.",
+  "url": "https://www.openstreetmap.org/node/1704582471"
+ },
+ {
+  "id": "enzo-yard",
+  "source": "civic-tower",
+  "locator": "Ultimi paragrafi e fotografia da Piazza del Nettuno",
+  "observation": "Il restauro dal 1905 al 1913 elimina il Palazzo della Rota e recupera la corte, chiusa da un muro ricostruito. In foto tre arcate aperte sopra il muro, accanto alla testata con trifore.",
+  "limits": "Il testo non data le singole arcate. La fotografia mostra anche il corpo adiacente."
+ },
+ {
+  "id": "poggi-lights",
+  "source": "poggi-print",
+  "locator": "Fronte sulla strada, sopra le arcate",
+  "observation": "Una fascia marcapiano sostiene finestre rettangolari con coronamenti aggettanti. Ai lati dell’asse centrale si distinguono emblemi e luci minori sotto il tetto.",
+  "limits": "Veduta prospettica incompleta ai margini. Numero totale degli assi e data puntuale ignoti."
+ },
+ {
+  "id": "stephen-order",
+  "source": "stephen-layout",
+  "locator": "Descrizione iniziale e ricostruzione romanica",
+  "observation": "Dal Crocifisso si passa a sinistra al Santo Sepolcro ottagonale con cupola e alla chiesa dei Santi Vitale e Agricola. Il riassetto romanico è riferito alla metà del XII secolo.",
+  "limits": "La sequenza identifica le chiese senza fornire dimensioni."
+ },
+ {
+  "id": "stephen-square",
+  "source": "stephen-photo",
+  "locator": "Notizie storico-critiche, sagrato",
+  "observation": "Santi Vitale e Agricola a sinistra, Sepolcro al centro. La campagna di Faccioli interessa le due chiese e poi il Crocifisso fino al 1895 circa.",
+  "limits": "Termine approssimativo per l’insieme. Nessuna data singola dei prospetti."
+ },
+ {
+  "id": "sepulchre-plan",
+  "source": "stephen-plans",
+  "locator": "Way 148848170 v8",
+  "observation": "Pianta poligonale fra Crocifisso e protomartiri, larga circa 21 m.",
+  "limits": "Perimetro odierno, errore di registrazione storico ignoto."
+ },
+ {
+  "id": "martyrs-plan",
+  "source": "stephen-plans",
+  "locator": "Way 1192619248 v2",
+  "observation": "Corpo allungato con abside e fronte largo circa 11 m orientato verso il sagrato.",
+  "limits": "Perimetro odierno, errore di registrazione storico ignoto.",
+  "url": "https://www.openstreetmap.org/way/1192619248"
+ },
+ {
+  "id": "enzo-west",
+  "source": "enzo-nettuno",
+  "locator": "Prima veduta, dalla piazza con la torre dietro il loggiato",
+  "observation": "Due trifore sulla testata merlata a sinistra delle tre arcate. Sotto le trifore tre luci e più in basso quattro aperture. Un portale acuto è visibile nel muro della corte.",
+  "limits": "L’allineamento dei due tratti è riferito al profilo OSM attuale. Proporzioni grafiche."
+ },
+ {
+  "id": "alessi-entry",
+  "source": "council-cartiglio",
+  "locator": "Cartiglio, facciata e portale",
+  "observation": "Alessi è associato al portale nel 1550–55, poi modificato da Tibaldi. La statua di Gregorio XIII di Menganti è riferita al 1576–80.",
+  "limits": "Il cartiglio non data separatamente l’edicola."
+ },
+ {
+  "id": "tribune-view",
+  "source": "council-view",
+  "locator": "Veduta dalla piazza, fra torre e bifore",
+  "observation": "Nicchia tra sostegni aggettanti con timpano curvo. Sopra le bifore si distingue un registro di piccole luci.",
+  "limits": "Veduta obliqua. Non si misurano le profondità."
+ },
+ {
+  "id": "pepoli-parcel",
+  "source": "sit-civici",
+  "locator": "Via Castiglione, codfab 26576, foglio 203 particella 15",
+  "observation": "Civici 6 e 6/2 sullo stesso edificio, a circa 13,9 m. In coordinate locali circa (262,4, −116,1) e (261,5, −130). Il civico 8 appartiene a un altro fabbricato.",
+  "limits": "La chiave moderna non documenta la storia della numerazione."
+ },
+ {
+  "id": "pepoli-flush",
+  "source": "sit-edifici",
+  "locator": "Edificio 26576, bordo occidentale della particella 15",
+  "observation": "Il margine dal punto (262,7, −103,1) al punto (259,6, −139,1) è continuo e lungo circa 36 m. Le due fasce OSM ricadono lungo questo fronte.",
+  "limits": "Gli spigoli corrispondenti differiscono di circa 3,3 m da OSM. Si registra soltanto il bordo sulla strada, mantenendo il retro della way nominata."
+ },
+ {
+  "id": "pepoli-series",
+  "source": "pepoli-civic-history",
+  "locator": "Titolo e cartiglio",
+  "observation": "La sequenza moderna include 6 e 6/2 nel complesso Pepoli prima del numero 8.",
+  "limits": "Manca una tavola ufficiale di conversione tra 6 bis e 6/2."
+ },
+ {
+  "id": "merchants-sitting",
+  "source": "merchants-court",
+  "locator": "Apertura, udienza del 9 gennaio 1391",
+  "observation": "Il tribunale si era insediato nella loggia superiore nuova.",
+  "limits": "L’uso prova la presenza della loggia, senza datare la conclusione di ogni opera."
+ },
+ {
+  "id": "merchants-elevation",
+  "source": "merchants-hall",
+  "locator": "Testo e fotografia della facciata",
+  "observation": "Avvio nel 1384, due arcate acute su pilastri compositi, due bifore, balcone centrale aggettante e merli. Restauri nel 1887 e nel 1949.",
+  "limits": "La fotografia successiva agli interventi orienta la lettura del fronte. Non si separano restauri e parti originarie."
+ },
+ {
+  "id": "merchants-parcel",
+  "source": "sit-edifici",
+  "locator": "Foglio 189, particella 369, edificio 25552",
+  "observation": "Il fronte sullo slargo misura circa 14,7 m. Nel confronto con la way 148845016 v4 lo scarto fra spigoli è di circa 2 m.",
+  "limits": "Si isola il corpo della loggia fra lo slargo e il primo rientro. Il resto della particella comprende murature non distinte."
+ },
+ {
+  "id": "library-court",
+  "source": "library-history",
+  "locator": "Descrizione iniziale e fotografia del cortile",
+  "observation": "Trenta arcate lungo la strada e due ordini di logge attorno alla corte. Nella fotografia il registro superiore è vetrato.",
+  "limits": "La fotografia non data le vetrate. Il conteggio delle campate interne rimane ipotetico."
+ },
+ {
+  "id": "library-parcel",
+  "source": "sit-edifici",
+  "locator": "Fabbricato 26746, foglio 202 mappale 11, anello esterno e terzo vuoto",
+  "observation": "Il fronte occidentale è lungo circa 140 m. Il cortile maggiore misura circa 19,5 per 20,5 m. Riscontro con la way interna 149034803 della relazione OSM 2010436.",
+  "limits": "Spigoli della corte sfalsati di circa 3 m fra le due cartografie. Il piano di confronto segue la particella comunale semplificata, senza le irregolarità delle ali secondarie."
+ },
+ {
+  "id": "lame-arch",
+  "source": "lame-gate",
+  "locator": "Testo e fotografia della porta",
+  "observation": "Fra il 1674 e il 1677 il cassero medievale fu demolito e la porta rinnovata. La fotografia mostra un fornice con profili sporgenti e cornice orizzontale.",
+  "limits": "Sagoma OSM way 848097941 v3 di circa 12,4 per 13,6 m. Quota e luce stimate. Orientamento del fornice approssimato."
+ },
+ {
+  "id": "castiglione-arch",
+  "source": "brighetti-castiglione",
+  "locator": "Fotografia e note",
+  "observation": "La strada attraversa il fornice inferiore. Due aperture sovrapposte e una fascia di piccole luci si leggono sotto la gronda. L’arco a destra appartiene a Casa Bolognesi.",
+  "limits": "La posizione deriva dalla way OSM 845479147. Le case addossate, il voltone contiguo e gli interventi del dopoguerra restano da distinguere."
+ },
+ {
+  "id": "market-map",
+  "source": "market-study",
+  "locator": "Pagina 214, figure 9 e 10, tabella e didascalia",
+  "observation": "Schizzo e fotografia del 1914 orientano la sequenza Artenisi, troncone Guidozagni, Riccadonna. La tabella propone lati arrotondati di 8 per 8 e 5 per 6 metri e 16 metri per il troncone Guidozagni.",
+  "limits": "Lo schema non è catastale. La cronologia aggregata 1912–1918 contrasta con le demolizioni documentate nel 1919. La quota del troncone non definisce una pianta."
+ },
+ {
+  "id": "neptune-scale",
+  "source": "neptune-survey",
+  "locator": "Rilievo della fontana, pagina 3",
+  "observation": "Base di circa 7,40 m, altezza complessiva 9 m, di cui gli ultimi 4 comprendono figura e tridente.",
+  "limits": "Quote generali arrotondate. Nessuna coordinata della scansione utilizzata."
+ },
+ {
+  "id": "neptune-stance",
+  "source": "neptune-square",
+  "locator": "Prima fotografia, vista dal basso",
+  "observation": "Il dio regge il tridente con la destra, distende la sinistra e solleva un piede. Quattro putti circondano la sommità del piedistallo.",
+  "limits": "Lo scorcio non consente una restituzione scultorea o la misura delle singole figure."
+ },
+ {
+  "id": "library-glazing",
+  "source": "cortile-borghi",
+  "locator": "Ala del teatro, ordine alto",
+  "observation": "Sotto la torretta con orologio si distinguono archi vetrati, traverso all’imposta, marcapiano e cornici aggettanti.",
+  "limits": "Veduta parziale del 2007. Data di posa e uniformità sulle altre ali da verificare."
+ },
+ {
+  "id": "pepoli-photo-arches",
+  "source": "pepoli-iccd",
+  "locator": "ICCD 0800675969, datazione del positivo e notizie storico-critiche sui numeri 6 e 6 bis",
+  "observation": "Il positivo, successivo al 1891 e datato entro il 1910 circa, documenta il portale acuto del 6 e il carraio a tutto sesto del 6 bis. Sopra il carraio è ancora visibile una finestra.",
+  "limits": "Lettura della scheda indicizzata. Anno dello scatto, apertura dei due varchi e successivo rialzo del carraio ignoti. Non è accertata la corrispondenza fra 6 bis e 6/2."
  }
 ]

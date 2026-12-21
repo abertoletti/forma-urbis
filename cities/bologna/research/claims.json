@@ -1740,5 +1740,2326 @@
   },
   "category": "history",
   "precisionNote": "Anno finale dell'intervallo, senza la scheda che scambia Reginaldo e Domenico"
+ },
+ {
+  "id": "c-prendiparte-presenza",
+  "subject": "prendiparte",
+  "property": "presence-start",
+  "value": 1200,
+  "precision": "conventional",
+  "evidence": [
+   "welcome-prendiparte-testo",
+   "wiki-prendiparte-testo",
+   "gozz-altre-anteriori"
+  ],
+  "opposing": [],
+  "rationale": "Le fonti lette danno solo il XII secolo o la sua seconda metà. Il 1200 è l'ultimo anno del periodo e non una data di costruzione, come per le altre torri di questo pacchetto.",
+  "uncertainty": {
+   "year": [
+    1101,
+    1200
+   ]
+  },
+  "title": "Presenza della torre Prendiparte",
+  "dating": {
+   "label": "XII secolo, disegnata dal 1200",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale, ultimo del secolo indicato"
+ },
+ {
+  "id": "c-prendiparte-altezza",
+  "subject": "prendiparte",
+  "property": "height",
+  "value": 58.5,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-prendiparte-misure"
+  ],
+  "opposing": [
+   "welcome-prendiparte-testo",
+   "wiki-prendiparte-testo"
+  ],
+  "rationale": "Gozzadini ricava circa 58,5 metri dal conto dei ponti e spiega come. Welcome dà 60 metri e Wikipedia 59,50, senza un rilievo citato. Si usa la sola quota con un metodo dichiarato, senza media.",
+  "title": "Altezza della torre Prendiparte",
+  "category": "history",
+  "precisionNote": "Calcolo ottocentesco sui ponti, non un rilievo"
+ },
+ {
+  "id": "c-prendiparte-carcere",
+  "subject": "prendiparte",
+  "property": "event",
+  "value": 1751,
+  "precision": "documented",
+  "evidence": [
+   "gozz-prendiparte-carcere",
+   "welcome-prendiparte-testo"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini e Welcome datano al 1751 l'uso della torre come carcere arcivescovile. Gozzadini lo fa finire nel 1796.",
+  "title": "La torre diventa carcere",
+  "dating": {
+   "label": "1751",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde in due testi, atto non aperto"
+ },
+ {
+  "id": "c-azzoguidi-presenza",
+  "subject": "azzoguidi",
+  "property": "presence-start",
+  "value": 1200,
+  "precision": "conventional",
+  "evidence": [
+   "wiki-azzoguidi-testo",
+   "gozz-altre-anteriori"
+  ],
+  "opposing": [],
+  "rationale": "La seconda metà del XII secolo è indicata senza un documento. Gozzadini la ritiene anteriore alla torre dei Galluzzi. Il 1200 chiude il periodo e non data il cantiere.",
+  "uncertainty": {
+   "year": [
+    1151,
+    1200
+   ]
+  },
+  "title": "Presenza della torre Azzoguidi",
+  "dating": {
+   "label": "Seconda metà del XII secolo, disegnata dal 1200",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale, ultimo del periodo indicato"
+ },
+ {
+  "id": "c-azzoguidi-altezza",
+  "subject": "azzoguidi",
+  "property": "height",
+  "value": 61,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-azzoguidi-misure",
+   "wiki-azzoguidi-testo"
+  ],
+  "opposing": [],
+  "rationale": "Il valore corrente di 61 metri coincide con quello che Gozzadini ricava dal conto dei ponti e definisce approssimativo.",
+  "title": "Altezza della torre Azzoguidi",
+  "category": "history",
+  "precisionNote": "Calcolo ottocentesco sui ponti, ripetuto oggi"
+ },
+ {
+  "id": "c-azzoguidi-1486",
+  "subject": "azzoguidi",
+  "property": "event",
+  "value": 1486,
+  "precision": "documented",
+  "evidence": [
+   "gozz-azzoguidi-1486"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini riferisce la vendita del 1486 a Lippo Muzzarelli per 308 lire.",
+  "title": "Vendita ai Muzzarelli",
+  "dating": {
+   "label": "1486",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Atto letto di seconda mano, non aperto"
+ },
+ {
+  "id": "c-galluzzi-presenza",
+  "subject": "galluzzi",
+  "property": "presence-start",
+  "value": 1257,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-griffoni-1257",
+   "gozz-galluzzi-1268"
+  ],
+  "opposing": [
+   "gozz-savioli-1257"
+  ],
+  "rationale": "Griffoni colloca nel 1257 sia l'inizio sia trenta ponti della torre. Savioli pensa che i lavori siano stati fermati. Un atto del 1268 nomina la torre nuova, quindi a quella data c'era. Non si disegna un cantiere.",
+  "uncertainty": {
+   "year": [
+    1257,
+    1268
+   ]
+  },
+  "title": "Costruzione della torre Galluzzi",
+  "dating": {
+   "label": "1257, secondo Griffoni",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di un cronista posteriore, con un atto del 1268 come termine"
+ },
+ {
+  "id": "c-galluzzi-1268",
+  "subject": "galluzzi",
+  "property": "attestation",
+  "value": 1268,
+  "precision": "documented",
+  "evidence": [
+   "gozz-galluzzi-1268"
+  ],
+  "opposing": [],
+  "rationale": "L'atto del 1268 distingue la torre nuova dalla torre vecchia dei Galluzzi.",
+  "title": "La «torre nuova» in un atto",
+  "dating": {
+   "label": "1268",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Atto letto di seconda mano, non aperto"
+ },
+ {
+  "id": "c-galluzzi-altezza",
+  "subject": "galluzzi",
+  "property": "height",
+  "value": 30,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-galluzzi-misure",
+   "osm-tre-torri"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini calcola 30 metri per la torre già mozzata, a ventitré ponti. I trenta ponti riferiti da Griffoni indicano una torre più alta, ma né la quota né l'anno del taglio sono documentati: qui i 30 metri valgono in ogni anno.",
+  "title": "Altezza della torre Galluzzi",
+  "category": "history",
+  "precisionNote": "Quota della torre mozzata, usata anche prima del taglio"
+ },
+ {
+  "id": "c-artenisi-1141",
+  "subject": "artenisi",
+  "property": "presence-start",
+  "value": 1141,
+  "precision": "estimated",
+  "evidence": [
+   "gozz-artenisi-1141"
+  ],
+  "opposing": [],
+  "rationale": "Il 1141 viene da Ghirardacci, seguito da Alidosi, ed è riferito da Gozzadini. Nessun atto lo conferma. Gozzadini identifica quella torre con il troncone di via Giubbonerie.",
+  "title": "Costruzione della torre Artenisi",
+  "dating": {
+   "label": "1141, secondo Ghirardacci",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno di storici posteriori"
+ },
+ {
+  "id": "c-artenisi-1201",
+  "subject": "artenisi",
+  "property": "event",
+  "value": 1201,
+  "precision": "documented",
+  "evidence": [
+   "gozz-artenisi-1201"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini data al 7 maggio 1201 il crollo di gran parte della torre e cita in nota più cronache. La quota prima e dopo il crollo non è indicata.",
+  "title": "Crollo della torre Artenisi",
+  "dating": {
+   "label": "7 maggio 1201",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Cronache lette di seconda mano, non aperte"
+ },
+ {
+  "id": "c-artenisi-altezza",
+  "subject": "artenisi",
+  "property": "height",
+  "value": 23,
+  "precision": "documented",
+  "evidence": [
+   "gozz-artenisi-misure"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini misura quasi 23 metri per il troncone. È la quota ottocentesca: prima del crollo del 1201 la torre doveva essere più alta.",
+  "title": "Altezza del troncone Artenisi",
+  "category": "history",
+  "precisionNote": "«Quasi 23 metri» nel testo del 1875"
+ },
+ {
+  "id": "c-artenisi-1919",
+  "subject": "artenisi",
+  "property": "demolition",
+  "value": 1919,
+  "precision": "documented",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "wiki-torri-1917"
+  ],
+  "rationale": "Il telegramma del 20 gennaio 1919 dice iniziata quella mattina la demolizione. Salaborsa la chiude entro il marzo 1919. La didascalia di Wikipedia, 1917-18, non ha una nota.",
+  "title": "Demolizione della torre Artenisi",
+  "dating": {
+   "label": "Dal 20 gennaio 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio in un telegramma citato da un catalogo"
+ },
+ {
+  "id": "c-artenisi-1916",
+  "subject": "artenisi",
+  "property": "event",
+  "value": 1916,
+  "precision": "estimated",
+  "evidence": [
+   "iccd-isolamento-1916",
+   "sala-torri-1919"
+  ],
+  "opposing": [],
+  "rationale": "Nell'autunno-inverno del 1916 furono demolite le case attorno alle torri, che restarono isolate fino all'abbattimento.",
+  "title": "Le torri isolate dalle case",
+  "dating": {
+   "label": "Autunno-inverno 1916",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Datazione del catalogatore delle fotografie"
+ },
+ {
+  "id": "c-riccadonna-1268",
+  "subject": "riccadonna",
+  "property": "presence-start",
+  "value": 1268,
+  "precision": "conventional",
+  "evidence": [
+   "gozz-riccadonna-1268"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1268 la torre è già proprietà degli eredi di Buvalello Riccadonna. Il 1268 è il primo anno in cui è attestata, non quello della costruzione, che è anteriore e ignota.",
+  "title": "Prima attestazione della torre Riccadonna",
+  "dating": {
+   "label": "Attestata nel 1268",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Prima attestazione, usata come inizio della presenza"
+ },
+ {
+  "id": "c-riccadonna-altezza",
+  "subject": "riccadonna",
+  "property": "height",
+  "value": 25,
+  "precision": "documented",
+  "evidence": [
+   "gozz-riccadonna-misure"
+  ],
+  "opposing": [],
+  "rationale": "Gozzadini dà 25 metri «attualmente», per la torre della casa n. 69 che identifica con quella dei Riccadonna.",
+  "title": "Altezza della torre Riccadonna",
+  "category": "history",
+  "precisionNote": "Misura del 1875, usata in ogni anno"
+ },
+ {
+  "id": "c-riccadonna-1919",
+  "subject": "riccadonna",
+  "property": "demolition",
+  "value": 1919,
+  "precision": "documented",
+  "evidence": [
+   "iccd-telegramma-1919",
+   "iccd-macerie-1919",
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "wiki-torri-1917"
+  ],
+  "rationale": "La delibera è del gennaio 1919 e Salaborsa dice la torre demolita entro marzo. Il telegramma del 20 gennaio nomina la sola Artenisi. La didascalia di Wikipedia dice 1917-18, senza una nota.",
+  "title": "Demolizione della torre Riccadonna",
+  "dating": {
+   "label": "Fra gennaio e marzo 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde in due schede"
+ },
+ {
+  "id": "c-guidozagni-1270",
+  "subject": "guidozagni",
+  "property": "presence-start",
+  "value": 1270,
+  "precision": "conventional",
+  "evidence": [
+   "gozz-guidozagni-1270",
+   "gozz-guidozagni-avanzo"
+  ],
+  "opposing": [],
+  "rationale": "Nel 1270 due torri dei Guidozagni in Porta Ravegnana sono già in piedi. Il 1270 è la prima attestazione letta e non la costruzione. Che l'avanzo demolito nel Novecento sia una delle due è, per Gozzadini, solo possibile.",
+  "title": "Prima attestazione delle torri Guidozagni",
+  "dating": {
+   "label": "Attestate nel 1270",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Prima attestazione, usata come inizio della presenza"
+ },
+ {
+  "id": "c-guidozagni-1917",
+  "subject": "guidozagni",
+  "property": "demolition",
+  "value": 1917,
+  "precision": "estimated",
+  "evidence": [
+   "sala-torri-1919"
+  ],
+  "opposing": [
+   "iccd-telegramma-1919"
+  ],
+  "rationale": "Salaborsa dà mese e anno, aprile 1917, e distingue questa torre dalle altre due. La scheda ICCD la mette invece fra le tre scomparse dopo la delibera del gennaio 1919 e riserva il 1917 alla torre Tantidenari. Si usa la notizia più precisa e si registra il conflitto.",
+  "uncertainty": {
+   "year": [
+    1917,
+    1919
+   ]
+  },
+  "title": "Demolizione della torre Guidozagni",
+  "dating": {
+   "label": "Aprile 1917, oppure 1919",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Due fonti in disaccordo, nessuna media"
+ },
+ {
+  "id": "c-domus-1460",
+  "subject": "domus-bentivoglio",
+  "property": "work-start",
+  "value": 1460,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1460",
+   "antonelli-domus-1460",
+   "dbi-pagno-domus"
+  ],
+  "opposing": [],
+  "rationale": "Nadi, che lavorò al cantiere, data l'inizio dello scavo al 12 marzo e la prima pietra al 24 aprile 1460. Antonelli conferma l'anno. La fine non è documentata: nel 1475 il palazzo era ancora incompiuto.",
+  "title": "Inizio della Domus Magna dei Bentivoglio",
+  "dating": {
+   "label": "Marzo-aprile 1460",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Diario di un muratore del cantiere, letto in trascrizione"
+ },
+ {
+  "id": "c-domus-1475",
+  "subject": "domus-bentivoglio",
+  "property": "attestation",
+  "value": 1475,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1475",
+   "antonelli-domus-1475"
+  ],
+  "opposing": [],
+  "rationale": "La transazione del 23 febbraio 1475 nomina il palazzo e lo dice non ancora finito.",
+  "title": "Il palazzo è ancora incompiuto",
+  "dating": {
+   "label": "23 febbraio 1475",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Atto riferito da due autori, non aperto"
+ },
+ {
+  "id": "c-domus-1507",
+  "subject": "domus-bentivoglio",
+  "property": "demolition",
+  "value": 1507,
+  "precision": "documented",
+  "evidence": [
+   "guid-domus-1507",
+   "antonelli-domus-1507",
+   "dbi-pagno-domus"
+  ],
+  "opposing": [],
+  "rationale": "La distruzione comincia il 3 maggio 1507 e ai primi di giugno restano solo pochi avanzi. In scena il volume esce per intero nel 1507.",
+  "title": "Distruzione della Domus Magna",
+  "dating": {
+   "label": "Dal 3 maggio 1507",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Giorno concorde in più testi"
+ },
+ {
+  "id": "c-domus-guasto",
+  "subject": "domus-bentivoglio",
+  "property": "length",
+  "value": 156,
+  "precision": "estimated",
+  "evidence": [
+   "guid-domus-misure",
+   "osm-guasto"
+  ],
+  "opposing": [],
+  "rationale": "Guidicini dà al Guasto 194 per 410 piedi. Con il piede bolognese di 0,38 metri sono circa 74 per 156 metri. L'isolato di oggi è profondo circa 150 metri ma più stretto: la massa in scena segue le strade di oggi e copre circa 0,8 ettari, contro 1,1 del rettangolo di Guidicini.",
+  "title": "Misura del Guasto dei Bentivoglio",
+  "category": "history",
+  "precisionNote": "Lunghezza convertita da 410 piedi bolognesi"
+ },
+ {
+  "id": "c-teatro-cantiere",
+  "subject": "teatro-comunale",
+  "property": "constructionPeriod",
+  "value": [
+   1756,
+   1763
+  ],
+  "precision": "documented",
+  "evidence": [
+   "regione-teatro-1756",
+   "guid-teatro-1756"
+  ],
+  "opposing": [
+   "cartiglio-teatro"
+  ],
+  "rationale": "La scheda regionale e Guidicini collocano l'inizio nella primavera del 1756, con acquisto del suolo e nome del capomastro. L'inaugurazione è del 14 maggio 1763. Il 1750 del cartiglio precede l'acquisto del suolo e resta isolato.",
+  "title": "Costruzione del Teatro Comunale",
+  "dating": {
+   "label": "1756–1763",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Dall'inizio della fabbrica all'inaugurazione"
+ },
+ {
+  "id": "c-teatro-facciata",
+  "subject": "teatro-comunale",
+  "property": "event",
+  "value": 1936,
+  "precision": "estimated",
+  "evidence": [
+   "regione-teatro-facciata",
+   "portici-teatro"
+  ],
+  "opposing": [
+   "cartiglio-teatro"
+  ],
+  "rationale": "La scheda regionale data il completamento della facciata al 1935-1936, il cartiglio al 1935-37. Si usa la fine dell'intervallo della scheda di catalogo.",
+  "uncertainty": {
+   "year": [
+    1935,
+    1937
+   ]
+  },
+  "title": "Completamento della facciata del teatro",
+  "dating": {
+   "label": "1935–1936",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fine dei lavori discussa, fra due anni vicini"
+ },
+ {
+  "id": "c-pepoli-1344",
+  "subject": "pepoli-vecchio",
+  "property": "work-start",
+  "value": 1344,
+  "precision": "estimated",
+  "evidence": [
+   "cartiglio-pepoli",
+   "wiki-pepoli-1344"
+  ],
+  "opposing": [
+   "gozz-pepoli-1345"
+  ],
+  "rationale": "Il cartiglio del Comune e Wikipedia datano al 1344 l'inizio del palazzo di Taddeo Pepoli. Gozzadini scrive 1345. Nessuno dei tre cita un atto: si usa la data del Comune e si registra il conflitto. Il complesso è cresciuto fino al Settecento, quindi l'anello intero è un'approssimazione.",
+  "uncertainty": {
+   "year": [
+    1344,
+    1345
+   ]
+  },
+  "title": "Palazzo di Taddeo Pepoli",
+  "dating": {
+   "label": "Dal 1344, oppure dal 1345",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Tre testi, due anni vicini, nessun atto"
+ },
+ {
+  "id": "c-pepoli-2012",
+  "subject": "pepoli-vecchio",
+  "property": "event",
+  "value": 2012,
+  "precision": "documented",
+  "evidence": [
+   "sala-pepoli-2012",
+   "wiki-pepoli-1344"
+  ],
+  "opposing": [],
+  "rationale": "Il 28 gennaio 2012 apre il Museo della Storia di Bologna.",
+  "title": "Apre il Museo della Storia di Bologna",
+  "dating": {
+   "label": "28 gennaio 2012",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Giorno indicato dalla biblioteca"
+ },
+ {
+  "id": "c-isolani-presenza",
+  "subject": "casa-isolani",
+  "property": "presence-start",
+  "value": 1300,
+  "precision": "conventional",
+  "evidence": [
+   "sala-isolani",
+   "portici-isolani"
+  ],
+  "opposing": [],
+  "rationale": "Le fonti danno solo il XIII secolo. Il 1300 è l'ultimo anno del secolo e non una data di costruzione. La prima notizia con un anno letta qui è del 1374.",
+  "uncertainty": {
+   "year": [
+    1201,
+    1300
+   ]
+  },
+  "title": "Presenza di Casa Isolani",
+  "dating": {
+   "label": "XIII secolo, disegnata dal 1300",
+   "granularity": "period"
+  },
+  "category": "history",
+  "precisionNote": "Anno convenzionale, ultimo del secolo indicato"
+ },
+ {
+  "id": "c-isolani-1877",
+  "subject": "casa-isolani",
+  "property": "event",
+  "value": 1877,
+  "precision": "documented",
+  "evidence": [
+   "sala-isolani-1877",
+   "sala-isolani",
+   "portici-isolani"
+  ],
+  "opposing": [],
+  "rationale": "Raffaele Faccioli restaura la casa nel 1877. La facciata di oggi dipende da quell'intervento.",
+  "title": "Restauro di Casa Isolani",
+  "dating": {
+   "label": "1877",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno della cronologia della biblioteca"
+ },
+ {
+  "id": "c-bevilacqua-1477",
+  "subject": "sanuti-bevilacqua",
+  "property": "work-start",
+  "value": 1477,
+  "precision": "estimated",
+  "evidence": [
+   "sala-bevilacqua"
+  ],
+  "opposing": [],
+  "rationale": "La scheda data l'inizio al 1477. Guidicini conferma che alla morte di Sanuti, nel 1482, il palazzo era imperfetto, ma non dà l'anno di avvio.",
+  "title": "Inizio di Palazzo Sanuti",
+  "dating": {
+   "label": "Dal 1477",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Una sola fonte per l'anno di inizio"
+ },
+ {
+  "id": "c-bevilacqua-1484",
+  "subject": "sanuti-bevilacqua",
+  "property": "event",
+  "value": 1484,
+  "precision": "documented",
+  "evidence": [
+   "guid-bevilacqua-1484",
+   "sala-bevilacqua"
+  ],
+  "opposing": [],
+  "rationale": "Nicolosa Castellani, vedova Sanuti, dona il palazzo a Giovanni II Bentivoglio con rogito del 21 aprile 1484.",
+  "title": "Il palazzo passa a Giovanni II Bentivoglio",
+  "dating": {
+   "label": "21 aprile 1484",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Rogito riferito da un erudito, non aperto"
+ },
+ {
+  "id": "c-bevilacqua-1547",
+  "subject": "sanuti-bevilacqua",
+  "property": "event",
+  "value": 1547,
+  "precision": "documented",
+  "evidence": [
+   "guid-bevilacqua-1547",
+   "sala-bevilacqua"
+  ],
+  "opposing": [],
+  "rationale": "Il Concilio di Trento, trasferito a Bologna, tiene qui sue sessioni. La prima è del 21 aprile 1547.",
+  "title": "Sessioni del Concilio di Trento",
+  "dating": {
+   "label": "21 aprile 1547",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Giorno indicato da una sola fonte"
+ },
+ {
+  "id": "c-ghisilardi-cantiere",
+  "subject": "ghisilardi-fava",
+  "property": "constructionPeriod",
+  "value": [
+   1484,
+   1491
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "portici-ghisilardi",
+   "wiki-ghisilardi"
+  ],
+  "opposing": [
+   "sala-ghisilardi"
+  ],
+  "rationale": "La scheda dei Portici, che rinvia a uno studio del 2021, e Wikipedia danno 1484-1491. Salaborsa parte dal 1483, senza una data finale. Si usa l'intervallo completo.",
+  "title": "Costruzione di Palazzo Ghisilardi",
+  "dating": {
+   "label": "1484–1491",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio discusso, 1483 oppure 1484"
+ },
+ {
+  "id": "c-ghisilardi-1915",
+  "subject": "ghisilardi-fava",
+  "property": "event",
+  "value": 1915,
+  "precision": "documented",
+  "evidence": [
+   "portici-ghisilardi"
+  ],
+  "opposing": [],
+  "rationale": "La facciata è restaurata nel 1915 e le bifore sono rifatte sul modello dell'unica conservata.",
+  "title": "Restauro della facciata",
+  "dating": {
+   "label": "1915",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno della scheda comunale"
+ },
+ {
+  "id": "c-fantuzzi-1521",
+  "subject": "palazzo-fantuzzi",
+  "property": "work-start",
+  "value": 1521,
+  "precision": "estimated",
+  "evidence": [
+   "sala-fantuzzi",
+   "wiki-fantuzzi"
+  ],
+  "opposing": [
+   "guid-fantuzzi"
+  ],
+  "rationale": "Due testi datano al 1521 l'inizio della facciata. Guidicini mostra che la fabbrica era in corso già nel testamento del 16 gennaio 1521 e che il suolo pubblico fu concesso nel 1517. La fine non è certa.",
+  "uncertainty": {
+   "year": [
+    1517,
+    1521
+   ]
+  },
+  "title": "Palazzo Fantuzzi in costruzione",
+  "dating": {
+   "label": "Dal 1521, forse dal 1517",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno della facciata; il suolo è concesso prima"
+ },
+ {
+  "id": "c-fantuzzi-1680",
+  "subject": "palazzo-fantuzzi",
+  "property": "event",
+  "value": 1680,
+  "precision": "documented",
+  "evidence": [
+   "sala-fantuzzi"
+  ],
+  "opposing": [],
+  "rationale": "Lo scalone monumentale di Paolo Canali è datato 1680.",
+  "title": "Scalone di Paolo Canali",
+  "dating": {
+   "label": "1680",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Una sola fonte breve"
+ },
+ {
+  "id": "c-poggi-cantiere",
+  "subject": "palazzo-poggi",
+  "property": "constructionPeriod",
+  "value": [
+   1549,
+   1560
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "guid-poggi",
+   "wiki-poggi"
+  ],
+  "opposing": [
+   "sala-poggi",
+   "portici-poggi"
+  ],
+  "rationale": "Nel febbraio 1549 si concede il suolo per il portico. Nell'agosto 1560 l'erede sta ancora finendo la fabbrica, quindi il 1556 di Salaborsa, anno della morte del cardinale, è troppo presto. I Portici scrivono che il palazzo non fu completato.",
+  "title": "Costruzione di Palazzo Poggi",
+  "dating": {
+   "label": "1549–1560",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fine stimata su una vendita di marmi del cantiere"
+ },
+ {
+  "id": "c-poggi-1711",
+  "subject": "palazzo-poggi",
+  "property": "event",
+  "value": 1711,
+  "precision": "documented",
+  "evidence": [
+   "guid-poggi",
+   "sala-poggi"
+  ],
+  "opposing": [],
+  "rationale": "Il 5 dicembre 1711 il palazzo è acquistato per l'Istituto delle Scienze. La torre dell'osservatorio, 1712-25, non è disegnata a parte.",
+  "title": "Il palazzo diventa Istituto delle Scienze",
+  "dating": {
+   "label": "5 dicembre 1711",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Rogito riferito da un erudito, non aperto"
+ },
+ {
+  "id": "c-banchi-1407",
+  "subject": "palazzo-banchi",
+  "property": "event",
+  "value": 1407,
+  "precision": "documented",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi"
+  ],
+  "opposing": [
+   "sala-banchi"
+  ],
+  "rationale": "Il primo loggiato è avviato il 7 dicembre 1407 e finito nel 1412. Salaborsa lo dice tardo trecentesco. Non ha una pianta propria e non è disegnato.",
+  "title": "Primo portico dei Banchi",
+  "dating": {
+   "label": "7 dicembre 1407",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Inizio del loggiato poi inglobato"
+ },
+ {
+  "id": "c-banchi-cantiere",
+  "subject": "palazzo-banchi",
+  "property": "constructionPeriod",
+  "value": [
+   1565,
+   1568
+  ],
+  "precision": "documented",
+  "evidence": [
+   "guid-banchi",
+   "portici-banchi",
+   "sala-banchi"
+  ],
+  "opposing": [],
+  "rationale": "Tre testi concordano sul 1565-1568. Guidicini dà i giorni: 23 luglio 1565 e 2 settembre 1568.",
+  "title": "La facciata del Vignola",
+  "dating": {
+   "label": "1565–1568",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Intervallo concorde"
+ },
+ {
+  "id": "c-magnani-cantiere",
+  "subject": "palazzo-magnani",
+  "property": "constructionPeriod",
+  "value": [
+   1577,
+   1592
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "sala-magnani",
+   "guid-magnani",
+   "wiki-magnani"
+  ],
+  "opposing": [
+   "dbi-tibaldi-magnani"
+  ],
+  "rationale": "La licenza dell'11 gennaio 1577 parla di una casa da edificarsi e nel 1587 i lavori continuano. Il 1592 è la data di Salaborsa. Il 1576-77 del DBI può riferirsi al progetto.",
+  "title": "Costruzione di Palazzo Magnani",
+  "dating": {
+   "label": "1577–1592",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio sostenuto da una licenza, fine da una scheda"
+ },
+ {
+  "id": "c-bargellini-cantiere",
+  "subject": "davia-bargellini",
+  "property": "constructionPeriod",
+  "value": [
+   1638,
+   1658
+  ],
+  "precision": "estimated",
+  "evidence": [
+   "sala-bargellini",
+   "wiki-bargellini"
+  ],
+  "opposing": [
+   "guid-bargellini"
+  ],
+  "rationale": "Salaborsa dà inizio e fine, con committente e architetto. Guidicini scrive invece che Astorre cominciò nel 1631. Si usa l'intervallo completo e si registra il conflitto.",
+  "title": "Costruzione di Palazzo Bargellini",
+  "dating": {
+   "label": "1638–1658",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Inizio discusso, 1631 oppure 1638"
+ },
+ {
+  "id": "c-bargellini-1920",
+  "subject": "davia-bargellini",
+  "property": "event",
+  "value": 1920,
+  "precision": "estimated",
+  "evidence": [
+   "wiki-bargellini"
+  ],
+  "opposing": [],
+  "rationale": "Wikipedia data al 1920 la nascita del museo voluto da Malaguzzi Valeri.",
+  "title": "Nasce il museo",
+  "dating": {
+   "label": "1920",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Una sola fonte"
+ },
+ {
+  "id": "c-hercolani-1793",
+  "subject": "palazzo-hercolani",
+  "property": "work-start",
+  "value": 1793,
+  "precision": "documented",
+  "evidence": [
+   "portici-hercolani",
+   "sala-hercolani"
+  ],
+  "opposing": [],
+  "rationale": "Due schede datano al 1793 l'avvio del cantiere di Angelo Venturoli. Il palazzo unisce case più antiche e la fine della fabbrica non è indicata.",
+  "title": "Palazzo Hercolani di Venturoli",
+  "dating": {
+   "label": "Dal 1793",
+   "granularity": "year"
+  },
+  "category": "history",
+  "precisionNote": "Anno concorde in due schede"
+ },
+ {
+  "id": "c-hercolani-1802",
+  "subject": "palazzo-hercolani",
+  "property": "event",
+  "value": 1802,
+  "precision": "documented",
+  "evidence": [
+   "sala-hercolani"
+  ],
+  "opposing": [],
+  "rationale": "Giacomo De Maria lavora alle sculture dello scalone e del piano nobile fra la primavera del 1800 e l'autunno del 1802.",
+  "title": "Le sculture di Giacomo De Maria",
+  "dating": {
+   "label": "1800–1802",
+   "granularity": "interval"
+  },
+  "category": "history",
+  "precisionNote": "Fine del lavoro dello scultore"
+ },
+ {
+  "id": "riccadonna-recorded-1268",
+  "subject": "riccadonna",
+  "property": "attestation",
+  "value": 1268,
+  "evidence": [
+   "gozz-riccadonna-1268"
+  ],
+  "opposing": [],
+  "precision": "conventional",
+  "rationale": "È già in piedi in quell'anno. La costruzione è anteriore e senza data."
+ },
+ {
+  "id": "guidozagni-recorded-1270",
+  "subject": "guidozagni",
+  "property": "attestation",
+  "value": 1270,
+  "evidence": [
+   "gozz-guidozagni-1270",
+   "gozz-guidozagni-avanzo"
+  ],
+  "opposing": [],
+  "precision": "conventional",
+  "rationale": "Due torri della famiglia sono qui nel 1270. L'avanzo demolito nel Novecento potrebbe essere una delle due."
+ },
+ {
+  "id": "guidozagni-alignment",
+  "subject": "guidozagni",
+  "property": "position",
+  "value": [
+   261.7,
+   39.3
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Centro stimato sul mappale, senza confondere il residuo della registrazione con l’errore di identificazione."
+ },
+ {
+  "id": "artenisi-alignment",
+  "subject": "artenisi",
+  "property": "position",
+  "value": [
+   249.6,
+   37
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Centro stimato sul mappale, senza confondere il residuo della registrazione con l’errore di identificazione."
+ },
+ {
+  "id": "riccadonna-alignment",
+  "subject": "riccadonna",
+  "property": "position",
+  "value": [
+   263.3,
+   23.1
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Centro stimato sul mappale, senza confondere il residuo della registrazione con l’errore di identificazione."
+ },
+ {
+  "id": "domus-bentivoglio-site-width",
+  "subject": "domus-bentivoglio",
+  "property": "width",
+  "value": 74,
+  "evidence": [
+   "guid-domus-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "194 piedi per circa 0,38 m sul terreno della demolizione."
+ },
+ {
+  "id": "pepoli-vecchio-recorded-1400",
+  "subject": "pepoli-vecchio",
+  "property": "presence-start",
+  "value": 1400,
+  "evidence": [
+   "cartiglio-pepoli"
+  ],
+  "opposing": [],
+  "precision": "conventional",
+  "rationale": "La facciata del civico 4 risale alla fine del Trecento. Il 1400 chiude convenzionalmente il secolo. L’anello comprende aggiunte successive."
+ },
+ {
+  "id": "sanuti-bevilacqua-recorded-1484",
+  "subject": "sanuti-bevilacqua",
+  "property": "attestation",
+  "value": 1484,
+  "evidence": [
+   "guid-bevilacqua-1484",
+   "sala-bevilacqua"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Alla donazione il palazzo risulta finito secondo Guidicini. La data precisa di ultimazione resta ignota."
+ },
+ {
+  "id": "palazzo-fantuzzi-recorded-1533",
+  "subject": "palazzo-fantuzzi",
+  "property": "attestation",
+  "value": 1533,
+  "evidence": [
+   "fantuzzi-dates"
+  ],
+  "opposing": [
+   "wiki-fantuzzi"
+  ],
+  "precision": "estimated",
+  "rationale": "Presenza del fronte secondo le iscrizioni riferite. Il volume comprende corpi più tardi. Il 1517 può riguardare il complesso, il 1521 resta la lettura del cartiglio per il fronte."
+ },
+ {
+  "id": "palazzo-hercolani-recorded-1799",
+  "subject": "palazzo-hercolani",
+  "property": "attestation",
+  "value": 1799,
+  "evidence": [
+   "sala-hercolani"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "L’affresco attesta lo scalone, sufficiente per rappresentare la residenza con riserva sulle altre parti."
+ },
+ {
+  "id": "notai-early-works",
+  "subject": "notai",
+  "property": "work-start",
+  "value": 1381,
+  "evidence": [
+   "dbi-notai"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Inizio della parte più antica, distinto dal rifacimento deliberato nel 1384."
+ },
+ {
+  "id": "notai-recorded-1421",
+  "subject": "notai",
+  "property": "attestation",
+  "value": 1421,
+  "evidence": [
+   "notaries-finish"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Le finiture attestano il palazzo. Il perimetro odierno include modifiche posteriori."
+ },
+ {
+  "id": "palazzo-poggi-portico-start",
+  "subject": "palazzo-poggi",
+  "property": "work-start",
+  "value": 1549,
+  "evidence": [
+   "guid-poggi",
+   "sala-poggi"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La concessione di suolo per il portico e la cronologia del cartiglio suggeriscono l’avvio."
+ },
+ {
+  "id": "palazzo-poggi-recorded-1560",
+  "subject": "palazzo-poggi",
+  "property": "attestation",
+  "value": 1560,
+  "evidence": [
+   "guid-poggi",
+   "sala-poggi",
+   "portici-poggi"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La vendita di marmi per ultimare la fabbrica attesta il palazzo ancora in lavorazione. La pianta odierna è di riferimento."
+ },
+ {
+  "id": "asinelli-shaft-width",
+  "subject": "asinelli",
+  "property": "width",
+  "value": 8.7,
+  "evidence": [
+   "tower-geometry"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Lato alla base del fusto secondo Bertolini et al."
+ },
+ {
+  "id": "asinelli-axis",
+  "subject": "asinelli",
+  "property": "inclination",
+  "value": "1,5° O",
+  "evidence": [
+   "tower-geometry"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Inclinazioni riferite alla geometria moderna, senza ricostruire i cedimenti nel tempo."
+ },
+ {
+  "id": "asinelli-porch-width",
+  "subject": "asinelli",
+  "property": "width",
+  "value": 14.5,
+  "evidence": [
+   "tower-geometry"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Larghezza del portico in muratura."
+ },
+ {
+  "id": "garisenda-shaft-width",
+  "subject": "garisenda",
+  "property": "width",
+  "value": 7.4,
+  "evidence": [
+   "tower-geometry"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Lato alla base del fusto secondo Bertolini et al."
+ },
+ {
+  "id": "garisenda-axis",
+  "subject": "garisenda",
+  "property": "inclination",
+  "value": "3,914° E e 0,6651° S",
+  "evidence": [
+   "tower-geometry"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Inclinazioni riferite alla geometria moderna, senza ricostruire i cedimenti nel tempo."
+ },
+ {
+  "id": "artenisi-survey-width",
+  "subject": "artenisi",
+  "property": "width",
+  "value": 8.14,
+  "evidence": [
+   "gozz-artenisi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "artenisi-survey-depth",
+  "subject": "artenisi",
+  "property": "depth",
+  "value": 8.14,
+  "evidence": [
+   "gozz-artenisi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "riccadonna-survey-width",
+  "subject": "riccadonna",
+  "property": "width",
+  "value": 5.47,
+  "evidence": [
+   "gozz-riccadonna-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "riccadonna-survey-depth",
+  "subject": "riccadonna",
+  "property": "depth",
+  "value": 6.02,
+  "evidence": [
+   "gozz-riccadonna-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "riccadonna-roof",
+  "subject": "riccadonna",
+  "property": "roof",
+  "value": "quattro falde",
+  "evidence": [
+   "cartolina-disposizione",
+   "iccd-isolamento-1916"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La torre a destra sulla cartolina è identificata per posizione. Il tetto è visibile dopo l’isolamento."
+ },
+ {
+  "id": "prendiparte-survey-width",
+  "subject": "prendiparte",
+  "property": "width",
+  "value": 8.36,
+  "evidence": [
+   "gozz-prendiparte-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "prendiparte-crown",
+  "subject": "prendiparte",
+  "property": "crownHeight",
+  "value": 50,
+  "evidence": [
+   "gozz-prendiparte-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Quota della corona nella descrizione del 1875."
+ },
+ {
+  "id": "azzoguidi-survey-width",
+  "subject": "azzoguidi",
+  "property": "width",
+  "value": 9.01,
+  "evidence": [
+   "gozz-azzoguidi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "azzoguidi-survey-depth",
+  "subject": "azzoguidi",
+  "property": "depth",
+  "value": 8.78,
+  "evidence": [
+   "gozz-azzoguidi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "azzoguidi-setback",
+  "subject": "azzoguidi",
+  "property": "setbackHeight",
+  "value": 28,
+  "evidence": [
+   "gozz-azzoguidi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Quota della risega nella descrizione del 1875."
+ },
+ {
+  "id": "galluzzi-survey-width",
+  "subject": "galluzzi",
+  "property": "width",
+  "value": 9.2,
+  "evidence": [
+   "gozz-galluzzi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "galluzzi-survey-depth",
+  "subject": "galluzzi",
+  "property": "depth",
+  "value": 9.2,
+  "evidence": [
+   "gozz-galluzzi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Misura riportata da Gozzadini. Il perimetro di resa conserva gli arrotondamenti della pianta."
+ },
+ {
+  "id": "galluzzi-plinth",
+  "subject": "galluzzi",
+  "property": "plinthHeight",
+  "value": 3.13,
+  "evidence": [
+   "gozz-galluzzi-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Quota della base nella descrizione del 1875."
+ },
+ {
+  "id": "palazzo-banchi-facade",
+  "subject": "palazzo-banchi",
+  "property": "facade",
+  "value": "due ordini e due fornici alti",
+  "evidence": [
+   "banks-front",
+   "portici-banchi"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Ritmo ricavato dal prospetto comunale e allineamento dei varchi sulle strade della base contemporanea."
+ },
+ {
+  "id": "san-petronio-front-profile",
+  "subject": "san-petronio",
+  "property": "facade",
+  "value": "tre portali e profilo a salienti",
+  "evidence": [
+   "petronio-photo",
+   "petronio-size"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La foto orienta i rapporti fra le falde. La sezione è estrusa solo come schema delle navate."
+ },
+ {
+  "id": "san-petronio-front-height",
+  "subject": "san-petronio",
+  "property": "height",
+  "value": 51,
+  "evidence": [
+   "petronio-size"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Quota della facciata attuale, distinta dalla volta."
+ },
+ {
+  "id": "san-petronio-front-width",
+  "subject": "san-petronio",
+  "property": "width",
+  "value": 60,
+  "evidence": [
+   "petronio-size"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Larghezza dichiarata del prospetto."
+ },
+ {
+  "id": "casa-isolani-portico",
+  "subject": "casa-isolani",
+  "property": "portico",
+  "value": "Portico ligneo oltre 9 m.",
+  "evidence": [
+   "portici-isolani"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Portico ligneo oltre 9 m. La descrizione non fornisce il passo dei sostegni."
+ },
+ {
+  "id": "ghisilardi-fava-portico",
+  "subject": "ghisilardi-fava",
+  "property": "portico",
+  "value": "Portico su pilastri di laterizio.",
+  "evidence": [
+   "ghisilardi-support"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Portico su pilastri di laterizio. La descrizione non fornisce il passo dei sostegni."
+ },
+ {
+  "id": "palazzo-poggi-portico",
+  "subject": "palazzo-poggi",
+  "property": "portico",
+  "value": "Portico su colonne con pilastri terminali.",
+  "evidence": [
+   "poggi-support"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Portico su colonne con pilastri terminali. La descrizione non fornisce il passo dei sostegni."
+ },
+ {
+  "id": "teatro-comunale-portico",
+  "subject": "teatro-comunale",
+  "property": "portico",
+  "value": "Portico a colonne sotto il terrazzo.",
+  "evidence": [
+   "portici-teatro"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Portico a colonne sotto il terrazzo. La descrizione non fornisce il passo dei sostegni."
+ },
+ {
+  "id": "casa-isolani-upper-openings",
+  "subject": "casa-isolani",
+  "property": "openings",
+  "value": 4,
+  "evidence": [
+   "isolani-upper",
+   "portici-isolani"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Quattro gruppi visibili oggi. L’applicazione dal restauro è convenzionale, senza retrodatazione al Duecento."
+ },
+ {
+  "id": "palazzo-fantuzzi-paired-columns",
+  "subject": "palazzo-fantuzzi",
+  "property": "facade",
+  "value": "colonne appaiate e due portoni",
+  "evidence": [
+   "fantuzzi-dates",
+   "fantuzzi-order"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il dossier di restauro riporta la descrizione di Beseghi. Si mostrano le coppie senza ricostruire il bugnato."
+ },
+ {
+  "id": "san-petronio-first-mass",
+  "subject": "san-petronio",
+  "property": "event",
+  "value": 1392,
+  "evidence": [
+   "chapel-inscriptions"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La messa documenta l’uso in quell’anno, anche a cantiere aperto."
+ },
+ {
+  "id": "san-petronio-coronation-use",
+  "subject": "san-petronio",
+  "property": "event",
+  "value": 1530,
+  "evidence": [
+   "chapel-inscriptions"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La cerimonia di Carlo V testimonia l’uso della basilica senza localizzare l’intera fabbrica."
+ },
+ {
+  "id": "san-petronio-body-reference",
+  "subject": "san-petronio",
+  "property": "bodyHeight",
+  "value": 44,
+  "evidence": [
+   "church-dimensions"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Quota di confronto generale, distinta dalla facciata. Il disegno delle falde è indicativo."
+ },
+ {
+  "id": "asinelli-segment-tilts",
+  "subject": "asinelli",
+  "property": "inclination",
+  "value": "1,64° / 1,69° / 1,18° O",
+  "evidence": [
+   "asinelli-blocks"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si usano tre assi consecutivi con variazioni di sezione illustrative e senza ricostruire il cedimento anno per anno."
+ },
+ {
+  "id": "asinelli-summit",
+  "subject": "asinelli",
+  "property": "silhouette",
+  "value": "terrazza merlata e cella",
+  "evidence": [
+   "asinelli-summit",
+   "asinelli-blocks"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Coronamento moderno usato come confronto. Il 1500 chiude convenzionalmente il secolo della merlatura e non data la cella."
+ },
+ {
+  "id": "podesta-renewal",
+  "subject": "podesta",
+  "property": "transformation",
+  "value": 1494,
+  "evidence": [
+   "sala-podesta-lunga",
+   "podesta-order"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si rappresenta il nuovo fronte dal termine dei lavori indicato da Salaborsa. La scheda comunale distingue il portico concluso nel 1489."
+ },
+ {
+  "id": "podesta-order",
+  "subject": "podesta",
+  "property": "arcades",
+  "value": 9,
+  "evidence": [
+   "podesta-order",
+   "vault-passages"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Nove archi guardano la piazza. La luce mediana comunica con il Voltone. Il percorso è schematico."
+ },
+ {
+  "id": "arengo-belfry",
+  "subject": "arengo",
+  "property": "transformation",
+  "value": 1453,
+  "evidence": [
+   "arengo-bells",
+   "podesta-order"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il Campanazzo attesta l’uso della torre. La cella aperta è una proiezione della forma visibile oggi."
+ },
+ {
+  "id": "arengo-crossing",
+  "subject": "arengo",
+  "property": "passages",
+  "value": 2,
+  "evidence": [
+   "vault-passages"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Incrocio sotto la torre. Appoggi e sezioni sono di resa."
+ },
+ {
+  "id": "palazzo-banchi-bay-count",
+  "subject": "palazzo-banchi",
+  "property": "bays",
+  "value": 15,
+  "evidence": [
+   "bank-count",
+   "banks-front"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Cinque gruppi di 5, 1, 5, 1 e 3 luci. Le larghezze sono indicative."
+ },
+ {
+  "id": "re-enzo-restored-front",
+  "subject": "re-enzo",
+  "property": "transformation",
+  "value": 1905,
+  "evidence": [
+   "enzo-restoration"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il 1905 data il restauro di Rubbiani. La vista attuale orienta il fronte breve, senza ricostruire il prospetto duecentesco."
+ },
+ {
+  "id": "notai-restored",
+  "subject": "notai",
+  "property": "transformation",
+  "value": 1908,
+  "evidence": [
+   "notaries-crown",
+   "notaries-finish"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si usa il restauro come riferimento convenzionale per il prospetto fotografato."
+ },
+ {
+  "id": "orologio-dial",
+  "subject": "orologio",
+  "property": "clock",
+  "value": "un indice fino al 1868",
+  "evidence": [
+   "clock-hands",
+   "clock-lantern",
+   "blog-orologio"
+  ],
+  "opposing": [
+   "early-clock"
+  ],
+  "precision": "estimated",
+  "rationale": "Quadrante schematico dal 1451, secondo indice rappresentato dal primo anno successivo al limite riferito. Il 1444 resta una lettura concorrente."
+ },
+ {
+  "id": "orologio-lantern",
+  "subject": "orologio",
+  "property": "form",
+  "value": "lanterna ottagonale",
+  "evidence": [
+   "clock-lantern",
+   "council-order"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si distingue la lanterna nel profilo moderno. La ripartizione verticale è di resa."
+ },
+ {
+  "id": "accursio-front",
+  "subject": "accursio",
+  "property": "facade",
+  "value": "portico acuto, portale e bifore",
+  "evidence": [
+   "council-order",
+   "sala-accursio-1425"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Lettura per fasce del fronte composito. Per il portale e le bifore si adotta la fine del Cinquecento come limite grafico, senza farne una data di completamento."
+ },
+ {
+  "id": "santo-stefano-identity",
+  "subject": "santo-stefano",
+  "property": "identification",
+  "value": "Chiesa del Crocifisso",
+  "evidence": [
+   "cross-alignment",
+   "cross-facade",
+   "cross-nave"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "L’ingresso al centro del lato corto, il rapporto tra i lati e il settore sud della piazza suggeriscono il Crocifisso. Attribuzione da verificare su una pianta di restauro."
+ },
+ {
+  "id": "santo-stefano-gable",
+  "subject": "santo-stefano",
+  "property": "front",
+  "value": "capanna con oculo",
+  "evidence": [
+   "cross-facade",
+   "cross-nave",
+   "stefano-1876"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Profilo indicativo a navata unica. Per confronto il prospetto fotografato si mostra dal restauro, senza datare la singola apertura."
+ },
+ {
+  "id": "teatro-comunale-front-step",
+  "subject": "teatro-comunale",
+  "property": "transformation",
+  "value": 1936,
+  "evidence": [
+   "theatre-setback",
+   "regione-teatro-facciata",
+   "theatre-windows",
+   "portici-teatro"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si mantiene il 1936 come estremo della campagna 1935–36. Il cambiamento in un solo anno è una convenzione di visualizzazione."
+ },
+ {
+  "id": "casa-isolani-struts",
+  "subject": "casa-isolani",
+  "property": "frame",
+  "value": "tre montanti e saette",
+  "evidence": [
+   "isolani-frame",
+   "isolani-upper"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Le saette sono lette sulla foto frontale. Si estrapola lo schema del legno senza datare i singoli pezzi."
+ },
+ {
+  "id": "palazzo-poggi-arched-order",
+  "subject": "palazzo-poggi",
+  "property": "portico",
+  "value": "arcate su colonne",
+  "evidence": [
+   "poggi-arches",
+   "poggi-support"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Ordine attuale regolarizzato in quattordici campate. Non si data il completamento."
+ },
+ {
+  "id": "san-francesco-restored-front",
+  "subject": "san-francesco",
+  "property": "transformation",
+  "value": 1905,
+  "evidence": [
+   "san-francesco-photo",
+   "san-francesco-date"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La configurazione del fronte è riferita al restauro. Le quote sono illustrative."
+ },
+ {
+  "id": "san-domenico-restored-front",
+  "subject": "san-domenico",
+  "property": "transformation",
+  "value": 1910,
+  "evidence": [
+   "san-domenico-photo",
+   "san-domenico-date"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La configurazione del fronte è riferita al restauro. Le quote sono illustrative."
+ },
+ {
+  "id": "palazzo-magnani-front",
+  "subject": "palazzo-magnani",
+  "property": "facade",
+  "value": "Arcate su pilastri in pietra e finestre del piano nobile su via Zamboni.",
+  "evidence": [
+   "palazzo-magnani-view",
+   "sala-magnani"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il portico è proiettato sul solo bordo lungo la strada. Interassi convenzionali."
+ },
+ {
+  "id": "palazzo-hercolani-front",
+  "subject": "palazzo-hercolani",
+  "property": "facade",
+  "value": "Colonne sotto archi a tutto sesto e finestre superiori incorniciate.",
+  "evidence": [
+   "palazzo-hercolani-view",
+   "portici-hercolani"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il portico è proiettato sul solo bordo lungo la strada. Interassi convenzionali."
+ },
+ {
+  "id": "davia-bargellini-balcony",
+  "subject": "davia-bargellini",
+  "property": "entry",
+  "value": "balcone su due telamoni",
+  "evidence": [
+   "davia-door"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Riduzione dei due telamoni a sostegni neutri. Lungo il fronte non corre un portico."
+ },
+ {
+  "id": "sanuti-bevilacqua-loggia",
+  "subject": "sanuti-bevilacqua",
+  "property": "orders",
+  "value": 2,
+  "evidence": [
+   "sanuti-loggia"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Ipotesi di corrispondenza con la maggiore delle due corti. Non si rettifica l’anello."
+ },
+ {
+  "id": "galluzzi-high-door",
+  "subject": "galluzzi",
+  "property": "opening",
+  "value": "porta ogivale rialzata",
+  "evidence": [
+   "galluzzi-sill"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si colloca sul lato della corte per confronto. La soglia è indicativa."
+ },
+ {
+  "id": "prendiparte-crown-profile",
+  "subject": "prendiparte",
+  "property": "profile",
+  "value": "cuspidi e risega",
+  "evidence": [
+   "prendiparte-crown",
+   "gozz-prendiparte-misure"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si usa il riferimento a circa 50 m e si riduce la sezione superiore in modo indicativo."
+ },
+ {
+  "id": "pepoli-vecchio-street-front",
+  "subject": "pepoli-vecchio",
+  "property": "front",
+  "value": "due portali visibili",
+  "evidence": [
+   "pepoli-street",
+   "pepoli-picture",
+   "pepoli-modern-door"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si includono le due fasce anonime nella lettura fotografica del fronte. Si usa il 1969 come limite grafico del periodo della cartolina, senza datarvi un intervento."
+ },
+ {
+  "id": "notai-lower-front",
+  "subject": "notai",
+  "property": "shopfronts",
+  "value": 4,
+  "evidence": [
+   "notaries-registers",
+   "notaries-crown"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La coordinata locale cresce da San Petronio verso Palazzo d’Accursio. La parte antica è a sinistra per chi guarda dalla piazza. La foto guida il confronto dopo il restauro."
+ },
+ {
+  "id": "podesta-portico-finished",
+  "subject": "podesta",
+  "property": "transformation",
+  "value": 1489,
+  "evidence": [
+   "podesta-order"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Il Comune data il completamento del portico. Si lascia neutro il piano superiore fino al 1494."
+ },
+ {
+  "id": "pepoli-vecchio-gate",
+  "subject": "pepoli-vecchio",
+  "property": "transformation",
+  "value": 1922,
+  "evidence": [
+   "pepoli-six"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La data riguarda soltanto la posa del cancello. La cronologia del rialzo e della chiusura del mezzanino resta aperta."
+ },
+ {
+  "id": "pepoli-vecchio-street-reading",
+  "subject": "pepoli-vecchio",
+  "property": "visiblePortals",
+  "value": 2,
+  "evidence": [
+   "pepoli-six",
+   "pepoli-numbers",
+   "pepoli-modern-door"
+  ],
+  "opposing": [
+   "pepoli-picture"
+  ],
+  "precision": "estimated",
+  "rationale": "Prevale l’identificazione puntuale del Catalogo. I due archi della cartolina potrebbero riferirsi ad altri ingressi. I civici sono proiettati sul corpo nominato, con uno scarto trasversale di circa 3–4 m."
+ },
+ {
+  "id": "re-enzo-restoration-start",
+  "subject": "re-enzo",
+  "property": "event",
+  "value": 1905,
+  "evidence": [
+   "enzo-yard",
+   "enzo-restoration"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Il 1905 segna l’avvio dei lavori. Le singole demolizioni non sono datate qui."
+ },
+ {
+  "id": "re-enzo-restoration-end",
+  "subject": "re-enzo",
+  "property": "transformation",
+  "value": 1913,
+  "evidence": [
+   "enzo-yard"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La conclusione della campagna è il riferimento per la lettura del cortile e del fronte attuale."
+ },
+ {
+  "id": "palazzo-poggi-upper",
+  "subject": "palazzo-poggi",
+  "property": "pianoNobile",
+  "value": "finestre rettangolari con frontoni",
+  "evidence": [
+   "poggi-lights",
+   "poggi-arches"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si usa l’incisione come confronto per la sede dell’Istituto. Le finestre sono ripartite in due gruppi attorno alla luce centrale, con passo indipendente dalle colonne."
+ },
+ {
+  "id": "santo-stefano-octagon",
+  "subject": "santo-stefano",
+  "property": "plan",
+  "value": "ottagono con cupola",
+  "evidence": [
+   "stephen-order",
+   "sepulchre-plan"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si usa il 1150 come riferimento convenzionale per l’assetto romanico. Il perimetro segue la pianta moderna."
+ },
+ {
+  "id": "santo-stefano-martyrs",
+  "subject": "santo-stefano",
+  "property": "plan",
+  "value": "corpo absidato a sinistra",
+  "evidence": [
+   "martyrs-plan",
+   "stephen-order",
+   "stephen-square"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Sede anteriore alla sistemazione romanica. Per confronto con il resto del complesso si usa il 1150, senza datare la pianta."
+ },
+ {
+  "id": "santo-stefano-west-fronts",
+  "subject": "santo-stefano",
+  "property": "transformation",
+  "value": 1895,
+  "evidence": [
+   "stephen-square",
+   "stephen-order",
+   "cross-facade"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il 1895 circa indica la fine della campagna ottocentesca, senza distinguere i singoli lotti."
+ },
+ {
+  "id": "re-enzo-short-side",
+  "subject": "re-enzo",
+  "property": "front",
+  "value": "testata ovest verso il Nettuno",
+  "evidence": [
+   "enzo-west",
+   "enzo-yard"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La testata si raccorda direttamente con la parete del cortile. Il fianco lungo settentrionale rimane schematico."
+ },
+ {
+  "id": "accursio-portal",
+  "subject": "accursio",
+  "property": "transformation",
+  "value": 1555,
+  "evidence": [
+   "alessi-entry",
+   "council-order"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si associa il portale all’estremo della campagna di Alessi. Le proporzioni derivano dall’aspetto successivo."
+ },
+ {
+  "id": "accursio-tribune",
+  "subject": "accursio",
+  "property": "transformation",
+  "value": 1580,
+  "evidence": [
+   "alessi-entry",
+   "tribune-view"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si associa per confronto la tribuna al termine riferito alla statua. Rimane ignota la data precisa della tribuna."
+ },
+ {
+  "id": "pepoli-vecchio-street-line",
+  "subject": "pepoli-vecchio",
+  "property": "front",
+  "value": "filo continuo su via Castiglione",
+  "evidence": [
+   "pepoli-flush",
+   "pepoli-parcel",
+   "pepoli-series",
+   "pepoli-street",
+   "pepoli-six"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "I civici comunali confermano l’allineamento sulla strada. Le due porzioni hanno continuità con il corpo nominato. Il 6/2 è il candidato per il 6 bis in base a ordine e distanza, senza equivalenza documentata."
+ },
+ {
+  "id": "mercanzia-hearing",
+  "subject": "mercanzia",
+  "property": "event",
+  "value": 1391,
+  "evidence": [
+   "merchants-sitting"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La seduta del tribunale documenta l’uso della loggia."
+ },
+ {
+  "id": "mercanzia-presence",
+  "subject": "mercanzia",
+  "property": "presence",
+  "value": 1391,
+  "evidence": [
+   "merchants-sitting",
+   "merchants-parcel"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "La loggia è utilizzata nel 1391. L’anno indica una presenza certa."
+ },
+ {
+  "id": "mercanzia-arches",
+  "subject": "mercanzia",
+  "property": "bays",
+  "value": 2,
+  "evidence": [
+   "merchants-elevation",
+   "merchants-parcel"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Il confronto con la loggia ricostruita dopo la guerra riprende la scansione odierna. Le quote sono illustrative."
+ },
+ {
+  "id": "mercanzia-work",
+  "subject": "mercanzia",
+  "property": "work-start",
+  "value": 1384,
+  "evidence": [
+   "merchants-elevation",
+   "dbi-mercanzia"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Il Comune data l’avvio al 1384. Non si conosce la progressione."
+ },
+ {
+  "id": "archiginnasio-bays",
+  "subject": "archiginnasio",
+  "property": "bays",
+  "value": 30,
+  "evidence": [
+   "library-court",
+   "library-parcel"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Due ordini sul cortile e trenta arcate sul Pavaglione. Si usa il perimetro di confronto moderno per il palazzo del 1563."
+ },
+ {
+  "id": "porta-lame-rebuilt",
+  "subject": "porta-lame",
+  "property": "transformation",
+  "value": 1677,
+  "evidence": [
+   "lame-arch"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Dal termine del rinnovamento si propone il fornice isolato. Si mantiene il riferimento puntuale per il cassero medievale."
+ },
+ {
+  "id": "torresotto-castiglione-section",
+  "subject": "torresotto-castiglione",
+  "property": "form",
+  "value": "passaggio voltato",
+  "evidence": [
+   "castiglione-arch"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La sagoma attuale e la fotografia degli anni Cinquanta guidano il confronto schematico con il varco medievale. Non sono noti altezza e profilo originari."
+ },
+ {
+  "id": "mura-lame-wall-section",
+  "subject": "mura-lame",
+  "property": "width",
+  "value": 0.99,
+  "evidence": [
+   "galli-sezione"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Spessore di confronto ricavato da una delle sezioni pubblicate. Manca una misura diretta del lacerto."
+ },
+ {
+  "id": "mura-nord-est-wall-section",
+  "subject": "mura-nord-est",
+  "property": "width",
+  "value": 0.95,
+  "evidence": [
+   "galli-sezione"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Spessore di confronto ricavato da una delle sezioni pubblicate. Manca una misura diretta del lacerto."
+ },
+ {
+  "id": "circla-wall-section",
+  "subject": "circla",
+  "property": "width",
+  "value": 0.99,
+  "evidence": [
+   "galli-sezione"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Lo spessore di confronto è preso dalla sezione più vicina fra quelle pubblicate. I raccordi di 7 m a ciascun estremo sono interruzioni grafiche per i passaggi delle porte. Non ricostruiscono la luce originaria."
+ },
+ {
+  "id": "artenisi-parcel-check",
+  "subject": "artenisi",
+  "property": "position",
+  "value": [
+   249.6,
+   37
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni",
+   "market-map"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Confronto fra mappale ipotizzato e disposizione lungo il vicolo. Resta incerta l’attribuzione puntuale. La tavola non giustifica uno spostamento."
+ },
+ {
+  "id": "guidozagni-parcel-check",
+  "subject": "guidozagni",
+  "property": "position",
+  "value": [
+   261.7,
+   39.3
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni",
+   "market-map"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Confronto fra mappale ipotizzato e disposizione lungo il vicolo. Resta incerta l’attribuzione puntuale. La tavola non giustifica uno spostamento."
+ },
+ {
+  "id": "riccadonna-parcel-check",
+  "subject": "riccadonna",
+  "property": "position",
+  "value": [
+   263.3,
+   23.1
+  ],
+  "evidence": [
+   "catasto-registrazione",
+   "iccd-posizioni",
+   "market-map"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Confronto fra mappale ipotizzato e disposizione lungo il vicolo. Resta incerta l’attribuzione puntuale. La tavola non giustifica uno spostamento."
+ },
+ {
+  "id": "porta-lame-wall-reference",
+  "subject": "porta-lame",
+  "property": "presence-start",
+  "value": 1390,
+  "evidence": [
+   "galli-tre-cerchia",
+   "sala-1902"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La data di riferimento della cinta orienta la posizione. Non è documentato il completamento del singolo varco in quell’anno."
+ },
+ {
+  "id": "torresotto-castiglione-wall-reference",
+  "subject": "torresotto-castiglione",
+  "property": "presence-start",
+  "value": 1176,
+  "evidence": [
+   "galli-tre-cerchia"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La data di riferimento della cinta orienta la posizione. Non è documentato il completamento del singolo varco in quell’anno."
+ },
+ {
+  "id": "nettuno-overall",
+  "subject": "nettuno",
+  "property": "height",
+  "value": 9,
+  "evidence": [
+   "neptune-scale"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Si adotta la quota moderna di circa 9 metri per confronto dal completamento, senza ricostruire gli smontaggi temporanei."
+ },
+ {
+  "id": "nettuno-bronze",
+  "subject": "nettuno",
+  "property": "statueHeight",
+  "value": 4,
+  "evidence": [
+   "neptune-scale",
+   "neptune-stance"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La parte sommitale comprende il tridente. La postura è uno studio geometrico dalla fotografia, senza dettagli anatomici o copie del rilievo."
+ },
+ {
+  "id": "archiginnasio-tiers",
+  "subject": "archiginnasio",
+  "property": "orders",
+  "value": 2,
+  "evidence": [
+   "library-glazing",
+   "library-court"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "Due ordini. La scansione dei sostegni è indicativa. Il riempimento traslucido delle vetrate è omesso nelle fasi storiche."
+ },
+ {
+  "id": "santo-stefano-tiburio",
+  "subject": "santo-stefano",
+  "property": "profile",
+  "value": "tamburo e copertura a falde",
+  "evidence": [
+   "stephen-order",
+   "cross-facade",
+   "stephen-square"
+  ],
+  "opposing": [],
+  "precision": "estimated",
+  "rationale": "La vista del sagrato orienta l’involucro esterno. Il numero di spicchi e l’inclinazione restano di resa."
+ },
+ {
+  "id": "pepoli-vecchio-portal-witness",
+  "subject": "pepoli-vecchio",
+  "property": "visiblePortals",
+  "value": 2,
+  "evidence": [
+   "pepoli-photo-arches"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Le due forme sono già documentate nella fotografia. Il 1910 è il limite approssimativo scelto per mostrarle, senza datare la loro apertura. Il 1922 riguarda soltanto il cancello."
  }
 ]

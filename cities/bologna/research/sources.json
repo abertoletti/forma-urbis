@@ -335,5 +335,582 @@
   "version": "Scheda della fotografia Ambrosini, letta il 15 dicembre 2026. Roversi 1985, p. 288, citato e non aperto.",
   "reuse": "Parafrasi della nota storico-artistica. L'immagine non è riprodotta.",
   "kind": "catalogue"
+ },
+ {
+  "id": "gozzadini-1875",
+  "title": "Delle torri gentilizie di Bologna e delle famiglie alle quali prima appartennero",
+  "author": "Giovanni Gozzadini, trascrizione di Origine di Bologna",
+  "reference": "https://www.originebologna.com/le-torri-2/",
+  "version": "Edizione del 1875, letta il 21 dicembre 2026 nella trascrizione in linea, voci Artenisi, Azzoguidi, Galluzzi, Guidozagni, Prendiparte e Riccadonna. Il volume a stampa non è stato aperto.",
+  "reuse": "Autore morto nel 1887, testo in pubblico dominio. Solo parafrasi e brevi citazioni. Le figure non sono riprodotte.",
+  "kind": "transcription"
+ },
+ {
+  "id": "griffoni-memoriale",
+  "title": "Memoriale historicum de rebus Bononiensium",
+  "author": "Matteo Griffoni",
+  "reference": "Citato da Gozzadini 1875, voce Galluzzi, nota 40",
+  "version": "Passo del 1257 letto solo nella citazione di Gozzadini.",
+  "reuse": "Nessuna riproduzione oltre alla frase citata da Gozzadini.",
+  "kind": "book",
+  "note": "Non consultato direttamente."
+ },
+ {
+  "id": "ghirardacci-historia",
+  "title": "Historia di Bologna, vol. 1",
+  "author": "Cherubino Ghirardacci",
+  "reference": "Citata da Gozzadini 1875, voce Artenisi, note 6 e 9 (vol. 1, pp. 60 e 108)",
+  "version": "Letta solo attraverso Gozzadini.",
+  "reuse": "Nessuna riproduzione.",
+  "kind": "book",
+  "note": "Non consultata direttamente. È uno storico molto più tardo dei fatti del 1141."
+ },
+ {
+  "id": "iccd-633-mercanzia",
+  "title": "Schede F dei negativi sulle demolizioni di via Mercato di Mezzo e piazza della Mercanzia",
+  "author": "Soprintendenza BAP di Bologna, Modena e Reggio Emilia; ICCD, Catalogo generale dei beni culturali",
+  "reference": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12303480",
+  "version": "Schede ICCD12303480, 12303488, 12303490, 12303492 e 12303500, PDF letti il 21 dicembre 2026.",
+  "reuse": "Nelle schede lette non è indicata una licenza di riuso. Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "catalogue"
+ },
+ {
+  "id": "salaborsa-torri-1919",
+  "title": "Abbattimento delle torri Artenisi, Guidozagni e Riccadonna",
+  "author": "Biblioteca Salaborsa, Bologna Online",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1919/abbattimento_delle_torri_artenisi_guidozagni_e_riccadonna",
+  "version": "Scheda del marzo 1919, letta il 21 dicembre 2026.",
+  "reuse": "Parafrasi. I volumi in approfondimento non sono stati aperti.",
+  "kind": "library-card"
+ },
+ {
+  "id": "wiki-torri",
+  "title": "Torri di Bologna",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Torri_di_Bologna",
+  "version": "Voce letta il 21 dicembre 2026. La voce stessa segnala che le fonti sono insufficienti.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "wiki-prendiparte",
+  "title": "Torre dei Prendiparte",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Torre_dei_Prendiparte",
+  "version": "Voce letta il 21 dicembre 2026. Roversi 1989 e Rivani 1966, in bibliografia, non sono stati aperti.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "wiki-azzoguidi",
+  "title": "Torre degli Azzoguidi",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Torre_degli_Azzoguidi",
+  "version": "Voce letta il 21 dicembre 2026. Roversi 1989 e Rivani 1966, in bibliografia, non sono stati aperti.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "welcome-prendiparte",
+  "title": "Torre Prendiparte o Coronata",
+  "author": "Fondazione Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-prendiparte-o-coronata",
+  "version": "Scheda di luogo consultata il 21 dicembre 2026.",
+  "reuse": "Testo turistico. Solo parafrasi. Nessuna fotografia riprodotta.",
+  "kind": "tourism"
+ },
+ {
+  "id": "catasto-gregoriano-1835",
+  "title": "Catasto Gregoriano di Bologna, particolare di vicolo Zibonerie",
+  "author": "Archivio di Stato di Roma, progetto Imago II; ritaglio pubblicato da Origine di Bologna",
+  "reference": "https://www.originebologna.com/strade/zibonarie/",
+  "version": "Ritaglio datato 1835 dalla pagina, 667 per 827 pixel, consultato il 21 dicembre 2026. Il foglio intero non è stato aperto.",
+  "reuse": "Condizioni di riuso non indicate nella pagina. Il ritaglio non è riprodotto: se ne ricavano solo coordinate.",
+  "kind": "dataset"
+ },
+ {
+  "id": "cartolina-torri",
+  "title": "Cartolina con le torri Artenisi, Guidozagni e Riccadonna isolate",
+  "author": "Anonimo, pubblicata da Origine di Bologna",
+  "reference": "https://www.originebologna.com/strade/zibonarie/",
+  "version": "Riproduzione vista in linea il 21 dicembre 2026, senza data nella pagina.",
+  "reuse": "Condizioni di riuso non indicate. L'immagine non è riprodotta.",
+  "kind": "catalogue"
+ },
+ {
+  "id": "osm-torri-2026",
+  "title": "Piante OpenStreetMap di tre torri e spigoli di controllo a Porta Ravegnana",
+  "author": "Contributori OpenStreetMap",
+  "reference": "https://www.openstreetmap.org/copyright",
+  "version": "Estrazione del 21 dicembre 2026. Ways 149211251 v5, 149211257 v5, 149041210 v7. Edifici tra 44.4930,11.3450 e 44.4950,11.3475 per gli spigoli di controllo.",
+  "reuse": "ODbL 1.0, © OpenStreetMap contributors. Derivati solo anelli locali.",
+  "kind": "dataset"
+ },
+ {
+  "id": "guidicini-palazzi",
+  "title": "Cose notabili della città di Bologna, voci su dieci palazzi",
+  "author": "Giuseppe Guidicini, trascrizione di Origine di Bologna",
+  "reference": "https://www.originebologna.com/",
+  "version": "Letta il 21 dicembre 2026 nella trascrizione in linea: Teatro Nuovo e Guasto, Pepoli, Isolani, Sanuti Bevilacqua, Fantuzzi, Poggi, Magnani, Bargellini, Ercolani e Portico dei Banchi. Il volume a stampa non è stato aperto.",
+  "reuse": "Autore ottocentesco, testo in pubblico dominio. Solo parafrasi e brevi citazioni.",
+  "kind": "transcription"
+ },
+ {
+  "id": "cartigli-palazzi",
+  "title": "Cartigli del Comune di Bologna su palazzi storici",
+  "author": "Comune di Bologna, trascrizione di Origine di Bologna",
+  "reference": "https://www.originebologna.com/",
+  "version": "Testi letti il 21 dicembre 2026 in testa alle pagine del Teatro Comunale e di Palazzo Pepoli. Le targhe non sono state viste.",
+  "reuse": "Condizioni di riuso non indicate. Solo parafrasi e brevi citazioni.",
+  "kind": "transcription"
+ },
+ {
+  "id": "salaborsa-palazzi",
+  "title": "Schede dei palazzi in Bologna Online",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/",
+  "version": "Undici schede lette il 21 dicembre 2026. I volumi in approfondimento non sono stati aperti.",
+  "reuse": "Condizioni di riuso non indicate nelle schede lette. Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "library-card",
+  "note": "Molte schede ripetono quasi parola per parola i cartigli del Comune: non sono una conferma indipendente."
+ },
+ {
+  "id": "portici-palazzi",
+  "title": "Schede di Casa Isolani, Palazzo Ghisilardi, Palazzo dei Banchi, Palazzo Poggi, Palazzo Hercolani e Teatro Comunale",
+  "author": "Comune di Bologna, Portici Patrimonio Mondiale",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore",
+  "version": "Sei schede lette il 21 dicembre 2026. Rinviano a Ceccarelli e Pascale Guidotti Magnani, Il portico bolognese, 2021, non aperto.",
+  "reuse": "Solo parafrasi e brevi citazioni. Nessuna fotografia riprodotta.",
+  "kind": "municipal-page"
+ },
+ {
+  "id": "antonelli-2020",
+  "title": "«Poi se n'andò a chaxa in stra' San Donado in la chaxa che fo di suoi passati». Affermazione e declino dei Bentivoglio e delle loro dimore cittadine",
+  "author": "Armando Antonelli",
+  "reference": "https://maes.unibo.it/article/download/11823/11772/40894",
+  "version": "I quaderni del m.æ.s., XVIII, 2020. PDF letto il 21 dicembre 2026, passi sul palazzo di strada San Donato.",
+  "reuse": "Solo parafrasi e brevi citazioni. Nessuna figura riprodotta.",
+  "kind": "paper"
+ },
+ {
+  "id": "dbi-pagno",
+  "title": "Pagno di Lapo Portigiani",
+  "author": "Dizionario Biografico degli Italiani, Treccani",
+  "reference": "https://www.treccani.it/enciclopedia/pagno-di-lapo-portigiani_(Dizionario-Biografico)/",
+  "version": "Voce in linea letta il 21 dicembre 2026, passo su Palazzo Bentivoglio.",
+  "reuse": "Solo parafrasi e brevi citazioni.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "dbi-tibaldi",
+  "title": "Domenico Tibaldi",
+  "author": "Dizionario Biografico degli Italiani, Treccani",
+  "reference": "https://www.treccani.it/enciclopedia/domenico-tibaldi_(Dizionario-Biografico)/",
+  "version": "Voce in linea letta il 21 dicembre 2026, passo su Palazzo Magnani. Bettini 2009, citato nella voce, non è stato aperto.",
+  "reuse": "Solo parafrasi e brevi citazioni.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "regione-teatro-comunale",
+  "title": "Teatro Comunale di Bologna, scheda 26940",
+  "author": "Regione Emilia-Romagna, Catalogo del patrimonio culturale",
+  "reference": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26940",
+  "version": "Scheda del catalogo Teatri storici, PDF letto il 21 dicembre 2026.",
+  "reuse": "Licenza non indicata nel PDF letto. Solo parafrasi e brevi citazioni.",
+  "kind": "catalogue"
+ },
+ {
+  "id": "wiki-palazzi",
+  "title": "Voci su sei palazzi di Bologna",
+  "author": "Wikipedia in italiano",
+  "reference": "https://it.wikipedia.org/wiki/Categoria:Palazzi_di_Bologna",
+  "version": "Voci Palazzo Pepoli Vecchio, Palazzo Fantuzzi, Palazzo Ghisilardi Fava, Palazzo Poggi, Palazzo Magnani e Palazzo Davia Bargellini, lette il 21 dicembre 2026.",
+  "reuse": "Testo disponibile con licenza CC BY-SA. Solo parafrasi.",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "osm-palazzi-2026",
+  "title": "Piante OpenStreetMap di undici palazzi e isolato del Guasto",
+  "author": "Contributori OpenStreetMap",
+  "reference": "https://www.openstreetmap.org/copyright",
+  "version": "Estrazioni del 21 dicembre 2026. Ways 148753535 v12, 148845026 v2, 148846382 v4, 149031802 v7, 149638161 v4, 149034701 v9. Relations 2007605 v5, 2007770 v2, 2014994 v3, 2017345 v7, 2018955 v4. Edifici e strade fra 44.4952,11.3485 e 44.4975,11.3520 per il Guasto.",
+  "reuse": "ODbL 1.0, © OpenStreetMap contributors. Derivati solo anelli locali.",
+  "kind": "dataset"
+ },
+ {
+  "id": "notaries-portico",
+  "title": "Palazzo dei Notai",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-dei-notai",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "fantuzzi-restoration",
+  "title": "Palazzo Fantuzzi, realizzazione di un’area pedonale",
+  "author": "BETARCHITETTI",
+  "reference": "https://archivio-notizie.comune.bologna.it/wp-content/uploads/2013/06/Approfondimenti.pdf",
+  "version": "Conferenza stampa del 10 giugno 2013",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "tower-axes",
+  "title": "Learning from a well-documented geotechnical cold case: the Two Towers of Bologna, Italy",
+  "author": "I. Bertolini, M. Marchi, G. Gottardi",
+  "reference": "https://hdl.handle.net/11585/905417",
+  "version": "Manoscritto accettato, International Journal of Architectural Heritage 17 (10), 2023, 1607–1629, DOI 10.1080/15583058.2022.2057828",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "petronio-front",
+  "title": "La facciata di San Petronio dà spettacolo",
+  "author": "Chiesa di Bologna",
+  "reference": "https://www.chiesadibologna.it/la-facciata-di-san-petronio-da-spettacolo/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "isolani-photo",
+  "title": "Bologna, Strada Maggiore 19, Casa Isolani (3).jpg",
+  "author": "MenkinAlRire, Wikimedia Commons",
+  "reference": "https://commons.wikimedia.org/wiki/File:Bologna,_Strada_Maggiore_19,_Casa_Isolani_(3).jpg",
+  "version": "Fotografia del 7 agosto 2019, consultata il 21 dicembre 2026",
+  "reuse": "CC BY-SA 4.0 secondo la scheda Commons. Nessuna fotografia riprodotta."
+ },
+ {
+  "id": "basilica-chapels",
+  "title": "La Basilica e le cappelle",
+  "author": "Basilica di San Petronio",
+  "reference": "https://www.basilicadisanpetronio.org/la-basilica/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "welcome-tower-view",
+  "title": "Le due Torri, Garisenda e Asinelli",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/le-due-torri-garisenda-e-degli-asinelli",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "podesta-portico",
+  "title": "Palazzo del Podestà",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-del-podesta",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "civic-tower",
+  "title": "Palazzo Re Enzo",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-re-enzo",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "cross-vault",
+  "title": "Palazzo del Podestà (Bologna)",
+  "author": "Contributori di Wikipedia",
+  "reference": "https://it.wikipedia.org/wiki/Palazzo_del_Podest%C3%A0_(Bologna)",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "bank-bays",
+  "title": "Palazzo dei Banchi",
+  "author": "BolognaBO",
+  "reference": "https://www.bologna.bo/palazzo-dei-banchi/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "communal-palace",
+  "title": "Palazzo Comunale",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/pavaglione-banchi-e-piazza-maggiore/palazzo-comunale",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "clock-change",
+  "title": "Regolati gli orologi al tempo di Roma",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/cronologia-di-bologna/1867/regolati_gli_orologi_al_tempo_di_roma",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "clock-visit",
+  "title": "Visita alla torre dell’Orologio",
+  "author": "Andrea, Torri di Bologna, 27 giugno 2021",
+  "reference": "https://www.torridibologna.it/visita-alla-torre-dellorologio/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "stephen-complex",
+  "title": "Complesso di Santo Stefano",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/complesso-di-santo-stefano",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "cross-church",
+  "title": "Basilica di S. Stefano",
+  "author": "Santuari Italiani",
+  "reference": "https://www.santuaritaliani.it/santuario/basilica-di-s-stefano/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "cross-plan",
+  "title": "Way 1192911978, Basilica di Santo Stefano",
+  "author": "OpenStreetMap contributors",
+  "reference": "https://www.openstreetmap.org/way/1192911978/history",
+  "version": "Versione 4 del 27 ottobre 2025, confronto del 21 dicembre 2026",
+  "reuse": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
+ },
+ {
+  "id": "theatre-porch",
+  "title": "Il nostro portico",
+  "author": "Teatro Comunale di Bologna",
+  "reference": "https://www.tcbo.it/il-teatro/il-nostro-portico/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "san-francesco-restoration",
+  "title": "Inizia il restauro della basilica di San Francesco",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/cronologia-di-bologna/1886/inizia_il_restauro_della_basilica_san_francesco",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "san-francesco-view",
+  "title": "Basilica di San Francesco",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/luoghi-religiosi/basilica-di-san-francesco",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "san-domenico-restoration",
+  "title": "La chiesa di San Domenico diventa basilica minore",
+  "author": "Biblioteca Salaborsa",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/cronologia-di-bologna/1884/la-chiesa-di-san-domenico-diventa-basilica-minore",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "san-domenico-view",
+  "title": "Basilica di San Domenico",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/luoghi-religiosi/basilica-di-san-domenico",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "galluzzi-door",
+  "title": "Torre Galluzzi",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-galluzzi",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "prendiparte-view",
+  "title": "Torre Prendiparte o Coronata",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-prendiparte-o-coronata",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "pepoli-card",
+  "title": "Palazzo Pepoli e Via Castiglione, Bologna, anni 1950-60",
+  "author": "Anonimo, Archivio cartoline Fausto Malpensa",
+  "reference": "https://commons.wikimedia.org/wiki/File:Palazzo_Pepoli_e_Via_Castiglione,_Bologna,_anni_1950-60.png",
+  "version": "Cartolina, anni Cinquanta–Sessanta, consultata il 21 dicembre 2026",
+  "reuse": "Pubblico dominio secondo la scheda Commons. Nessuna immagine inclusa."
+ },
+ {
+  "id": "pepoli-door",
+  "title": "Bologna, Palazzo Pepoli Vecchio",
+  "author": "Armin Kleiner",
+  "reference": "https://commons.wikimedia.org/wiki/File:Bologna,_Palazzo_Pepoli_Vecchio.jpg",
+  "version": "7 agosto 2019, Wikimedia Commons",
+  "reuse": "CC BY-SA 4.0. Soltanto osservazioni, nessuna fotografia inclusa."
+ },
+ {
+  "id": "pepoli-edge",
+  "title": "Via Castiglione, isolato Pepoli",
+  "author": "OpenStreetMap contributors",
+  "reference": "https://www.openstreetmap.org/way/148845026",
+  "version": "Way 148845026 v2 e ways adiacenti 148845062 e 148845066 v1, API del 21 dicembre 2026",
+  "reuse": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
+ },
+ {
+  "id": "pepoli-iccd",
+  "title": "Bologna - Palazzo Pepoli (Antico), 0800675969",
+  "author": "Catalogo generale dei Beni Culturali, positivo anonimo",
+  "reference": "https://catalogo.cultura.gov.it/detail/PhotographicHeritage/0800675969",
+  "version": "Post 1891 – circa 1910. Notizie storico-critiche consultate nell’indice del Catalogo il 21 dicembre 2026.",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "poggi-print",
+  "title": "Institute of Science Bologna",
+  "author": "Biblioteca Universitaria di Bologna, attribuzione della scheda Wikimedia Commons",
+  "reference": "https://commons.wikimedia.org/wiki/File:Institute_of_Science_Bologna.png",
+  "version": "Incisione del XVIII secolo, riprodotta da Rebecca Messbarger, The Lady Anatomist, 2010, p. 4",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "stephen-layout",
+  "title": "Basilica di Santo Stefano",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/santo-stefano-e-mercanzia/basilica-di-santo-stefano",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "stephen-photo",
+  "title": "Bologna - Chiesa S. Stefano, 0800265514",
+  "author": "Catalogo generale dei Beni Culturali",
+  "reference": "https://catalogo.beniculturali.it/detail/PhotographicHeritage/0800265514",
+  "version": "Positivo anonimo, circa 1895–1915. Notizie storico-critiche indicizzate.",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "stephen-plans",
+  "title": "Sagrato di Santo Stefano",
+  "author": "OpenStreetMap contributors",
+  "reference": "https://www.openstreetmap.org/way/148848170",
+  "version": "Ways 148848170 v8, 1192619248 v2 e 1192911978 v4. API del 21 dicembre 2026. ODbL.",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "enzo-nettuno",
+  "title": "Palazzo Re Enzo",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-re-enzo",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "council-cartiglio",
+  "title": "Palazzo Comunale, Piazza Maggiore 6",
+  "author": "Biblioteca Salaborsa, I cartigli di Bologna",
+  "reference": "https://www.bibliotecasalaborsa.it/bolognaonline/i-cartigli-di-bologna-edifici-storici-giardini-e-canali/edifici-storici/palazzo-comunale-09eb01",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "council-view",
+  "title": "Palazzo d’Accursio o Comunale",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-daccursio-o-comunale",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "sit-edifici",
+  "title": "Edifici particellari",
+  "author": "Comune di Bologna, SIT",
+  "reference": "https://opendata.comune.bologna.it/explore/dataset/rifter_edif_pl/",
+  "version": "API v2.1, estrazione del 21 dicembre 2026",
+  "reuse": "Comune di Bologna, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selezione, conversione delle coordinate e semplificazione in metri locali."
+ },
+ {
+  "id": "sit-civici",
+  "title": "Numeri civici",
+  "author": "Comune di Bologna, SIT",
+  "reference": "https://opendata.comune.bologna.it/explore/dataset/rifter_civici_pt/",
+  "version": "API v2.1, estrazione del 21 dicembre 2026",
+  "reuse": "Comune di Bologna, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selezione, conversione delle coordinate e semplificazione in metri locali."
+ },
+ {
+  "id": "pepoli-civic-history",
+  "title": "Via Castiglione 10, 8, 6/2, 6 (N.1336) – Palazzo dei Conti Pepoli",
+  "author": "Origine di Bologna",
+  "reference": "https://www.originebologna.com/strade/strada-castiglione/palazzo-dei-conti-pepoli-4/",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "merchants-hall",
+  "title": "Loggia della Mercanzia",
+  "author": "Comune di Bologna, Portici",
+  "reference": "https://portici.comune.bologna.it/la-serie/santo-stefano-e-mercanzia/loggia-della-mercanzia",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "merchants-court",
+  "title": "L’inaugurazione della Mercanzia: il 9 gennaio 1391",
+  "author": "Camera di Commercio di Bologna",
+  "reference": "https://www.bo.camcom.gov.it/it/node/4517",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "library-history",
+  "title": "Storia del palazzo",
+  "author": "Biblioteca comunale dell’Archiginnasio",
+  "reference": "https://www.archiginnasio.it/visita-l-archiginnasio/storia-del-palazzo",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "lame-gate",
+  "title": "Porta Lame",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-lame",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "brighetti-castiglione",
+  "title": "Bologna, Via Castiglione: il torresotto",
+  "author": "Fondazione Carisbo, fondo Brighetti, anonimo",
+  "reference": "https://digital.fondazionecarisbo.it/artwork/bologna-via-castiglione-il-torresotto-23007-2021-07-22t07-02-55-387z",
+  "version": "BRI / FOT. 599, anni Cinquanta del XX secolo",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "market-study",
+  "title": "Il potere a misura di torre, La Bazza 4, aprile 2022, p. 214",
+  "author": "Renzo Bentivogli, Succede solo a Bologna APS",
+  "reference": "https://www.succedesoloabologna.it/wp-content/uploads/2022/03/La-Bazza_n.4_aprile_def-1.pdf#page=40",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "neptune-survey",
+  "title": "Il restauro della fontana del Nettuno e la sua diagnostica",
+  "author": "Università di Bologna, Comune di Bologna",
+  "reference": "https://www.comune.bologna.it/novita/comunicati-stampa/sites/default/files/imported/files/scheda-attivita-unibo.pdf#page=3",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "neptune-square",
+  "title": "Fontana del Nettuno",
+  "author": "Bologna Welcome",
+  "reference": "https://www.bolognawelcome.com/it/luoghi/piazze-vie-monumenti/fontana-del-nettuno",
+  "version": "Consultazione del 21 dicembre 2026",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
+ },
+ {
+  "id": "cortile-borghi",
+  "title": "The Archiginnasio, Bologna, Italy, the wing with the Anatomical theatre",
+  "author": "Luca Borghi, Wikimedia Commons",
+  "reference": "https://commons.wikimedia.org/wiki/File:The_Archiginnasio,_Bologna,_Italy,_the_wing_with_the_Anatomical_theatre.JPG",
+  "version": "3-11-2007 secondo la scheda",
+  "reuse": "Dati e osservazioni in parafrasi. Nessuna immagine riprodotta."
  }
 ]
