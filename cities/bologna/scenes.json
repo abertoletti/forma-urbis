@@ -441,7 +441,7 @@
     "shortName": "Circla",
     "period": "1226–1902",
     "existing": false,
-    "description": "Dal 1226 il palancato è presente, senza una crescita fino al 1327. Dal 1327 la fascia è muraria. Galli chiude il cantiere intorno al 1390. Il 20 gennaio 1902 iniziano gli abbattimenti delle mura: l'anello schematico esce di scena. Le due porte abbattute escono nel 1903, dopo i voti della giunta. La muratura segue lo spessore delle sezioni note. I tratti rettilinei si interrompono presso le porte per lasciare leggibili i passaggi schematici.",
+    "description": "Il 20 gennaio 1902 iniziano gli abbattimenti. Qui termina la rappresentazione dell’anello nel suo insieme. Restano visibili due tratti di mura. Il palancato del 1226 lascia posto in scena alla muratura nel 1327, quando iniziano i lavori che Galli ritiene conclusi intorno al 1390. San Mamolo e Sant’Isaia escono di scena nel 1903. I varchi alle porte sono schematici.",
     "label": [
      90,
      75,
@@ -872,7 +872,7 @@
     "name": "Palazzo Pepoli Vecchio",
     "period": "Dal 1344, ampliato fino al Settecento",
     "existing": true,
-    "description": "Taddeo Pepoli, signore di Bologna, lo avviò nel 1344 in via Castiglione. Il complesso crebbe in più campagne, qui non separate. Dal 2012 ospita il Museo della Storia di Bologna. La pianta di confronto segue la strada sulla particella attuale. Dal cancello del 1922 si distinguono il 6 acuto e il carraio a tutto sesto del 6 bis, probabilmente il 6/2 di oggi. Restano incerti la rinumerazione e il rialzo dell’arco.",
+    "description": "Taddeo Pepoli, signore di Bologna, lo avviò nel 1344 in via Castiglione. Il complesso crebbe in più campagne, qui non separate. Dal 2012 ospita il Museo della Storia di Bologna. La pianta di confronto segue la strada sulla particella attuale. Una fotografia successiva al 1891 e datata entro il 1910 circa mostra già il portale acuto del 6 e il carraio a tutto sesto del 6 bis, probabilmente il 6/2 attuale. Il 1910 serve al confronto. Nel 1922 si aggiunge il cancello in legno. Restano ignote le date di apertura e del rialzo del carraio.",
     "label": [
      271.6,
      -125.4,
@@ -887,7 +887,8 @@
      "pepoli-vecchio-recorded-1400",
      "pepoli-vecchio-gate",
      "pepoli-vecchio-street-reading",
-     "pepoli-vecchio-street-line"
+     "pepoli-vecchio-street-line",
+     "pepoli-vecchio-portal-witness"
     ],
     "scale": "place",
     "shortName": "Pepoli Vecchio",
@@ -20580,7 +20581,30 @@
     "labels": {
      "present": "Loggia in uso",
      "underConstruction": "Avanzamento ignoto"
-    }
+    },
+    "baseReplacements": [
+     {
+      "way": "way/148845016",
+      "ring": [
+       [
+        283.3102,
+        -4.7755
+       ],
+       [
+        266.116,
+        -9.3795
+       ],
+       [
+        268.4438,
+        -18.0732
+       ],
+       [
+        285.6381,
+        -13.4693
+       ]
+      ]
+     }
+    ]
    },
    {
     "id": "circla-legno",
@@ -20675,7 +20699,7 @@
       "type": "disappearance",
       "year": 1327,
       "precision": "estimated",
-      "note": "Esce di scena perché da quest'anno si disegna la fascia muraria. Non è una demolizione documentata a sé.",
+      "note": "Nel 1327 iniziano i lavori in muratura. Da quella data la scena sostituisce la fascia lignea. La rimozione del palancato non è datata separatamente.",
       "base": {
        "revision": "c-circla-muratura-r1",
        "illustrative": "Il 1327 è l'inizio della muratura. Qui serve a togliere la fascia bassa."
@@ -20695,7 +20719,7 @@
     },
     "labels": {
      "present": "Terrapieno e legno",
-     "gone": "Sostituito in scena dalla muratura"
+     "gone": "Fascia lignea sostituita in scena nel 1327"
     },
     "maskBase": false
    },
@@ -20971,8 +20995,8 @@
       "type": "demolition",
       "year": 1902,
       "precision": "documented",
-      "label": "Inizio degli abbattimenti",
-      "note": "Scompare l'intero anello schematico. Le fonti descrivono un abbattimento parziale.",
+      "label": "Inizio degli abbattimenti e fine dell’anello schematico",
+      "note": "Il 20 gennaio 1902 iniziano gli abbattimenti. Da allora la scena mostra solo due tratti superstiti. La demolizione fu parziale e mancano date per i singoli tratti.",
       "base": {
        "revision": "c-circla-1902-r1",
        "illustrative": "La fase toglie tutta la fascia. Galli e Salaborsa descrivono un abbattimento avviato il 20 gennaio 1902, non la cancellazione di ogni lacerto."
@@ -21004,7 +21028,7 @@
      "underConstruction": "Circla in costruzione",
      "present": "Terza cerchia",
      "underDemolition": "Demolizione avviata",
-     "gone": "Anello schematico tolto di scena"
+     "gone": "Dal 1902 iniziano gli abbattimenti e termina la rappresentazione dell’anello"
     },
     "maskBase": false
    },
@@ -22308,7 +22332,13 @@
     },
     "labels": {
      "present": "Torresotto di via Castiglione"
-    }
+    },
+    "baseReplacements": [
+     {
+      "way": "way/845479147",
+      "from": 1176
+     }
+    ]
    },
    {
     "id": "torresotto-san-vitale",
@@ -30366,6 +30396,325 @@
         0,
         16
        ]
+      },
+      {
+       "shape": "component",
+       "name": "castiglione",
+       "parts": [
+        {
+         "shape": "component",
+         "name": "number-six",
+         "parts": [
+          {
+           "shape": "profile",
+           "points": [
+            [
+             -1.7600000000000002,
+             0
+            ],
+            [
+             1.7600000000000002,
+             0
+            ],
+            [
+             1.7600000000000002,
+             5.72
+            ],
+            [
+             -1.7600000000000002,
+             5.72
+            ]
+           ],
+           "depth": 0.24,
+           "holes": [
+            [
+             [
+              -1.555,
+              0.16
+             ],
+             [
+              1.555,
+              0.16
+             ],
+             [
+              1.555,
+              4.005
+             ],
+             [
+              1.502,
+              4.292
+             ],
+             [
+              1.347,
+              4.574
+             ],
+             [
+              1.1,
+              4.847
+             ],
+             [
+              0.778,
+              5.105
+             ],
+             [
+              0.402,
+              5.344
+             ],
+             [
+              0,
+              5.56
+             ],
+             [
+              -0.402,
+              5.344
+             ],
+             [
+              -0.777,
+              5.105
+             ],
+             [
+              -1.1,
+              4.847
+             ],
+             [
+              -1.347,
+              4.574
+             ],
+             [
+              -1.502,
+              4.292
+             ],
+             [
+              -1.555,
+              4.005
+             ]
+            ]
+           ]
+          },
+          {
+           "shape": "component",
+           "name": "number-six-recess",
+           "parts": [
+            {
+             "shape": "cuboid",
+             "u": [
+              -1.62,
+              1.62
+             ],
+             "v": [
+              0.255,
+              0.32
+             ],
+             "h": [
+              0.1,
+              5.6000000000000005
+             ]
+            }
+           ],
+           "basis": {
+            "illustrative": "Dimensioni, sporgenze e interassi schematici su pianta moderna."
+           },
+           "color": "#473932",
+           "detail": "district"
+          },
+          {
+           "shape": "cuboid",
+           "u": [
+            -1.86,
+            1.86
+           ],
+           "v": [
+            -0.09,
+            0.34
+           ],
+           "h": [
+            -0.13,
+            0.02
+           ]
+          }
+         ],
+         "basis": {
+          "revision": "pepoli-vecchio-portal-witness-draft",
+          "illustrative": "Profilo indicativo dal limite convenzionale della fotografia. Larghezza e altezza non rilevate."
+         },
+         "material": "stone",
+         "detail": "district",
+         "offset": [
+          10.9,
+          -0.66,
+          0.02
+         ],
+         "repeat": 1,
+         "step": [
+          1,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "component",
+         "name": "carriage",
+         "parts": [
+          {
+           "shape": "profile",
+           "points": [
+            [
+             -2.1750000000000003,
+             0
+            ],
+            [
+             2.1750000000000003,
+             0
+            ],
+            [
+             2.1750000000000003,
+             5.17
+            ],
+            [
+             -2.1750000000000003,
+             5.17
+            ]
+           ],
+           "depth": 0.24,
+           "holes": [
+            [
+             [
+              -1.97,
+              0.16
+             ],
+             [
+              1.97,
+              0.16
+             ],
+             [
+              1.97,
+              3.04
+             ],
+             [
+              1.903,
+              3.55
+             ],
+             [
+              1.706,
+              4.025
+             ],
+             [
+              1.393,
+              4.433
+             ],
+             [
+              0.985,
+              4.746
+             ],
+             [
+              0.51,
+              4.943
+             ],
+             [
+              0,
+              5.01
+             ],
+             [
+              -0.51,
+              4.943
+             ],
+             [
+              -0.985,
+              4.746
+             ],
+             [
+              -1.393,
+              4.433
+             ],
+             [
+              -1.706,
+              4.025
+             ],
+             [
+              -1.903,
+              3.55
+             ],
+             [
+              -1.97,
+              3.04
+             ]
+            ]
+           ]
+          },
+          {
+           "shape": "component",
+           "name": "carriage-recess",
+           "parts": [
+            {
+             "shape": "cuboid",
+             "u": [
+              -2.035,
+              2.035
+             ],
+             "v": [
+              0.255,
+              0.32
+             ],
+             "h": [
+              0.1,
+              5.050000000000001
+             ]
+            }
+           ],
+           "basis": {
+            "illustrative": "Dimensioni, sporgenze e interassi schematici su pianta moderna."
+           },
+           "color": "#473932",
+           "detail": "district"
+          },
+          {
+           "shape": "cuboid",
+           "u": [
+            -2.2750000000000004,
+            2.2750000000000004
+           ],
+           "v": [
+            -0.09,
+            0.34
+           ],
+           "h": [
+            -0.13,
+            0.02
+           ]
+          }
+         ],
+         "basis": {
+          "revision": "pepoli-vecchio-portal-witness-draft",
+          "illustrative": "Profilo indicativo dal limite convenzionale della fotografia. Larghezza e altezza non rilevate."
+         },
+         "material": "stone",
+         "detail": "district",
+         "offset": [
+          24.8,
+          -0.64,
+          0.02
+         ],
+         "repeat": 1,
+         "step": [
+          1,
+          0,
+          0
+         ]
+        }
+       ],
+       "basis": {
+        "revision": "pepoli-vecchio-street-line-draft",
+        "illustrative": "Assi intermedi fra i nodi OSM proiettati e i civici comunali. Scarto longitudinale circa 1,5 m. Ampiezze e altezze grafiche."
+       },
+       "offset": [
+        263.6,
+        -106.24,
+        0
+       ],
+       "rotation": -95.019,
+       "material": "brick",
+       "detail": "district",
+       "from": 1910
       }
      ]
     },
@@ -30658,7 +31007,8 @@
             }
            ],
            "basis": {
-            "illustrative": "Dimensioni, sporgenze e interassi schematici su pianta moderna."
+            "revision": "pepoli-vecchio-portal-witness-draft",
+            "illustrative": "Profilo indicativo dal limite convenzionale della fotografia. Larghezza e altezza non rilevate."
            },
            "material": "stone",
            "detail": "district",
@@ -30807,7 +31157,8 @@
             }
            ],
            "basis": {
-            "illustrative": "Dimensioni, sporgenze e interassi schematici su pianta moderna."
+            "revision": "pepoli-vecchio-portal-witness-draft",
+            "illustrative": "Profilo indicativo dal limite convenzionale della fotografia. Larghezza e altezza non rilevate."
            },
            "material": "stone",
            "detail": "district",
@@ -30871,7 +31222,8 @@
          ],
          "rotation": -95.019,
          "material": "brick",
-         "detail": "district"
+         "detail": "district",
+         "from": 1910
         }
        ]
       },
@@ -30889,10 +31241,15 @@
       "value": 2,
       "unit": "count",
       "basis": {
-       "revision": "pepoli-vecchio-street-reading-draft"
+       "revision": "pepoli-vecchio-portal-witness-draft"
       },
-      "persistence": "La fotografia anteriore e il dettaglio del 2019 orientano il confronto dal cancello del 1922. La luce del carraio potrebbe essere cambiata.",
+      "persistence": "Il confronto grafico parte dal 1910 circa, estremo della datazione della foto. L’altezza del carraio potrebbe essere cambiata. Il 1922 data i battenti.",
       "note": "Positivo post 1891 – circa 1910. Anno di ripresa incerto. Posizioni corrette sul bordo della particella moderna."
+     }
+    ],
+    "baseReplacements": [
+     {
+      "way": "way/148845062"
      }
     ]
    },

@@ -1,6 +1,6 @@
 # Bologna · Piazza Maggiore
 
-Formato del pacchetto: **2.3**. [Percorso del contributore](../../GET_STARTED.md). Stato: **bozza**. Tutte le decisioni sono `proposed`. Nessuna è accettata. [Architecture and review notes](architecture.md).
+Formato del pacchetto: **2.4**. [Percorso del contributore](../../GET_STARTED.md). Stato: **bozza**. Tutte le decisioni sono `proposed`. Nessuna è accettata. [Architecture and review notes](architecture.md).
 
 Primo pacchetto di città per Bologna. Non prosegue [trials/bologna](../../trials/bologna/README.md): quella cartella è un collaudo del protocollo sulla sola Garisenda, con origine sulla torre e con decisioni accettate dal contributore del collaudo. Questo pacchetto parte da Piazza Maggiore e non riusa quegli identificatori.
 
@@ -56,7 +56,7 @@ La pagina è `cities/bologna/`. La scena è `centro` e si apre nel 1663, con la 
 | Torri Artenisi, Riccadonna e Guidozagni | Artenisi dal 1141, con il crollo del 1201; Riccadonna attestata nel 1268; Guidozagni attestata nel 1270, solo un punto. Isolate nel 1916. La Guidozagni esce nel 1917, le altre due nel 1919. |
 | Domus Magna dei Bentivoglio | Contorno del Guasto dal 1460 al 1506. Nel 1475 il palazzo era incompiuto. Demolizione nel 1507. |
 | Teatro Comunale | Cantiere 1756–1763 sul Guasto. Facciata completata nel 1935–1936. |
-| Palazzo Pepoli Vecchio | Lavori dal 1344 (1345 per Gozzadini). Volume di riferimento dal 1400. Il cancello del 1922 orienta il confronto dei civici 6 e 6 bis. Un unico perimetro di confronto segue la strada, verificato con i civici e il fabbricato comunale 26576. |
+| Palazzo Pepoli Vecchio | Lavori dal 1344 (1345 per Gozzadini). Volume di riferimento dal 1400. I due archi del 6 e del 6 bis sono visibili nella foto successiva al 1891 e datata entro il 1910 circa. Il 1910 è un limite di confronto. Il 1922 data solo il cancello. Un unico perimetro di confronto segue la strada, verificato con i civici e il fabbricato comunale 26576. |
 | Casa Isolani | Presente dal 1300, ultimo anno del XIII secolo indicato dalle fonti. Restauro nel 1877. |
 | Palazzo Sanuti Bevilacqua | Lavori dal 1477, palazzo attestato alla donazione del 1484. Concilio nel 1547. |
 | Palazzo Ghisilardi | Cantiere 1484–1491. Restauro della facciata nel 1915. |
@@ -73,7 +73,7 @@ Si sposta la linea del tempo, oppure si apre un indirizzo come `#year=1114&scene
 
 ## Anni controllati con il comando di stato
 
-La validazione in bozza passa. La validazione di pubblicazione fallisce, come deve, finché le decisioni sono `proposed`.
+La validazione in bozza passa con la piattaforma 2.4. La validazione di pubblicazione fallisce, come deve, finché le decisioni sono `proposed`.
 
 | Anno | Esito |
 | --- | --- |
@@ -172,6 +172,8 @@ Il [registro dei civici](https://opendata.comune.bologna.it/explore/dataset/rift
 Le [note di verifica](architecture.md) distinguono i conflitti con la base, le misure estrapolate, i punti privi di pianta e i riferimenti per ripetere le viste.
 
 ## Controllo
+
+Per le verifiche del protocollo 2.4 su Palazzo Pepoli, Mercanzia e Torresotto di Castiglione, vedi le [note di revisione](architecture.md#protocol-24-changes-and-test-cases).
 
 ```sh
 node tools/city.mjs validate cities/bologna/city.json

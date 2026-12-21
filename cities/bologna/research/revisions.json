@@ -3895,5 +3895,17 @@
    "cross-facade",
    "stephen-square"
   ]
+ },
+ {
+  "id": "pepoli-vecchio-portal-witness-draft",
+  "claim": "pepoli-vecchio-portal-witness",
+  "previous": null,
+  "state": "proposed",
+  "author": "Codex (bozza di ricerca)",
+  "date": "2026-12-21",
+  "rationale": "Le due forme sono già documentate nella fotografia. Il 1910 è il limite approssimativo scelto per mostrarle, senza datare la loro apertura. Il 1922 riguarda soltanto il cancello.",
+  "evidence": [
+   "pepoli-photo-arches"
+  ]
  }
 ]

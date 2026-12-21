@@ -4049,5 +4049,17 @@
   "opposing": [],
   "precision": "estimated",
   "rationale": "La vista del sagrato orienta l’involucro esterno. Il numero di spicchi e l’inclinazione restano di resa."
+ },
+ {
+  "id": "pepoli-vecchio-portal-witness",
+  "subject": "pepoli-vecchio",
+  "property": "visiblePortals",
+  "value": 2,
+  "evidence": [
+   "pepoli-photo-arches"
+  ],
+  "opposing": [],
+  "precision": "documented",
+  "rationale": "Le due forme sono già documentate nella fotografia. Il 1910 è il limite approssimativo scelto per mostrarle, senza datare la loro apertura. Il 1922 riguarda soltanto il cancello."
  }
 ]

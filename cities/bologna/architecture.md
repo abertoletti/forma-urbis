@@ -1,6 +1,6 @@
-# Bologna architecture review · protocol 2.3
+# Bologna architecture review · protocol 2.4
 
-City draft against `3b101e0`. All 55 objects remain in the full city package. The 64 sources, 151 observations, 170 claims and 183 decisions from the local 2.2 draft are preserved. All 62 further decisions remain proposed, including the 20 consolidation decisions. Earlier interpretations remain in the catalogue. Use the phase and component references to identify the current reading.
+PR #12 updates the initial proposal (`ee5a2cc`) for the 2.4 platform (`858d41e`). All 55 objects remain in the full city package. The 64 sources, 151 observations, 170 claims and 183 decisions from the local 2.2 draft are preserved. All 63 further decisions remain proposed, including the 20 consolidation decisions and the new Pepoli photographic reading. Earlier interpretations remain in the catalogue. Use the phase and component references to identify the current reading.
 
 ## How to inspect the draft
 
@@ -28,7 +28,7 @@ The state comparison covers all 986 years from 1041 to 2026. Review open sites, 
 
 ## Review on protocol 2.3
 
-The city uses the shared 2.3 viewer from main. All 55 original object IDs, place IDs and scene event IDs are retained.
+The previous visual checks used the shared 2.3 viewer. The current draft requires 2.4. All 55 original object IDs, place IDs and scene event IDs are retained.
 
 ### Dates and visibility
 
@@ -61,11 +61,11 @@ The fifth original overlap is the Guasto (39.6%, grid about 0.64 m). The study p
 
 ### Via Castiglione
 
-The [indexed ICCD text, 0800675969](https://catalogo.cultura.gov.it/detail/PhotographicHeritage/0800675969) identifies the pointed entrance at 6 and the round carriage arch at 6 bis, after 1891 to about 1910. Direct access to the print was blocked. The [postcard](https://commons.wikimedia.org/wiki/File:Palazzo_Pepoli_e_Via_Castiglione,_Bologna,_anni_1950-60.png) cannot assign both addresses. The wooden gate dates to 1922. The raising of the arch remains undated. The model shows both openings for comparison from the gate date. No transformation is inferred in 1969.
+The [indexed ICCD text, 0800675969](https://catalogo.cultura.gov.it/detail/PhotographicHeritage/0800675969) identifies the pointed entrance at 6 and the round carriage arch at 6 bis, after 1891 to about 1910. Direct access to the print was blocked. The [postcard](https://commons.wikimedia.org/wiki/File:Palazzo_Pepoli_e_Via_Castiglione,_Bologna,_anni_1950-60.png) cannot assign both addresses. The wooden gate dates to 1922. The raising of the arch remains undated. Both openings are shown for comparison from the approximate upper bound of the photographic dating. No transformation is inferred in 1969.
 
 The [municipal address register](https://opendata.comune.bologna.it/explore/dataset/rifter_civici_pt/) links 6 and 6/2 to building 26576 on sheet 203, parcel 15. The [building outline](https://opendata.comune.bologna.it/explore/dataset/rifter_edif_pl/) confirms a continuous frontage about 36 m long. [Origine di Bologna](https://www.originebologna.com/strade/strada-castiglione/palazzo-dei-conti-pepoli-4/) places both numbers in the Pepoli complex. The name change from 6 bis to 6/2 remains a hypothesis. The [OSM nodes](https://www.openstreetmap.org/node/1704582471) lie inland. Their projected spacing agrees with the municipal spacing of 13.9 m. The drawing follows the two frontage strips after matching the endpoints to OSM, with a registration difference of about 3.3 m. The back remains partial. Both configurations use the same modern comparison footprint. The earlier inset interpretation remains in the research history.
 
-Inspect 1921/22, 1968/69 and 2026. With the base on, the gates now show through the previous foreground wall. At 2026 a narrow remnant of a modern wall can still appear to the right of the carriage arch. Compare base off, **Isola il luogo** and **Vista frontale**. Check **Documentaria** and **Solo evidenze** in 1922. A proposed schematic reconstruction may disappear in evidence mode.
+In 2.3 the gates showed through the previous foreground wall. In 2026 a narrow remnant of a modern wall appeared to the right of the carriage arch. The 2.4 replacement clears it with the base enabled. Compare base off, **Isola il luogo** and **Vista frontale**. Check **Documentaria** and **Solo evidenze** in 1922. A proposed schematic reconstruction may disappear in evidence mode.
 
 ### Buildings and transitions
 
@@ -91,6 +91,31 @@ The 36 original measurement groups were checked by configuration. Artenisi depth
 
 The 21 former point cases now yield 18 point records. Mercanzia, Archiginnasio and Castiglione have volumes. Lame still has an earlier marker. Nine standing gates and three other torresotti need individual surveys and dated profiles. San Mamolo and Sant’Isaia lack registered lost plans. Guidozagni lacks a secure footprint. Piazza Maggiore and the portico ordinance mark an event and a thematic reference. Nine sites have unknown progress.
 
-### Checks
+### Checks on the 2.3 baseline
 
 Draft validation, history against the published package and the preceding local 2.3 draft, audit, contribution checks, tests and build were run. All 55 original object IDs and 36 prior place IDs survive. Two individual places make it possible to frame the gates independently. The 54,230 object-year states were compared between the atlas and the command engine. Only Mercanzia changes presence or construction state relative to the preceding draft. Earlier evidence and decisions are preserved. Independent historical review remains open.
+
+
+## Protocol 2.4 changes and test cases
+
+### Chronology
+
+The new `pepoli-photo-arches` observation separates the two arch profiles from the gate installation in ICCD 0800675969. The print is dated after 1891 to about 1910. The comparison starts at the approximate upper bound, with no exact observation year, opening date or continuous validity interval asserted. Compare 1909/10, 1921/22 and 1968/69 in both directions. The original and `photographed` configurations share the footprint and both arch profiles. Only `gate-leaves` enters in 1922. The raising of the carriage arch remains undated.
+
+Compare 1326/27 and 1901/02/03. The viewer switches from timber to masonry in 1327, the start of masonry work. Demolition began on 20 January 1902. The schematic circuit ends then and two surviving sections remain. The model assigns no demolition dates to individual wall segments. Porta Lame and the Castiglione passage retain their independent places.
+
+### Modern building replacements
+
+Each entry is on the historical object. Pepoli and Mercanzia omit `from` so their cuts follow `occupiesGround`, including construction with unknown progress. The selected reading controls the start. None of the three rules has an end date. The existing generic footprint mask remains enabled on these three objects.
+
+| Historical object | Modern way | Extent and comparison |
+| --- | --- | --- |
+| Pepoli Vecchio | `way/148845062` | From site occupation in 1344 (1345 in the Gozzadini reading) across both configurations. Remove just this frontage strip. Compare 1399/1400, 1921/22 and 2026. Check the right edge of the carriage entrance and keep the adjacent premises visible. No rule is added for 148845031 or 148845066. |
+| Torresotto di Castiglione | `way/845479147` | From 1176. The mapped gate itself fills the opening. Replace that way alone. Check 1175/76 and 2026 along the passage. |
+| Mercanzia | `way/148845016` | From site occupation in 1384, including the open site through 1390. The 15 × 7.6 m loggia stays fixed. Its technical cut extends 1.4 m towards the street and on both sides to cover the rounded base coordinates. Local u runs from −1.4 to 16.4 m and v from −1.4 to 7.6 m in the frame at (282.32, −6.49) and −165.01°. The rear line stays at v = 7.6 m. Check 1390/91 and 2026. The rear wing extending south towards y = −47 m must remain. |
+
+Accursio keeps the existing mask. The jambs and plinths touch a longer strip, way 149040845. Their limited contact does not justify removing the rest of that building.
+
+Static checks confirmed all three way IDs, the arch and gate sequence, and matching arch geometry across 1921/22. The Mercanzia polygon includes (268, −10), (282, −6), (283, −8), (283, −9) and (276, −12) and excludes (276, −17), (271, −20), (271, −32) and (272, −41). The audit counts above refer to PR #12 on 2.3. Preliminary checks using the in-progress 2.4 validator passed for the draft and published history. All prior research records and IDs match the PR head. The local 2.4 validator and published-history check passed after removing just the two start bounds. The ring, geometry, historical dates and Castiglione rule are unchanged.
+
+The compiled atlas was checked with `stateAt`, `occupiesGround` and the replacement helper in both time directions for both Pepoli readings. The front cut follows 1344 or 1345, continues through 1399/1400 and stays active across 1921/22. In immersive preview with the base on, selecting Gozzadini in 1344 restores the modern frontage. Clearing the alternative restores the open site. The street edge is clear in 1399. At Mercanzia compare 1383/84 and 1390/91. The modern window strips disappear during construction, the rear remains and the arches are clear in 1391.

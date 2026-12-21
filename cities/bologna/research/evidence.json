@@ -1554,5 +1554,12 @@
   "locator": "Ala del teatro, ordine alto",
   "observation": "Sotto la torretta con orologio si distinguono archi vetrati, traverso all’imposta, marcapiano e cornici aggettanti.",
   "limits": "Veduta parziale del 2007. Data di posa e uniformità sulle altre ali da verificare."
+ },
+ {
+  "id": "pepoli-photo-arches",
+  "source": "pepoli-iccd",
+  "locator": "ICCD 0800675969, datazione del positivo e notizie storico-critiche sui numeri 6 e 6 bis",
+  "observation": "Il positivo, successivo al 1891 e datato entro il 1910 circa, documenta il portale acuto del 6 e il carraio a tutto sesto del 6 bis. Sopra il carraio è ancora visibile una finestra.",
+  "limits": "Lettura della scheda indicizzata. Anno dello scatto, apertura dei due varchi e successivo rialzo del carraio ignoti. Non è accertata la corrispondenza fra 6 bis e 6/2."
  }
 ]
